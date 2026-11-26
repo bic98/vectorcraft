@@ -22,7 +22,9 @@ vectorcraft-text = { workspace = true }
 # frame policy and placement store (so VectorCraft matches the rest on Linux, see #217), printing and
 # the update client.
 craft = { workspace = true, features = ["ui", "ui-app", "settings", "automation", "platform", "window", "dialogs", "print", "update"] }
-eframe = { workspace = true, features = ["clipboard", "default_fonts", "wayland", "x11"] }
+# `links` opens the URLs the app asks egui to open (the PAULGA Studio button, Help's links, About):
+# without it eframe drops them.
+eframe = { workspace = true, features = ["clipboard", "default_fonts", "links", "wayland", "x11"] }
 egui = { workspace = true }
 egui_extras = { workspace = true }
 serde_json = { workspace = true }
