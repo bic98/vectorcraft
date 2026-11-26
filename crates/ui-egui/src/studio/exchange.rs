@@ -283,6 +283,18 @@ fn parse_points_2d(val: &Value) -> Vec<[f64; 2]> {
         .collect()
 }
 
+/// Where a bundle's picture goes: `placement.region`, `[x, y, width, height]` in points (the
+/// region a `capture-view` of the selection answered). `None` without one; a region that is not
+/// four finite numbers with a positive size is an error, so the picture is never put elsewhere.
+fn placement_region(mesh: &Value) -> Result<Option<[f64; 4]>, String> {
+    let Some(region) = mesh.pointer("/placement/region").filter(|v| !v.is_null()) else { return Ok(None) };
+    let numbers: Option<Vec<f64>> = region.as_array().map(|a| a.iter().filter_map(Value::as_f64).filter(|n| n.is_finite()).collect());
+    match numbers.as_deref() {
+        Some(&[x, y, width, height]) if region.as_array().is_some_and(|a| a.len() == 4) && width > 0.0 && height > 0.0 => Ok(Some([x, y, width, height])),
+        _ => Err("INVALID_PLACEMENT: placement.region must be [x, y, width, height] with a positive width and height".into()),
+    }
+}
+
 pub fn import_mesh_bundle(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
     if app.session.active().is_none() {
         return Err("NO_DOCUMENT: no document is open in PAULGA Vector".into());
@@ -290,7 +302,7 @@ pub fn import_mesh_bundle(app: &mut VectorcraftApp, p: &Value) -> Result<Value, 
     let bundles = load_bundles(p)?;
 
     let mut polylines: Vec<(Vec<[f64; 2]>, bool)> = Vec::new();
-    let mut image_b64s: Vec<String> = Vec::new();
+    let mut images: Vec<(String, Option<[f64; 4]>)> = Vec::new();
 
     for bundle in &bundles {
         if let Some(curves) = bundle.get("curves").and_then(Value::as_array) {
@@ -307,7 +319,7 @@ pub fn import_mesh_bundle(app: &mut VectorcraftApp, p: &Value) -> Result<Value, 
                 if let Some(url) = mesh.pointer("/material/textureDataUrl").and_then(Value::as_str)
                     && let Some(b64) = url.strip_prefix("data:image/png;base64,")
                 {
-                    image_b64s.push(b64.to_string());
+                    images.push((b64.to_string(), placement_region(mesh)?));
                     continue;
                 }
                 let Some(verts_arr) = mesh.get("vertices").and_then(Value::as_array) else { continue };
@@ -325,7 +337,7 @@ pub fn import_mesh_bundle(app: &mut VectorcraftApp, p: &Value) -> Result<Value, 
 
     // Every image is checked before anything is placed, so a broken one leaves the document as it
     // was ("iVBORw0KGgo" is the PNG signature in base64).
-    if let Some(bad) = image_b64s.iter().position(|b64| !b64.starts_with("iVBORw0KGgo")) {
+    if let Some(bad) = images.iter().position(|(b64, _)| !b64.starts_with("iVBORw0KGgo")) {
         return Err(format!("INVALID_IMAGE: image {bad} of the bundle is not a PNG"));
     }
 
@@ -373,15 +385,18 @@ pub fn import_mesh_bundle(app: &mut VectorcraftApp, p: &Value) -> Result<Value, 
         imported_count += polylines.len();
     }
 
-    for (idx, b64) in image_b64s.into_iter().enumerate() {
-        app.run(
-            "file.place",
-            json!({
-                "name": format!("studio-import-{idx}.png"),
-                "dataBase64": b64,
-                "link": false,
-            }),
-        )?;
+    for (idx, (b64, region)) in images.into_iter().enumerate() {
+        let mut place = json!({
+            "name": format!("studio-import-{idx}.png"),
+            "dataBase64": b64,
+            "link": false,
+        });
+        // A picture that comes back where it was captured covers that region again: Place fits
+        // it inside, in the same undo step.
+        if let Some(region) = region {
+            place["rect"] = json!(region);
+        }
+        app.run("file.place", place)?;
         imported_count += 1;
     }
 

@@ -69,9 +69,13 @@ pub const TOOLS: &[Tool] = &[
     read(
         "capture-view",
         "view",
-        "A PNG of the artwork on white: the part the window shows, or the whole document.",
+        "A PNG of the artwork on white: the part the window shows, the whole document, or the selected objects alone.",
         &[
-            ("mode", "string", "`current` (default): what the window shows; `whole`: every artboard and all artwork."),
+            (
+                "mode",
+                "string",
+                "`current` (default): what the window shows; `whole`: every artboard and all artwork; `selection`: the selected objects alone, cropped to what they draw.",
+            ),
             ("longEdgePx", "integer", "Long edge in pixels, 256 to 8192 (default 2048)."),
         ],
     ),
@@ -469,16 +473,28 @@ fn shown_region(app: &VectorcraftApp) -> Option<Rect> {
 }
 
 fn capture(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
-    let whole = match p.get("mode").and_then(Value::as_str).unwrap_or("current") {
-        "current" => false,
-        "whole" => true,
-        other => return Err(format!("capture-view mode must be `current` or `whole`, not `{other}`")),
+    let mode = match p.get("mode").and_then(Value::as_str).unwrap_or("current") {
+        mode @ ("current" | "whole" | "selection") => mode,
+        other => return Err(format!("capture-view mode must be `current`, `whole` or `selection`, not `{other}`")),
     };
     let long_edge = p.get("longEdgePx").and_then(Value::as_f64).unwrap_or(DEFAULT_LONG_EDGE).clamp(256.0, 8192.0);
-    let document = app.session.active().map(|d| d.doc.clone()).ok_or("NO_DOCUMENT: no document is open in PAULGA Vector")?;
-    // Before the window has shown the document there is no view to capture: its artboard stands in.
-    let artboard = app.view().and_then(|v| document.artboards.get(v.artboard)).or(document.artboards.first()).map(|a| a.rect);
-    let region = if whole { app.content_bounds() } else { shown_region(app).or(artboard) };
+    let state = app.session.active().ok_or("NO_DOCUMENT: no document is open in PAULGA Vector")?;
+    let (document, region) = if mode == "selection" {
+        // The selected objects alone, in the layers and groups that hold them, cropped to what
+        // they draw (strokes and effects included): the document File › Export Selection writes.
+        if state.selection.objects.is_empty() {
+            return Err("NOTHING_SELECTED: nothing is selected in PAULGA Vector".into());
+        }
+        let (document, crop) = vectorcraft_engine::cmd::fileio::selection_doc(state, "capture-view", false)
+            .map_err(|_| "NOTHING_SELECTED: nothing selected in PAULGA Vector draws anything")?;
+        (std::sync::Arc::new(document), Some(crop))
+    } else {
+        let document = state.doc.clone();
+        // Before the window has shown the document there is no view to capture: its artboard stands in.
+        let artboard = app.view().and_then(|v| document.artboards.get(v.artboard)).or(document.artboards.first()).map(|a| a.rect);
+        let region = if mode == "whole" { app.content_bounds() } else { shown_region(app).or(artboard) };
+        (document, region)
+    };
     let region = region.filter(|r| r.width() > 0.0 && r.height() > 0.0).ok_or("NOTHING_TO_CAPTURE: the document has no artboard and no artwork")?;
     let scale = long_edge / region.width().max(region.height());
     vectorcraft_render::raster_size(region, scale)?;
@@ -491,7 +507,7 @@ fn capture(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
         "mimeType": "image/png",
         "width": image.width,
         "height": image.height,
-        "mode": if whole { "whole" } else { "current" },
+        "mode": mode,
         "region": [region.x0, region.y0, region.width(), region.height()],
         "scale": scale,
     }))
@@ -707,6 +723,87 @@ mod tests {
         assert!(tool(&mut app, "capture-view", json!({ "mode": "sideways" })).is_err());
         let mut none = VectorcraftApp::new(Session::new(), Default::default());
         assert!(tool(&mut none, "capture-view", json!({})).unwrap_err().starts_with("NO_DOCUMENT"));
+    }
+
+    /// The decoded pixels of a capture, with its size.
+    fn pixels(shot: &Value) -> (u32, u32, Vec<u8>) {
+        let png = vectorcraft_format::base64_decode(shot["image"].as_str().unwrap()).unwrap();
+        let image = image::load_from_memory(&png).unwrap().to_rgba8();
+        (image.width(), image.height(), image.into_raw())
+    }
+
+    /// The box of the selected objects, as `[x, y, width, height]`.
+    fn selected_box(app: &VectorcraftApp) -> [f64; 4] {
+        let state = app.session.active().unwrap();
+        let b = state.doc.bounds_of(&state.selection.objects, false).unwrap();
+        [b.x0, b.y0, b.width(), b.height()]
+    }
+
+    #[test]
+    fn a_capture_of_the_selection_draws_the_selected_objects_alone() {
+        let mut app = app();
+        assert!(tool(&mut app, "capture-view", json!({ "mode": "selection" })).unwrap_err().starts_with("NOTHING_SELECTED: "), "nothing drawn yet");
+        let id = tool(&mut app, "run-command", rectangle()).unwrap()["result"]["id"].clone();
+        // An ellipse over part of the rectangle, and beyond it.
+        tool(&mut app, "run-command", json!({ "command": "shape.ellipse", "params": { "x": 40, "y": 20, "width": 200, "height": 100 } })).unwrap();
+        tool(&mut app, "run-command", json!({ "command": "select.set", "params": { "ids": [id] } })).unwrap();
+        let shot = tool(&mut app, "capture-view", json!({ "mode": "selection", "longEdgePx": 256 })).unwrap();
+        assert_eq!(shot["mode"], "selection");
+        assert!(shot.get("viewState").is_none());
+        // The region is what the rectangle draws: its box and half its 1 pt stroke on each side.
+        let region: Vec<f64> = shot["region"].as_array().unwrap().iter().map(|v| v.as_f64().unwrap()).collect();
+        for (got, want) in region.iter().zip([9.5, 9.5, 81.0, 41.0]) {
+            assert!((got - want).abs() < 1e-6, "{region:?}");
+        }
+        assert!((shot["scale"].as_f64().unwrap() - 256.0 / 81.0).abs() < 1e-9);
+        // The same picture as the rectangle alone in a document gives: the ellipse is not in it.
+        let mut alone = self::app();
+        tool(&mut alone, "run-command", rectangle()).unwrap();
+        let only = tool(&mut alone, "capture-view", json!({ "mode": "selection", "longEdgePx": 256 })).unwrap();
+        assert_eq!(pixels(&shot), pixels(&only));
+        let whole = tool(&mut app, "capture-view", json!({ "mode": "whole", "longEdgePx": 256 })).unwrap();
+        assert!(whole["region"][2].as_f64().unwrap() > region[2], "the other modes still draw everything");
+        // Nothing selected is its own error, which Studio reads by its code.
+        tool(&mut app, "run-command", json!({ "command": "select.none", "params": {} })).unwrap();
+        assert!(tool(&mut app, "capture-view", json!({ "mode": "selection" })).unwrap_err().starts_with("NOTHING_SELECTED: "));
+        assert!(tool(&mut app, "capture-view", json!({ "mode": "sideways" })).unwrap_err().contains("`current`, `whole` or `selection`"));
+    }
+
+    #[test]
+    fn a_picture_with_a_placement_goes_back_where_it_was_captured() {
+        let mut app = app();
+        tool(&mut app, "run-command", rectangle()).unwrap();
+        let shot = tool(&mut app, "capture-view", json!({ "mode": "selection", "longEdgePx": 256 })).unwrap();
+        let region: Vec<f64> = shot["region"].as_array().unwrap().iter().map(|v| v.as_f64().unwrap()).collect();
+        let bundle = |placement: Option<Value>| {
+            let mut mesh = json!({ "id": "mesh_render_image", "material": { "textureDataUrl": format!("data:image/png;base64,{}", shot["image"].as_str().unwrap()) } });
+            if let Some(placement) = placement {
+                mesh["placement"] = placement;
+            }
+            json!({ "bundle": { "meshes": [mesh] } })
+        };
+        let before = objects(&mut app);
+        tool(&mut app, "import-mesh-bundle", bundle(Some(json!({ "region": region })))).unwrap();
+        assert_eq!(objects(&mut app), before + 1);
+        // The picture has the region's proportions to a pixel's rounding, so it covers the region.
+        for (got, want) in selected_box(&app).iter().zip(&region) {
+            assert!((got - want).abs() < 0.5, "{:?} covers {region:?}", selected_box(&app));
+        }
+        // One undo step, as any import.
+        tool(&mut app, "undo", json!({})).unwrap();
+        assert_eq!(objects(&mut app), before);
+        // Without a placement the picture comes at its own size, as before.
+        tool(&mut app, "import-mesh-bundle", bundle(None)).unwrap();
+        let own = selected_box(&app);
+        assert!((own[2] - shot["width"].as_f64().unwrap()).abs() < 1e-6, "{own:?}");
+        assert!((own[3] - shot["height"].as_f64().unwrap()).abs() < 1e-6, "{own:?}");
+        // A placement that is not a region places nothing.
+        let before = objects(&mut app);
+        for bad in [json!([1, 2, 3]), json!([0, 0, 0, 10]), json!([0, 0, 10, -1]), json!([0, 0, "10", 10]), json!([0, 0, 10, 10, 10]), json!("here")] {
+            let error = tool(&mut app, "import-mesh-bundle", bundle(Some(json!({ "region": bad })))).unwrap_err();
+            assert!(error.starts_with("INVALID_PLACEMENT: "), "{bad}: {error}");
+        }
+        assert_eq!(objects(&mut app), before);
     }
 
     #[test]
