@@ -338,6 +338,7 @@ pub fn show_icon_panel(app: &mut VectorcraftApp, ui: &mut Ui, id: &str) {
         css_properties::ID => css_properties::show(app, ui),
         three_d::ID => three_d::show(app, ui),
         script_console::ID => script_console::show(app, ui),
+        crate::studio::PANEL => crate::studio::panel::show(app, ui),
         learn::ID => learn::show(app, ui),
         discover::ID => discover::show(app, ui),
         retype::ID => retype::show(app, ui),

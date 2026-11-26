@@ -68,10 +68,10 @@ impl Remote {
         if !self.client.as_ref().is_some_and(ControlClient::is_usable) {
             self.client = None;
             let client = ControlClient::connect(self.sock, &self.token)
-                .map_err(|e| format!("VectorCraft app at {} is not reachable: {e}; `{method}`: nothing was sent", self.addr))?;
+                .map_err(|e| format!("PAULGA Vector app at {} is not reachable: {e}; `{method}`: nothing was sent", self.addr))?;
             self.client = Some(client);
         }
-        self.client.as_mut().ok_or_else(|| format!("VectorCraft app at {} is not reachable; `{method}`: nothing was sent", self.addr))
+        self.client.as_mut().ok_or_else(|| format!("PAULGA Vector app at {} is not reachable; `{method}`: nothing was sent", self.addr))
     }
 }
 
@@ -88,9 +88,9 @@ impl Backend for Remote {
             // The connection survived: the app answered with this error.
             Err(e) if !client.is_broken() => Err(e),
             Err(_) if cancellable && vectorcraft_engine::cancel::is_cancelled() => Err(format!(
-                "VectorCraft app at {addr}: `{method}` cancelled; the app may still finish what it was asked, which can't be stopped from here"
+                "PAULGA Vector app at {addr}: `{method}` cancelled; the app may still finish what it was asked, which can't be stopped from here"
             )),
-            Err(e) => Err(format!("VectorCraft app at {addr}: `{method}` failed: {e}; operation may have completed; inspect state before retrying")),
+            Err(e) => Err(format!("PAULGA Vector app at {addr}: `{method}` failed: {e}; operation may have completed; inspect state before retrying")),
         }
     }
 

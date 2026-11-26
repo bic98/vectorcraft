@@ -59,7 +59,7 @@ pub fn credits() -> Credits {
     Credits::new(contributors, models, TOTAL_COMMITS)
 }
 
-/// The URL of the community Discord, or empty when the command gives none.
+/// The URL of PAULGA Studio's website, or empty when the command gives none.
 pub(crate) fn discord_url(app: &mut VectorcraftApp) -> String {
     let reply = app.session.execute("help.discord", &serde_json::json!({})).unwrap_or_default();
     reply["url"].as_str().unwrap_or_default().to_string()
@@ -76,12 +76,12 @@ pub fn about_info(app: &mut VectorcraftApp) -> AboutInfo {
         built_with.push('\n');
         built_with.push_str(&crate::i18n::fmt(tl!("Graphics: {adapter}"), &[("adapter", adapter.as_str())]));
     }
-    let mut info = AboutInfo::new("VectorCraft", tl!("Open-source vector illustration in pure Rust."), env!("CARGO_PKG_VERSION"))
+    let mut info = AboutInfo::new("PAULGA Vector", tl!("Open-source vector illustration in pure Rust."), env!("CARGO_PKG_VERSION"))
         .links(links)
         .built_with(built_with)
         .icon(crate::brand::image());
     if !discord.is_empty() {
-        info = info.community(AboutLink::new(tl!("Join our Discord"), discord));
+        info = info.community(AboutLink::new(tl!("Visit PAULGA Studio"), discord));
     }
     info
 }

@@ -838,6 +838,6 @@ fn missing_fonts_says_why_the_folder_picked_wasnt_searched() {
     // PLAN: assumed Missing Fonts' `state` field and the line's text carry over (files-w11).
     assert_eq!(state(&app), Some(json!("failed")));
     let text = frame(&ctx, &mut app, vec![], &dialogs).into_iter().map(|(t, _)| t).collect::<Vec<_>>().join("\n");
-    assert!(text.contains("VectorCraft doesn't search other apps' or the system's folders"), "{text}");
+    assert!(text.contains("PAULGA Vector doesn't search other apps' or the system's folders"), "{text}");
     assert!(!text.contains("Not found"), "the folder wasn't searched: {text}");
 }

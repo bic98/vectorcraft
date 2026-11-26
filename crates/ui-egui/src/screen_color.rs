@@ -109,7 +109,7 @@ pub(crate) fn tick(app: &mut VectorcraftApp, ctx: &egui::Context) {
 
 /// The capture windows of a running pick; the last thing the app's UI shows in a pass.
 pub(crate) fn show(app: &mut VectorcraftApp, ui: &mut egui::Ui) {
-    ScreenColorPicker::new(&mut app.screen_pick, "VectorCraft").show(ui);
+    ScreenColorPicker::new(&mut app.screen_pick, "PAULGA Vector").show(ui);
 }
 
 /// Applies the fill's and the stroke's color, and reports a failed capture. A Color Picker takes

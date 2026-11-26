@@ -120,8 +120,8 @@ pub fn parse(bytes: &[u8]) -> std::result::Result<ProofSetup, String> {
     }
     match v.get("version").and_then(Value::as_u64) {
         Some(VERSION) => {}
-        Some(n) if n > VERSION => return Err(format!("the file is version {n}, made by a newer VectorCraft")),
-        _ => return Err("the file has no version VectorCraft reads".into()),
+        Some(n) if n > VERSION => return Err(format!("the file is version {n}, made by a newer PAULGA Vector")),
+        _ => return Err("the file has no version PAULGA Vector reads".into()),
     }
     let text = |key: &str| v.get(key).and_then(Value::as_str);
     let target = text("target").ok_or("the file names no device to simulate")?;

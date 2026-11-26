@@ -49,7 +49,7 @@ fn byte_order_writes_an_ii_or_mm_header() {
         assert_eq!(&file[..4], magic);
         let rgb: Vec<u8> = px.chunks(4).flat_map(|p| &p[..3]).copied().collect();
         assert_eq!(pixels(&file), rgb, "{order:?}");
-        assert_eq!(ifd0(&file).string(tags::SOFTWARE).as_deref(), Some("VectorCraft"));
+        assert_eq!(ifd0(&file).string(tags::SOFTWARE).as_deref(), Some("PAULGA Vector"));
     }
     for (s, o) in [("little", ByteOrder::Little), ("MM", ByteOrder::Big), ("mac", ByteOrder::Big), ("ii", ByteOrder::Little), ("big", ByteOrder::Big)]
     {

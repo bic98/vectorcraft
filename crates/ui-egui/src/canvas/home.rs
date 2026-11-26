@@ -30,7 +30,7 @@ pub(super) fn home(app: &mut VectorcraftApp, ui: &mut Ui, rect: egui::Rect) {
     let mut links = vec![];
     let discord = crate::credits::discord_url(app);
     if !discord.is_empty() {
-        links.push(StartLink::url(tl!("Join our Discord"), Some(IconId::new("message-circle")), discord).primary());
+        links.push(StartLink::url(tl!("Visit PAULGA Studio"), Some(IconId::new("external-link")), discord).primary());
     }
     for ((label, url), icon) in crate::community::link_urls(app).into_iter().zip(LINK_ICONS) {
         links.push(StartLink::url(tl!(label), Some(IconId::new(icon)), url));
@@ -42,7 +42,7 @@ pub(super) fn home(app: &mut VectorcraftApp, ui: &mut Ui, rect: egui::Rect) {
     let mut child = ui.new_child(egui::UiBuilder::new().max_rect(rect).layout(egui::Layout::top_down(egui::Align::Min)));
     let out = StartScreen::new(Bind::bound(&mut view), Bind::bound(&mut sort), &recent)
         .layout(StartLayout::Column)
-        .title(tl!("Welcome to VectorCraft"))
+        .title(tl!("Welcome to PAULGA Vector"))
         .subtitle(tl!("Vector illustration — fast, open, scriptable."))
         .new_label(tl!("New file"))
         .open_label(tl!("Open"))

@@ -108,7 +108,7 @@
 	A new preset starting from the selected one	Thiết lập sẵn mới bắt đầu từ thiết lập đang chọn
 	A saved copy of the selected preset	Bản sao đã lưu của thiết lập đang chọn
 	About	Giới thiệu
-	About VectorCraft	Giới thiệu VectorCraft
+	About PAULGA Vector	Giới thiệu PAULGA Vector
 	above	phía trên
 	Above Text	Phía trên văn bản
 	Absolute	Tuyệt đối
@@ -241,7 +241,7 @@ font-technology	Variable	Biến thiên
 	Appearance of Black	Diện mạo màu đen
 	Appearance Panel	Bảng Diện mạo
 	Appearance panel	Bảng diện mạo
-	Applies the next time VectorCraft starts.	Áp dụng vào lần tiếp theo VectorCraft khởi động.
+	Applies the next time PAULGA Vector starts.	Áp dụng vào lần tiếp theo PAULGA Vector khởi động.
 	Applies when the linked file is relinked or updated.	Áp dụng khi tệp liên kết được liên kết lại hoặc cập nhật.
 	Apply	Áp dụng
 	Apply Brush	Áp dụng cọ
@@ -291,8 +291,6 @@ font-technology	Variable	Biến thiên
 	Artboard:	Bảng vẽ:
 	Artboards	Các bảng vẽ
 	Artboards: {n}	Bảng vẽ: {n}
-	ArtCraft Website	Trang web ArtCraft
-	ArtCraft website	Trang web ArtCraft
 	Artistic	Nghệ thuật
 	Artwork Colors	Màu sắc tác phẩm
 	As Multiple Assets	Thành nhiều asset
@@ -529,7 +527,7 @@ font-technology	Variable	Biến thiên
 	Check Script	Kiểm tra script
 	Check Script…	Kiểm tra script…
 	Copy Report	Sao chép báo cáo
-	VectorCraft read this script without running it.	VectorCraft đã đọc script này mà không chạy nó.
+	PAULGA Vector read this script without running it.	PAULGA Vector đã đọc script này mà không chạy nó.
 	Needs nothing beyond plain JavaScript	Chỉ cần JavaScript thông thường
 	Needs the script language's own objects or directives	Cần các đối tượng hoặc chỉ thị riêng của ngôn ngữ script
 	Needs the document model	Cần mô hình tài liệu
@@ -1104,7 +1102,6 @@ font-technology	Variable	Biến thiên
 	Discard Empty Type	Loại bỏ chữ trống
 	Discard Recovered Documents	Loại bỏ tài liệu đã phục hồi
 	Discard White Overprint in Output	Loại bỏ in chồng màu trắng khi xuất
-	Discord	Discord
 	Discretionary Hyphen	Gạch nối tùy chọn
 	Discretionary Ligatures	Chữ ghép tùy chọn
 	Display All Blacks Accurately	Hiển thị tất cả màu đen chính xác
@@ -2022,7 +2019,7 @@ file-filter	Templates	Mẫu
 	Hide Thumbnail	Ẩn hình thu nhỏ
 	Hide Thumbnails	Ẩn các hình thu nhỏ
 	Hide Transparency Grid	Ẩn lưới trong suốt
-	Hide VectorCraft	Ẩn VectorCraft
+	Hide PAULGA Vector	Ẩn PAULGA Vector
 	High	Cao
 	High (300 ppi)	Cao (300 ppi)
 	High Performance (discrete)	Hiệu suất cao (rời rạc)
@@ -2221,7 +2218,7 @@ digits	Hindi	Hindi
 # Import Shortcut Set (Keyboard Shortcuts › Import…, File › Open of a .kys file) and its commands.
 	Import Shortcut Set	Nhập bộ phím tắt
 	Import Shortcut Set…	Nhập bộ phím tắt…
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	Mỗi mục trong tệp được ghép với một công cụ, lệnh hoặc bảng của VectorCraft. Hãy kiểm tra các cặp ghép và trả lời những mục còn lại.
+	Each entry of the file is matched to a PAULGA Vector tool, command or panel. Check the matches and answer what is left.	Mỗi mục trong tệp được ghép với một công cụ, lệnh hoặc bảng của PAULGA Vector. Hãy kiểm tra các cặp ghép và trả lời những mục còn lại.
 	Keys	Phím
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	Tệp ghi phím và phím bổ trợ dưới dạng mã. Hãy kiểm tra các nghĩa được đề xuất và trả lời những mã chưa biết.
 	Click, then press the key this code stands for (Esc cancels)	Bấm, rồi nhấn phím mà mã này biểu thị (Esc để hủy)
@@ -2233,7 +2230,7 @@ digits	Hindi	Hindi
 	Shortcuts	Phím tắt
 	Shortcut	Phím tắt
 	In the File	Trong tệp
-	In VectorCraft	Trong VectorCraft
+	In PAULGA Vector	Trong PAULGA Vector
 	Needs Attention Only	Chỉ mục cần chú ý
 	Ready	Sẵn sàng
 	Needs a choice	Cần chọn
@@ -2337,9 +2334,6 @@ digits	Hindi	Hindi
 	Its graphics, colors and text styles are deleted from this machine.	Đồ họa, màu sắc và kiểu văn bản của nó sẽ bị xóa khỏi máy này.
 	Japanese	Tiếng Nhật
 	Join	Nối
-	Join Our Discord	Tham gia Discord
-	Join our Discord	Tham gia Discord của chúng tôi
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	Tham gia cộng đồng ArtCraft trên Discord (discord.gg/artcraft)
 	Join the lines of each paragraph	Nối các dòng trong mỗi đoạn văn
 	Join Tool	Công cụ Nối
 	Joins	Kiểu nối
@@ -2991,9 +2985,9 @@ digits	Hindi	Hindi
 	Open Recent Files	Mở tệp gần đây
 	Open Swatch Library	Mở thư viện mẫu màu
 	Open the URL in the web browser	Mở URL trong trình duyệt web
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Khi mở, những phần VectorCraft chưa đọc được ({what}) đã bị bỏ qua, nên thay thế sẽ mất chúng vĩnh viễn. Hãy lưu với tên khác để giữ lại.
+	Opening it left out what PAULGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Khi mở, những phần PAULGA Vector chưa đọc được ({what}) đã bị bỏ qua, nên thay thế sẽ mất chúng vĩnh viễn. Hãy lưu với tên khác để giữ lại.
 	“{name}” already exists. Replace it?	“{name}” đã tồn tại. Thay thế tệp này?
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	Tên trong bảng lưu là “{typed}”, và VectorCraft đã thêm phần mở rộng của loại tệp. Thay thế tệp sẽ ghi đè nội dung của tệp.
+	The name in the save panel was “{typed}”; PAULGA Vector added the file type's extension. Replacing the file overwrites its contents.	Tên trong bảng lưu là “{typed}”, và PAULGA Vector đã thêm phần mở rộng của loại tệp. Thay thế tệp sẽ ghi đè nội dung của tệp.
 	Open…	Mở…
 	Optical	Quang học
 	Optical Margin Alignment	Căn lề quang học
@@ -3385,7 +3379,7 @@ mark-style	Japanese	Kiểu Nhật
 	Quarter Space	Khoảng cách một phần tư
 	Quick Actions	Hành động nhanh
 	Quickly start a new file	Tạo nhanh tệp mới
-	Quit VectorCraft	Thoát VectorCraft
+	Quit PAULGA Vector	Thoát PAULGA Vector
 	Radar Graph Tool	Công cụ Biểu đồ radar
 	Radial	Hướng tâm
 	Radial Blur	Mờ hướng tâm
@@ -3758,7 +3752,7 @@ mark-style	Japanese	Kiểu Nhật
 	Snaps drawing, moving and scaling to the grid's subdivisions, even while the grid is hidden; while it is on, Snap to Pixel does not apply.	Hút thao tác vẽ, di chuyển và co giãn vào các phân chia của lưới, kể cả khi lưới đang ẩn; khi tùy chọn này bật, Hút vào pixel không có tác dụng.
 	The color of guides that are not selected; an artboard with a Guide Label draws its own guides in the label's color instead.	Màu của các đường căn không được chọn; bảng vẽ có Nhãn đường căn vẽ các đường căn của riêng nó bằng màu của nhãn.
 	Draws guides as solid lines or as dots, including the guides already in the document.	Vẽ đường căn dưới dạng đường liền hoặc chấm, kể cả các đường căn đã có trong tài liệu.
-	With this on, guides are locked when VectorCraft starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Khi bật, các đường căn bị khóa lúc VectorCraft khởi động; đổi tùy chọn này sẽ khóa hoặc mở khóa chúng ngay, và Hiển thị › Đường căn › Khóa đường căn vẫn đổi được trạng thái khóa.
+	With this on, guides are locked when PAULGA Vector starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Khi bật, các đường căn bị khóa lúc PAULGA Vector khởi động; đổi tùy chọn này sẽ khóa hoặc mở khóa chúng ngay, và Hiển thị › Đường căn › Khóa đường căn vẫn đổi được trạng thái khóa.
 	With this on, holding Cmd/Ctrl as you start dragging from a ruler makes a guide on the active artboard only, or a canvas guide with the Artboard tool.	Khi bật, giữ Cmd/Ctrl lúc bắt đầu kéo từ thước sẽ tạo đường căn chỉ trên bảng vẽ đang hoạt động, hoặc đường căn cho toàn bộ khung vẽ khi dùng công cụ Bảng vẽ.
 	The color of the grid; the lines between major gridlines are drawn in a fainter shade of it.	Màu của lưới; các đường nằm giữa những đường lưới chính được vẽ bằng sắc nhạt hơn của màu đó.
 	Draws the grid as lines, or as dots along the major gridlines at each subdivision.	Vẽ lưới dưới dạng đường, hoặc dưới dạng chấm dọc theo các đường lưới chính tại mỗi phân chia.
@@ -3794,8 +3788,8 @@ mark-style	Japanese	Kiểu Nhật
 	On the desktop, the .wasm plug-ins in this folder load at startup and when you click OK with a new folder here, except in Safe Mode; the web version does not load them.	Trong phiên bản máy tính, các plug-in .wasm trong thư mục này được tải khi khởi động và khi bạn bấm OK với một thư mục mới ở đây, trừ trong Chế độ an toàn; phiên bản web không tải chúng.
 	Normal keeps each plug-in's own limits; with Large, a plug-in filter or command may run at least 250 million instructions besides those for its input. The time limit stays the same.	Thường giữ giới hạn riêng của từng plug-in; với Lớn, một bộ lọc hoặc lệnh của plug-in có thể chạy ít nhất 250 triệu lệnh ngoài các lệnh cho dữ liệu đầu vào của nó. Giới hạn thời gian vẫn giữ nguyên.
 	How many instructions each run of a plug-in object filter may use; Large allows more than Normal with the same 60-second limit. Heavy filters keep their own budget.	Số lệnh mà mỗi lần chạy bộ lọc đối tượng của plug-in được dùng; Lớn cho phép nhiều hơn Thường với cùng giới hạn 60 giây. Bộ lọc nặng giữ ngân sách riêng.
-	The first scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	Lựa chọn đĩa tạm thứ nhất: Startup, None hoặc đường dẫn thư mục; VectorCraft lưu lựa chọn này nhưng chưa dùng đĩa tạm.
-	The second scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	Lựa chọn đĩa tạm thứ hai: Startup, None hoặc đường dẫn thư mục; VectorCraft lưu lựa chọn này nhưng chưa dùng đĩa tạm.
+	The first scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	Lựa chọn đĩa tạm thứ nhất: Startup, None hoặc đường dẫn thư mục; PAULGA Vector lưu lựa chọn này nhưng chưa dùng đĩa tạm.
+	The second scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	Lựa chọn đĩa tạm thứ hai: Startup, None hoặc đường dẫn thư mục; PAULGA Vector lưu lựa chọn này nhưng chưa dùng đĩa tạm.
 	How light or dark the interface is.	Mức sáng hoặc tối của giao diện.
 	The set of colors the interface is drawn in.	Tập hợp màu dùng để vẽ giao diện.
 	The color of controls that are on, chosen or focused; the menu is dimmed while the Color Scheme has an accent of its own.	Màu của các điều khiển đang bật, được chọn hoặc có tiêu điểm; menu bị làm mờ khi Bảng phối màu có màu nhấn riêng.
@@ -3804,10 +3798,10 @@ mark-style	Japanese	Kiểu Nhật
 	Shows each tool group's name above its tools in the toolbar; off, the groups follow one another with nothing between them.	Hiện tên của từng nhóm công cụ phía trên các công cụ của nhóm trong thanh công cụ; khi tắt, các nhóm nối tiếp nhau mà không có gì ở giữa.
 	From now on, documents you open or create open as tabs; off, each opens in a floating window. Documents already open stay where they are.	Từ giờ, tài liệu bạn mở hoặc tạo sẽ mở dưới dạng tab; khi tắt, mỗi tài liệu mở trong một cửa sổ nổi. Tài liệu đã mở vẫn ở nguyên chỗ.
 	Makes the document tabs taller and their names larger.	Làm cho tab tài liệu cao hơn và tên của chúng lớn hơn.
-	From the next start, the system draws the window's title bar where VectorCraft would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	Từ lần khởi động tới, hệ thống vẽ thanh tiêu đề của cửa sổ ở nơi mà nếu không thì VectorCraft sẽ tự vẽ; trên Linux và BSD, biến VECTORCRAFT_TITLEBAR được ưu tiên.
-	From the next start, VectorCraft draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	Từ lần khởi động tới, VectorCraft vẽ thanh tiêu đề của cửa sổ ngay cả ở nơi môi trường màn hình nền sẽ vẽ nó, trừ khi Thanh tiêu đề hệ thống đang bật hoặc biến VECTORCRAFT_TITLEBAR chọn nó.
+	From the next start, the system draws the window's title bar where PAULGA Vector would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	Từ lần khởi động tới, hệ thống vẽ thanh tiêu đề của cửa sổ ở nơi mà nếu không thì PAULGA Vector sẽ tự vẽ; trên Linux và BSD, biến VECTORCRAFT_TITLEBAR được ưu tiên.
+	From the next start, PAULGA Vector draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	Từ lần khởi động tới, PAULGA Vector vẽ thanh tiêu đề của cửa sổ ngay cả ở nơi môi trường màn hình nền sẽ vẽ nó, trừ khi Thanh tiêu đề hệ thống đang bật hoặc biến VECTORCRAFT_TITLEBAR chọn nó.
 	Makes the interface larger or smaller; art on the canvas keeps its size at the same zoom.	Phóng to hoặc thu nhỏ giao diện; hình vẽ trên vùng vẽ giữ nguyên kích thước ở cùng mức thu phóng.
-	The tool pointers VectorCraft draws grow and shrink with UI Scaling; off, they keep their size.	Con trỏ công cụ do VectorCraft vẽ to lên và nhỏ lại theo Tỷ lệ giao diện; khi tắt, chúng giữ nguyên kích thước.
+	The tool pointers PAULGA Vector draws grow and shrink with UI Scaling; off, they keep their size.	Con trỏ công cụ do PAULGA Vector vẽ to lên và nhỏ lại theo Tỷ lệ giao diện; khi tắt, chúng giữ nguyên kích thước.
 	The language of the interface; Auto uses the system's language. The dialog switches language as soon as you choose one.	Ngôn ngữ của giao diện; Tự động dùng ngôn ngữ của hệ thống. Hộp thoại đổi ngôn ngữ ngay khi bạn chọn một ngôn ngữ.
 	Animated Zoom works only while this is on; off, Animated Zoom is dimmed and zooming does not animate.	Thu phóng có hiệu ứng chỉ hoạt động khi mục này bật; khi tắt, Thu phóng có hiệu ứng bị làm mờ và việc thu phóng không có hiệu ứng.
 	The wheel's zoom glides in, and the Zoom tool zooms as you drag sideways or hold it down; off, the Zoom tool zooms to the area you drag across.	Thu phóng bằng con lăn trượt mượt mà, và Công cụ thu phóng phóng to khi bạn kéo sang ngang hoặc giữ nó; khi tắt, Công cụ thu phóng phóng to vùng bạn kéo qua.
@@ -3817,7 +3811,7 @@ mark-style	Japanese	Kiểu Nhật
 	From the next start, the window shows frames without waiting for the display to refresh, at most 240 a second; off, the display paces them. A present mode set at launch overrides it.	Từ lần khởi động tới, cửa sổ hiển thị khung hình mà không chờ màn hình làm mới, tối đa 240 mỗi giây; khi tắt, màn hình quyết định nhịp. Chế độ trình chiếu đặt khi khởi động sẽ được ưu tiên.
 	The most undo steps each document keeps; lowering it drops the oldest steps when you click OK. Steps can also go sooner when they use too much memory.	Số bước hoàn tác tối đa mà mỗi tài liệu giữ; số nhỏ hơn sẽ xóa các bước cũ nhất khi bạn bấm OK. Các bước cũng có thể bị xóa sớm hơn khi chúng dùng quá nhiều bộ nhớ.
 	Shows the artwork changing while you drag; off, outlines follow the drag and the artwork changes when you release. A ruler guide always moves as you drag.	Hiển thị hình vẽ thay đổi khi bạn kéo; khi tắt, đường viền đi theo thao tác kéo và hình vẽ thay đổi khi bạn thả ra. Đường gióng của thước luôn di chuyển khi bạn kéo.
-	How many worker threads draw the artwork; -1 uses one fewer than the cores VectorCraft may use, at most 8, and 0 uses none. The web version always uses none.	Số luồng làm việc vẽ hình vẽ; -1 dùng ít hơn một luồng so với số lõi VectorCraft được dùng, tối đa 8, và 0 không dùng luồng nào. Phiên bản web không bao giờ dùng luồng nào.
+	How many worker threads draw the artwork; -1 uses one fewer than the cores PAULGA Vector may use, at most 8, and 0 uses none. The web version always uses none.	Số luồng làm việc vẽ hình vẽ; -1 dùng ít hơn một luồng so với số lõi PAULGA Vector được dùng, tối đa 8, và 0 không dùng luồng nào. Phiên bản web không bao giờ dùng luồng nào.
 	From the next start on a Wayland desktop, X11 (XWayland) opens the window through XWayland; the other choices do so only when a pen is attached.	Từ lần khởi động tới trên màn hình nền Wayland, X11 (XWayland) mở cửa sổ qua XWayland; các lựa chọn khác chỉ làm vậy khi có bút được kết nối.
 	From the next start, the desktop version shows frames without waiting for the display's refresh, at most 240 a second; off, the display paces them.	Từ lần khởi động tiếp theo, phiên bản máy tính hiển thị khung hình mà không chờ màn hình làm mới, tối đa 240 khung mỗi giây; khi tắt, màn hình quyết định nhịp độ.
 	The larger budget raises each object filter run's base instructions fivefold and keeps the same allowance per input byte; heavy filters, live effects, exporters and importers keep their own limits.	Ngân sách lớn hơn tăng số lệnh cơ bản của mỗi lần chạy bộ lọc đối tượng lên năm lần và giữ nguyên phần cộng thêm cho mỗi byte đầu vào; bộ lọc nặng, hiệu ứng trực tiếp, trình xuất và trình nhập giữ giới hạn riêng.
@@ -3826,9 +3820,9 @@ mark-style	Japanese	Kiểu Nhật
 	On the desktop, exports to files and packages are written in the background while you keep editing, except 3D exports; off, you wait for them.	Trên phiên bản máy tính, các lần xuất ra tệp và đóng gói được ghi ở chế độ nền trong khi bạn tiếp tục chỉnh sửa, trừ xuất 3D; khi tắt, bạn chờ chúng xong.
 	Every few minutes, keeps a recovery copy of each document with unsaved changes made since its last copy; off, no timed copies are made.	Cứ vài phút, giữ một bản sao phục hồi của mỗi tài liệu có thay đổi chưa lưu kể từ bản sao gần nhất; khi tắt, không tạo bản sao định kỳ.
 	How many minutes pass between recovery copies while Automatically Save Recovery Data is on.	Số phút giữa các bản sao phục hồi trong khi Tự động lưu dữ liệu phục hồi đang bật.
-	On the desktop, the folder recovery copies are kept in; leave it blank for VectorCraft's own folder. The web version keeps them in the browser.	Trên phiên bản máy tính, thư mục chứa các bản sao phục hồi; để trống để dùng thư mục riêng của VectorCraft. Phiên bản web giữ chúng trong trình duyệt.
+	On the desktop, the folder recovery copies are kept in; leave it blank for PAULGA Vector's own folder. The web version keeps them in the browser.	Trên phiên bản máy tính, thư mục chứa các bản sao phục hồi; để trống để dùng thư mục riêng của PAULGA Vector. Phiên bản web giữ chúng trong trình duyệt.
 	No timed recovery copies are made of documents with more than 20,000 objects.	Không tạo bản sao phục hồi định kỳ cho tài liệu có hơn 20.000 đối tượng.
-	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and VectorCraft still remembers up to 30.	Mở tệp gần đây và màn hình Trang chủ liệt kê tối đa chừng này tệp gần đây; 0 không liệt kê tệp nào, và VectorCraft vẫn nhớ đến 30 tệp.
+	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and PAULGA Vector still remembers up to 30.	Mở tệp gần đây và màn hình Trang chủ liệt kê tối đa chừng này tệp gần đây; 0 không liệt kê tệp nào, và PAULGA Vector vẫn nhớ đến 30 tệp.
 	When a document opens, a linked EPS image that shows its saved preview keeps it instead of reading the EPS file again; changed files still follow Update Links.	Khi mở tài liệu, ảnh EPS được liên kết đang hiển thị bản xem trước đã lưu sẽ giữ nó thay vì đọc lại tệp EPS; tệp đã thay đổi vẫn theo Cập nhật các liên kết.
 	In Pixel Preview, images are drawn smoothed; off, their pixels show with hard edges. Outside Pixel Preview, images are always smoothed.	Trong Xem trước pixel, ảnh được vẽ làm mịn; khi tắt, pixel của chúng hiện với cạnh sắc. Ngoài Xem trước pixel, ảnh luôn được làm mịn.
 	PDF Text	Văn bản PDF
@@ -3837,13 +3831,13 @@ mark-style	Japanese	Kiểu Nhật
 	When a linked file changes, Automatically reads it again, Ask When Modified asks you first, and Manually leaves it and shows a note in the status bar.	Khi một tệp liên kết thay đổi, Tự động đọc lại nó, Hỏi khi đã sửa đổi hỏi bạn trước, còn Thủ công giữ nguyên và hiện ghi chú trên thanh trạng thái.
 	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for VectorCraft Templates in your documents folder.	Trên phiên bản máy tính, thư mục mà Mới từ mẫu… và Lưu thành mẫu… bắt đầu; để trống để dùng VectorCraft Templates trong thư mục tài liệu của bạn.
 	Edit Original opens a linked file in the system's default app for its type; off, a linked raster image opens in PhotoCraft where it is installed.	Chỉnh sửa bản gốc mở tệp liên kết trong ứng dụng mặc định của hệ thống cho loại của nó; khi tắt, ảnh raster liên kết mở trong PhotoCraft nếu đã cài.
-	A file saved by an older VectorCraft version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	Tệp được lưu bởi phiên bản VectorCraft cũ hơn sẽ mở với [Converted] sau tên, và Lưu hỏi nơi lưu; khi tắt, Lưu thay thế tệp.
+	A file saved by an older PAULGA Vector version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	Tệp được lưu bởi phiên bản PAULGA Vector cũ hơn sẽ mở với [Converted] sau tên, và Lưu hỏi nơi lưu; khi tắt, Lưu thay thế tệp.
 	VectorCraft files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	Tệp và mẫu VectorCraft được lưu ở dạng nén nên nhỏ hơn, trừ khi lần lưu chỉ định khác; các lần lưu cho phiên bản không mở được tệp nén vẫn không nén.
 	Copy and Cut also give other apps SVG code of the art; on the desktop, the code is not copied as text when the art embeds more than 1 MiB of images.	Sao chép và Cắt cũng đưa mã SVG của hình cho ứng dụng khác; trên máy tính, mã không được sao chép dưới dạng văn bản khi hình nhúng hơn 1 MiB ảnh.
 	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	Trên Windows, Sao chép và Cắt cũng đưa một PDF của hình cho ứng dụng khác; các nền tảng khác chưa sao chép PDF.
-	VectorCraft stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	VectorCraft lưu lựa chọn này, nhưng Sao chép và Cắt chưa dùng định dạng bảng tạm vector cũ.
-	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; VectorCraft stores the choice but does not use it yet.	Bảo lưu đường dẫn hoặc Bảo lưu diện mạo và in chồng cho bảng tạm vector cũ; VectorCraft lưu lựa chọn nhưng chưa dùng nó.
-	Keep Formatting keeps the styles of text copied from VectorCraft type when it is pasted into type; Keep Plain Text gives it the style where it lands.	Giữ định dạng giữ kiểu của văn bản sao chép từ đối tượng văn bản VectorCraft khi dán vào đối tượng văn bản; Giữ văn bản thuần cho nó kiểu tại nơi được dán.
+	PAULGA Vector stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	PAULGA Vector lưu lựa chọn này, nhưng Sao chép và Cắt chưa dùng định dạng bảng tạm vector cũ.
+	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; PAULGA Vector stores the choice but does not use it yet.	Bảo lưu đường dẫn hoặc Bảo lưu diện mạo và in chồng cho bảng tạm vector cũ; PAULGA Vector lưu lựa chọn nhưng chưa dùng nó.
+	Keep Formatting keeps the styles of text copied from PAULGA Vector type when it is pasted into type; Keep Plain Text gives it the style where it lands.	Giữ định dạng giữ kiểu của văn bản sao chép từ đối tượng văn bản PAULGA Vector khi dán vào đối tượng văn bản; Giữ văn bản thuần cho nó kiểu tại nơi được dán.
 	Display All Blacks as Rich Black shows pure CMYK black (black ink alone at 100%) as RGB black on the canvas; Display All Blacks Accurately converts it through the CMYK working space.	Hiển thị tất cả màu đen là đen phong phú hiển thị màu đen CMYK thuần (chỉ mực đen 100%) thành đen RGB trên khung vẽ; Hiển thị tất cả màu đen chính xác chuyển đổi nó qua không gian CMYK làm việc.
 	Output All Blacks as Rich Black draws pure CMYK black as RGB black in RGB and grayscale raster exports and Print as Bitmap; it does not change vector exports, CMYK JPEG, TIFF and PSD, or other printing.	Xuất tất cả màu đen là đen phong phú vẽ màu đen CMYK thuần thành đen RGB trong các bản xuất raster RGB và thang xám và với In dưới dạng bitmap; tùy chọn này không thay đổi các bản xuất vector, JPEG, TIFF và PSD CMYK hay việc in khác.
 	On a touch screen, switches to the Touch workspace; turning this off, or losing the touch screen, goes back to the workspace it switched from.	Trên màn hình cảm ứng, chuyển sang không gian làm việc cảm ứng; tắt tùy chọn này hoặc mất màn hình cảm ứng sẽ trở về không gian làm việc trước khi chuyển.
@@ -4637,10 +4631,10 @@ mark-style	Japanese	Kiểu Nhật
 	Symbols	Ký hiệu
 	System Layout	Bố cục hệ thống
 	System Title Bar	Thanh tiêu đề hệ thống
-	VectorCraft Title Bar on Every Desktop	Thanh tiêu đề VectorCraft trên mọi màn hình nền
+	PAULGA Vector Title Bar on Every Desktop	Thanh tiêu đề PAULGA Vector trên mọi màn hình nền
 	The VECTORCRAFT_TITLEBAR environment variable chooses the title bar while it is set.	Khi biến môi trường VECTORCRAFT_TITLEBAR được đặt, biến này chọn thanh tiêu đề.
 	System Title Bar takes precedence over this option while it is on.	Khi Thanh tiêu đề hệ thống được bật, tùy chọn đó được ưu tiên hơn tùy chọn này.
-	This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off.	Khi Thanh tiêu đề VectorCraft trên mọi màn hình nền đang tắt, màn hình nền này vẽ thanh tiêu đề của cửa sổ dù tùy chọn này bật hay tắt.
+	This desktop draws the window's title bar with this option on or off while PAULGA Vector Title Bar on Every Desktop is off.	Khi Thanh tiêu đề PAULGA Vector trên mọi màn hình nền đang tắt, màn hình nền này vẽ thanh tiêu đề của cửa sổ dù tùy chọn này bật hay tắt.
 	Tab	Tab
 	Tab Stops	Vị trí tab
 	Table	Bảng
@@ -5033,12 +5027,10 @@ mark-style	Japanese	Kiểu Nhật
 	Vector Halftone	Halftone vector
 	Vector Halftone…	Halftone vector…
 	Vector illustration — fast, open, scriptable.	Minh họa vector — nhanh, mở, có thể lập trình.
-	VectorCraft copies the fonts to {folder}.	VectorCraft sao chép phông chữ vào {folder}.
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	VectorCraft không thoát bình thường lần trước. Các tài liệu này có thay đổi chưa lưu:
+	PAULGA Vector copies the fonts to {folder}.	PAULGA Vector sao chép phông chữ vào {folder}.
+	PAULGA Vector didn't quit normally last time. These documents had unsaved changes:	PAULGA Vector không thoát bình thường lần trước. Các tài liệu này có thay đổi chưa lưu:
 	VectorCraft documents: one locked object, updated when the file changes.	Tài liệu VectorCraft: một đối tượng bị khóa, cập nhật khi tệp thay đổi.
-	VectorCraft Help…	Trợ giúp VectorCraft…
-	VectorCraft on getartcraft.com	VectorCraft trên getartcraft.com
-	VectorCraft on GitHub	VectorCraft trên GitHub
+	PAULGA Vector Help…	Trợ giúp PAULGA Vector…
 	Vectors	Vector
 	Version	Phiên bản
 	Version {version} — open-source vector illustration in pure Rust.	Phiên bản {version} — minh họa vector mã nguồn mở bằng Rust thuần túy.
@@ -5084,7 +5076,7 @@ mark-style	Japanese	Kiểu Nhật
 	Web Snap:	Khớp màu Web:
 	Weight	Độ dày
 	Weight:	Độ dày:
-	Welcome to VectorCraft	Chào mừng đến với VectorCraft
+	Welcome to PAULGA Vector	Chào mừng đến với PAULGA Vector
 	When pasting text	Khi dán văn bản
 	White	Trắng
 	White Intensity	Cường độ trắng
@@ -5331,7 +5323,7 @@ theme	Appearance	Giao diện
 @msg	action is required	action là bắt buộc
 @msg	add a format to export	thêm định dạng để xuất
 @msg	already editing a pattern	đang chỉnh sửa họa tiết
-@msg	an image VectorCraft can't read was left out	một ảnh VectorCraft không đọc được đã bị bỏ qua
+@msg	an image PAULGA Vector can't read was left out	một ảnh PAULGA Vector không đọc được đã bị bỏ qua
 @msg	graphs come in as plain art, without their data or settings	biểu đồ được nhập dưới dạng hình vẽ thường, không kèm dữ liệu và thiết lập của chúng
 @msg	an image whose data is cut short was left out	một ảnh bị cắt ngắn dữ liệu đã bị bỏ qua
 @msg	an embedded image of {_1} × {_2} pixels was reduced to {_3} × {_4} pixels to keep the layers	một ảnh nhúng {_1} × {_2} điểm ảnh đã được thu nhỏ còn {_3} × {_4} điểm ảnh để giữ các lớp
@@ -5388,7 +5380,7 @@ theme	Appearance	Giao diện
 @msg	can't encode the document: {0}	không thể mã hóa tài liệu: {0}
 @msg	can't parse shortcut `{c}`	không thể phân tích phím tắt `{c}`
 @msg	can't parse shortcut `{s}` for `{k}`	không thể phân tích phím tắt `{s}` cho `{k}`
-@msg	can't save version {0}: VectorCraft writes versions {MIN_VERSION} to {VERSION}	không thể lưu phiên bản {0}: VectorCraft ghi phiên bản {MIN_VERSION} đến {VERSION}
+@msg	can't save version {0}: PAULGA Vector writes versions {MIN_VERSION} to {VERSION}	không thể lưu phiên bản {0}: PAULGA Vector ghi phiên bản {MIN_VERSION} đến {VERSION}
 @msg	can't write .{ext} images	không thể ghi ảnh .{ext}
 @msg	cannot distort a zero-size bounding box	không thể làm méo khung giới hạn kích thước bằng không
 @msg	cannot read PDF: {0}	không thể đọc PDF: {0}
@@ -5682,7 +5674,7 @@ liquify-list-end	{0}, {1}	{0} và {1}
 @msg	Packaging {_1}	Đang đóng gói {_1}
 @msg	Placing {_1}	Đang đặt {_1}
 @msg	Pasting	Đang dán
-@msg	file version {0} is newer than this VectorCraft supports ({VERSION})	phiên bản tệp {0} mới hơn VectorCraft hỗ trợ ({VERSION})
+@msg	file version {0} is newer than this PAULGA Vector supports ({VERSION})	phiên bản tệp {0} mới hơn PAULGA Vector hỗ trợ ({VERSION})
 @msg	Flatten Transparency: select objects to flatten	Dẹp phẳng độ trong suốt: hãy chọn đối tượng để dẹp phẳng
 @msg	Flatten Transparency: {e}	Dẹp phẳng độ trong suốt: {e}
 @msg	freeform line {i} must be an array of point indices	đường tự do {i} phải là mảng chỉ mục điểm
@@ -5730,7 +5722,7 @@ liquify-list-end	{0}, {1}	{0} và {1}
 @msg	the page of artboard {n} is {size}, too long and narrow for PDF's page sides of 3 to 14,400 units: it is written with a UserUnit of {unit}, which keeps the short side at 3 units or more, and apps that keep to the limit cut the long side to 14,400 units	trang của bảng vẽ {n} có kích thước {size}, quá dài và hẹp so với cạnh trang PDF từ 3 đến 14.400 đơn vị: trang được ghi với UserUnit {unit}, giữ cạnh ngắn từ 3 đơn vị trở lên, và các ứng dụng tuân theo giới hạn sẽ cắt cạnh dài ở 14.400 đơn vị
 @msg	{label} files hold real numbers up to {max}, and the page of artboard {n}, {side} pt long, needs larger ones: choose PDF 1.6 or later without a PDF/X standard, or a smaller artboard	tệp {label} chỉ chứa số thực tối đa {max}, còn trang của bảng vẽ {n} dài {side} pt cần số lớn hơn: hãy chọn PDF 1.6 trở lên không theo tiêu chuẩn PDF/X, hoặc một bảng vẽ nhỏ hơn
 @msg	invalid restored panel group	nhóm bảng được phục hồi không hợp lệ
-@msg	is not an image VectorCraft reads	không phải ảnh mà VectorCraft đọc được
+@msg	is not an image PAULGA Vector reads	không phải ảnh mà PAULGA Vector đọc được
 @msg	it ends inside a group or compound path	nó kết thúc bên trong một nhóm hoặc đường dẫn phức
 @msg	it ends inside a layer	nó kết thúc bên trong một lớp
 @msg	it ends inside a multi-layer mask	nó kết thúc bên trong một mặt nạ nhiều lớp
@@ -5745,9 +5737,9 @@ liquify-list-end	{0}, {1}	{0} và {1}
 @msg	it has too many text objects	nó có quá nhiều đối tượng văn bản
 @msg	it has too many values in a row	nó có quá nhiều giá trị liên tiếp
 @msg	it has too much text	nó có quá nhiều văn bản
-@msg	it has {_1}, which VectorCraft doesn't read from it yet	nó có {_1}, VectorCraft chưa đọc được từ đó
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know	nó dùng `{at}`, trình đọc PostScript của VectorCraft không hỗ trợ
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know, in {procs}	nó dùng `{at}`, trình đọc PostScript của VectorCraft không hỗ trợ, trong {procs}
+@msg	it has {_1}, which PAULGA Vector doesn't read from it yet	nó có {_1}, PAULGA Vector chưa đọc được từ đó
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know	nó dùng `{at}`, trình đọc PostScript của PAULGA Vector không hỗ trợ
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know, in {procs}	nó dùng `{at}`, trình đọc PostScript của PAULGA Vector không hỗ trợ, trong {procs}
 @msg	its editing data doesn't say where its art is	dữ liệu chỉnh sửa không cho biết vị trí tác phẩm
 @msg	its editing data doesn't say where its artboard is	dữ liệu chỉnh sửa không cho biết vị trí bảng vẽ
 @msg	its editing data has no layers	dữ liệu chỉnh sửa không có lớp
@@ -5772,7 +5764,7 @@ liquify-list-end	{0}, {1}	{0} và {1}
 @msg	line {line}: value for `{var}` must be true or false	dòng {line}: giá trị của `{var}` phải là true hoặc false
 @msg	line {line}: value for `{var}` is longer than {MAX_GRAPH_CSV} bytes	dòng {line}: giá trị của `{var}` dài hơn {MAX_GRAPH_CSV} byte
 @msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	ảnh liên kết hiển thị bản xem trước độ phân giải thấp đã lưu trong tệp cho đến khi tìm thấy tệp gốc: liên kết lại trong bảng Liên kết
-@msg	linked type areas past VectorCraft's limits were left out	các vùng chữ liên kết vượt quá giới hạn của VectorCraft đã bị bỏ qua
+@msg	linked type areas past PAULGA Vector's limits were left out	các vùng chữ liên kết vượt quá giới hạn của PAULGA Vector đã bị bỏ qua
 @msg	the Line Breaking setting of legacy type was left out	thiết lập ngắt dòng của chữ định dạng cũ đã bị bỏ qua
 @msg	the Japanese layout rules of legacy type were left out	các quy tắc dàn trang tiếng Nhật của chữ định dạng cũ đã bị bỏ qua
 @msg	type that changes writing direction inside a text object opens in the direction of its first character	chữ đổi hướng viết bên trong một đối tượng văn bản sẽ mở theo hướng của ký tự đầu tiên
@@ -5783,7 +5775,7 @@ liquify-list-end	{0}, {1}	{0} và {1}
 @msg	Live Paint takes paths and compound paths: convert type, images and other objects to paths first	Tô trực tiếp nhận đường dẫn và đường dẫn phức: hãy chuyển văn bản, hình ảnh và các đối tượng khác thành đường dẫn trước
 @msg	Live Paint: select paths or compound paths	Tô trực tiếp: chọn đường dẫn hoặc đường dẫn phức
 @msg	Live Paint: these paths are too degenerate to paint	Tô trực tiếp: các đường dẫn này quá suy biến để tô
-@msg	Loading VectorCraft…	Đang tải VectorCraft…
+@msg	Loading PAULGA Vector…	Đang tải PAULGA Vector…
 @msg	Make Guides: select paths	Tạo đường căn: hãy chọn đường dẫn
 @msg	missing `folder`	thiếu `folder`
 @msg	missing `id` (see plugin.list)	thiếu `id` (xem plugin.list)
@@ -5913,7 +5905,7 @@ liquify-list-end	{0}, {1}	{0} và {1}
 @msg	the action set file is larger than 8 MiB	tệp bộ hành động lớn hơn 8 MiB
 @msg	`{ID}`: the reference would be larger than {MAX_BYTES} bytes	`{ID}`: tài liệu tham khảo sẽ lớn hơn {MAX_BYTES} byte
 @msg	the action set file holds more than 1,000 actions	tệp bộ hành động chứa hơn 1.000 hành động
-@msg	the action set file needs a later version of VectorCraft	tệp bộ hành động cần phiên bản VectorCraft mới hơn
+@msg	the action set file needs a later version of PAULGA Vector	tệp bộ hành động cần phiên bản PAULGA Vector mới hơn
 @msg	an action in the action set file has more than 10,000 steps	một hành động trong tệp bộ hành động có hơn 10.000 bước
 @msg	no such anchor	không có điểm neo như vậy
 @msg	no such artboard	không có bảng vẽ như vậy
@@ -5965,7 +5957,7 @@ liquify-list-end	{0}, {1}	{0} và {1}
 @msg	not a VectorCraft file: {0}	không phải tệp VectorCraft: {0}
 @msg	not a VectorCraft shortcut set (missing `overrides`)	không phải bộ phím tắt VectorCraft (thiếu `overrides`)
 @msg	not a shortcut set: the text doesn't start with a slash name and an opening brace	không phải bộ phím tắt: văn bản không bắt đầu bằng một tên có dấu gạch chéo và một dấu ngoặc nhọn mở
-@msg	This shortcut file is in a form VectorCraft can't read.	Tệp phím tắt này có dạng mà VectorCraft không đọc được.
+@msg	This shortcut file is in a form PAULGA Vector can't read.	Tệp phím tắt này có dạng mà PAULGA Vector không đọc được.
 @msg	not an EMF or WMF file	không phải tệp EMF hoặc WMF
 @msg	not an HP-GL file	không phải tệp HP-GL
 @msg	not a PICT file	không phải tệp PICT
@@ -6000,7 +5992,7 @@ liquify-list-end	{0}, {1}	{0} và {1}
 @msg	object {0} cannot have children	đối tượng {0} không thể có phần tử con
 @msg	object {id} is not a path	đối tượng {id} không phải là đường dẫn
 @msg	object {id} is not a selected top-level object	đối tượng {id} không phải là đối tượng cấp cao nhất đã chọn
-@msg	brushes VectorCraft can't read yet were left out of the Brushes panel ({_1})	các cọ mà VectorCraft chưa đọc được đã bị bỏ khỏi bảng Cọ ({_1})
+@msg	brushes PAULGA Vector can't read yet were left out of the Brushes panel ({_1})	các cọ mà PAULGA Vector chưa đọc được đã bị bỏ khỏi bảng Cọ ({_1})
 @msg	objects with several fills or strokes, variable-width strokes, effects or brushes came in as their drawn look ({_1}): their appearance isn't editable yet	đối tượng có nhiều tô hoặc nét, nét có độ rộng thay đổi, hiệu ứng hoặc cọ đã vào dưới dạng bề ngoài ({_1}): diện mạo chưa thể chỉnh sửa
 @msg	the name `{name}` isn't UTF-8 and was read as {label}: if it looks wrong, open the file with another legacyNameEncoding	tên `{name}` không phải UTF-8 và đã được đọc theo {label}: nếu trông sai, hãy mở tệp với legacyNameEncoding khác
 @msg	the name `{name}` isn't UTF-8, and parts of it aren't valid {label} either: open the file with another legacyNameEncoding	tên `{name}` không phải UTF-8, và một số phần cũng không hợp lệ trong {label}: hãy mở tệp với legacyNameEncoding khác
@@ -6297,7 +6289,7 @@ liquify-list-end	{0}, {1}	{0} và {1}
 @msg	the artboard to fit must be a positive size up to {_1} pt	bảng vẽ cần khớp phải có kích thước dương tối đa {_1} pt
 @msg	the background worker stopped	tiến trình nền đã dừng
 @msg	the blend has no spine	đối tượng hòa trộn không có trục
-@msg	the compressed file unpacks to more than VectorCraft reads ({_1} MB of document, {_2} MB per image)	tệp nén giải nén ra nhiều hơn VectorCraft đọc ({_1} MB tài liệu, {_2} MB mỗi ảnh)
+@msg	the compressed file unpacks to more than PAULGA Vector reads ({_1} MB of document, {_2} MB per image)	tệp nén giải nén ra nhiều hơn PAULGA Vector đọc ({_1} MB tài liệu, {_2} MB mỗi ảnh)
 @msg	the compressed file unpacks to more than {_1} MB	tệp nén giải nén ra hơn {_1} MB
 @msg	the document has never been saved	tài liệu chưa bao giờ được lưu
 @msg	the document has no artboard	tài liệu không có bảng vẽ
@@ -6319,9 +6311,9 @@ liquify-list-end	{0}, {1}	{0} và {1}
 @msg	the file was read up to an error ({why}): what follows it was left out	tệp được đọc đến khi gặp lỗi ({why}): phần sau đó bị bỏ qua
 @msg	the file's preview header points outside the file	tiêu đề xem trước của tệp trỏ ra ngoài tệp
 @msg	the files come to more than 1 GB: add fewer at a time	các tệp tổng cộng hơn 1 GB: thêm ít hơn mỗi lần
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}	Bộ xử lý đồ họa thử trước không hiển thị được cửa sổ, VectorCraft đã khởi động lại trên {summary}
-@msg	The last start of VectorCraft ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Lần khởi động trước của VectorCraft đã dừng trên {name} trước khi cửa sổ xuất hiện, nên VectorCraft đã khởi động trên {summary}. Để thử lại bộ xử lý đồ họa đó, hãy đổi Tùy chọn › Hiệu suất › Bộ xử lý đồ họa hoặc khởi động với biến WGPU_BACKEND được đặt
-@msg	The last start of VectorCraft ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Lần khởi động trước của VectorCraft đã dừng khi đang liệt kê các bộ xử lý đồ họa, nên VectorCraft đã khởi động trên {summary} chỉ với OpenGL. Để thử lại các giao diện đồ họa khác, hãy đổi Tùy chọn › Hiệu suất › Bộ xử lý đồ họa hoặc khởi động với biến WGPU_BACKEND được đặt
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary}	Bộ xử lý đồ họa thử trước không hiển thị được cửa sổ, PAULGA Vector đã khởi động lại trên {summary}
+@msg	The last start of PAULGA Vector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Lần khởi động trước của PAULGA Vector đã dừng trên {name} trước khi cửa sổ xuất hiện, nên PAULGA Vector đã khởi động trên {summary}. Để thử lại bộ xử lý đồ họa đó, hãy đổi Tùy chọn › Hiệu suất › Bộ xử lý đồ họa hoặc khởi động với biến WGPU_BACKEND được đặt
+@msg	The last start of PAULGA Vector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Lần khởi động trước của PAULGA Vector đã dừng khi đang liệt kê các bộ xử lý đồ họa, nên PAULGA Vector đã khởi động trên {summary} chỉ với OpenGL. Để thử lại các giao diện đồ họa khác, hãy đổi Tùy chọn › Hiệu suất › Bộ xử lý đồ họa hoặc khởi động với biến WGPU_BACKEND được đặt
 @msg	The graphics were lost and couldn't be restarted.	Đồ họa đã mất và không thể khởi động lại.
 @msg	The graphics were lost and have been restarted	Đồ họa đã mất và đã được khởi động lại
 @msg	the guide is on a hidden or locked layer	đường căn nằm trên lớp ẩn hoặc bị khóa
@@ -6369,11 +6361,11 @@ liquify-list-end	{0}, {1}	{0} và {1}
 @msg	the HEIC or HEIF file can't be read	không thể đọc tệp HEIC hoặc HEIF
 @msg	the HEIC or HEIF file holds a kind of image that can't be read	tệp HEIC hoặc HEIF chứa loại ảnh không thể đọc được
 @msg	HEIC and HEIF images can't be opened in this build	không thể mở ảnh HEIC và HEIF trong bản dựng này
-@msg	CDR {version} drawings can't be opened: VectorCraft reads versions 1 to 27	không thể mở bản vẽ CDR {version}: VectorCraft đọc các phiên bản từ 1 đến 27
+@msg	CDR {version} drawings can't be opened: PAULGA Vector reads versions 1 to 27	không thể mở bản vẽ CDR {version}: PAULGA Vector đọc các phiên bản từ 1 đến 27
 @msg	this CDR drawing can't be read ({why})	không thể đọc bản vẽ CDR này ({why})
-@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects VectorCraft doesn't read yet were left out	văn bản, ảnh bitmap, hòa trộn, đường đồng mức, nét cọ và các đối tượng CDR khác mà VectorCraft chưa đọc được đã bị bỏ qua
+@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects PAULGA Vector doesn't read yet were left out	văn bản, ảnh bitmap, hòa trộn, đường đồng mức, nét cọ và các đối tượng CDR khác mà PAULGA Vector chưa đọc được đã bị bỏ qua
 @msg	CDR fountain, pattern, texture and PostScript fills were left out	các kiểu tô chuyển sắc, mẫu, kết cấu và PostScript của CDR đã bị bỏ qua
-@msg	colors in CDR color models VectorCraft doesn't read were opened as black	các màu trong mô hình màu CDR mà VectorCraft không đọc được đã được mở thành màu đen
+@msg	colors in CDR color models PAULGA Vector doesn't read were opened as black	các màu trong mô hình màu CDR mà PAULGA Vector không đọc được đã được mở thành màu đen
 @msg	CDR library colors that the drawing stores only by number were opened as black spot colors	các màu thư viện CDR mà bản vẽ chỉ lưu theo số đã được mở thành màu đặc biệt đen
 @msg	CDR outline arrowheads were left out	các đầu mũi tên của đường viền CDR đã bị bỏ qua
 @msg	CDR envelopes were not applied, and the shapes under them keep their outlines	các bao hình CDR không được áp dụng, và các hình bên dưới vẫn giữ đường viền của chúng
@@ -6382,9 +6374,9 @@ liquify-list-end	{0}, {1}	{0} và {1}
 @msg	damaged parts of the drawing were left out	các phần bị hỏng của bản vẽ đã bị bỏ qua
 @msg	CDR pages longer than 163,830 pt were opened at that length, and art near their edges lies outside the artboard	các trang CDR dài hơn 163.830 pt đã được mở với độ dài đó, và hình vẽ gần mép trang nằm ngoài bảng vẽ
 @msg	this CMX file can't be read ({why})	không thể đọc tệp CMX này ({why})
-@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects VectorCraft doesn't read yet were left out	văn bản, hình ảnh, hình chữ nhật, hình elip, đường cắt xén và các đối tượng CMX khác mà VectorCraft chưa đọc được đã bị bỏ qua
+@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects PAULGA Vector doesn't read yet were left out	văn bản, hình ảnh, hình chữ nhật, hình elip, đường cắt xén và các đối tượng CMX khác mà PAULGA Vector chưa đọc được đã bị bỏ qua
 @msg	CMX fills other than uniform colors were left out	các kiểu tô CMX không phải màu đồng nhất đã bị bỏ qua
-@msg	colors in CMX color models VectorCraft doesn't read were opened as black	các màu trong mô hình màu CMX mà VectorCraft không đọc được đã được mở thành màu đen
+@msg	colors in CMX color models PAULGA Vector doesn't read were opened as black	các màu trong mô hình màu CMX mà PAULGA Vector không đọc được đã được mở thành màu đen
 @msg	CMX library colors that the file stores only by number were opened as black spot colors	các màu thư viện CMX mà tệp chỉ lưu theo số đã được mở thành màu đặc biệt đen
 @msg	CMX outline arrowheads were left out	các đầu mũi tên của đường viền CMX đã bị bỏ qua
 @msg	CMX lenses were not applied	thấu kính CMX không được áp dụng
@@ -6451,7 +6443,7 @@ liquify-list-end	{0}, {1}	{0} và {1}
 @msg	EPS doesn't take it (see document.formats)	EPS không nhận tham số này (xem document.formats)
 @msg	DXF doesn't take it (see document.formats)	DXF không nhận tham số này (xem document.formats)
 @msg	{name} must be {range} (got {v})	{name} phải là {range} (nhận được {v})
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	Bộ xử lý đồ họa thử trước không hiển thị được cửa sổ, VectorCraft đã khởi động lại trên {summary} (Cài đặt › Hiệu suất › Bộ xử lý đồ họa › Tự động dùng bộ xử lý đang điều khiển màn hình của bạn)
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	Bộ xử lý đồ họa thử trước không hiển thị được cửa sổ, PAULGA Vector đã khởi động lại trên {summary} (Cài đặt › Hiệu suất › Bộ xử lý đồ họa › Tự động dùng bộ xử lý đang điều khiển màn hình của bạn)
 @msg	Sent “{title}” to {to}	Đã gửi “{title}” đến {to}
 @msg	Sent “{title}” to {to}. The spooler replied: {note}	Đã gửi “{title}” đến {to}. Phản hồi của hàng đợi in: {note}
 @msg	the default printer	máy in mặc định
@@ -6471,7 +6463,7 @@ liquify-list-end	{0}, {1}	{0} và {1}
 @msg	not a preferences file: no `format`	không phải tệp tùy chọn: thiếu `format`
 @msg	not a preferences file: no `version`	không phải tệp tùy chọn: thiếu `version`
 @msg	not a preferences file: no `prefs`	không phải tệp tùy chọn: thiếu `prefs`
-@msg	the file was saved by a newer version of VectorCraft (version {v})	tệp được lưu bằng phiên bản VectorCraft mới hơn (phiên bản {v})
+@msg	the file was saved by a newer version of PAULGA Vector (version {v})	tệp được lưu bằng phiên bản PAULGA Vector mới hơn (phiên bản {v})
 @msg	the file holds no preferences	tệp không chứa tùy chọn nào
 @msg	`{key}` names a folder, which preferences files leave out	`{key}` chỉ định một thư mục, và tệp tùy chọn không chứa thư mục
 @msg	the file is larger than 1 MB	tệp lớn hơn 1 MB
@@ -6504,10 +6496,10 @@ variable-list-end	{0}, {1}	{0} và {1}
 @msg	a new document won't read these variables back with their kind: {names}	tài liệu mới sẽ không đọc lại các biến số này đúng loại: {names}
 @msg	a new document refuses this file because of these variables: {names}	tài liệu mới sẽ từ chối tệp này vì các biến số sau: {names}
 @msg	the header `{header}` for `{name}` would read back as the variable `{other}`: rename one of them	tiêu đề `{header}` của `{name}` sẽ được đọc thành biến số `{other}`: hãy đổi tên một trong hai
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	VectorCraft không tìm kiếm trong thư mục của ứng dụng khác hoặc hệ thống: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	VectorCraft không tìm kiếm thư mục Shared hoặc Public trong Users: {path}
-@msg	VectorCraft failed to start: {e}	VectorCraft khởi động thất bại: {e}
-@msg	VectorCraft's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Thư mục Phông chữ của VectorCraft chưa được đặt ở đây: ứng dụng máy tính và vectorcraft-cli đặt nó
+@msg	PAULGA Vector doesn't search other apps' or the system's folders: {path}	PAULGA Vector không tìm kiếm trong thư mục của ứng dụng khác hoặc hệ thống: {path}
+@msg	PAULGA Vector doesn't search the Shared or Public folder in Users: {path}	PAULGA Vector không tìm kiếm thư mục Shared hoặc Public trong Users: {path}
+@msg	PAULGA Vector failed to start: {e}	PAULGA Vector khởi động thất bại: {e}
+@msg	PAULGA Vector's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Thư mục Phông chữ của PAULGA Vector chưa được đặt ở đây: ứng dụng máy tính và vectorcraft-cli đặt nó
 @msg	`{key}: {top}` and `options.{key}: {inner}` disagree: give the option once	`{key}: {top}` và `options.{key}: {inner}` không khớp nhau: chỉ nêu tùy chọn một lần
 @msg	version {0} files can't be compressed: only version {COMPRESSED_SINCE} and later open compressed files	tệp phiên bản {0} không thể nén: chỉ phiên bản {COMPRESSED_SINCE} trở lên mới mở tệp nén
 @msg	width and height are at least 1 pixel	chiều rộng và chiều cao phải ít nhất 1 pixel
@@ -6540,9 +6532,9 @@ variable-list-end	{0}, {1}	{0} và {1}
 @msg	{n} layers were left out (hidden layers and the layers clipped to them)	{n} lớp bị bỏ qua (các lớp ẩn và các lớp được cắt theo chúng)
 @msg	1 layer clipped to a fill layer that wasn't drawn was left out	1 lớp được cắt theo một lớp tô không được vẽ đã bị bỏ qua
 @msg	{n} layers clipped to fill layers that weren't drawn were left out	{n} lớp được cắt theo các lớp tô không được vẽ đã bị bỏ qua
-@msg	layers in blend modes VectorCraft doesn't have ({modes}) were merged with the layers below them	các lớp ở chế độ hòa trộn mà VectorCraft không có ({modes}) đã được gộp với các lớp bên dưới
-@msg	1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	1 lớp ở chế độ hòa trộn mà VectorCraft không có được nhập dưới dạng Thường: việc gộp cần nhiều bộ nhớ hơn mức cho phép
-@msg	{n} layers in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	{n} lớp ở các chế độ hòa trộn mà VectorCraft không có được nhập dưới dạng Thường: việc gộp cần nhiều bộ nhớ hơn mức cho phép
+@msg	layers in blend modes PAULGA Vector doesn't have ({modes}) were merged with the layers below them	các lớp ở chế độ hòa trộn mà PAULGA Vector không có ({modes}) đã được gộp với các lớp bên dưới
+@msg	1 layer in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	1 lớp ở chế độ hòa trộn mà PAULGA Vector không có được nhập dưới dạng Thường: việc gộp cần nhiều bộ nhớ hơn mức cho phép
+@msg	{n} layers in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	{n} lớp ở các chế độ hòa trộn mà PAULGA Vector không có được nhập dưới dạng Thường: việc gộp cần nhiều bộ nhớ hơn mức cho phép
 @msg	1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed	1 lớp được cắt theo lớp bên dưới được nhập mà không cắt: việc gộp cần nhiều bộ nhớ hơn mức cho phép
 @msg	{n} layers clipped to the layer below came in unclipped: the merge needs more memory than allowed	{n} lớp được cắt theo lớp bên dưới được nhập mà không cắt: việc gộp cần nhiều bộ nhớ hơn mức cho phép
 @msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers áp dụng cho tệp PSD được đặt với layers: true
@@ -8220,7 +8212,7 @@ breakText	Glyphs	Glyph
 	Assamese	Tiếng Assam
 	Konkani	Tiếng Konkani
 	Sindhi	Tiếng Sindhi
-	VectorCraft {release} and later (version {n})	VectorCraft {release} trở lên (phiên bản {n})
+	PAULGA Vector {release} and later (version {n})	PAULGA Vector {release} trở lên (phiên bản {n})
 # Document Tools add-on: Export All Open Documents (#4920).
 	Export All Open Documents as PDF	Xuất tất cả tài liệu đang mở dưới dạng PDF
 	Export All Open Documents as SVG	Xuất tất cả tài liệu đang mở dưới dạng SVG
@@ -8372,21 +8364,21 @@ breakText	Glyphs	Glyph
 # Copy Troubleshooting Info
 	Copy Troubleshooting Info	Sao chép thông tin khắc phục sự cố
 @msg	Copied the troubleshooting info	Đã sao chép thông tin khắc phục sự cố
-@msg	The last session of VectorCraft stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	Phiên VectorCraft trước đã ngừng phản hồi trước khi đóng. Trợ giúp › Sao chép thông tin khắc phục sự cố sẽ sao chép chi tiết cho báo cáo lỗi
+@msg	The last session of PAULGA Vector stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	Phiên PAULGA Vector trước đã ngừng phản hồi trước khi đóng. Trợ giúp › Sao chép thông tin khắc phục sự cố sẽ sao chép chi tiết cho báo cáo lỗi
 
 # Safe Mode
 	Safe Mode…	Chế độ an toàn…
 	Safe Mode	Chế độ an toàn
 	Help › Safe Mode…	Trợ giúp › Chế độ an toàn…
 	Enable on Re-launch	Bật ở lần khởi chạy tiếp theo
-	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	Lần khởi chạy VectorCraft trước đã dừng khi đang tải plug-in {name}. Có thể plug-in đó không phải là nguyên nhân.
+	The last launch of PAULGA Vector stopped while the plug-in {name} was loading. It may not be what stopped it.	Lần khởi chạy PAULGA Vector trước đã dừng khi đang tải plug-in {name}. Có thể plug-in đó không phải là nguyên nhân.
 	Disable and Continue	Tắt và tiếp tục
 	Start Normally	Khởi động bình thường
 	Start in Safe Mode	Khởi động ở chế độ an toàn
-	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	VectorCraft đang ở chế độ an toàn: không plug-in nào được tải hay chạy cho đến khi ứng dụng khởi động bình thường.
+	PAULGA Vector is in Safe Mode: no plug-ins load or run until it starts normally.	PAULGA Vector đang ở chế độ an toàn: không plug-in nào được tải hay chạy cho đến khi ứng dụng khởi động bình thường.
 	Disabled plug-ins	Plug-in đã tắt
 	No plug-ins are disabled.	Không có plug-in nào bị tắt.
-@msg	Safe Mode is on: plug-ins don't load or run until VectorCraft starts normally	Chế độ an toàn đang bật: plug-in không được tải hay chạy cho đến khi VectorCraft khởi động bình thường
+@msg	Safe Mode is on: plug-ins don't load or run until PAULGA Vector starts normally	Chế độ an toàn đang bật: plug-in không được tải hay chạy cho đến khi PAULGA Vector khởi động bình thường
 @msg	give `id` or `file` (see plugin.safeMode)	cung cấp `id` hoặc `file` (xem plugin.safeMode)
 @msg	that plug-in isn't disabled (see plugin.safeMode)	plug-in đó không bị tắt (xem plugin.safeMode)
 @msg	Couldn't save the disabled plug-ins for the next launch	Không thể lưu các plug-in đã tắt cho lần khởi chạy tiếp theo
@@ -8604,7 +8596,7 @@ breakText	Glyphs	Glyph
 @msg	The 3D shadow is too complex; turn Shadows off or simplify the art	Bóng đổ 3D quá phức tạp; hãy tắt Bóng đổ hoặc đơn giản hóa hình vẽ
 @msg	The shape contains invalid coordinates	Hình dạng chứa tọa độ không hợp lệ
 @msg	Too many Revolve faces for visibility evaluation	Quá nhiều mặt Xoay tròn để tính toán phần nhìn thấy
-@msg	VectorCraft reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	VectorCraft đọc tối đa {ASE_MAX_ENTRIES} màu và nhóm từ một tệp trao đổi mẫu màu, còn thư viện này có {entries}
+@msg	PAULGA Vector reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	PAULGA Vector đọc tối đa {ASE_MAX_ENTRIES} màu và nhóm từ một tệp trao đổi mẫu màu, còn thư viện này có {entries}
 @msg	WebP encoding failed: {e}	Mã hóa WebP thất bại: {e}
 @msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	Mã hóa WebP thất bại: ảnh quá lớn cho WebP có mất dữ liệu: hãy giảm độ phân giải hoặc chọn Không mất dữ liệu
 @msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}

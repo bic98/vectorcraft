@@ -156,7 +156,7 @@ fn palette_error(err: PaletteError) -> String {
         PaletteError::TruncatedAse => "the swatch exchange file is cut short".into(),
         PaletteError::TruncatedAcb => "the color book is cut short".into(),
         PaletteError::AseWriteEntryLimit { limit, entries } => format!(
-            "VectorCraft reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}",
+            "PAULGA Vector reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}",
             ASE_MAX_ENTRIES = limit
         ),
         PaletteError::AseReadEntryLimit { limit } => {

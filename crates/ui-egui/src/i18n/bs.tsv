@@ -16,17 +16,16 @@
 	Paste Design	Zalijepi dizajn
 	Select Unused	Odaberi nekorišteno
 	Glowing Edges…	Užarene ivice…
-	About VectorCraft	O VectorCraftu
+	About PAULGA Vector	O PAULGA Vectoru
 	Align to Path	Poravnaj s putanjom
 	Cut Path at Selected Anchor Points	Presijeci putanju na odabranim sidrenim tačkama
-	Join Our Discord	Pridružite se našem Discordu
 	Language	Jezik
 	UI Brightness	Svjetlina interfejsa
 	Dark	Tamno
 	Medium Dark	Srednje tamno
 	Medium Light	Srednje svijetlo
 	Light	Svijetlo
-	Quit VectorCraft	Zatvori VectorCraft
+	Quit PAULGA Vector	Zatvori PAULGA Vector
 	Drop Artwork	Ispusti crtež
 @id	language.name	Bosanski
 @msg	{key} must be [x, y] with finite coordinates	{key} mora biti [x, y] s konačnim koordinatama
@@ -133,7 +132,7 @@
 	Keyboard Shortcuts…	Prečice na tastaturi…
 	Import Shortcut Set	Uvezi skup prečica
 	Import Shortcut Set…	Uvezi skup prečica…
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	Svaki unos datoteke uparuje se s alatom, naredbom ili panelom VectorCrafta. Provjerite uparivanja i odgovorite na ostatak.
+	Each entry of the file is matched to a PAULGA Vector tool, command or panel. Check the matches and answer what is left.	Svaki unos datoteke uparuje se s alatom, naredbom ili panelom PAULGA Vectora. Provjerite uparivanja i odgovorite na ostatak.
 	Keys	Tipke
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	Datoteka zapisuje tipke i modifikatore kao kodove. Provjerite predložena značenja i odgovorite na kodove koji još nisu poznati.
 	Click, then press the key this code stands for (Esc cancels)	Kliknite, zatim pritisnite tipku koju ovaj kod predstavlja (Esc otkazuje)
@@ -143,7 +142,7 @@
 	not known yet	još nije poznato
 	Shortcuts	Prečice
 	In the File	U datoteci
-	In VectorCraft	U VectorCraftu
+	In PAULGA Vector	U PAULGA Vectoru
 	Needs Attention Only	Samo oni koji zahtijevaju pažnju
 	Ready	Spremno
 	Needs a choice	Treba izbor
@@ -167,7 +166,7 @@
 	Forget Import Matches	Zaboravi uparivanja uvoza
 @plural	agrees with {n} default shortcut|agrees with {n} default shortcuts	slaže se s {n} zadanom prečicom|slaže se s {n} zadane prečice|slaže se s {n} zadanih prečica
 @plural	{n} part of the file wasn't read|{n} parts of the file weren't read	{n} dio datoteke nije pročitan|{n} dijela datoteke nisu pročitana|{n} dijelova datoteke nije pročitano
-@msg	This shortcut file is in a form VectorCraft can't read.	Ova datoteka prečica je u obliku koji VectorCraft ne može pročitati.
+@msg	This shortcut file is in a form PAULGA Vector can't read.	Ova datoteka prečica je u obliku koji PAULGA Vector ne može pročitati.
 @msg	not a shortcut set: the text doesn't start with a slash name and an opening brace	nije skup prečica: tekst ne počinje nazivom s kosom crtom i otvarajućom vitičastom zagradom
 	Preferences…	Postavke…
 	Object	Objekat
@@ -961,11 +960,8 @@
 	Save Swatch Library…	Sačuvaj biblioteku uzoraka boja…
 	Symbol Libraries	Biblioteke simbola
 	Help	Pomoć
-	ArtCraft Website	Web stranica ArtCrafta
-	VectorCraft on getartcraft.com	VectorCraft na getartcraft.com
-	VectorCraft on GitHub	VectorCraft na GitHubu
 	Search Commands…	Pretraži naredbe…
-	VectorCraft Help…	Pomoć za VectorCraft…
+	PAULGA Vector Help…	Pomoć za PAULGA Vector…
 	Auto Color	Automatska boja
 	Automatic	Automatski
 	Isolate Selected Group	Izoliraj odabranu grupu
@@ -1030,7 +1026,7 @@
 	Dock Control Bar	Usidri kontrolnu traku
 	Float Tool Group	Odvoji grupu alata
 	Services	Usluge
-	Hide VectorCraft	Sakrij VectorCraft
+	Hide PAULGA Vector	Sakrij PAULGA Vector
 	Hide Others	Sakrij ostale
 	Minimize	Minimiziraj
 	Zoom	Zumiranje
@@ -1110,10 +1106,10 @@
 	Stained Glass…	Vitraž…
 	Texturizer…	Teksturizator…
 	System Title Bar	Sistemska naslovna traka
-	VectorCraft Title Bar on Every Desktop	Naslovna traka VectorCrafta na svakoj radnoj površini
+	PAULGA Vector Title Bar on Every Desktop	Naslovna traka PAULGA Vectora na svakoj radnoj površini
 	The VECTORCRAFT_TITLEBAR environment variable chooses the title bar while it is set.	Dok je varijabla okruženja VECTORCRAFT_TITLEBAR postavljena, ona bira naslovnu traku.
 	System Title Bar takes precedence over this option while it is on.	Dok je uključena, Sistemska naslovna traka ima prednost pred ovom opcijom.
-	This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off.	Dok je Naslovna traka VectorCrafta na svakoj radnoj površini isključena, ova radna površina crta naslovnu traku prozora bez obzira na to je li ova opcija uključena.
+	This desktop draws the window's title bar with this option on or off while PAULGA Vector Title Bar on Every Desktop is off.	Dok je Naslovna traka PAULGA Vectora na svakoj radnoj površini isključena, ova radna površina crta naslovnu traku prozora bez obzira na to je li ova opcija uključena.
 	Exit	Izlaz
 	Distort	Izobliči
 	Diffuse Glow…	Difuzni sjaj…
@@ -2884,7 +2880,7 @@ digits	Malayalam	Malajalam
 @plural	{n} folder or file couldn't be read|{n} folders or files couldn't be read	Foldera ili datoteka koje nije moguće pročitati: {n}|Foldera ili datoteka koje nije moguće pročitati: {n}|Foldera ili datoteka koje nije moguće pročitati: {n}
 	The search stopped at its limit: search a smaller folder.	Pretraga se zaustavila na svom ograničenju: pretražite manji folder.
 	Copy only fonts you own or are licensed to install.	Kopirajte samo fontove koje posjedujete ili imate licencu za instaliranje.
-	VectorCraft copies the fonts to {folder}.	VectorCraft kopira fontove u {folder}.
+	PAULGA Vector copies the fonts to {folder}.	PAULGA Vector kopira fontove u {folder}.
 @plural	Apply to All ({n} more missing)|Apply to All ({n} more missing)	Primijeni na sve (još {n} nedostaje)|Primijeni na sve (još {n} nedostaju)|Primijeni na sve (još {n} nedostaje)
 	Ignore	Zanemari
 	Linked File Not Found	Povezana datoteka nije pronađena
@@ -3159,7 +3155,7 @@ digits	Malayalam	Malajalam
 	3 Color Job	Posao s 3 boje
 	Recover Documents	Oporavi dokumente
 	Restored documents open unsaved: save them to keep them.	Vraćeni dokumenti otvaraju se nesačuvani: sačuvajte ih da ih zadržite.
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	VectorCraft se prošli put nije normalno zatvorio. Ovi dokumenti su imali nesačuvane promjene:
+	PAULGA Vector didn't quit normally last time. These documents had unsaved changes:	PAULGA Vector se prošli put nije normalno zatvorio. Ovi dokumenti su imali nesačuvane promjene:
 	Do you want to save the changes you made to “{name}”?	Želite li sačuvati promjene koje ste napravili u „{name}”?
 	Don't Save	Nemoj sačuvati
 	Your changes will be lost if you don't save them.	Vaše promjene će biti izgubljene ako ih ne sačuvate.
@@ -3242,7 +3238,7 @@ antiAlias	Sharp	Oštro
 	[PDF/X-3:2002]	[PDF/X-3:2002]
 	PDF/X-4:2010	PDF/X-4:2010
 	[PDF/X-4:2010]	[PDF/X-4:2010]
-	Keeps the document editable: VectorCraft reopens the PDF with nothing lost. For files you'll edit again.	Dokument ostaje uređiv: VectorCraft ponovo otvara PDF bez gubitaka. Za datoteke koje ćete ponovo uređivati.
+	Keeps the document editable: PAULGA Vector reopens the PDF with nothing lost. For files you'll edit again.	Dokument ostaje uređiv: PAULGA Vector ponovo otvara PDF bez gubitaka. Za datoteke koje ćete ponovo uređivati.
 	Compress text and line art	Komprimiraj tekst i linijsku grafiku
 	Compression	Kompresija
 	Compression › Color › Above Ppi	Kompresija › Boja › Iznad ppi
@@ -3330,7 +3326,7 @@ antiAlias	Sharp	Oštro
 	Selected Swatches Only (0)	Samo odabrani uzorci boja (0)
 	User Defined Libraries	Korisnički definisane biblioteke
 	Copy Report	Kopiraj izvještaj
-	VectorCraft read this script without running it.	VectorCraft je pročitao ovu skriptu bez izvršavanja.
+	PAULGA Vector read this script without running it.	PAULGA Vector je pročitao ovu skriptu bez izvršavanja.
 	Needs nothing beyond plain JavaScript	Ne treba ništa osim običnog JavaScripta
 	Needs the script language's own objects or directives	Treba vlastite objekte ili direktive jezika skripte
 	Needs the document model	Treba model dokumenta
@@ -4615,11 +4611,7 @@ effect	Regular	Obično
 	Quickly start a new file	Brzo započnite novu datoteku
 	Recent Files	Nedavne datoteke
 	Vector illustration — fast, open, scriptable.	Vektorska ilustracija — brza, otvorena, skriptabilna.
-	Welcome to VectorCraft	Dobro došli u VectorCraft
-	ArtCraft website	Web stranica ArtCrafta
-	Discord	Discord
-	Join our Discord	Pridružite nam se na Discordu
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	Pridružite se ArtCraft zajednici na Discordu (discord.gg/artcraft)
+	Welcome to PAULGA Vector	Dobro došli u PAULGA Vector
 	Source code on GitHub	Izvorni kod na GitHubu
 	All Tools	Svi alati
 	Draw	Crtaj
@@ -4664,9 +4656,9 @@ font-technology	Variable	Varijabilni
 	Installed plug-in {}	Instaliran dodatak {}
 	Revert to the saved version of “{name}”?	Vratiti na sačuvanu verziju dokumenta „{name}”?
 	Replace “{name}”, the file this document was opened from?	Zamijeniti „{name}”, datoteku iz koje je ovaj dokument otvoren?
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Pri otvaranju izostavljeno je ono što VectorCraft još ne može pročitati ({what}), pa se zamjenom to trajno gubi. Sačuvajte pod drugim nazivom da to zadržite.
+	Opening it left out what PAULGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Pri otvaranju izostavljeno je ono što PAULGA Vector još ne može pročitati ({what}), pa se zamjenom to trajno gubi. Sačuvajte pod drugim nazivom da to zadržite.
 	“{name}” already exists. Replace it?	„{name}” već postoji. Zamijeniti?
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	Naziv u panelu za čuvanje bio je „{typed}”; VectorCraft je dodao ekstenziju vrste datoteke. Zamjena datoteke prepisuje njen sadržaj.
+	The name in the save panel was “{typed}”; PAULGA Vector added the file type's extension. Replacing the file overwrites its contents.	Naziv u panelu za čuvanje bio je „{typed}”; PAULGA Vector je dodao ekstenziju vrste datoteke. Zamjena datoteke prepisuje njen sadržaj.
 	Saved {path}	Sačuvano: {path}
 	Saving	Čuvanje
 	Saving {}	Čuvanje {}
@@ -4688,7 +4680,7 @@ font-technology	Variable	Varijabilni
 	Dashed Line	Isprekidana linija
 	Panel menu	Meni panela
 	Unembed…	Poništi ugrađivanje…
-	Applies the next time VectorCraft starts.	Primjenjuje se pri sljedećem pokretanju VectorCrafta.
+	Applies the next time PAULGA Vector starts.	Primjenjuje se pri sljedećem pokretanju PAULGA Vectora.
 	Enable Contextual Task Bar	Omogući kontekstnu traku zadataka
 	Next	Sljedeće
 	OK	U redu
@@ -4778,7 +4770,7 @@ font-technology	Variable	Varijabilni
 	Snaps drawing, moving and scaling to the grid's subdivisions, even while the grid is hidden; while it is on, Snap to Pixel does not apply.	Priljepljuje crtanje, pomicanje i skaliranje uz podjele mreže, čak i dok je mreža skrivena; dok je uključeno, „Prilijepi uz piksel“ se ne primjenjuje.
 	The color of guides that are not selected; an artboard with a Guide Label draws its own guides in the label's color instead.	Boja vodilica koje nisu odabrane; radna ploča s „Oznakom vodilica“ crta svoje vodilice u boji oznake.
 	Draws guides as solid lines or as dots, including the guides already in the document.	Crta vodilice kao pune linije ili kao tačke, uključujući vodilice koje su već u dokumentu.
-	With this on, guides are locked when VectorCraft starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Kad je uključeno, vodilice su zaključane pri pokretanju VectorCrafta; promjena ove opcije ih odmah zaključava ili otključava, a Prikaz › Vodilice › Zaključaj vodilice i dalje mijenja zaključavanje.
+	With this on, guides are locked when PAULGA Vector starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Kad je uključeno, vodilice su zaključane pri pokretanju PAULGA Vectora; promjena ove opcije ih odmah zaključava ili otključava, a Prikaz › Vodilice › Zaključaj vodilice i dalje mijenja zaključavanje.
 	With this on, holding Cmd/Ctrl as you start dragging from a ruler makes a guide on the active artboard only, or a canvas guide with the Artboard tool.	Kad je uključeno, držanje tipke Cmd/Ctrl na početku povlačenja s ravnala pravi vodilicu samo na aktivnoj radnoj ploči, a s alatom radna ploča vodilicu cijelog platna.
 	The color of the grid; the lines between major gridlines are drawn in a fainter shade of it.	Boja mreže; linije između glavnih linija mreže crtaju se u blijeđoj nijansi te boje.
 	Draws the grid as lines, or as dots along the major gridlines at each subdivision.	Crta mrežu kao linije ili kao tačke duž glavnih linija mreže na svakoj podjeli.
@@ -4813,8 +4805,8 @@ font-technology	Variable	Varijabilni
 	On the desktop, the .wasm plug-ins in this folder load at startup and when you click OK with a new folder here, except in Safe Mode; the web version does not load them.	U desktop verziji .wasm dodaci iz ove mape učitavaju se pri pokretanju i kada kliknete U redu s novom mapom ovdje, osim u sigurnom načinu rada; web verzija ih ne učitava.
 	Normal keeps each plug-in's own limits; with Large, a plug-in filter or command may run at least 250 million instructions besides those for its input. The time limit stays the same.	Normalno zadržava vlastita ograničenja svakog dodatka; uz Veliko filter ili naredba dodatka može izvršiti najmanje 250 miliona instrukcija pored onih za svoj ulaz. Vremensko ograničenje ostaje isto.
 	How many instructions each run of a plug-in object filter may use; Large allows more than Normal with the same 60-second limit. Heavy filters keep their own budget.	Koliko instrukcija smije koristiti svako pokretanje filtera objekata iz dodatka; Veliko dopušta više od Normalno uz isto ograničenje od 60 sekundi. Teški filteri zadržavaju svoj budžet.
-	The first scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	Prvi izbor radnog diska: Startup, None ili putanja do mape; VectorCraft ga sprema, ali još ne koristi radne diskove.
-	The second scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	Drugi izbor radnog diska: Startup, None ili putanja do mape; VectorCraft ga sprema, ali još ne koristi radne diskove.
+	The first scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	Prvi izbor radnog diska: Startup, None ili putanja do mape; PAULGA Vector ga sprema, ali još ne koristi radne diskove.
+	The second scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	Drugi izbor radnog diska: Startup, None ili putanja do mape; PAULGA Vector ga sprema, ali još ne koristi radne diskove.
 	How light or dark the interface is.	Koliko je interfejs svijetao ili taman.
 	The set of colors the interface is drawn in.	Skup boja kojima se iscrtava interfejs.
 	The color of controls that are on, chosen or focused; the menu is dimmed while the Color Scheme has an accent of its own.	Boja kontrola koje su uključene, odabrane ili u fokusu; meni je zatamnjen dok Shema boja ima vlastitu boju naglaska.
@@ -4823,10 +4815,10 @@ font-technology	Variable	Varijabilni
 	Shows each tool group's name above its tools in the toolbar; off, the groups follow one another with nothing between them.	Prikazuje naziv svake grupe alata iznad njenih alata na traci s alatima; isključeno, grupe slijede jedna za drugom bez ičega između njih.
 	From now on, documents you open or create open as tabs; off, each opens in a floating window. Documents already open stay where they are.	Od sada se dokumenti koje otvorite ili kreirate otvaraju kao kartice; isključeno, svaki se otvara u plutajućem prozoru. Već otvoreni dokumenti ostaju gdje jesu.
 	Makes the document tabs taller and their names larger.	Kartice dokumenata čini višim, a njihove nazive većim.
-	From the next start, the system draws the window's title bar where VectorCraft would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	Od sljedećeg pokretanja sistem iscrtava naslovnu traku prozora tamo gdje bi VectorCraft inače iscrtao svoju; na Linuxu i BSD sistemima prednost ima varijabla VECTORCRAFT_TITLEBAR.
-	From the next start, VectorCraft draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	Od sljedećeg pokretanja VectorCraft iscrtava naslovnu traku prozora čak i tamo gdje bi je iscrtala radna površina, osim ako je Sistemska naslovna traka uključena ili je bira varijabla VECTORCRAFT_TITLEBAR.
+	From the next start, the system draws the window's title bar where PAULGA Vector would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	Od sljedećeg pokretanja sistem iscrtava naslovnu traku prozora tamo gdje bi PAULGA Vector inače iscrtao svoju; na Linuxu i BSD sistemima prednost ima varijabla VECTORCRAFT_TITLEBAR.
+	From the next start, PAULGA Vector draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	Od sljedećeg pokretanja PAULGA Vector iscrtava naslovnu traku prozora čak i tamo gdje bi je iscrtala radna površina, osim ako je Sistemska naslovna traka uključena ili je bira varijabla VECTORCRAFT_TITLEBAR.
 	Makes the interface larger or smaller; art on the canvas keeps its size at the same zoom.	Povećava ili smanjuje interfejs; crtež na platnu zadržava veličinu pri istom zumu.
-	The tool pointers VectorCraft draws grow and shrink with UI Scaling; off, they keep their size.	Pokazivači alata koje VectorCraft iscrtava rastu i smanjuju se sa Skaliranjem interfejsa; isključeno, zadržavaju svoju veličinu.
+	The tool pointers PAULGA Vector draws grow and shrink with UI Scaling; off, they keep their size.	Pokazivači alata koje PAULGA Vector iscrtava rastu i smanjuju se sa Skaliranjem interfejsa; isključeno, zadržavaju svoju veličinu.
 	The language of the interface; Auto uses the system's language. The dialog switches language as soon as you choose one.	Jezik interfejsa; Automatski koristi jezik sistema. Dijalog mijenja jezik čim ga odaberete.
 	Animated Zoom works only while this is on; off, Animated Zoom is dimmed and zooming does not animate.	Animirano zumiranje radi samo dok je ovo uključeno; isključeno, Animirano zumiranje je zatamnjeno i zumiranje nije animirano.
 	The wheel's zoom glides in, and the Zoom tool zooms as you drag sideways or hold it down; off, the Zoom tool zooms to the area you drag across.	Zumiranje točkićem glatko klizi, a Alat za zumiranje zumira dok vučete ustranu ili ga držite; isključeno, Alat za zumiranje zumira na područje preko kojeg prevučete.
@@ -4836,7 +4828,7 @@ font-technology	Variable	Varijabilni
 	From the next start, the window shows frames without waiting for the display to refresh, at most 240 a second; off, the display paces them. A present mode set at launch overrides it.	Od sljedećeg pokretanja prozor prikazuje kadrove bez čekanja na osvježavanje ekrana, najviše 240 u sekundi; isključeno, ritam određuje ekran. Način prikaza zadan pri pokretanju ima prednost.
 	The most undo steps each document keeps; lowering it drops the oldest steps when you click OK. Steps can also go sooner when they use too much memory.	Najveći broj koraka poništavanja koje svaki dokument čuva; manji broj uklanja najstarije korake kada kliknete U redu. Koraci mogu nestati i ranije kada zauzimaju previše memorije.
 	Shows the artwork changing while you drag; off, outlines follow the drag and the artwork changes when you release. A ruler guide always moves as you drag.	Prikazuje kako se crtež mijenja dok vučete; isključeno, obrisi prate povlačenje, a crtež se mijenja kada pustite. Vodilja s ravnala se uvijek pomiče dok vučete.
-	How many worker threads draw the artwork; -1 uses one fewer than the cores VectorCraft may use, at most 8, and 0 uses none. The web version always uses none.	Koliko radnih niti crta crtež; -1 koristi jednu manje od jezgri koje VectorCraft smije koristiti, najviše 8, a 0 nijednu. Web verzija nikad ne koristi nijednu.
+	How many worker threads draw the artwork; -1 uses one fewer than the cores PAULGA Vector may use, at most 8, and 0 uses none. The web version always uses none.	Koliko radnih niti crta crtež; -1 koristi jednu manje od jezgri koje PAULGA Vector smije koristiti, najviše 8, a 0 nijednu. Web verzija nikad ne koristi nijednu.
 	From the next start on a Wayland desktop, X11 (XWayland) opens the window through XWayland; the other choices do so only when a pen is attached.	Od sljedećeg pokretanja na Wayland radnoj površini, X11 (XWayland) otvara prozor kroz XWayland; ostali izbori to čine samo kada je priključena olovka.
 	From the next start, the desktop version shows frames without waiting for the display's refresh, at most 240 a second; off, the display paces them.	Od sljedećeg pokretanja desktop verzija prikazuje sličice bez čekanja na osvježavanje ekrana, najviše 240 u sekundi; isključeno, ekran određuje njihov ritam.
 	The larger budget raises each object filter run's base instructions fivefold and keeps the same allowance per input byte; heavy filters, live effects, exporters and importers keep their own limits.	Veći budžet petostruko povećava osnovne instrukcije svakog pokretanja filtera objekta i zadržava isti dodatak po bajtu ulaza; teški filteri, živi efekti, izvoznici i uvoznici zadržavaju vlastita ograničenja.
@@ -4845,9 +4837,9 @@ font-technology	Variable	Varijabilni
 	On the desktop, exports to files and packages are written in the background while you keep editing, except 3D exports; off, you wait for them.	U desktop verziji izvozi u datoteke i paketi zapisuju se u pozadini dok nastavljate uređivati, osim 3D izvoza; isključeno, čekate ih.
 	Every few minutes, keeps a recovery copy of each document with unsaved changes made since its last copy; off, no timed copies are made.	Svakih nekoliko minuta čuva kopiju za oporavak svakog dokumenta s nesačuvanim izmjenama od njegove posljednje kopije; isključeno, periodične kopije se ne prave.
 	How many minutes pass between recovery copies while Automatically Save Recovery Data is on.	Koliko minuta prolazi između kopija za oporavak dok je uključeno Automatski čuvaj podatke za oporavak.
-	On the desktop, the folder recovery copies are kept in; leave it blank for VectorCraft's own folder. The web version keeps them in the browser.	U desktop verziji folder u kojem se čuvaju kopije za oporavak; ostavite prazno za vlastiti folder VectorCrafta. Web verzija ih čuva u pregledniku.
+	On the desktop, the folder recovery copies are kept in; leave it blank for PAULGA Vector's own folder. The web version keeps them in the browser.	U desktop verziji folder u kojem se čuvaju kopije za oporavak; ostavite prazno za vlastiti folder PAULGA Vectora. Web verzija ih čuva u pregledniku.
 	No timed recovery copies are made of documents with more than 20,000 objects.	Za dokumente s više od 20.000 objekata periodične kopije za oporavak se ne prave.
-	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and VectorCraft still remembers up to 30.	Otvori nedavne datoteke i ekran Početna prikazuju najviše ovoliko nedavnih datoteka; 0 ne prikazuje nijednu, a VectorCraft i dalje pamti do 30.
+	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and PAULGA Vector still remembers up to 30.	Otvori nedavne datoteke i ekran Početna prikazuju najviše ovoliko nedavnih datoteka; 0 ne prikazuje nijednu, a PAULGA Vector i dalje pamti do 30.
 	When a document opens, a linked EPS image that shows its saved preview keeps it instead of reading the EPS file again; changed files still follow Update Links.	Pri otvaranju dokumenta povezana EPS slika koja prikazuje svoj sačuvani pregled zadržava ga umjesto ponovnog čitanja EPS datoteke; izmijenjene datoteke i dalje slijede Ažuriraj veze.
 	In Pixel Preview, images are drawn smoothed; off, their pixels show with hard edges. Outside Pixel Preview, images are always smoothed.	U Pregledu piksela slike se crtaju zaglađene; isključeno, njihovi pikseli imaju oštre ivice. Izvan Pregleda piksela slike su uvijek zaglađene.
 	PDF Text	Tekst PDF-a
@@ -4856,13 +4848,13 @@ font-technology	Variable	Varijabilni
 	When a linked file changes, Automatically reads it again, Ask When Modified asks you first, and Manually leaves it and shows a note in the status bar.	Kada se povezana datoteka promijeni, Automatski je ponovo čita, Pitaj kad je izmijenjeno vas prvo pita, a Ručno je ostavlja kakva jeste i prikazuje napomenu na statusnoj traci.
 	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for VectorCraft Templates in your documents folder.	U desktop verziji folder u kojem počinju Novo iz predloška… i Sačuvaj kao predložak…; ostavite prazno za VectorCraft Templates u vašem folderu dokumenata.
 	Edit Original opens a linked file in the system's default app for its type; off, a linked raster image opens in PhotoCraft where it is installed.	Uredi original otvara povezanu datoteku u zadanoj aplikaciji sistema za njen tip; isključeno, povezana rasterska slika otvara se u PhotoCraftu ako je instaliran.
-	A file saved by an older VectorCraft version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	Datoteka sačuvana starijom verzijom VectorCrafta otvara se sa [Converted] iza imena, a Sačuvaj pita gdje je sačuvati; isključeno, Sačuvaj zamjenjuje datoteku.
+	A file saved by an older PAULGA Vector version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	Datoteka sačuvana starijom verzijom PAULGA Vectora otvara se sa [Converted] iza imena, a Sačuvaj pita gdje je sačuvati; isključeno, Sačuvaj zamjenjuje datoteku.
 	VectorCraft files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	VectorCraft datoteke i predlošci čuvaju se komprimirani, pa su manji, osim ako čuvanje ne kaže drugačije; čuvanja za verzije koje ne otvaraju komprimirane datoteke ostaju nekomprimirana.
 	Copy and Cut also give other apps SVG code of the art; on the desktop, the code is not copied as text when the art embeds more than 1 MiB of images.	Kopiraj i Izreži daju drugim aplikacijama i SVG kod crteža; na desktopu se kod ne kopira kao tekst kada crtež ugrađuje više od 1 MiB slika.
 	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	Na Windowsu Kopiraj i Izreži daju drugim aplikacijama i PDF crteža; ostale platforme još ne kopiraju PDF.
-	VectorCraft stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	VectorCraft čuva ovaj izbor, ali Kopiraj i Izreži još ne koriste format naslijeđenog vektorskog međuspremnika.
-	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; VectorCraft stores the choice but does not use it yet.	Očuvaj putanje ili Očuvaj izgled i pretiske za naslijeđeni vektorski međuspremnik; VectorCraft čuva izbor, ali ga još ne koristi.
-	Keep Formatting keeps the styles of text copied from VectorCraft type when it is pasted into type; Keep Plain Text gives it the style where it lands.	Zadrži oblikovanje čuva stilove teksta kopiranog iz tekstualnog objekta u VectorCraftu kada se zalijepi u tekstualni objekt; Zadrži običan tekst daje mu stil mjesta na koje dospije.
+	PAULGA Vector stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	PAULGA Vector čuva ovaj izbor, ali Kopiraj i Izreži još ne koriste format naslijeđenog vektorskog međuspremnika.
+	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; PAULGA Vector stores the choice but does not use it yet.	Očuvaj putanje ili Očuvaj izgled i pretiske za naslijeđeni vektorski međuspremnik; PAULGA Vector čuva izbor, ali ga još ne koristi.
+	Keep Formatting keeps the styles of text copied from PAULGA Vector type when it is pasted into type; Keep Plain Text gives it the style where it lands.	Zadrži oblikovanje čuva stilove teksta kopiranog iz tekstualnog objekta u PAULGA Vectoru kada se zalijepi u tekstualni objekt; Zadrži običan tekst daje mu stil mjesta na koje dospije.
 	Display All Blacks as Rich Black shows pure CMYK black (black ink alone at 100%) as RGB black on the canvas; Display All Blacks Accurately converts it through the CMYK working space.	Prikaži sve crne kao bogatu crnu prikazuje čistu CMYK crnu (samo crnu boju na 100%) na platnu kao RGB crnu; Prikaži sve crne tačno je pretvara kroz radni CMYK prostor.
 	Output All Blacks as Rich Black draws pure CMYK black as RGB black in RGB and grayscale raster exports and Print as Bitmap; it does not change vector exports, CMYK JPEG, TIFF and PSD, or other printing.	Izlaz svih crnih kao bogata crna crta čistu CMYK crnu kao RGB crnu u RGB rasterskim izvozima i izvozima u nijansama sive te uz Štampaj kao bitmapu; ne mijenja vektorske izvoze, CMYK JPEG, TIFF i PSD niti ostalu štampu.
 	On a touch screen, switches to the Touch workspace; turning this off, or losing the touch screen, goes back to the workspace it switched from.	Na ekranu osjetljivom na dodir prelazi u radni prostor za dodir; isključivanje postavke ili gubitak ekrana osjetljivog na dodir vraća radni prostor iz kojeg je prešao.
@@ -5352,7 +5344,7 @@ imageTrace	Outline	Obris
 @msg	can't encode the document: {0}	nije moguće kodirati dokument: {0}
 @msg	can't parse shortcut `{c}`	nije moguće raščlaniti prečicu `{c}`
 @msg	can't parse shortcut `{s}` for `{k}`	nije moguće raščlaniti prečicu `{s}` za `{k}`
-@msg	can't save version {0}: VectorCraft writes versions {MIN_VERSION} to {VERSION}	nije moguće sačuvati verziju {0}: VectorCraft zapisuje verzije od {MIN_VERSION} do {VERSION}
+@msg	can't save version {0}: PAULGA Vector writes versions {MIN_VERSION} to {VERSION}	nije moguće sačuvati verziju {0}: PAULGA Vector zapisuje verzije od {MIN_VERSION} do {VERSION}
 @msg	can't write .{ext} images	nije moguće zapisati .{ext} slike
 @msg	cannot distort a zero-size bounding box	nije moguće izobličiti granični okvir nulte veličine
 @msg	cannot read PDF: {0}	nije moguće pročitati PDF: {0}
@@ -5382,7 +5374,7 @@ imageTrace	Outline	Obris
 @msg	empty brush stroke	prazan potez četkicom
 @msg	empty cutter	prazan rezač
 @msg	empty path	prazna putanja
-@msg	file version {0} is newer than this VectorCraft supports ({VERSION})	verzija datoteke {0} novija je od one koju ovaj VectorCraft podržava ({VERSION})
+@msg	file version {0} is newer than this PAULGA Vector supports ({VERSION})	verzija datoteke {0} novija je od one koju ovaj PAULGA Vector podržava ({VERSION})
 @msg	freeform point {i} needs `at` [x, y] and a valid `color`	tačka slobodnog oblika {i} treba `at` [x, y] i važeću `color`
 @msg	freeform line {i} must be an array of point indices	linija slobodnog oblika {i} mora biti niz indeksa tačaka
 @msg	give both `start` and `end` [x, y] (or neither)	navedite i `start` i `end` [x, y] (ili nijedno)
@@ -5403,9 +5395,9 @@ imageTrace	Outline	Obris
 @msg	invalid PDF setting: {0}	nevažeća PDF postavka: {0}
 @msg	invalid image data for `{0}`	nevažeći podaci slike za `{0}`
 @msg	invalid parameters for `{cmd}`: {msg}	nevažeći parametri za `{cmd}`: {msg}
-@msg	is not an image VectorCraft reads	nije slika koju VectorCraft čita
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know	koristi `{at}`, što PostScript čitač VectorCrafta ne poznaje
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know, in {procs}	koristi `{at}`, što PostScript čitač VectorCrafta ne poznaje, u {procs}
+@msg	is not an image PAULGA Vector reads	nije slika koju PAULGA Vector čita
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know	koristi `{at}`, što PostScript čitač PAULGA Vectora ne poznaje
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know, in {procs}	koristi `{at}`, što PostScript čitač PAULGA Vectora ne poznaje, u {procs}
 @msg	its Windows metafile preview was opened instead, which may simplify the art	umjesto nje otvoren je njen Windows metafile pregled, što može pojednostaviti crtež
 @msg	its preview was placed instead, at screen resolution	umjesto nje postavljen je njen pregled, u rezoluciji ekrana
 @msg	join needs open paths	spajanje zahtijeva otvorene putanje
@@ -5506,7 +5498,7 @@ imageTrace	Outline	Obris
 @msg	not an action set file	nije datoteka skupa akcija
 @msg	the action set file is larger than 8 MiB	datoteka skupa akcija je veća od 8 MiB
 @msg	the action set file holds more than 1,000 actions	datoteka skupa akcija sadrži više od 1.000 akcija
-@msg	the action set file needs a later version of VectorCraft	datoteka skupa akcija zahtijeva noviju verziju programa VectorCraft
+@msg	the action set file needs a later version of PAULGA Vector	datoteka skupa akcija zahtijeva noviju verziju programa PAULGA Vector
 @msg	an action in the action set file has more than 10,000 steps	akcija u datoteci skupa akcija ima više od 10.000 koraka
 @msg	no such anchor	nema takvog sidra
 @msg	no such artboard	nema takve radne ploče
@@ -5748,7 +5740,7 @@ imageTrace	Outline	Obris
 @msg	not a preferences file: no `format`	nije datoteka postavki: nema `format`
 @msg	not a preferences file: no `version`	nije datoteka postavki: nema `version`
 @msg	not a preferences file: no `prefs`	nije datoteka postavki: nema `prefs`
-@msg	the file was saved by a newer version of VectorCraft (version {v})	datoteku je sačuvala novija verzija programa VectorCraft (verzija {v})
+@msg	the file was saved by a newer version of PAULGA Vector (version {v})	datoteku je sačuvala novija verzija programa PAULGA Vector (verzija {v})
 @msg	the file holds no preferences	datoteka ne sadrži postavke
 @msg	`{key}` names a folder, which preferences files leave out	`{key}` navodi folder, a datoteke postavki ne sadrže foldere
 @msg	the file is larger than 1 MB	datoteka je veća od 1 MB
@@ -5853,11 +5845,11 @@ imageTrace	Outline	Obris
 @msg	Sent to {_1}	Poslano na {_1}
 @msg	{_1} files	{_1} datoteke
 @msg	The graphics were lost and have been restarted	Grafika je izgubljena i ponovo je pokrenuta
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}	Grafički procesor koji je prvi pokušan nije mogao prikazati prozor, pa se VectorCraft ponovo pokrenuo na {summary}
-@msg	The last start of VectorCraft ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Posljednje pokretanje VectorCrafta završilo je na {name} prije nego što se pojavio prozor, pa je pokrenut na {summary}. Da ponovo pokušate taj grafički procesor, promijenite Postavke › Performanse › Grafički procesor ili pokrenite s postavljenim WGPU_BACKEND
-@msg	The last start of VectorCraft ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Posljednje pokretanje VectorCrafta završilo je dok je izlistavao grafičke procesore, pa je pokrenut na {summary} samo s OpenGL-om. Da ponovo pokušate druge grafičke pozadinske sisteme, promijenite Postavke › Performanse › Grafički procesor ili pokrenite s postavljenim WGPU_BACKEND
-@msg	Loading VectorCraft…	Učitavanje VectorCrafta…
-@msg	VectorCraft failed to start: {e}	VectorCraft se nije uspio pokrenuti: {e}
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary}	Grafički procesor koji je prvi pokušan nije mogao prikazati prozor, pa se PAULGA Vector ponovo pokrenuo na {summary}
+@msg	The last start of PAULGA Vector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Posljednje pokretanje PAULGA Vectora završilo je na {name} prije nego što se pojavio prozor, pa je pokrenut na {summary}. Da ponovo pokušate taj grafički procesor, promijenite Postavke › Performanse › Grafički procesor ili pokrenite s postavljenim WGPU_BACKEND
+@msg	The last start of PAULGA Vector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Posljednje pokretanje PAULGA Vectora završilo je dok je izlistavao grafičke procesore, pa je pokrenut na {summary} samo s OpenGL-om. Da ponovo pokušate druge grafičke pozadinske sisteme, promijenite Postavke › Performanse › Grafički procesor ili pokrenite s postavljenim WGPU_BACKEND
+@msg	Loading PAULGA Vector…	Učitavanje PAULGA Vectora…
+@msg	PAULGA Vector failed to start: {e}	PAULGA Vector se nije uspio pokrenuti: {e}
 @msg	A browser with WebGPU or WebGL2 is required.	Potreban je preglednik s WebGPU ili WebGL2.
 @msg	The graphics were lost and couldn't be restarted.	Grafika je izgubljena i nije je moguće ponovo pokrenuti.
 @msg	Your unsaved changes are kept in this browser: reload the page to get them back.	Vaše nesačuvane promjene čuvaju se u ovom pregledniku: ponovo učitajte stranicu da ih vratite.
@@ -5881,20 +5873,20 @@ imageTrace	Outline	Obris
 @msg	it has more than {MAX_NODES} objects	ima više od {MAX_NODES} objekata
 @msg	it has no layers	nema slojeva
 @msg	it has too many values in a row	ima previše vrijednosti u redu
-@msg	it has {_1}, which VectorCraft doesn't read from it yet	sadrži {_1}, što VectorCraft još ne čita iz nje
+@msg	it has {_1}, which PAULGA Vector doesn't read from it yet	sadrži {_1}, što PAULGA Vector još ne čita iz nje
 @msg	its objects are nested too deeply	njeni objekti su previše duboko ugniježđeni
 @msg	its section ending with `%{end}` doesn't end	njen odjeljak koji završava s `%{end}` ne završava
-@msg	brushes VectorCraft can't read yet were left out of the Brushes panel ({_1})	četkice koje VectorCraft još ne može pročitati izostavljene su iz panela Četkice ({_1})
+@msg	brushes PAULGA Vector can't read yet were left out of the Brushes panel ({_1})	četkice koje PAULGA Vector još ne može pročitati izostavljene su iz panela Četkice ({_1})
 @msg	objects with several fills or strokes, variable-width strokes, effects or brushes came in as their drawn look ({_1}): their appearance isn't editable yet	objekti s više ispuna ili poteza, poteza promjenljive širine, efekata ili četkica stigli su kao njihov iscrtani izgled ({_1}): njihov izgled se još ne može uređivati
 @msg	the name `{name}` isn't UTF-8 and was read as {label}: if it looks wrong, open the file with another legacyNameEncoding	naziv `{name}` nije u UTF-8 i pročitan je kao {label}: ako izgleda pogrešno, otvorite datoteku s drugim legacyNameEncoding
 @msg	the name `{name}` isn't UTF-8, and parts of it aren't valid {label} either: open the file with another legacyNameEncoding	naziv `{name}` nije u UTF-8, a dijelovi nisu ispravni ni u {label}: otvorite datoteku s drugim legacyNameEncoding
 @msg	more names that aren't UTF-8 were read as {label} ({count})	još naziva koji nisu u UTF-8 pročitano je kao {label} ({count})
 @msg	gradient “{name}” isn't defined in the file: a plain colour stands in for it	gradijent „{name}” nije definisan u datoteci: umjesto njega koristi se obična boja
-@msg	an image VectorCraft can't read was left out	izostavljena je slika koju VectorCraft ne može pročitati
+@msg	an image PAULGA Vector can't read was left out	izostavljena je slika koju PAULGA Vector ne može pročitati
 @msg	an image whose data is cut short was left out	izostavljena je slika čiji su podaci skraćeni
 @msg	an embedded image of {_1} × {_2} pixels was reduced to {_3} × {_4} pixels to keep the layers	ugrađena slika od {_1} × {_2} piksela smanjena je na {_3} × {_4} piksela kako bi se zadržali slojevi
 @msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	povezane slike prikazuju pregled niske rezolucije sačuvan u datoteci dok se njihove datoteke ne pronađu: ponovo ih povežite u panelu Veze
-@msg	linked type areas past VectorCraft's limits were left out	povezana područja teksta izvan ograničenja programa VectorCraft su izostavljena
+@msg	linked type areas past PAULGA Vector's limits were left out	povezana područja teksta izvan ograničenja programa PAULGA Vector su izostavljena
 @msg	the Line Breaking setting of legacy type was left out	postavka prijeloma redova teksta u starom formatu je izostavljena
 @msg	the Japanese layout rules of legacy type were left out	japanska pravila rasporeda teksta u starom formatu su izostavljena
 @msg	type that changes writing direction inside a text object opens in the direction of its first character	tekst koji mijenja smjer pisanja unutar tekstualnog objekta otvara se u smjeru svog prvog znaka
@@ -5905,13 +5897,13 @@ imageTrace	Outline	Obris
 @msg	this file was saved without PDF compatibility, and its editing data can't be read ({why})	ova datoteka je sačuvana bez PDF kompatibilnosti, a njeni podaci za uređivanje se ne mogu pročitati ({why})
 @msg	the PDF part couldn't be read ({_1}): the file opened from its editing data	PDF dio se nije mogao pročitati ({_1}): datoteka je otvorena iz svojih podataka za uređivanje
 @msg	No fonts are missing in this document	U ovom dokumentu ne nedostaje nijedan font
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	VectorCraft ne pretražuje foldere drugih aplikacija ni sistemske foldere: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	VectorCraft ne pretražuje folder Shared ili Public u Users: {path}
+@msg	PAULGA Vector doesn't search other apps' or the system's folders: {path}	PAULGA Vector ne pretražuje foldere drugih aplikacija ni sistemske foldere: {path}
+@msg	PAULGA Vector doesn't search the Shared or Public folder in Users: {path}	PAULGA Vector ne pretražuje folder Shared ili Public u Users: {path}
 @msg	{path} is not a folder	{path} nije folder
 @msg	the search couldn't start: try again in a moment	pretraga nije mogla početi: pokušajte ponovo za trenutak
 @msg	searching a folder isn't available on the web	pretraživanje foldera nije dostupno na webu
 @msg	every search thread stopped on an internal error (please report this bug)	sve niti pretrage su se zaustavile zbog interne greške (molimo prijavite ovu grešku)
-@msg	VectorCraft's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Folder Fontovi VectorCrafta ovdje nije postavljen: postavljaju ga desktop aplikacija i vectorcraft-cli
+@msg	PAULGA Vector's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Folder Fontovi PAULGA Vectora ovdje nije postavljen: postavljaju ga desktop aplikacija i vectorcraft-cli
 @msg	choose the font files to add	odaberite datoteke fontova za dodavanje
 @msg	not a file	nije datoteka
 @msg	not a font file	nije datoteka fonta
@@ -6331,7 +6323,7 @@ diagnostics	ui	interfejs
 @plural	{n} commit|{n} commits	{n} commit|{n} commita|{n} commitova
 gradient-kind	Radial	Radijalno
 mark-style	Japanese	Japanski
-@msg	the compressed file unpacks to more than VectorCraft reads ({_1} MB of document, {_2} MB per image)	komprimirana datoteka se raspakuje na više nego što VectorCraft čita ({_1} MB dokumenta, {_2} MB po slici)
+@msg	the compressed file unpacks to more than PAULGA Vector reads ({_1} MB of document, {_2} MB per image)	komprimirana datoteka se raspakuje na više nego što PAULGA Vector čita ({_1} MB dokumenta, {_2} MB po slici)
 @msg	the document is too large to save compressed ({0}): save it with Use Compression off	dokument je prevelik za komprimirano čuvanje ({0}): sačuvajte ga s isključenim Koristi kompresiju
 @msg	the file stopped being read (please report this bug)	čitanje datoteke je prestalo (molimo prijavite ovu grešku)
 	Concentric Dividers:	Koncentrični razdjelnici:
@@ -6393,7 +6385,7 @@ mark-style	Japanese	Japanski
 @msg	EPS doesn't take it (see document.formats)	EPS ga ne prima (pogledajte document.formats)
 @msg	DXF doesn't take it (see document.formats)	DXF ga ne prima (pogledajte document.formats)
 @msg	{name} must be {range} (got {v})	{name} mora biti {range} (dobiveno {v})
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	Grafički procesor koji je prvi pokušan nije mogao prikazati prozor, pa se VectorCraft ponovo pokrenuo na {summary} (Postavke › Performanse › Grafički procesor › Automatski koristi onaj koji pokreće vaš ekran)
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	Grafički procesor koji je prvi pokušan nije mogao prikazati prozor, pa se PAULGA Vector ponovo pokrenuo na {summary} (Postavke › Performanse › Grafički procesor › Automatski koristi onaj koji pokreće vaš ekran)
 @msg	Sent “{title}” to {to}	“{title}” je poslano na {to}
 @msg	Sent “{title}” to {to}. The spooler replied: {note}	“{title}” je poslano na {to}. Odgovor reda za štampanje: {note}
 @msg	the default printer	zadani štampač
@@ -7389,7 +7381,7 @@ anchor	Points:	Tačke:
 	Tracing	Praćenje
 	Touch	Dodir
 	Typography	Tipografija
-	VectorCraft	VectorCraft
+	PAULGA Vector	PAULGA Vector
 	Web	Web
 	[1P-High View]	[Pogled 1T - visoki]
 	[1P-Low View]	[Pogled 1T - niski]
@@ -7467,7 +7459,7 @@ swatch	White, Black	Bijela, crna
 swatch	Yellow	Žuta
 swatch	Yellow Green	Žuto-zelena
 	Check for Updates…	Provjeri ažuriranja…
-	VectorCraft Updates	VectorCraft ažuriranja
+	PAULGA Vector Updates	PAULGA Vector ažuriranja
 	Preparing the image…	Priprema slike…
 	Tracing the colors…	Praćenje boja…
 	Units & Scale	Jedinice i skala
@@ -7700,7 +7692,7 @@ shape	Open	Otvoren
 	Assamese	Asamski
 	Konkani	Konkani
 	Sindhi	Sindi
-	VectorCraft {release} and later (version {n})	VectorCraft {release} i novije (verzija {n})
+	PAULGA Vector {release} and later (version {n})	PAULGA Vector {release} i novije (verzija {n})
 # Document Tools add-on: Export All Open Documents (#4920).
 	Export All Open Documents as PDF	Izvezi sve otvorene dokumente kao PDF
 	Export All Open Documents as SVG	Izvezi sve otvorene dokumente kao SVG
@@ -7843,21 +7835,21 @@ shape	Open	Otvoren
 # Copy Troubleshooting Info
 	Copy Troubleshooting Info	Kopiraj informacije za rješavanje problema
 @msg	Copied the troubleshooting info	Informacije za rješavanje problema kopirane
-@msg	The last session of VectorCraft stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	Posljednja sesija VectorCrafta prestala je odgovarati prije zatvaranja. Pomoć › Kopiraj informacije za rješavanje problema kopira detalje za prijavu greške
+@msg	The last session of PAULGA Vector stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	Posljednja sesija PAULGA Vectora prestala je odgovarati prije zatvaranja. Pomoć › Kopiraj informacije za rješavanje problema kopira detalje za prijavu greške
 
 # Safe Mode
 	Safe Mode…	Sigurni način rada…
 	Safe Mode	Sigurni način rada
 	Help › Safe Mode…	Pomoć › Sigurni način rada…
 	Enable on Re-launch	Omogući pri sljedećem pokretanju
-	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	Posljednje pokretanje programa VectorCraft zaustavilo se dok se učitavao dodatak {name}. Možda on nije uzrok zaustavljanja.
+	The last launch of PAULGA Vector stopped while the plug-in {name} was loading. It may not be what stopped it.	Posljednje pokretanje programa PAULGA Vector zaustavilo se dok se učitavao dodatak {name}. Možda on nije uzrok zaustavljanja.
 	Disable and Continue	Onemogući i nastavi
 	Start Normally	Pokreni normalno
 	Start in Safe Mode	Pokreni u sigurnom načinu rada
-	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	VectorCraft je u sigurnom načinu rada: dodaci se ne učitavaju niti pokreću dok se program ne pokrene normalno.
+	PAULGA Vector is in Safe Mode: no plug-ins load or run until it starts normally.	PAULGA Vector je u sigurnom načinu rada: dodaci se ne učitavaju niti pokreću dok se program ne pokrene normalno.
 	Disabled plug-ins	Onemogućeni dodaci
 	No plug-ins are disabled.	Nijedan dodatak nije onemogućen.
-@msg	Safe Mode is on: plug-ins don't load or run until VectorCraft starts normally	Sigurni način rada je uključen: dodaci se ne učitavaju niti pokreću dok se VectorCraft ne pokrene normalno
+@msg	Safe Mode is on: plug-ins don't load or run until PAULGA Vector starts normally	Sigurni način rada je uključen: dodaci se ne učitavaju niti pokreću dok se PAULGA Vector ne pokrene normalno
 @msg	give `id` or `file` (see plugin.safeMode)	navedite `id` ili `file` (vidi plugin.safeMode)
 @msg	that plug-in isn't disabled (see plugin.safeMode)	taj dodatak nije onemogućen (vidi plugin.safeMode)
 @msg	Couldn't save the disabled plug-ins for the next launch	Onemogućeni dodaci nisu mogli biti sačuvani za sljedeće pokretanje

@@ -5,8 +5,6 @@ use serde_json::Value;
 
 use crate::VectorcraftApp;
 
-#[cfg(target_arch = "wasm32")]
-use craft::ui::dialog::{Alert, HostedAlert};
 #[cfg(not(target_arch = "wasm32"))]
 use craft::update::stack_dialogs::{CheckChoice, UpdateCheckDialog, UpdatePromptDialog};
 #[cfg(not(target_arch = "wasm32"))]
@@ -50,25 +48,10 @@ fn check_dialog() -> UpdateCheckDialog {
     UpdateCheckDialog::new(env!("CARGO_PKG_VERSION"))
 }
 
-pub(crate) fn check(app: &mut VectorcraftApp) -> Result<Value, String> {
-    // PLAN: assumed `VectorcraftApp::dialogs() -> Option<handle>` whose `with(|host: &mut DialogHost| ..)` runs on the host (wg.S1).
-    let dialogs = app.dialogs().ok_or("no window")?;
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        // An open result dialog shows the new status itself.
-        dialogs.with(|h| {
-            let _ = h.open_unless_open(check_dialog());
-        });
-        app.updates_rt.updater.check_now();
-    }
-    #[cfg(target_arch = "wasm32")]
-    dialogs.with(|h| {
-        h.open(HostedAlert::new(Alert::new(
-            tl!("VectorCraft Updates").to_string(),
-            tl!("Update check is not supported in the web browser.").to_string(),
-        )));
-    });
-    Ok(Value::Null)
+/// `help.checkForUpdates`: this build takes no updates from the upstream releases, so the command
+/// says so instead of offering one.
+pub(crate) fn check(_app: &mut VectorcraftApp) -> Result<Value, String> {
+    Err("PAULGA Vector updates are managed separately; this build does not check for them".into())
 }
 
 /// Before the shell pass: the updater works, and puts its startup prompt on the host, which must

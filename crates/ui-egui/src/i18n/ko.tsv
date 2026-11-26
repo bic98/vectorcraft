@@ -10,7 +10,7 @@
 	Edge Width	가장자리 너비
 	Edge Brightness	가장자리 밝기
 	Smoothness	부드러움
-	About VectorCraft	VectorCraft 정보
+	About PAULGA Vector	PAULGA Vector 정보
 	All Scripts	모든 스크립트
 	Anchors:	앵커:
 	Any Kind	모든 종류
@@ -76,7 +76,6 @@ digits	Malayalam	말라얄람어
 	Favorites	즐겨찾기
 	Flip	뒤집기
 	Japanese	일본어
-	Join Our Discord	Discord 참여하기
 	Line-end Punctuation Half Width	줄 끝 문장 부호 반각
 	Insert Kashidas	카시다 삽입
 	Kashidas	카시다
@@ -121,7 +120,7 @@ digits	Malayalam	말라얄람어
 	Medium Dark	약간 어둡게
 	Medium Light	약간 밝게
 	Light	밝게
-	Quit VectorCraft	VectorCraft 종료
+	Quit PAULGA Vector	PAULGA Vector 종료
 # Artwork drag between document tabs.
 	Drop Artwork	아트워크 놓기
 @msg	{key} must be [x, y] with finite coordinates	{key}은(는) 유한한 좌표의 [x, y]여야 합니다
@@ -1022,11 +1021,8 @@ digits	Malayalam	말라얄람어
 	Save Swatch Library…	견본 라이브러리 저장…
 	Symbol Libraries	심볼 라이브러리
 	Help	도움말
-	ArtCraft Website	ArtCraft 웹사이트
-	VectorCraft on getartcraft.com	getartcraft.com의 VectorCraft
-	VectorCraft on GitHub	GitHub의 VectorCraft
 	Search Commands…	명령 검색…
-	VectorCraft Help…	VectorCraft 도움말…
+	PAULGA Vector Help…	PAULGA Vector 도움말…
 	Preview	미리 보기
 	Preview:	미리 보기:
 	Show Edges	가장자리 표시
@@ -1229,7 +1225,7 @@ antiAlias	Sharp	날카롭게
 	Appearance Panel	모양새 패널
 	Appearance of Black	검정 표시 방식
 	Appearance panel	모양새 패널
-	Applies the next time VectorCraft starts.	다음에 VectorCraft를 시작할 때 적용됩니다.
+	Applies the next time PAULGA Vector starts.	다음에 PAULGA Vector를 시작할 때 적용됩니다.
 	Applies when the linked file is relinked or updated.	링크된 파일을 다시 연결하거나 업데이트할 때 적용됩니다.
 	Apply Brush	브러시 적용
 	Apply Character Style	문자 스타일 적용
@@ -1253,7 +1249,6 @@ antiAlias	Sharp	날카롭게
 	Arrange: Bring to Front	배열: 맨 앞으로 가져오기
 	Arrowheads:	화살촉:
 	Art using a deleted global swatch keeps its colour.	삭제된 글로벌 견본을 사용한 아트워크는 색상을 유지합니다.
-	ArtCraft website	ArtCraft 웹사이트
 	Artboard Options	아트보드 옵션
 	Artboard Options…	아트보드 옵션…
 	Artboard Tool	아트보드 도구
@@ -1361,7 +1356,7 @@ antiAlias	Sharp	날카롭게
 	Check Script	스크립트 확인
 	Check Script…	스크립트 확인…
 	Copy Report	보고서 복사
-	VectorCraft read this script without running it.	VectorCraft가 이 스크립트를 실행하지 않고 읽었습니다.
+	PAULGA Vector read this script without running it.	PAULGA Vector가 이 스크립트를 실행하지 않고 읽었습니다.
 	Needs nothing beyond plain JavaScript	일반 JavaScript 외에는 필요 없음
 	Needs the script language's own objects or directives	스크립트 언어 자체의 개체 또는 지시문 필요
 	Needs the document model	문서 모델 필요
@@ -2309,7 +2304,7 @@ antiAlias	Sharp	날카롭게
 # Import Shortcut Set (Keyboard Shortcuts › Import…, File › Open of a .kys file) and its commands.
 	Import Shortcut Set	단축키 세트 가져오기
 	Import Shortcut Set…	단축키 세트 가져오기…
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	파일의 각 항목은 VectorCraft의 도구, 명령 또는 패널에 대응됩니다. 대응을 확인하고 남은 항목을 정하세요.
+	Each entry of the file is matched to a PAULGA Vector tool, command or panel. Check the matches and answer what is left.	파일의 각 항목은 PAULGA Vector의 도구, 명령 또는 패널에 대응됩니다. 대응을 확인하고 남은 항목을 정하세요.
 	Keys	키
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	파일은 키와 보조 키를 코드로 기록합니다. 제안된 의미를 확인하고 아직 알 수 없는 코드의 의미를 정하세요.
 	Click, then press the key this code stands for (Esc cancels)	클릭한 다음 이 코드에 해당하는 키를 누르세요(Esc로 취소)
@@ -2320,7 +2315,7 @@ antiAlias	Sharp	날카롭게
 	Shortcuts	단축키
 	Shortcut	단축키
 	In the File	파일에서
-	In VectorCraft	VectorCraft에서
+	In PAULGA Vector	PAULGA Vector에서
 	Needs Attention Only	확인이 필요한 항목만
 	Ready	준비됨
 	Needs a choice	선택 필요
@@ -2378,8 +2373,6 @@ antiAlias	Sharp	날카롭게
 	Isolate Group	그룹 격리
 	Italian	이탈리아어
 	Join Tool	결합 도구
-	Join our Discord	Discord 참여하기
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	Discord에서 ArtCraft 커뮤니티에 참여하세요 (discord.gg/artcraft)
 	Join the lines of each paragraph	각 단락의 줄 결합
 	Justification…	양끝 맞춤…
 	Keep Formatting	서식 유지
@@ -3213,7 +3206,7 @@ mark-style	Japanese	일본식
 @plural	{n} folder or file couldn't be read|{n} folders or files couldn't be read	폴더 또는 파일 {n}개를 읽을 수 없음
 	The search stopped at its limit: search a smaller folder.	검색이 한도에서 중단됨: 더 작은 폴더를 검색하세요.
 	Copy only fonts you own or are licensed to install.	소유했거나 설치 라이선스가 있는 글꼴만 복사하세요.
-	VectorCraft copies the fonts to {folder}.	VectorCraft가 글꼴을 {folder}에 복사합니다.
+	PAULGA Vector copies the fonts to {folder}.	PAULGA Vector가 글꼴을 {folder}에 복사합니다.
 	Registry name:	등록 이름:
 	Release Compound Shape	컴파운드 모양 해제
 	Release Opacity Mask	불투명 마스크 해제
@@ -3403,7 +3396,7 @@ mark-style	Japanese	일본식
 	Snaps drawing, moving and scaling to the grid's subdivisions, even while the grid is hidden; while it is on, Snap to Pixel does not apply.	격자가 숨겨져 있어도 그리기, 이동, 크기 조절을 격자의 세분 위치에 스냅합니다. 켜져 있는 동안에는 픽셀에 스냅이 적용되지 않습니다.
 	The color of guides that are not selected; an artboard with a Guide Label draws its own guides in the label's color instead.	선택되지 않은 안내선의 색상입니다. 안내선 레이블이 있는 아트보드는 자신의 안내선을 레이블 색상으로 그립니다.
 	Draws guides as solid lines or as dots, including the guides already in the document.	문서에 이미 있는 안내선을 포함해 안내선을 실선 또는 점으로 그립니다.
-	With this on, guides are locked when VectorCraft starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	켜면 VectorCraft가 시작될 때 안내선이 잠깁니다. 이 옵션을 바꾸면 즉시 잠기거나 잠금이 풀리며, 보기 › 안내선 › 안내선 잠그기로도 계속 잠금을 바꿀 수 있습니다.
+	With this on, guides are locked when PAULGA Vector starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	켜면 PAULGA Vector가 시작될 때 안내선이 잠깁니다. 이 옵션을 바꾸면 즉시 잠기거나 잠금이 풀리며, 보기 › 안내선 › 안내선 잠그기로도 계속 잠금을 바꿀 수 있습니다.
 	With this on, holding Cmd/Ctrl as you start dragging from a ruler makes a guide on the active artboard only, or a canvas guide with the Artboard tool.	켜면 눈금자에서 드래그를 시작할 때 Cmd/Ctrl을 누르고 있으면 활성 아트보드에만 안내선을 만들고, 아트보드 도구에서는 캔버스 전체의 안내선을 만듭니다.
 	The color of the grid; the lines between major gridlines are drawn in a fainter shade of it.	격자의 색상입니다. 주 격자선 사이의 선은 이 색상의 더 옅은 색조로 그려집니다.
 	Draws the grid as lines, or as dots along the major gridlines at each subdivision.	격자를 선으로, 또는 주 격자선을 따라 각 세분 위치에 점으로 그립니다.
@@ -3439,8 +3432,8 @@ mark-style	Japanese	일본식
 	On the desktop, the .wasm plug-ins in this folder load at startup and when you click OK with a new folder here, except in Safe Mode; the web version does not load them.	데스크톱 버전에서는 이 폴더의 .wasm 플러그인이 시작할 때와 여기에 새 폴더를 지정하고 확인을 클릭할 때 로드됩니다(안전 모드 제외). 웹 버전은 로드하지 않습니다.
 	Normal keeps each plug-in's own limits; with Large, a plug-in filter or command may run at least 250 million instructions besides those for its input. The time limit stays the same.	표준은 각 플러그인 자체의 제한을 유지합니다. 크게에서는 플러그인 필터나 명령이 입력에 필요한 명령어 외에 최소 2억 5천만 개의 명령어를 실행할 수 있습니다. 시간 제한은 그대로입니다.
 	How many instructions each run of a plug-in object filter may use; Large allows more than Normal with the same 60-second limit. Heavy filters keep their own budget.	플러그인의 개체 필터를 한 번 실행할 때 쓸 수 있는 명령어 수입니다. 크게는 표준보다 많이 허용하며 60초 제한은 같습니다. 무거운 필터는 자체 예산을 유지합니다.
-	The first scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	첫 번째 스크래치 디스크 선택: Startup, None 또는 폴더 경로. VectorCraft는 이 값을 저장하지만 아직 스크래치 디스크를 사용하지 않습니다.
-	The second scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	두 번째 스크래치 디스크 선택: Startup, None 또는 폴더 경로. VectorCraft는 이 값을 저장하지만 아직 스크래치 디스크를 사용하지 않습니다.
+	The first scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	첫 번째 스크래치 디스크 선택: Startup, None 또는 폴더 경로. PAULGA Vector는 이 값을 저장하지만 아직 스크래치 디스크를 사용하지 않습니다.
+	The second scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	두 번째 스크래치 디스크 선택: Startup, None 또는 폴더 경로. PAULGA Vector는 이 값을 저장하지만 아직 스크래치 디스크를 사용하지 않습니다.
 	How light or dark the interface is.	인터페이스를 얼마나 밝게 또는 어둡게 표시할지입니다.
 	The set of colors the interface is drawn in.	인터페이스를 그리는 색의 조합입니다.
 	The color of controls that are on, chosen or focused; the menu is dimmed while the Color Scheme has an accent of its own.	켜져 있거나 선택되었거나 포커스가 있는 컨트롤의 색입니다. 색 구성표에 자체 강조 색상이 있는 동안에는 메뉴가 흐리게 표시됩니다.
@@ -3449,10 +3442,10 @@ mark-style	Japanese	일본식
 	Shows each tool group's name above its tools in the toolbar; off, the groups follow one another with nothing between them.	도구 모음에서 각 도구 그룹의 이름을 해당 도구 위에 표시합니다. 끄면 그룹 사이에 아무것도 없이 이어집니다.
 	From now on, documents you open or create open as tabs; off, each opens in a floating window. Documents already open stay where they are.	지금부터 열거나 만드는 문서는 탭으로 열립니다. 끄면 각 문서가 플로팅 창에서 열립니다. 이미 열린 문서는 그대로 있습니다.
 	Makes the document tabs taller and their names larger.	문서 탭을 더 높게, 이름을 더 크게 표시합니다.
-	From the next start, the system draws the window's title bar where VectorCraft would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	다음 시작부터는 VectorCraft가 자체 제목 표시줄을 그렸을 곳에서 시스템이 창의 제목 표시줄을 그립니다. Linux와 BSD에서는 VECTORCRAFT_TITLEBAR 변수가 우선합니다.
-	From the next start, VectorCraft draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	다음 시작부터는 데스크톱이 제목 표시줄을 그리는 곳에서도 VectorCraft가 창의 제목 표시줄을 그립니다. 단, 시스템 제목 표시줄이 켜져 있거나 VECTORCRAFT_TITLEBAR 변수가 선택하면 그렇지 않습니다.
+	From the next start, the system draws the window's title bar where PAULGA Vector would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	다음 시작부터는 PAULGA Vector가 자체 제목 표시줄을 그렸을 곳에서 시스템이 창의 제목 표시줄을 그립니다. Linux와 BSD에서는 VECTORCRAFT_TITLEBAR 변수가 우선합니다.
+	From the next start, PAULGA Vector draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	다음 시작부터는 데스크톱이 제목 표시줄을 그리는 곳에서도 PAULGA Vector가 창의 제목 표시줄을 그립니다. 단, 시스템 제목 표시줄이 켜져 있거나 VECTORCRAFT_TITLEBAR 변수가 선택하면 그렇지 않습니다.
 	Makes the interface larger or smaller; art on the canvas keeps its size at the same zoom.	인터페이스를 크게 또는 작게 만듭니다. 같은 확대/축소에서 캔버스의 아트는 크기가 그대로입니다.
-	The tool pointers VectorCraft draws grow and shrink with UI Scaling; off, they keep their size.	VectorCraft가 그리는 도구 포인터가 UI 배율에 따라 커지고 작아집니다. 끄면 크기가 그대로 유지됩니다.
+	The tool pointers PAULGA Vector draws grow and shrink with UI Scaling; off, they keep their size.	PAULGA Vector가 그리는 도구 포인터가 UI 배율에 따라 커지고 작아집니다. 끄면 크기가 그대로 유지됩니다.
 	The language of the interface; Auto uses the system's language. The dialog switches language as soon as you choose one.	인터페이스의 언어입니다. 자동은 시스템 언어를 사용합니다. 언어를 고르면 대화 상자가 바로 그 언어로 바뀝니다.
 	Animated Zoom works only while this is on; off, Animated Zoom is dimmed and zooming does not animate.	애니메이션 확대/축소는 이 옵션이 켜져 있을 때만 작동합니다. 끄면 애니메이션 확대/축소가 흐리게 표시되고 확대/축소에 애니메이션이 없습니다.
 	The wheel's zoom glides in, and the Zoom tool zooms as you drag sideways or hold it down; off, the Zoom tool zooms to the area you drag across.	휠로 확대/축소하면 부드럽게 움직이고, 확대/축소 도구는 옆으로 드래그하거나 누르고 있으면 확대/축소합니다. 끄면 확대/축소 도구는 드래그한 영역으로 확대합니다.
@@ -3462,7 +3455,7 @@ mark-style	Japanese	일본식
 	From the next start, the window shows frames without waiting for the display to refresh, at most 240 a second; off, the display paces them. A present mode set at launch overrides it.	다음 시작부터 창은 디스플레이 새로 고침을 기다리지 않고 프레임을 표시하며, 초당 최대 240프레임입니다. 끄면 디스플레이가 프레임 속도를 정합니다. 시작할 때 지정한 표시 모드가 우선합니다.
 	The most undo steps each document keeps; lowering it drops the oldest steps when you click OK. Steps can also go sooner when they use too much memory.	각 문서가 보관하는 실행 취소 단계의 최대 수입니다. 낮추면 확인을 클릭할 때 가장 오래된 단계가 삭제됩니다. 메모리를 너무 많이 쓰면 단계가 더 일찍 삭제될 수도 있습니다.
 	Shows the artwork changing while you drag; off, outlines follow the drag and the artwork changes when you release. A ruler guide always moves as you drag.	드래그하는 동안 아트가 바뀌는 모습을 보여 줍니다. 끄면 윤곽선이 드래그를 따라가고 놓을 때 아트가 바뀝니다. 눈금자 안내선은 드래그하는 동안 항상 움직입니다.
-	How many worker threads draw the artwork; -1 uses one fewer than the cores VectorCraft may use, at most 8, and 0 uses none. The web version always uses none.	아트를 그리는 작업자 스레드 수입니다. -1은 VectorCraft가 쓸 수 있는 코어보다 하나 적게(최대 8개) 쓰고, 0은 하나도 쓰지 않습니다. 웹 버전은 항상 쓰지 않습니다.
+	How many worker threads draw the artwork; -1 uses one fewer than the cores PAULGA Vector may use, at most 8, and 0 uses none. The web version always uses none.	아트를 그리는 작업자 스레드 수입니다. -1은 PAULGA Vector가 쓸 수 있는 코어보다 하나 적게(최대 8개) 쓰고, 0은 하나도 쓰지 않습니다. 웹 버전은 항상 쓰지 않습니다.
 	From the next start on a Wayland desktop, X11 (XWayland) opens the window through XWayland; the other choices do so only when a pen is attached.	다음 시작부터 Wayland 데스크톱에서 X11 (XWayland)은 창을 XWayland를 통해 엽니다. 다른 선택은 펜이 연결되어 있을 때만 그렇게 합니다.
 	From the next start, the desktop version shows frames without waiting for the display's refresh, at most 240 a second; off, the display paces them.	다음 시작부터 데스크톱 버전은 디스플레이 새로 고침을 기다리지 않고 초당 최대 240프레임까지 표시합니다. 끄면 디스플레이가 프레임 간격을 정합니다.
 	The larger budget raises each object filter run's base instructions fivefold and keeps the same allowance per input byte; heavy filters, live effects, exporters and importers keep their own limits.	더 큰 예산은 오브젝트 필터 실행마다 기본 명령 수를 5배로 늘리고 입력 바이트당 추가분은 그대로 둡니다. 무거운 필터, 라이브 효과, 내보내기 도구와 가져오기 도구는 각자의 한도를 유지합니다.
@@ -3471,9 +3464,9 @@ mark-style	Japanese	일본식
 	On the desktop, exports to files and packages are written in the background while you keep editing, except 3D exports; off, you wait for them.	데스크톱 버전에서는 파일로 내보내기와 패키지가 계속 편집하는 동안 백그라운드에서 기록됩니다(3D 내보내기 제외). 끄면 끝날 때까지 기다립니다.
 	Every few minutes, keeps a recovery copy of each document with unsaved changes made since its last copy; off, no timed copies are made.	몇 분마다 마지막 복사본 이후 저장하지 않은 변경이 있는 각 문서의 복구 복사본을 만듭니다. 끄면 정기 복사본을 만들지 않습니다.
 	How many minutes pass between recovery copies while Automatically Save Recovery Data is on.	복구 데이터 자동 저장이 켜져 있는 동안 복구 복사본 사이의 간격(분)입니다.
-	On the desktop, the folder recovery copies are kept in; leave it blank for VectorCraft's own folder. The web version keeps them in the browser.	데스크톱 버전에서 복구 복사본을 보관하는 폴더입니다. 비워 두면 VectorCraft 자체 폴더를 사용합니다. 웹 버전은 브라우저에 보관합니다.
+	On the desktop, the folder recovery copies are kept in; leave it blank for PAULGA Vector's own folder. The web version keeps them in the browser.	데스크톱 버전에서 복구 복사본을 보관하는 폴더입니다. 비워 두면 PAULGA Vector 자체 폴더를 사용합니다. 웹 버전은 브라우저에 보관합니다.
 	No timed recovery copies are made of documents with more than 20,000 objects.	개체가 20,000개를 넘는 문서는 정기 복구 복사본을 만들지 않습니다.
-	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and VectorCraft still remembers up to 30.	최근 파일 열기와 홈 화면에 표시하는 최근 파일의 최대 개수입니다. 0이면 표시하지 않지만 VectorCraft는 여전히 최대 30개를 기억합니다.
+	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and PAULGA Vector still remembers up to 30.	최근 파일 열기와 홈 화면에 표시하는 최근 파일의 최대 개수입니다. 0이면 표시하지 않지만 PAULGA Vector는 여전히 최대 30개를 기억합니다.
 	When a document opens, a linked EPS image that shows its saved preview keeps it instead of reading the EPS file again; changed files still follow Update Links.	문서를 열 때 저장된 미리 보기를 표시하는 연결된 EPS 이미지는 EPS 파일을 다시 읽지 않고 그 미리 보기를 유지합니다. 변경된 파일은 계속 링크 업데이트 설정을 따릅니다.
 	In Pixel Preview, images are drawn smoothed; off, their pixels show with hard edges. Outside Pixel Preview, images are always smoothed.	픽셀 미리 보기에서 이미지를 매끄럽게 그립니다. 끄면 픽셀 가장자리가 선명하게 보입니다. 픽셀 미리 보기 밖에서는 이미지가 항상 매끄럽습니다.
 	PDF Text	PDF 텍스트
@@ -3482,13 +3475,13 @@ mark-style	Japanese	일본식
 	When a linked file changes, Automatically reads it again, Ask When Modified asks you first, and Manually leaves it and shows a note in the status bar.	연결된 파일이 바뀌면 자동으로는 다시 읽고, 수정 시 확인은 먼저 묻고, 수동은 그대로 두고 상태 표시줄에 메모를 표시합니다.
 	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for VectorCraft Templates in your documents folder.	데스크톱 버전에서 템플릿에서 새로 만들기…와 템플릿으로 저장…이 처음 여는 폴더입니다. 비워 두면 문서 폴더의 VectorCraft Templates를 사용합니다.
 	Edit Original opens a linked file in the system's default app for its type; off, a linked raster image opens in PhotoCraft where it is installed.	원본 편집은 연결된 파일을 해당 유형에 대한 시스템 기본 앱에서 엽니다. 끄면 연결된 래스터 이미지는 PhotoCraft가 설치되어 있을 때 PhotoCraft에서 열립니다.
-	A file saved by an older VectorCraft version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	이전 버전의 VectorCraft로 저장한 파일은 이름 뒤에 [Converted]가 붙어 열리고, 저장은 저장할 위치를 묻습니다. 끄면 저장이 파일을 바꿉니다.
+	A file saved by an older PAULGA Vector version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	이전 버전의 PAULGA Vector로 저장한 파일은 이름 뒤에 [Converted]가 붙어 열리고, 저장은 저장할 위치를 묻습니다. 끄면 저장이 파일을 바꿉니다.
 	VectorCraft files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	VectorCraft 파일과 템플릿은 저장에서 달리 지정하지 않는 한 압축되어 더 작게 저장됩니다. 압축 파일을 열 수 없는 버전용으로 저장하면 압축하지 않습니다.
 	Copy and Cut also give other apps SVG code of the art; on the desktop, the code is not copied as text when the art embeds more than 1 MiB of images.	복사와 잘라내기는 아트의 SVG 코드도 다른 앱에 전달합니다. 데스크톱에서는 아트에 1 MiB가 넘는 이미지가 포함되면 코드가 텍스트로 복사되지 않습니다.
 	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	Windows에서는 복사와 잘라내기가 아트의 PDF도 다른 앱에 전달합니다. 다른 플랫폼은 아직 PDF를 복사하지 않습니다.
-	VectorCraft stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	VectorCraft는 이 선택을 저장하지만 복사와 잘라내기는 아직 레거시 벡터 클립보드 형식을 사용하지 않습니다.
-	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; VectorCraft stores the choice but does not use it yet.	레거시 벡터 클립보드의 패스 보존 또는 모양 및 오버프린트 보존입니다. VectorCraft는 선택을 저장하지만 아직 사용하지 않습니다.
-	Keep Formatting keeps the styles of text copied from VectorCraft type when it is pasted into type; Keep Plain Text gives it the style where it lands.	서식 유지는 VectorCraft 텍스트 개체에서 복사한 텍스트를 텍스트 개체에 붙여넣을 때 스타일을 유지하고, 일반 텍스트 유지는 붙여넣은 위치의 스타일을 적용합니다.
+	PAULGA Vector stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	PAULGA Vector는 이 선택을 저장하지만 복사와 잘라내기는 아직 레거시 벡터 클립보드 형식을 사용하지 않습니다.
+	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; PAULGA Vector stores the choice but does not use it yet.	레거시 벡터 클립보드의 패스 보존 또는 모양 및 오버프린트 보존입니다. PAULGA Vector는 선택을 저장하지만 아직 사용하지 않습니다.
+	Keep Formatting keeps the styles of text copied from PAULGA Vector type when it is pasted into type; Keep Plain Text gives it the style where it lands.	서식 유지는 PAULGA Vector 텍스트 개체에서 복사한 텍스트를 텍스트 개체에 붙여넣을 때 스타일을 유지하고, 일반 텍스트 유지는 붙여넣은 위치의 스타일을 적용합니다.
 	Display All Blacks as Rich Black shows pure CMYK black (black ink alone at 100%) as RGB black on the canvas; Display All Blacks Accurately converts it through the CMYK working space.	모든 검정을 리치 블랙으로 표시는 순수 CMYK 검정(검정 잉크만 100%)을 캔버스에서 RGB 검정으로 표시하고, 모든 검정 정확히 표시는 작업용 CMYK 공간을 통해 변환합니다.
 	Output All Blacks as Rich Black draws pure CMYK black as RGB black in RGB and grayscale raster exports and Print as Bitmap; it does not change vector exports, CMYK JPEG, TIFF and PSD, or other printing.	모든 검정을 리치 블랙으로 출력은 RGB 및 그레이스케일 래스터 내보내기와 비트맵으로 인쇄에서 순수 CMYK 검정을 RGB 검정으로 그리며, 벡터 내보내기, CMYK JPEG, TIFF 및 PSD, 기타 인쇄는 바꾸지 않습니다.
 	On a touch screen, switches to the Touch workspace; turning this off, or losing the touch screen, goes back to the workspace it switched from.	터치 스크린에서는 터치 작업 영역으로 전환합니다. 이 설정을 끄거나 터치 스크린이 사라지면 전환하기 전의 작업 영역으로 돌아갑니다.
@@ -3504,9 +3497,9 @@ mark-style	Japanese	일본식
 	Reverse Path Direction On	패스 방향 반전 켜기
 	Revert to the saved version of “{name}”?	“{name}”을(를) 저장된 버전으로 되돌리시겠습니까?
 	Replace “{name}”, the file this document was opened from?	이 문서를 연 원본 파일 “{name}”을(를) 바꾸시겠습니까?
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	파일을 열 때 VectorCraft가 아직 읽지 못하는 내용({what})이 제외되어, 덮어쓰면 해당 내용이 영구적으로 사라집니다. 보존하려면 다른 이름으로 저장하세요.
+	Opening it left out what PAULGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	파일을 열 때 PAULGA Vector가 아직 읽지 못하는 내용({what})이 제외되어, 덮어쓰면 해당 내용이 영구적으로 사라집니다. 보존하려면 다른 이름으로 저장하세요.
 	“{name}” already exists. Replace it?	“{name}”이(가) 이미 있습니다. 바꾸시겠습니까?
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	저장 패널의 이름은 “{typed}”였고, VectorCraft가 파일 형식의 확장자를 붙였습니다. 파일을 바꾸면 내용을 덮어씁니다.
+	The name in the save panel was “{typed}”; PAULGA Vector added the file type's extension. Replacing the file overwrites its contents.	저장 패널의 이름은 “{typed}”였고, PAULGA Vector가 파일 형식의 확장자를 붙였습니다. 파일을 바꾸면 내용을 덮어씁니다.
 	Right Grid:	오른쪽 격자:
 	Right Indent	오른쪽 들여쓰기
 	Right Plane	오른쪽 평면
@@ -4120,7 +4113,7 @@ mark-style	Japanese	일본식
 	Variation:	변형:
 	Vector Halftone	벡터 하프톤
 	Vector illustration — fast, open, scriptable.	벡터 일러스트레이션 — 빠르고 개방적이며 스크립트 지원.
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	VectorCraft가 지난번에 정상적으로 종료되지 않았습니다. 다음 문서에 저장되지 않은 변경 사항이 있었습니다:
+	PAULGA Vector didn't quit normally last time. These documents had unsaved changes:	PAULGA Vector가 지난번에 정상적으로 종료되지 않았습니다. 다음 문서에 저장되지 않은 변경 사항이 있었습니다:
 	Vectors	벡터
 	Version {version} — open-source vector illustration in pure Rust.	버전 {version} — 순수 Rust로 만든 오픈 소스 벡터 일러스트레이션.
 	Version:	버전:
@@ -4141,7 +4134,7 @@ mark-style	Japanese	일본식
 	Web Shift	웹 이동
 	Web Snap:	웹 스냅:
 	Weight:	두께:
-	Welcome to VectorCraft	VectorCraft에 오신 것을 환영합니다
+	Welcome to PAULGA Vector	PAULGA Vector에 오신 것을 환영합니다
 	When pasting text	텍스트를 붙여넣을 때
 	White	흰색
 	Widget Position:	위젯 위치:
@@ -4292,7 +4285,6 @@ gradient-kind	Radial	방사형
 	Default Printer	기본 프린터
 	Delete these {n} graphic styles?	그래픽 스타일 {n}개를 삭제하시겠습니까?
 	Delete this {n} graphic style?	그래픽 스타일 {n}개를 삭제하시겠습니까?
-	Discord	Discord
 	Do Not Move	이동 안 함
 	Document Swatches	문서 견본
 	Document profile	문서 프로파일
@@ -4835,7 +4827,7 @@ axis	Both	양쪽
 	Drag to the window's left or right edge to dock	창 왼쪽 또는 오른쪽 가장자리로 드래그하여 고정
 	Float Tool Group	도구 그룹 분리
 	Services	서비스
-	Hide VectorCraft	VectorCraft 숨기기
+	Hide PAULGA Vector	PAULGA Vector 숨기기
 	Zoom	확대/축소
 	Bring All to Front	모두 앞으로 가져오기
 	Settings	설정
@@ -4927,15 +4919,15 @@ theme	Appearance	외관
 @msg	its type is to come in as outlines, which only its page has	문자를 윤곽선으로 가져오도록 되어 있으나, 이는 해당 페이지에만 있습니다
 @msg	{_1} files	{_1} 파일
 @msg	A browser with WebGPU or WebGL2 is required.	WebGPU 또는 WebGL2를 지원하는 브라우저가 필요합니다.
-@msg	Loading VectorCraft…	VectorCraft 불러오는 중…
+@msg	Loading PAULGA Vector…	PAULGA Vector 불러오는 중…
 @msg	Reload the page to go on (changes not saved yet may be lost).	계속하려면 페이지를 새로 고치세요(아직 저장하지 않은 변경 내용은 사라질 수 있습니다).
 @msg	The graphics were lost and couldn't be restarted.	그래픽을 잃었으며 다시 시작할 수 없습니다.
 @msg	The graphics were lost and have been restarted	그래픽을 잃어 다시 시작했습니다
-@msg	VectorCraft failed to start: {e}	VectorCraft를 시작하지 못했습니다: {e}
+@msg	PAULGA Vector failed to start: {e}	PAULGA Vector를 시작하지 못했습니다: {e}
 @msg	Your unsaved changes are kept in this browser: reload the page to get them back.	저장하지 않은 변경 내용은 이 브라우저에 보관되어 있습니다. 페이지를 새로 고치면 복원할 수 있습니다.
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}	처음 시도한 그래픽 프로세서가 창을 표시하지 못해 {summary}에서 VectorCraft를 다시 시작했습니다
-@msg	The last start of VectorCraft ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	지난번 VectorCraft 시작이 창이 나타나기 전에 {name}에서 끝나서 {summary}에서 시작했습니다. 이 그래픽 프로세서를 다시 시도하려면 환경 설정 › 성능 › 그래픽 프로세서를 변경하거나 WGPU_BACKEND를 설정하고 시작하세요
-@msg	The last start of VectorCraft ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	지난번 VectorCraft 시작이 그래픽 프로세서 목록을 가져오는 중에 끝나서 OpenGL만 사용해 {summary}에서 시작했습니다. 다른 그래픽 백엔드를 다시 시도하려면 환경 설정 › 성능 › 그래픽 프로세서를 변경하거나 WGPU_BACKEND를 설정하고 시작하세요
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary}	처음 시도한 그래픽 프로세서가 창을 표시하지 못해 {summary}에서 PAULGA Vector를 다시 시작했습니다
+@msg	The last start of PAULGA Vector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	지난번 PAULGA Vector 시작이 창이 나타나기 전에 {name}에서 끝나서 {summary}에서 시작했습니다. 이 그래픽 프로세서를 다시 시도하려면 환경 설정 › 성능 › 그래픽 프로세서를 변경하거나 WGPU_BACKEND를 설정하고 시작하세요
+@msg	The last start of PAULGA Vector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	지난번 PAULGA Vector 시작이 그래픽 프로세서 목록을 가져오는 중에 끝나서 OpenGL만 사용해 {summary}에서 시작했습니다. 다른 그래픽 백엔드를 다시 시도하려면 환경 설정 › 성능 › 그래픽 프로세서를 변경하거나 WGPU_BACKEND를 설정하고 시작하세요
 @msg	not a DXF drawing	DXF 도면이 아닙니다
 @msg	scale must be a number from {_1} to {_2}, not {s}	scale은 {_1}에서 {_2} 사이의 숫자여야 합니다: {s}
 @msg	the artboard to fit must be a positive size up to {_1} pt	맞출 아트보드는 최대 {_1} pt까지의 양수 크기여야 합니다
@@ -5242,7 +5234,7 @@ variable-list-end	{0}, {1}	{0} 및 {1}
 @msg	not a preferences file: no `format`	환경 설정 파일이 아닙니다: `format`이 없습니다
 @msg	not a preferences file: no `version`	환경 설정 파일이 아닙니다: `version`이 없습니다
 @msg	not a preferences file: no `prefs`	환경 설정 파일이 아닙니다: `prefs`가 없습니다
-@msg	the file was saved by a newer version of VectorCraft (version {v})	더 새로운 버전의 VectorCraft에서 저장한 파일입니다(버전 {v})
+@msg	the file was saved by a newer version of PAULGA Vector (version {v})	더 새로운 버전의 PAULGA Vector에서 저장한 파일입니다(버전 {v})
 @msg	the file holds no preferences	파일에 환경 설정이 없습니다
 @msg	`{key}` names a folder, which preferences files leave out	`{key}`은(는) 폴더를 지정하며, 환경 설정 파일에는 폴더가 포함되지 않습니다
 @msg	the file is larger than 1 MB	파일이 1MB보다 큽니다
@@ -5332,15 +5324,15 @@ variable-list-end	{0}, {1}	{0} 및 {1}
 @msg	it has more than {MAX_NODES} objects	개체가 {MAX_NODES}개를 넘습니다
 @msg	it has no layers	레이어가 없습니다
 @msg	it has too many values in a row	한 줄에 값이 너무 많습니다
-@msg	it has {_1}, which VectorCraft doesn't read from it yet	{_1}이(가) 있으며, VectorCraft는 아직 이를 읽지 못합니다
+@msg	it has {_1}, which PAULGA Vector doesn't read from it yet	{_1}이(가) 있으며, PAULGA Vector는 아직 이를 읽지 못합니다
 @msg	its objects are nested too deeply	개체가 너무 깊게 중첩되어 있습니다
 @msg	its section ending with `%{end}` doesn't end	`%{end}`로 끝나는 구역이 끝나지 않습니다
-@msg	an image VectorCraft can't read was left out	VectorCraft가 읽을 수 없는 이미지는 제외했습니다
+@msg	an image PAULGA Vector can't read was left out	PAULGA Vector가 읽을 수 없는 이미지는 제외했습니다
 @msg	graphs come in as plain art, without their data or settings	그래프는 데이터와 설정 없이 일반 아트로 가져왔습니다
 @msg	an image whose data is cut short was left out	데이터가 잘린 이미지는 제외했습니다
 @msg	an embedded image of {_1} × {_2} pixels was reduced to {_3} × {_4} pixels to keep the layers	레이어를 유지하기 위해 {_1} × {_2} 픽셀의 포함된 이미지를 {_3} × {_4} 픽셀로 줄였습니다
 @msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	연결된 그림은 해당 파일을 찾을 때까지 파일에 저장된 저해상도 미리 보기로 표시됩니다: 링크 패널에서 다시 연결하세요
-@msg	linked type areas past VectorCraft's limits were left out	VectorCraft 한도를 넘는 연결된 문자 영역은 제외되었습니다
+@msg	linked type areas past PAULGA Vector's limits were left out	PAULGA Vector 한도를 넘는 연결된 문자 영역은 제외되었습니다
 @msg	the Line Breaking setting of legacy type was left out	이전 형식 문자의 줄 바꿈 설정이 생략되었습니다
 @msg	the Japanese layout rules of legacy type were left out	이전 형식 문자의 일본어 조판 규칙이 생략되었습니다
 @msg	type that changes writing direction inside a text object opens in the direction of its first character	문자 개체 안에서 쓰기 방향이 바뀌는 문자는 첫 글자의 방향으로 열립니다
@@ -5348,7 +5340,7 @@ variable-list-end	{0}, {1}	{0} 및 {1}
 @msg	linked pictures with no preview in the file show a placeholder until their files are found: relink them in the Links panel	파일에 미리 보기가 없는 연결된 그림은 해당 파일을 찾을 때까지 자리 표시자로 표시됩니다: 링크 패널에서 다시 연결하세요
 @msg	area type in frames too short for a line of the font it shows in got taller frames ({_1}): their type wouldn't show otherwise	표시되는 글꼴의 한 줄보다 낮은 프레임의 영역 문자는 프레임을 더 높였습니다({_1}). 그렇지 않으면 문자가 표시되지 않습니다
 @msg	gradient “{name}” isn't defined in the file: a plain colour stands in for it	그레이디언트 “{name}”이(가) 파일에 정의되어 있지 않아 단색으로 대체했습니다
-@msg	brushes VectorCraft can't read yet were left out of the Brushes panel ({_1})	VectorCraft에서 아직 읽을 수 없는 브러시는 브러시 패널에서 제외되었습니다({_1})
+@msg	brushes PAULGA Vector can't read yet were left out of the Brushes panel ({_1})	PAULGA Vector에서 아직 읽을 수 없는 브러시는 브러시 패널에서 제외되었습니다({_1})
 @msg	objects with several fills or strokes, variable-width strokes, effects or brushes came in as their drawn look ({_1}): their appearance isn't editable yet	칠이나 선이 여러 개인 개체, 폭이 변하는 선, 효과, 브러시가 있는 개체는 그려진 모양({_1})으로 가져왔습니다: 모양새는 아직 편집할 수 없습니다
 @msg	the name `{name}` isn't UTF-8 and was read as {label}: if it looks wrong, open the file with another legacyNameEncoding	이름 `{name}`은(는) UTF-8이 아니어서 {label}(으)로 읽었습니다: 잘못 보이면 다른 legacyNameEncoding으로 파일을 여세요
 @msg	the name `{name}` isn't UTF-8, and parts of it aren't valid {label} either: open the file with another legacyNameEncoding	이름 `{name}`은(는) UTF-8이 아니고 일부는 {label}에서도 올바르지 않습니다: 다른 legacyNameEncoding으로 파일을 여세요
@@ -5383,7 +5375,7 @@ variable-list-end	{0}, {1}	{0} 및 {1}
 @msg	the program asks for a resource that isn't defined	프로그램이 정의되지 않은 리소스를 요청합니다
 @msg	a calculation has no result, as in a division by zero	0으로 나누기처럼 계산 결과가 없습니다
 @msg	the operator looks for a mark on the stack and finds none	연산자가 스택에서 마크를 찾지 못했습니다
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know	`{at}`을(를) 사용하며, VectorCraft의 PostScript 판독기는 이를 알지 못합니다
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know	`{at}`을(를) 사용하며, PAULGA Vector의 PostScript 판독기는 이를 알지 못합니다
 @msg	the file was read up to an error ({why}): what follows it was left out	오류({why})까지 파일을 읽었으며, 그 뒤의 내용은 제외했습니다
 @msg	this file's PostScript couldn't be read ({why}): {what}	이 파일의 PostScript를 읽을 수 없습니다({why}): {what}
 @msg	it has no page	페이지가 없습니다
@@ -5401,7 +5393,7 @@ variable-list-end	{0}, {1}	{0} 및 {1}
 @msg	its Windows metafile preview was opened instead, which may simplify the art	대신 Windows 메타파일 미리 보기를 열었으며, 아트웍이 단순화될 수 있습니다
 @msg	its preview was placed instead, at screen resolution	대신 미리 보기를 화면 해상도로 가져왔습니다
 @msg	shadings of more than 4096 patches or triangles were left out	패치나 삼각형이 4096개를 넘는 셰이딩은 제외했습니다
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know, in {procs}	`{at}`을(를) 사용하며({procs}), VectorCraft의 PostScript 판독기는 이를 알지 못합니다
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know, in {procs}	`{at}`을(를) 사용하며({procs}), PAULGA Vector의 PostScript 판독기는 이를 알지 못합니다
 @msg	the export region is not finite	내보내기 영역이 유한하지 않습니다
 @msg	a page out of range	범위를 벗어난 페이지
 @msg	a page's placement is not finite	페이지 배치가 유한하지 않습니다
@@ -5410,8 +5402,8 @@ variable-list-end	{0}, {1}	{0} 및 {1}
 @msg	the preview image is empty	미리 보기 이미지가 비어 있습니다
 @msg	the thumbnail image is malformed	섬네일 이미지가 올바르지 않습니다
 @msg	can't encode the document: {0}	문서를 인코딩할 수 없습니다: {0}
-@msg	can't save version {0}: VectorCraft writes versions {MIN_VERSION} to {VERSION}	버전 {0}(으)로 저장할 수 없습니다: VectorCraft는 버전 {MIN_VERSION}~{VERSION}을(를) 기록합니다
-@msg	file version {0} is newer than this VectorCraft supports ({VERSION})	파일 버전 {0}은(는) 이 VectorCraft가 지원하는 버전({VERSION})보다 높습니다
+@msg	can't save version {0}: PAULGA Vector writes versions {MIN_VERSION} to {VERSION}	버전 {0}(으)로 저장할 수 없습니다: PAULGA Vector는 버전 {MIN_VERSION}~{VERSION}을(를) 기록합니다
+@msg	file version {0} is newer than this PAULGA Vector supports ({VERSION})	파일 버전 {0}은(는) 이 PAULGA Vector가 지원하는 버전({VERSION})보다 높습니다
 @msg	invalid image data for `{0}`	`{0}`의 이미지 데이터가 올바르지 않습니다
 @msg	not a VectorCraft file: {0}	VectorCraft 파일이 아닙니다: {0}
 @msg	the compressed file unpacks to more than {_1} MB	압축된 파일의 압축을 풀면 {_1}MB를 넘습니다
@@ -5472,7 +5464,7 @@ variable-list-end	{0}, {1}	{0} 및 {1}
 @msg	plug-in output: {0}	플러그인 출력: {0}
 @msg	plug-in parameters: {0}	플러그인 매개변수: {0}
 @msg	plug-in trapped: {0}	플러그인 중단됨: {0}
-@msg	is not an image VectorCraft reads	VectorCraft가 읽는 이미지가 아닙니다
+@msg	is not an image PAULGA Vector reads	PAULGA Vector가 읽는 이미지가 아닙니다
 @msg	not found	찾을 수 없습니다
 @msg	SVG parse error: {0}	SVG 구문 분석 오류: {0}
 @msg	decimals must be {_1}–{_2} (got {_3})	decimals는 {_1}~{_2}이어야 합니다({_3} 입력됨)
@@ -5694,7 +5686,7 @@ variable-list-end	{0}, {1}	{0} 및 {1}
 @msg	the action set file is larger than 8 MiB	액션 세트 파일이 8 MiB보다 큽니다
 @msg	`{ID}`: the reference would be larger than {MAX_BYTES} bytes	`{ID}`: 참조가 {MAX_BYTES}바이트보다 커집니다
 @msg	the action set file holds more than 1,000 actions	액션 세트 파일의 액션이 1,000개를 넘습니다
-@msg	the action set file needs a later version of VectorCraft	이 액션 세트 파일을 열려면 최신 버전의 VectorCraft가 필요합니다
+@msg	the action set file needs a later version of PAULGA Vector	이 액션 세트 파일을 열려면 최신 버전의 PAULGA Vector가 필요합니다
 @msg	an action in the action set file has more than 10,000 steps	액션 세트 파일에 단계가 10,000개를 넘는 액션이 있습니다
 @msg	choose a folder to export to	내보낼 폴더를 선택하세요
 @msg	the selection has no URL (or they differ)	선택 항목에 URL이 없거나 서로 다릅니다
@@ -5978,7 +5970,7 @@ liquify-list-end	{0}, {1}	{0} 및 {1}
 @msg	not a VectorCraft shortcut set (missing `overrides`)	VectorCraft 단축키 세트가 아닙니다(`overrides`가 없음)
 @msg	not a blend	블렌드가 아닙니다
 @msg	not a shortcut set: the text doesn't start with a slash name and an opening brace	단축키 세트가 아닙니다: 텍스트가 슬래시 이름과 여는 중괄호로 시작하지 않습니다
-@msg	This shortcut file is in a form VectorCraft can't read.	이 단축키 파일은 VectorCraft가 읽을 수 없는 형식입니다.
+@msg	This shortcut file is in a form PAULGA Vector can't read.	이 단축키 파일은 PAULGA Vector가 읽을 수 없는 형식입니다.
 @msg	shortcut for `{k}` must be a string	`{k}`의 단축키는 문자열이어야 합니다
 @msg	tool shortcuts must be a single key (optionally with Shift)	도구 단축키는 키 하나여야 합니다(Shift 포함 가능)
 @msg	unknown preset (one of {_1})	알 수 없는 프리셋({_1} 중 하나)
@@ -6005,13 +5997,13 @@ liquify-list-end	{0}, {1}	{0} 및 {1}
 @msg	x and y must be finite	x와 y는 유한한 값이어야 합니다
 @msg	t, dx and dy must be finite	t, dx, dy는 유한한 값이어야 합니다
 @msg	No fonts are missing in this document	이 문서에는 누락된 글꼴이 없습니다
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	VectorCraft는 다른 앱이나 시스템의 폴더를 검색하지 않습니다: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	VectorCraft는 사용자 폴더의 공유 또는 공용 폴더를 검색하지 않습니다: {path}
+@msg	PAULGA Vector doesn't search other apps' or the system's folders: {path}	PAULGA Vector는 다른 앱이나 시스템의 폴더를 검색하지 않습니다: {path}
+@msg	PAULGA Vector doesn't search the Shared or Public folder in Users: {path}	PAULGA Vector는 사용자 폴더의 공유 또는 공용 폴더를 검색하지 않습니다: {path}
 @msg	{path} is not a folder	{path}은(는) 폴더가 아닙니다
 @msg	the search couldn't start: try again in a moment	검색을 시작할 수 없습니다: 잠시 후 다시 시도하세요
 @msg	searching a folder isn't available on the web	웹에서는 폴더 검색을 사용할 수 없습니다
 @msg	every search thread stopped on an internal error (please report this bug)	내부 오류로 모든 검색 스레드가 중지되었습니다(이 버그를 신고해 주세요)
-@msg	VectorCraft's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	여기에는 VectorCraft의 글꼴 폴더가 설정되어 있지 않습니다: 데스크톱 앱과 vectorcraft-cli가 설정합니다
+@msg	PAULGA Vector's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	여기에는 PAULGA Vector의 글꼴 폴더가 설정되어 있지 않습니다: 데스크톱 앱과 vectorcraft-cli가 설정합니다
 @msg	choose the font files to add	추가할 글꼴 파일을 선택하세요
 @msg	not a file	파일이 아닙니다
 @msg	not a font file	글꼴 파일이 아닙니다
@@ -6069,11 +6061,11 @@ liquify-list-end	{0}, {1}	{0} 및 {1}
 @msg	the HEIC or HEIF file can't be read	HEIC 또는 HEIF 파일을 읽을 수 없습니다
 @msg	the HEIC or HEIF file holds a kind of image that can't be read	HEIC 또는 HEIF 파일에 읽을 수 없는 종류의 이미지가 있습니다
 @msg	HEIC and HEIF images can't be opened in this build	이 빌드에서는 HEIC 및 HEIF 이미지를 열 수 없습니다
-@msg	CDR {version} drawings can't be opened: VectorCraft reads versions 1 to 27	CDR {version} 도면을 열 수 없습니다: VectorCraft는 버전 1~27을 읽습니다
+@msg	CDR {version} drawings can't be opened: PAULGA Vector reads versions 1 to 27	CDR {version} 도면을 열 수 없습니다: PAULGA Vector는 버전 1~27을 읽습니다
 @msg	this CDR drawing can't be read ({why})	이 CDR 도면을 읽을 수 없습니다 ({why})
-@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects VectorCraft doesn't read yet were left out	VectorCraft가 아직 읽지 못하는 CDR 텍스트, 비트맵, 블렌드, 윤곽 효과, 브러시 획 및 기타 개체는 제외했습니다
+@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects PAULGA Vector doesn't read yet were left out	PAULGA Vector가 아직 읽지 못하는 CDR 텍스트, 비트맵, 블렌드, 윤곽 효과, 브러시 획 및 기타 개체는 제외했습니다
 @msg	CDR fountain, pattern, texture and PostScript fills were left out	CDR 그라디언트, 패턴, 텍스처 및 PostScript 칠은 제외했습니다
-@msg	colors in CDR color models VectorCraft doesn't read were opened as black	VectorCraft가 읽지 못하는 CDR 색상 모델의 색상은 검정으로 열었습니다
+@msg	colors in CDR color models PAULGA Vector doesn't read were opened as black	PAULGA Vector가 읽지 못하는 CDR 색상 모델의 색상은 검정으로 열었습니다
 @msg	CDR library colors that the drawing stores only by number were opened as black spot colors	도면이 번호로만 저장한 CDR 라이브러리 색상은 검정 별색으로 열었습니다
 @msg	CDR outline arrowheads were left out	CDR 외곽선의 화살촉은 제외했습니다
 @msg	CDR envelopes were not applied, and the shapes under them keep their outlines	CDR 엔벨로프는 적용하지 않았으며, 그 아래의 도형은 원래 외곽선을 유지합니다
@@ -6082,9 +6074,9 @@ liquify-list-end	{0}, {1}	{0} 및 {1}
 @msg	damaged parts of the drawing were left out	도면의 손상된 부분은 제외했습니다
 @msg	CDR pages longer than 163,830 pt were opened at that length, and art near their edges lies outside the artboard	163,830pt보다 긴 CDR 페이지는 그 길이로 열었으며, 가장자리 근처의 아트는 아트보드 밖에 있습니다
 @msg	this CMX file can't be read ({why})	이 CMX 파일을 읽을 수 없습니다 ({why})
-@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects VectorCraft doesn't read yet were left out	VectorCraft가 아직 읽지 못하는 CMX 텍스트, 이미지, 사각형, 타원, 클리핑 패스 및 기타 개체는 제외했습니다
+@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects PAULGA Vector doesn't read yet were left out	PAULGA Vector가 아직 읽지 못하는 CMX 텍스트, 이미지, 사각형, 타원, 클리핑 패스 및 기타 개체는 제외했습니다
 @msg	CMX fills other than uniform colors were left out	균일한 색상이 아닌 CMX 칠은 제외했습니다
-@msg	colors in CMX color models VectorCraft doesn't read were opened as black	VectorCraft가 읽지 못하는 CMX 색상 모델의 색상은 검정으로 열었습니다
+@msg	colors in CMX color models PAULGA Vector doesn't read were opened as black	PAULGA Vector가 읽지 못하는 CMX 색상 모델의 색상은 검정으로 열었습니다
 @msg	CMX library colors that the file stores only by number were opened as black spot colors	파일이 번호로만 저장한 CMX 라이브러리 색상은 검정 별색으로 열었습니다
 @msg	CMX outline arrowheads were left out	CMX 외곽선의 화살촉은 제외했습니다
 @msg	CMX lenses were not applied	CMX 렌즈는 적용하지 않았습니다
@@ -6114,9 +6106,9 @@ liquify-list-end	{0}, {1}	{0} 및 {1}
 @msg	{n} layers were left out (hidden layers and the layers clipped to them)	레이어 {n}개를 제외했습니다(숨겨진 레이어와 그에 클리핑된 레이어)
 @msg	1 layer clipped to a fill layer that wasn't drawn was left out	그려지지 않은 칠 레이어에 클리핑된 레이어 1개를 제외했습니다
 @msg	{n} layers clipped to fill layers that weren't drawn were left out	그려지지 않은 칠 레이어에 클리핑된 레이어 {n}개를 제외했습니다
-@msg	layers in blend modes VectorCraft doesn't have ({modes}) were merged with the layers below them	VectorCraft에 없는 혼합 모드({modes})의 레이어를 아래 레이어와 병합했습니다
-@msg	1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	VectorCraft에 없는 혼합 모드의 레이어 1개가 표준으로 들어왔습니다: 병합에 허용된 것보다 많은 메모리가 필요합니다
-@msg	{n} layers in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	VectorCraft에 없는 혼합 모드의 레이어 {n}개가 표준으로 들어왔습니다: 병합에 허용된 것보다 많은 메모리가 필요합니다
+@msg	layers in blend modes PAULGA Vector doesn't have ({modes}) were merged with the layers below them	PAULGA Vector에 없는 혼합 모드({modes})의 레이어를 아래 레이어와 병합했습니다
+@msg	1 layer in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	PAULGA Vector에 없는 혼합 모드의 레이어 1개가 표준으로 들어왔습니다: 병합에 허용된 것보다 많은 메모리가 필요합니다
+@msg	{n} layers in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	PAULGA Vector에 없는 혼합 모드의 레이어 {n}개가 표준으로 들어왔습니다: 병합에 허용된 것보다 많은 메모리가 필요합니다
 @msg	1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed	아래 레이어에 클리핑된 레이어 1개가 클리핑 없이 들어왔습니다: 병합에 허용된 것보다 많은 메모리가 필요합니다
 @msg	{n} layers clipped to the layer below came in unclipped: the merge needs more memory than allowed	아래 레이어에 클리핑된 레이어 {n}개가 클리핑 없이 들어왔습니다: 병합에 허용된 것보다 많은 메모리가 필요합니다
 @msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers는 layers: true로 가져오는 PSD 파일에 적용됩니다
@@ -6230,10 +6222,10 @@ effect	Horizontal	가로
 effect	Vertical	세로
 	Edge	가장자리
 	System Title Bar	시스템 제목 표시줄
-	VectorCraft Title Bar on Every Desktop	모든 데스크톱에서 VectorCraft 제목 표시줄
+	PAULGA Vector Title Bar on Every Desktop	모든 데스크톱에서 PAULGA Vector 제목 표시줄
 	The VECTORCRAFT_TITLEBAR environment variable chooses the title bar while it is set.	환경 변수 VECTORCRAFT_TITLEBAR가 설정되어 있는 동안에는 이 변수가 제목 표시줄을 정합니다.
 	System Title Bar takes precedence over this option while it is on.	시스템 제목 표시줄이 켜져 있는 동안에는 그 설정이 이 옵션보다 우선합니다.
-	This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off.	모든 데스크톱에서 VectorCraft 제목 표시줄이 꺼져 있는 동안에는 이 옵션을 켜든 끄든 이 데스크톱이 창의 제목 표시줄을 그립니다.
+	This desktop draws the window's title bar with this option on or off while PAULGA Vector Title Bar on Every Desktop is off.	모든 데스크톱에서 PAULGA Vector 제목 표시줄이 꺼져 있는 동안에는 이 옵션을 켜든 끄든 이 데스크톱이 창의 제목 표시줄을 그립니다.
 	Value Axis	값 축
 	On Left Side	왼쪽
 	On Right Side	오른쪽
@@ -6386,7 +6378,7 @@ lighting	Light	광원
 	Edge Intensity	가장자리 강도
 	Posterization	포스터화
 	Highlight Area	하이라이트 영역
-@msg	the compressed file unpacks to more than VectorCraft reads ({_1} MB of document, {_2} MB per image)	압축된 파일의 압축을 풀면 VectorCraft가 읽을 수 있는 한도를 넘습니다(문서 {_1}MB, 이미지당 {_2}MB)
+@msg	the compressed file unpacks to more than PAULGA Vector reads ({_1} MB of document, {_2} MB per image)	압축된 파일의 압축을 풀면 PAULGA Vector가 읽을 수 있는 한도를 넘습니다(문서 {_1}MB, 이미지당 {_2}MB)
 @msg	the document is too large to save compressed ({0}): save it with Use Compression off	문서가 너무 커서 압축 저장할 수 없습니다({0}): 압축 사용을 끄고 저장하세요
 @msg	the file stopped being read (please report this bug)	파일 읽기가 중단되었습니다(이 버그를 신고해 주세요)
 	Concentric Dividers:	동심원 구분선:
@@ -6536,7 +6528,7 @@ lighting	Light	광원
 @msg	EPS doesn't take it (see document.formats)	EPS는 이 옵션을 받지 않습니다(document.formats 참조)
 @msg	DXF doesn't take it (see document.formats)	DXF는 이 옵션을 받지 않습니다(document.formats 참조)
 @msg	{name} must be {range} (got {v})	{name}은(는) {range}이어야 합니다({v} 입력됨)
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	처음 시도한 그래픽 프로세서가 창을 표시하지 못해 {summary}에서 VectorCraft를 다시 시작했습니다(설정 › 성능 › 그래픽 프로세서 › 자동은 디스플레이를 구동하는 프로세서를 사용합니다)
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	처음 시도한 그래픽 프로세서가 창을 표시하지 못해 {summary}에서 PAULGA Vector를 다시 시작했습니다(설정 › 성능 › 그래픽 프로세서 › 자동은 디스플레이를 구동하는 프로세서를 사용합니다)
 @msg	Sent “{title}” to {to}	“{title}”을(를) {to}(으)로 보냈습니다
 @msg	Sent “{title}” to {to}. The spooler replied: {note}	“{title}”을(를) {to}(으)로 보냈습니다. 인쇄 대기열 응답: {note}
 @msg	the default printer	기본 프린터
@@ -8164,7 +8156,7 @@ breakText	Glyphs	글리프
 	Assamese	아삼어
 	Konkani	코카니어
 	Sindhi	신디어
-	VectorCraft {release} and later (version {n})	VectorCraft {release} 이상 (버전 {n})
+	PAULGA Vector {release} and later (version {n})	PAULGA Vector {release} 이상 (버전 {n})
 # Document Tools add-on: Export All Open Documents (#4920).
 	Export All Open Documents as PDF	열린 모든 문서를 PDF로 내보내기
 	Export All Open Documents as SVG	열린 모든 문서를 SVG로 내보내기
@@ -8316,21 +8308,21 @@ breakText	Glyphs	글리프
 # Copy Troubleshooting Info
 	Copy Troubleshooting Info	문제 해결 정보 복사
 @msg	Copied the troubleshooting info	문제 해결 정보를 복사했습니다
-@msg	The last session of VectorCraft stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	지난 VectorCraft 세션이 닫히기 전에 응답을 멈췄습니다. 도움말 › 문제 해결 정보 복사로 버그 보고용 세부 정보를 복사할 수 있습니다
+@msg	The last session of PAULGA Vector stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	지난 PAULGA Vector 세션이 닫히기 전에 응답을 멈췄습니다. 도움말 › 문제 해결 정보 복사로 버그 보고용 세부 정보를 복사할 수 있습니다
 
 # Safe Mode
 	Safe Mode…	안전 모드…
 	Safe Mode	안전 모드
 	Help › Safe Mode…	도움말 › 안전 모드…
 	Enable on Re-launch	다음 실행 시 활성화
-	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	지난번 VectorCraft 실행이 플러그인 {name}을(를) 불러오는 중에 중지되었습니다. 이 플러그인이 원인이 아닐 수도 있습니다.
+	The last launch of PAULGA Vector stopped while the plug-in {name} was loading. It may not be what stopped it.	지난번 PAULGA Vector 실행이 플러그인 {name}을(를) 불러오는 중에 중지되었습니다. 이 플러그인이 원인이 아닐 수도 있습니다.
 	Disable and Continue	비활성화하고 계속
 	Start Normally	정상적으로 시작
 	Start in Safe Mode	안전 모드로 시작
-	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	VectorCraft가 안전 모드입니다. 정상적으로 시작할 때까지 플러그인을 불러오거나 실행하지 않습니다.
+	PAULGA Vector is in Safe Mode: no plug-ins load or run until it starts normally.	PAULGA Vector가 안전 모드입니다. 정상적으로 시작할 때까지 플러그인을 불러오거나 실행하지 않습니다.
 	Disabled plug-ins	비활성화된 플러그인
 	No plug-ins are disabled.	비활성화된 플러그인이 없습니다.
-@msg	Safe Mode is on: plug-ins don't load or run until VectorCraft starts normally	안전 모드가 켜져 있습니다. VectorCraft가 정상적으로 시작할 때까지 플러그인을 불러오거나 실행하지 않습니다
+@msg	Safe Mode is on: plug-ins don't load or run until PAULGA Vector starts normally	안전 모드가 켜져 있습니다. PAULGA Vector가 정상적으로 시작할 때까지 플러그인을 불러오거나 실행하지 않습니다
 @msg	give `id` or `file` (see plugin.safeMode)	`id` 또는 `file`을 지정하세요(plugin.safeMode 참조)
 @msg	that plug-in isn't disabled (see plugin.safeMode)	해당 플러그인은 비활성화되어 있지 않습니다(plugin.safeMode 참조)
 @msg	Couldn't save the disabled plug-ins for the next launch	비활성화된 플러그인을 다음 실행을 위해 저장할 수 없습니다
@@ -8489,7 +8481,7 @@ breakText	Glyphs	글리프
 @msg	The 3D shadow is too complex; turn Shadows off or simplify the art	3D 그림자가 너무 복잡합니다. 그림자를 끄거나 아트를 단순화하십시오
 @msg	The shape contains invalid coordinates	모양에 잘못된 좌표가 있습니다
 @msg	Too many Revolve faces for visibility evaluation	회전체의 면이 너무 많아 가시성을 계산할 수 없습니다
-@msg	VectorCraft reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	VectorCraft는 견본 교환 파일에서 색상과 그룹을 최대 {ASE_MAX_ENTRIES}개까지 읽는데, 이 라이브러리에는 {entries}개가 있습니다
+@msg	PAULGA Vector reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	PAULGA Vector는 견본 교환 파일에서 색상과 그룹을 최대 {ASE_MAX_ENTRIES}개까지 읽는데, 이 라이브러리에는 {entries}개가 있습니다
 @msg	WebP encoding failed: {e}	WebP 인코딩 실패: {e}
 @msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	WebP 인코딩 실패: 이미지가 너무 커서 손실 WebP로 만들 수 없습니다: 해상도를 낮추거나 무손실을 선택하세요
 @msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}
@@ -8615,7 +8607,7 @@ breakText	Glyphs	글리프
 @msg	JSON.stringify cannot write a structure that contains itself	JSON.stringify는 자신을 포함하는 구조를 기록할 수 없습니다
 @msg	Join: a subpath went missing	연결: 하위 패스가 사라졌습니다
 @msg	Line Gap must be a number	행 간격은 숫자여야 합니다
-@msg	Lock Workspace is not available in VectorCraft	VectorCraft에서는 작업 영역 잠그기를 사용할 수 없습니다
+@msg	Lock Workspace is not available in PAULGA Vector	PAULGA Vector에서는 작업 영역 잠그기를 사용할 수 없습니다
 @msg	Move Panel to New Window is not available: floating panels stay in the main window	패널을 새 창으로 이동은 사용할 수 없습니다: 떠 있는 패널은 기본 창 안에 있습니다
 @msg	Namespace.prototype.toString needs a Namespace	Namespace.prototype.toString에는 Namespace가 필요합니다
 @msg	New Document profiles need the preferences folder, which this run doesn't have	새 문서 프로파일에는 환경 설정 폴더가 필요한데, 이번 실행에는 그 폴더가 없습니다
@@ -8886,7 +8878,7 @@ breakText	Glyphs	글리프
 @msg	`{base}` is not in the DCS file's folder	`{base}`이(가) DCS 파일의 폴더에 없습니다
 @msg	`{file}` has no art to place	`{file}`에 가져올 아트웍이 없습니다
 @msg	`{file}` is over {_1} MB	`{file}`이(가) {_1} MB를 넘습니다
-@msg	`{f}` belongs to a VectorCraft that is running	`{f}`은(는) 실행 중인 VectorCraft가 사용하고 있습니다
+@msg	`{f}` belongs to a PAULGA Vector that is running	`{f}`은(는) 실행 중인 PAULGA Vector가 사용하고 있습니다
 @msg	`{f}` is the copy of a document open now	`{f}`은(는) 지금 열려 있는 문서의 복사본입니다
 @msg	`{id}` is no writable format (see document.formats)	`{id}`은(는) 기록할 수 있는 형식이 아닙니다(document.formats 참조)
 @msg	`{id}` isn't a loaded library	`{id}`은(는) 불러온 라이브러리가 아닙니다
@@ -9154,8 +9146,8 @@ breakText	Glyphs	글리프
 @msg	can't linearise the PDF: {why}	PDF를 선형화할 수 없습니다: {why}
 @msg	can't open `{_1}`: {_2}	`{_1}`을(를) 열 수 없습니다: {_2}
 @msg	can't open `{_1}`: {e}	`{_1}`을(를) 열 수 없습니다: {e}
-@msg	can't open `{name}`: not a format VectorCraft reads (see document.formats)	`{name}`을(를) 열 수 없습니다: VectorCraft가 읽는 형식이 아닙니다(document.formats 참조)
-@msg	can't place `{name}`: not a format VectorCraft reads (see document.formats)	`{name}`을(를) 가져올 수 없습니다: VectorCraft가 읽는 형식이 아닙니다(document.formats 참조)
+@msg	can't open `{name}`: not a format PAULGA Vector reads (see document.formats)	`{name}`을(를) 열 수 없습니다: PAULGA Vector가 읽는 형식이 아닙니다(document.formats 참조)
+@msg	can't place `{name}`: not a format PAULGA Vector reads (see document.formats)	`{name}`을(를) 가져올 수 없습니다: PAULGA Vector가 읽는 형식이 아닙니다(document.formats 참조)
 @msg	can't read back the written PDF: {e}	기록한 PDF를 다시 읽을 수 없습니다: {e}
 @msg	can't read this Word document: {why}	이 Word 문서를 읽을 수 없습니다: {why}
 @msg	can't write .{e} images: use .png, .jpg, .gif, .webp, .tif or .bmp	.{e} 이미지는 기록할 수 없습니다: .png, .jpg, .gif, .webp, .tif 또는 .bmp를 사용하세요
@@ -9700,7 +9692,7 @@ breakText	Glyphs	글리프
 @msg	not a valid SVGZ file: {e}	올바른 SVGZ 파일이 아닙니다: {e}
 @msg	not an RTF file: it doesn't start with {\\rtf	RTF 파일이 아닙니다: {\\rtf(으)로 시작하지 않습니다
 @msg	not an action set: the text doesn't start with /version and a number	액션 세트가 아닙니다: 텍스트가 /version과 숫자로 시작하지 않습니다
-@msg	not an image VectorCraft reads (see document.formats)	VectorCraft가 읽는 이미지가 아닙니다(document.formats 참조)
+@msg	not an image PAULGA Vector reads (see document.formats)	PAULGA Vector가 읽는 이미지가 아닙니다(document.formats 참조)
 @msg	not area type (text in a frame) outside perspective	원근 밖의 영역 문자(프레임 안의 텍스트)가 아닙니다
 @msg	not editing an opacity mask	불투명 마스크를 편집하고 있지 않습니다
 @msg	not type on a path outside perspective	원근 밖의 패스 위 문자가 아닙니다
@@ -9980,8 +9972,8 @@ breakText	Glyphs	글리프
 @msg	the Word document has too much text to place as type (at most {_1} MB)	Word 문서에 텍스트가 너무 많아 문자로 가져올 수 없습니다(최대 {_1} MB)
 @msg	the Word document is encrypted or protected with a password; save it without one to place it	Word 문서가 암호화되었거나 암호로 보호되어 있습니다. 가져오려면 암호 없이 저장하세요
 @msg	the Word document is too large to place (its {name} stream holds more than {_1} MB)	Word 문서가 너무 커서 가져올 수 없습니다({name} 스트림이 {_1} MB를 넘습니다)
-@msg	the Word document was last saved with fast save, which VectorCraft doesn't read; save it again with fast save turned off	Word 문서가 마지막에 빠른 저장으로 저장되었는데, VectorCraft는 이 방식을 읽지 않습니다. 빠른 저장을 끄고 다시 저장하세요
-@msg	the Word document was saved by Word 6.0 or Word 95, which VectorCraft doesn't read; save it as a Word 97-2003 document	Word 문서가 Word 6.0 또는 Word 95에서 저장되었는데, VectorCraft는 이 형식을 읽지 않습니다. Word 97-2003 문서로 저장하세요
+@msg	the Word document was last saved with fast save, which PAULGA Vector doesn't read; save it again with fast save turned off	Word 문서가 마지막에 빠른 저장으로 저장되었는데, PAULGA Vector는 이 방식을 읽지 않습니다. 빠른 저장을 끄고 다시 저장하세요
+@msg	the Word document was saved by Word 6.0 or Word 95, which PAULGA Vector doesn't read; save it as a Word 97-2003 document	Word 문서가 Word 6.0 또는 Word 95에서 저장되었는데, PAULGA Vector는 이 형식을 읽지 않습니다. Word 97-2003 문서로 저장하세요
 @msg	the Word document's text is made of more than {MAX_PIECES} pieces, too many to place	Word 문서의 텍스트가 {MAX_PIECES}개보다 많은 조각으로 이루어져 있어 가져올 수 없습니다
 @msg	the XML operation needs an XML or XMLList value	XML 연산에는 XML 또는 XMLList 값이 필요합니다
 @msg	the XPath expression does not evaluate to a node-set	XPath 식의 결과가 노드 집합이 아닙니다
@@ -10542,3 +10534,32 @@ breakText	Glyphs	글리프
 # #5804 native-picked raster editor (draft translations; native review welcome).
 	Edit Original with:	원본 편집 앱:
 file-filter	Applications	응용 프로그램
+
+# PAULGA links
+	PAULGA Studio Website	PAULGA Studio 웹사이트
+	PAULGA Studio	PAULGA Studio
+	Open the PAULGA Studio website (studio.paulga.com)	PAULGA Studio 웹사이트 열기 (studio.paulga.com)
+	PAULGA Website	PAULGA 웹사이트
+	PAULGA website	PAULGA 웹사이트
+	VectorCraft, the Original Project	원본 프로젝트 VectorCraft
+	VectorCraft, the original project	원본 프로젝트 VectorCraft
+	PAULGA Vector on GitHub	GitHub의 PAULGA Vector
+	Visit PAULGA Studio	PAULGA Studio 방문하기
+# PAULGA Studio connection
+	Disconnect	연결 끊기
+	Last tool	마지막 도구
+	PAULGA Studio on this computer can read the open document, capture a picture of it and run PAULGA Vector commands in it. Each change is an undo step.	이 컴퓨터의 PAULGA Studio가 열린 문서를 읽고, 화면을 캡처하고, PAULGA Vector 명령을 실행할 수 있습니다. 변경은 하나씩 실행 취소할 수 있습니다.
+	Port	포트
+	Studio version	Studio 버전
+	Tools run	실행한 도구 수
+	Try Again	다시 시도
+	Looking for PAULGA Studio	PAULGA Studio를 찾는 중
+	Connecting	연결하는 중
+	Connected	연결됨
+	PAULGA Studio refused the connection	PAULGA Studio가 연결을 거부했습니다
+	The PAULGA Studio connection is part of the Windows desktop app.	PAULGA Studio 연결은 Windows 데스크톱 앱에서 사용할 수 있습니다.
+	PAULGA Studio Panel	PAULGA Studio 패널
+	Connected to PAULGA Studio	PAULGA Studio에 연결되었습니다
+	Disconnected from PAULGA Studio	PAULGA Studio 연결이 끊어졌습니다
+	PAULGA Studio is not running. The connection starts when it does.	PAULGA Studio가 실행 중이 아닙니다. 실행되면 자동으로 연결됩니다.
+	The PAULGA Studio that is running does not connect to PAULGA Vector. Update PAULGA Studio.	실행 중인 PAULGA Studio는 PAULGA Vector 연결을 지원하지 않습니다. PAULGA Studio를 업데이트하세요.

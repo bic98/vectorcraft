@@ -277,8 +277,9 @@ pub const ICON_PANELS: &[(&str, &str, &str)] = &[
     (crate::panels::three_d::ID, "3D and Materials", "dc-cube"),
     (crate::panels::variables::ID, "Variables", "chart-column"),
     (crate::panels::script_console::ID, "Script Console", "message-circle"),
+    (crate::studio::PANEL, "PAULGA Studio", "share-2"),
     (crate::panels::learn::ID, "Learn", "graduation-cap"),
-    (crate::panels::discover::ID, "VectorCraft Help…", "search"),
+    (crate::panels::discover::ID, "PAULGA Vector Help…", "search"),
     (crate::panels::retype::ID, "Retype", "type"),
     (crate::addons::cleanup::ID, "Artwork Cleanup", "sparkles"),
     (crate::addons::color::ID, "Color Effects", "sun"),
@@ -618,6 +619,9 @@ pub struct UiState {
     /// Tabs closed together by panel shortcuts, kept with their workspace return locations.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub docking_hidden_groups: Vec<Vec<String>>,
+    /// The PAULGA Studio connection is wanted (its panel's Connect and Disconnect, `studio.connect`).
+    #[serde(default = "yes")]
+    pub studio_connect: bool,
     pub status_bar: bool,
     /// What the status bar's info field shows (its Show menu, `view.statusBarShow`): Current Tool by
     /// default and in state saved without it ([`crate::chrome::deserialize_status_bar_show`]).
@@ -1414,6 +1418,7 @@ impl Default for UiState {
             custom_toolbars: vec![],
             drawer_toolbar: None,
             docking_hidden_groups: Vec::new(),
+            studio_connect: true,
             status_bar: true,
             status_bar_show: crate::chrome::StatusBarShow::CurrentTool,
             help_bar: true,

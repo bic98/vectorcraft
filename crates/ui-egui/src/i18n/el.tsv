@@ -84,7 +84,7 @@
 	A File…	Αρχείο…
 	A new preset starting from the selected one	Νέα προεπιλογή με βάση την επιλεγμένη
 	A saved copy of the selected preset	Αποθηκευμένο αντίγραφο της επιλεγμένης προεπιλογής
-	About VectorCraft	Σχετικά με το VectorCraft
+	About PAULGA Vector	Σχετικά με το PAULGA Vector
 	above	παραπάνω
 	Absolute Position	Απόλυτη θέση
 	Accurate	Ακριβές
@@ -202,7 +202,7 @@ font-technology	Variable	Μεταβλητές
 	Appearance of Black	Απεικόνιση του μαύρου
 	Appearance Panel	Πίνακας εμφάνισης
 	Appearance panel	Πίνακας εμφάνισης
-	Applies the next time VectorCraft starts.	Εφαρμόζεται στην επόμενη εκκίνηση του VectorCraft.
+	Applies the next time PAULGA Vector starts.	Εφαρμόζεται στην επόμενη εκκίνηση του PAULGA Vector.
 	Apply	Εφαρμογή
 	Apply Brush	Εφαρμογή πινέλου
 	Apply Character Style	Εφαρμογή στυλ χαρακτήρων
@@ -243,7 +243,6 @@ font-technology	Variable	Μεταβλητές
 	Artboard {number}	Πίνακας σχεδίασης {number}
 	Artboard:	Πίνακας σχεδίασης:
 	Artboards	Πίνακες σχεδίασης
-	ArtCraft Website	Ιστότοπος ArtCraft
 	Artwork Colors	Χρώματα γραφικού
 	As Multiple Assets	Ως πολλαπλά στοιχεία
 	As Single Asset	Ως ένα στοιχείο
@@ -422,7 +421,7 @@ font-technology	Variable	Μεταβλητές
 	Check Script	Έλεγχος σεναρίου
 	Check Script…	Έλεγχος σεναρίου…
 	Copy Report	Αντιγραφή αναφοράς
-	VectorCraft read this script without running it.	Το VectorCraft διάβασε αυτό το σενάριο χωρίς να το εκτελέσει.
+	PAULGA Vector read this script without running it.	Το PAULGA Vector διάβασε αυτό το σενάριο χωρίς να το εκτελέσει.
 	Needs nothing beyond plain JavaScript	Απαιτεί μόνο απλή JavaScript
 	Needs the document model	Απαιτεί το μοντέλο εγγράφου
 	Needs files	Απαιτεί πρόσβαση σε αρχεία
@@ -888,7 +887,6 @@ font-technology	Variable	Μεταβλητές
 	Discard Empty Type	Απόρριψη κενού κειμένου
 	Discard Recovered Documents	Απόρριψη ανακτημένων εγγράφων
 	Discard White Overprint in Output	Παράλειψη λευκής επιτύπωσης στην έξοδο
-	Discord	Discord
 	Discretionary Hyphen	Προαιρετικό ενωτικό
 	Discretionary Ligatures	Προαιρετικά συμπλέγματα χαρακτήρων
 	Display All Blacks Accurately	Ακριβής απεικόνιση όλων των μαύρων
@@ -1890,8 +1888,6 @@ font-technology	Variable	Μεταβλητές
 	Isolate Blending	Απομόνωση ανάμειξης
 	Isolate Group	Απομόνωση ομάδας
 	Join	Ένωση
-	Join Our Discord	Ελάτε στο Discord μας
-	Join our Discord	Ελάτε στο Discord μας
 	Join the lines of each paragraph	Ένωση γραμμών κάθε παραγράφου
 	Join Tool	Ένωση (Join Tool)
 	Justification…	Πλήρης στοίχιση…
@@ -1923,7 +1919,7 @@ font-technology	Variable	Μεταβλητές
 	not known yet	δεν είναι ακόμη γνωστό
 	Shortcuts	Συντομεύσεις
 	In the File	Στο αρχείο
-	In VectorCraft	Στο VectorCraft
+	In PAULGA Vector	Στο PAULGA Vector
 	Needs Attention Only	Μόνο όσα απαιτούν προσοχή
 	Ready	Έτοιμο
 	Needs a choice	Απαιτεί επιλογή
@@ -2912,7 +2908,7 @@ liquify-list-end	{0}, {1}	{0} και {1}
 @msg	Split Into Grid: select paths large enough for the grid	Διαίρεση σε πλέγμα: επιλέξτε αρκετά μεγάλες διαδρομές για το πλέγμα
 @msg	Targa files are RGB: colorModel rgb	Τα αρχεία Targa είναι RGB: colorModel rgb
 @msg	Text Wrap: select a wrap object	Αναδίπλωση κειμένου: επιλέξτε αντικείμενο αναδίπλωσης
-@msg	This shortcut file is in a form VectorCraft can't read.	Αυτό το αρχείο συντομεύσεων έχει μορφή που δεν μπορεί να διαβάσει το VectorCraft.
+@msg	This shortcut file is in a form PAULGA Vector can't read.	Αυτό το αρχείο συντομεύσεων έχει μορφή που δεν μπορεί να διαβάσει το PAULGA Vector.
 @msg	`antiAlias` must be "none", "sharp", "crisp" or "strong"	Το `antiAlias` πρέπει να είναι "none", "sharp", "crisp" ή "strong"
 @msg	`aspect` must be a number (%)	Το `aspect` πρέπει να είναι αριθμός (%)
 @msg	`at` must be [x, y]	Το `at` πρέπει να είναι [x, y]
@@ -3238,7 +3234,6 @@ theme	Appearance	Εμφάνιση
 	A lower value follows the stroke closely; a higher one gives fewer points and smoother curves.	Μια μικρότερη τιμή ακολουθεί πιστά το περίγραμμα· μια μεγαλύτερη δημιουργεί λιγότερα σημεία και πιο ομαλές καμπύλες.
 	Applies when the linked file is relinked or updated.	Εφαρμόζεται όταν το συνδεδεμένο αρχείο επανασυνδέεται ή ενημερώνεται.
 	Art using a deleted global swatch keeps its colour.	Τα σχέδια που χρησιμοποιούν διαγραμμένο καθολικό δείγμα διατηρούν το χρώμα τους.
-	ArtCraft website	Ιστότοπος ArtCraft
 	Built-in presets are read-only: New… starts an editable copy.	Οι ενσωματωμένες προεπιλογές είναι μόνο για ανάγνωση: το Νέο… δημιουργεί επεξεργάσιμο αντίγραφο.
 	Built-in presets don't change: New makes a copy you can edit.	Οι ενσωματωμένες προεπιλογές δεν τροποποιούνται: το Νέο δημιουργεί αντίγραφο για επεξεργασία.
 	Built-in presets don't change: New… starts an editable copy.	Οι ενσωματωμένες προεπιλογές δεν τροποποιούνται: το Νέο… δημιουργεί επεξεργάσιμο αντίγραφο.
@@ -3267,10 +3262,9 @@ theme	Appearance	Εμφάνιση
 	How colours outside the press's gamut are separated.	Πώς διαχωρίζονται τα χρώματα εκτός της χρωματικής γκάμας του τυπογραφικού πιεστηρίου.
 	Italian	Ιταλικά
 	Japanese	Ιαπωνικά
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	Γίνετε μέλος της κοινότητας ArtCraft στο Discord (discord.gg/artcraft)
 	Keep a link to an image file instead of only embedding it	Διατήρηση συνδέσμου προς το αρχείο εικόνας αντί μόνο της ενσωμάτωσής του
 	Keep the pasted color as a new swatch with a numbered name.	Διατήρηση του επικολλημένου χρώματος ως νέο δείγμα με αριθμημένο όνομα.
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	Κάθε καταχώριση του αρχείου αντιστοιχίζεται σε εργαλείο, εντολή ή πίνακα του VectorCraft. Ελέγξτε τις αντιστοιχίσεις και συμπληρώστε όσα απομένουν.
+	Each entry of the file is matched to a PAULGA Vector tool, command or panel. Check the matches and answer what is left.	Κάθε καταχώριση του αρχείου αντιστοιχίζεται σε εργαλείο, εντολή ή πίνακα του PAULGA Vector. Ελέγξτε τις αντιστοιχίσεις και συμπληρώστε όσα απομένουν.
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	Το αρχείο αποθηκεύει πλήκτρα και τροποποιητές ως κωδικούς. Ελέγξτε τις προτεινόμενες αντιστοιχίσεις και συμπληρώστε τους άγνωστους κωδικούς.
 	Click, then press the key this code stands for (Esc cancels)	Κάντε κλικ και πατήστε το πλήκτρο που αντιστοιχεί στον κωδικό (Esc για ακύρωση)
 	The file is too large to read in full, so only its first part is listed.	Το αρχείο είναι πολύ μεγάλο για πλήρη ανάγνωση· εμφανίζεται μόνο το αρχικό τμήμα του.
@@ -3903,7 +3897,7 @@ digits	Malayalam	Μαλαγιάλαμ
 	Quality {quality}	Ποιότητα {quality}
 	Quarter Space	Τεταρτοδιάστημα
 	Quickly start a new file	Γρήγορη δημιουργία νέου αρχείου
-	Quit VectorCraft	Τερματισμός VectorCraft
+	Quit PAULGA Vector	Τερματισμός PAULGA Vector
 	Radar Graph Tool	Αραχνοειδές γράφημα (Radar Graph Tool)
 	Radial Glows	Ακτινικές λάμψεις
 	Radius 1	Ακτίνα 1
@@ -4015,7 +4009,7 @@ digits	Malayalam	Μαλαγιάλαμ
 @plural	{n} folder or file couldn't be read|{n} folders or files couldn't be read	Δεν ήταν δυνατή η ανάγνωση {n} φακέλου ή αρχείου|Δεν ήταν δυνατή η ανάγνωση {n} φακέλων ή αρχείων
 	The search stopped at its limit: search a smaller folder.	Η αναζήτηση έφτασε στο όριό της: επιλέξτε μικρότερο φάκελο.
 	Copy only fonts you own or are licensed to install.	Αντιγράψτε μόνο γραμματοσειρές που σας ανήκουν ή έχετε άδεια να εγκαταστήσετε.
-	VectorCraft copies the fonts to {folder}.	Το VectorCraft αντιγράφει τις γραμματοσειρές στον φάκελο {folder}.
+	PAULGA Vector copies the fonts to {folder}.	Το PAULGA Vector αντιγράφει τις γραμματοσειρές στον φάκελο {folder}.
 	Registered Trademark Symbol	Σύμβολο καταχωρισμένου εμπορικού σήματος
 	Registration marks	Σημάδια ευθυγράμμισης
 	Registry name:	Όνομα καταχώρισης:
@@ -4214,7 +4208,7 @@ digits	Malayalam	Μαλαγιάλαμ
 	Snaps drawing, moving and scaling to the grid's subdivisions, even while the grid is hidden; while it is on, Snap to Pixel does not apply.	Προσκολλά τη σχεδίαση, τη μετακίνηση και την κλιμάκωση στις υποδιαιρέσεις του πλέγματος, ακόμη και όταν το πλέγμα είναι κρυφό· όσο είναι ενεργό, η Προσκόλληση σε εικονοστοιχείο δεν ισχύει.
 	The color of guides that are not selected; an artboard with a Guide Label draws its own guides in the label's color instead.	Το χρώμα των οδηγών που δεν είναι επιλεγμένοι· ένας πίνακας σχεδίασης με Ετικέτα οδηγών σχεδιάζει τους δικούς του οδηγούς στο χρώμα της ετικέτας.
 	Draws guides as solid lines or as dots, including the guides already in the document.	Σχεδιάζει τους οδηγούς ως συνεχείς γραμμές ή ως κουκκίδες, μαζί με τους οδηγούς που υπάρχουν ήδη στο έγγραφο.
-	With this on, guides are locked when VectorCraft starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Όταν είναι ενεργό, οι οδηγοί κλειδώνονται κατά την εκκίνηση του VectorCraft· η αλλαγή της επιλογής τους κλειδώνει ή τους ξεκλειδώνει αμέσως, και το Προβολή › Οδηγοί › Κλείδωμα οδηγών αλλάζει ακόμη το κλείδωμα.
+	With this on, guides are locked when PAULGA Vector starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Όταν είναι ενεργό, οι οδηγοί κλειδώνονται κατά την εκκίνηση του PAULGA Vector· η αλλαγή της επιλογής τους κλειδώνει ή τους ξεκλειδώνει αμέσως, και το Προβολή › Οδηγοί › Κλείδωμα οδηγών αλλάζει ακόμη το κλείδωμα.
 	With this on, holding Cmd/Ctrl as you start dragging from a ruler makes a guide on the active artboard only, or a canvas guide with the Artboard tool.	Όταν είναι ενεργό, το Cmd/Ctrl πατημένο στην αρχή μιας μεταφοράς από χάρακα δημιουργεί οδηγό μόνο στον ενεργό πίνακα σχεδίασης, ή οδηγό σε όλο τον καμβά με το εργαλείο πίνακα σχεδίασης.
 	The color of the grid; the lines between major gridlines are drawn in a fainter shade of it.	Το χρώμα του πλέγματος· οι γραμμές ανάμεσα στις κύριες γραμμές πλέγματος σχεδιάζονται σε πιο αχνή απόχρωσή του.
 	Draws the grid as lines, or as dots along the major gridlines at each subdivision.	Σχεδιάζει το πλέγμα ως γραμμές ή ως κουκκίδες κατά μήκος των κύριων γραμμών πλέγματος σε κάθε υποδιαίρεση.
@@ -4250,8 +4244,8 @@ digits	Malayalam	Μαλαγιάλαμ
 	On the desktop, the .wasm plug-ins in this folder load at startup and when you click OK with a new folder here, except in Safe Mode; the web version does not load them.	Στην έκδοση για υπολογιστή, τα πρόσθετα .wasm αυτού του φακέλου φορτώνονται κατά την εκκίνηση και όταν κάνετε κλικ στο Εντάξει με νέο φάκελο εδώ, εκτός από την Ασφαλή λειτουργία· η έκδοση web δεν τα φορτώνει.
 	Normal keeps each plug-in's own limits; with Large, a plug-in filter or command may run at least 250 million instructions besides those for its input. The time limit stays the same.	Το Κανονική διατηρεί τα δικά όρια κάθε επέκτασης· με το Μεγάλο, ένα φίλτρο ή μια εντολή επέκτασης μπορεί να εκτελέσει τουλάχιστον 250 εκατομμύρια εντολές επιπλέον εκείνων για την είσοδό του. Το χρονικό όριο μένει το ίδιο.
 	How many instructions each run of a plug-in object filter may use; Large allows more than Normal with the same 60-second limit. Heavy filters keep their own budget.	Πόσες εντολές μπορεί να χρησιμοποιεί κάθε εκτέλεση φίλτρου αντικειμένων επέκτασης· το Μεγάλο επιτρέπει περισσότερες από το Κανονική, με το ίδιο όριο 60 δευτερολέπτων. Τα βαριά φίλτρα κρατούν το δικό τους όριο.
-	The first scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	Η πρώτη επιλογή δίσκου προσωρινής αποθήκευσης: Startup, None ή διαδρομή φακέλου· το VectorCraft την αποθηκεύει, αλλά δεν χρησιμοποιεί ακόμη δίσκους προσωρινής αποθήκευσης.
-	The second scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	Η δεύτερη επιλογή δίσκου προσωρινής αποθήκευσης: Startup, None ή διαδρομή φακέλου· το VectorCraft την αποθηκεύει, αλλά δεν χρησιμοποιεί ακόμη δίσκους προσωρινής αποθήκευσης.
+	The first scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	Η πρώτη επιλογή δίσκου προσωρινής αποθήκευσης: Startup, None ή διαδρομή φακέλου· το PAULGA Vector την αποθηκεύει, αλλά δεν χρησιμοποιεί ακόμη δίσκους προσωρινής αποθήκευσης.
+	The second scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	Η δεύτερη επιλογή δίσκου προσωρινής αποθήκευσης: Startup, None ή διαδρομή φακέλου· το PAULGA Vector την αποθηκεύει, αλλά δεν χρησιμοποιεί ακόμη δίσκους προσωρινής αποθήκευσης.
 	How light or dark the interface is.	Πόσο φωτεινό ή σκοτεινό είναι το περιβάλλον χρήστη.
 	The set of colors the interface is drawn in.	Το σύνολο χρωμάτων με το οποίο σχεδιάζεται το περιβάλλον χρήστη.
 	The color of controls that are on, chosen or focused; the menu is dimmed while the Color Scheme has an accent of its own.	Το χρώμα των στοιχείων ελέγχου που είναι ενεργά, επιλεγμένα ή εστιασμένα· το μενού είναι αχνό όσο ο Χρωματικός συνδυασμός έχει δικό του χρώμα έμφασης.
@@ -4260,10 +4254,10 @@ digits	Malayalam	Μαλαγιάλαμ
 	Shows each tool group's name above its tools in the toolbar; off, the groups follow one another with nothing between them.	Εμφανίζει το όνομα κάθε ομάδας εργαλείων πάνω από τα εργαλεία της στη γραμμή εργαλείων· όταν είναι ανενεργό, οι ομάδες ακολουθούν η μία την άλλη χωρίς τίποτα ανάμεσα.
 	From now on, documents you open or create open as tabs; off, each opens in a floating window. Documents already open stay where they are.	Από εδώ και πέρα, τα έγγραφα που ανοίγετε ή δημιουργείτε ανοίγουν σε καρτέλες· όταν είναι ανενεργό, το καθένα ανοίγει σε αιωρούμενο παράθυρο. Τα ήδη ανοιχτά έγγραφα μένουν εκεί που είναι.
 	Makes the document tabs taller and their names larger.	Κάνει τις καρτέλες των εγγράφων ψηλότερες και τα ονόματά τους μεγαλύτερα.
-	From the next start, the system draws the window's title bar where VectorCraft would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	Από την επόμενη εκκίνηση, το σύστημα σχεδιάζει τη γραμμή τίτλου του παραθύρου εκεί όπου αλλιώς το VectorCraft θα σχεδίαζε τη δική του· σε Linux και BSD προηγείται η μεταβλητή VECTORCRAFT_TITLEBAR.
-	From the next start, VectorCraft draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	Από την επόμενη εκκίνηση, το VectorCraft σχεδιάζει τη γραμμή τίτλου ακόμη κι εκεί όπου θα τη σχεδίαζε η επιφάνεια εργασίας, εκτός αν είναι ενεργή η Γραμμή τίτλου συστήματος ή την επιλέγει η μεταβλητή VECTORCRAFT_TITLEBAR.
+	From the next start, the system draws the window's title bar where PAULGA Vector would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	Από την επόμενη εκκίνηση, το σύστημα σχεδιάζει τη γραμμή τίτλου του παραθύρου εκεί όπου αλλιώς το PAULGA Vector θα σχεδίαζε τη δική του· σε Linux και BSD προηγείται η μεταβλητή VECTORCRAFT_TITLEBAR.
+	From the next start, PAULGA Vector draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	Από την επόμενη εκκίνηση, το PAULGA Vector σχεδιάζει τη γραμμή τίτλου ακόμη κι εκεί όπου θα τη σχεδίαζε η επιφάνεια εργασίας, εκτός αν είναι ενεργή η Γραμμή τίτλου συστήματος ή την επιλέγει η μεταβλητή VECTORCRAFT_TITLEBAR.
 	Makes the interface larger or smaller; art on the canvas keeps its size at the same zoom.	Μεγαλώνει ή μικραίνει το περιβάλλον χρήστη· το έργο στον καμβά κρατά το μέγεθός του στο ίδιο ζουμ.
-	The tool pointers VectorCraft draws grow and shrink with UI Scaling; off, they keep their size.	Οι δείκτες εργαλείων που σχεδιάζει το VectorCraft μεγαλώνουν και μικραίνουν με την Κλιμάκωση περιβάλλοντος χρήστη· όταν είναι ανενεργό, κρατούν το μέγεθός τους.
+	The tool pointers PAULGA Vector draws grow and shrink with UI Scaling; off, they keep their size.	Οι δείκτες εργαλείων που σχεδιάζει το PAULGA Vector μεγαλώνουν και μικραίνουν με την Κλιμάκωση περιβάλλοντος χρήστη· όταν είναι ανενεργό, κρατούν το μέγεθός τους.
 	The language of the interface; Auto uses the system's language. The dialog switches language as soon as you choose one.	Η γλώσσα του περιβάλλοντος χρήστη· το Αυτόματα χρησιμοποιεί τη γλώσσα του συστήματος. Ο διάλογος αλλάζει γλώσσα μόλις επιλέξετε μία.
 	Animated Zoom works only while this is on; off, Animated Zoom is dimmed and zooming does not animate.	Η Κινούμενη μεγέθυνση λειτουργεί μόνο όσο αυτό είναι ενεργό· όταν είναι ανενεργό, η Κινούμενη μεγέθυνση είναι αχνή και η μεγέθυνση δεν κινείται.
 	The wheel's zoom glides in, and the Zoom tool zooms as you drag sideways or hold it down; off, the Zoom tool zooms to the area you drag across.	Η μεγέθυνση με τον τροχό γλιστρά ομαλά, και το εργαλείο Μεγέθυνση μεγεθύνει καθώς σύρετε στο πλάι ή το κρατάτε πατημένο· όταν είναι ανενεργό, μεγεθύνει στην περιοχή που σύρετε.
@@ -4273,7 +4267,7 @@ digits	Malayalam	Μαλαγιάλαμ
 	From the next start, the window shows frames without waiting for the display to refresh, at most 240 a second; off, the display paces them. A present mode set at launch overrides it.	Από την επόμενη εκκίνηση, το παράθυρο δείχνει τα καρέ χωρίς αναμονή για ανανέωση της οθόνης, έως 240 το δευτερόλεπτο· ανενεργό, τα ρυθμίζει η οθόνη. Υπερισχύει η λειτουργία που ορίζεται στην εκκίνηση.
 	The most undo steps each document keeps; lowering it drops the oldest steps when you click OK. Steps can also go sooner when they use too much memory.	Τα περισσότερα βήματα αναίρεσης που κρατά κάθε έγγραφο· μικρότερος αριθμός αφαιρεί τα παλαιότερα βήματα όταν κάνετε κλικ στο Εντάξει. Βήματα μπορεί να φύγουν και νωρίτερα αν πιάνουν πολλή μνήμη.
 	Shows the artwork changing while you drag; off, outlines follow the drag and the artwork changes when you release. A ruler guide always moves as you drag.	Δείχνει το έργο να αλλάζει όσο σύρετε· όταν είναι ανενεργό, περιγράμματα ακολουθούν τη μεταφορά και το έργο αλλάζει όταν αφήσετε. Ένας οδηγός χάρακα κινείται πάντα όσο σύρετε.
-	How many worker threads draw the artwork; -1 uses one fewer than the cores VectorCraft may use, at most 8, and 0 uses none. The web version always uses none.	Πόσα νήματα εργασίας σχεδιάζουν το έργο· το -1 χρησιμοποιεί ένα λιγότερο από τους πυρήνες που επιτρέπονται στο VectorCraft, έως 8, και το 0 κανένα. Η έκδοση web δεν χρησιμοποιεί ποτέ.
+	How many worker threads draw the artwork; -1 uses one fewer than the cores PAULGA Vector may use, at most 8, and 0 uses none. The web version always uses none.	Πόσα νήματα εργασίας σχεδιάζουν το έργο· το -1 χρησιμοποιεί ένα λιγότερο από τους πυρήνες που επιτρέπονται στο PAULGA Vector, έως 8, και το 0 κανένα. Η έκδοση web δεν χρησιμοποιεί ποτέ.
 	From the next start on a Wayland desktop, X11 (XWayland) opens the window through XWayland; the other choices do so only when a pen is attached.	Από την επόμενη εκκίνηση σε επιφάνεια εργασίας Wayland, το X11 (XWayland) ανοίγει το παράθυρο μέσω XWayland· οι άλλες επιλογές το κάνουν μόνο όταν είναι συνδεδεμένη γραφίδα.
 	From the next start, the desktop version shows frames without waiting for the display's refresh, at most 240 a second; off, the display paces them.	Από την επόμενη εκκίνηση, η έκδοση για υπολογιστή εμφανίζει καρέ χωρίς να περιμένει την ανανέωση της οθόνης, έως 240 το δευτερόλεπτο· όταν είναι ανενεργό, η οθόνη ορίζει τον ρυθμό τους.
 	The larger budget raises each object filter run's base instructions fivefold and keeps the same allowance per input byte; heavy filters, live effects, exporters and importers keep their own limits.	Ο μεγαλύτερος προϋπολογισμός πενταπλασιάζει τις βασικές εντολές κάθε εκτέλεσης ενός φίλτρου αντικειμένων και κρατά την ίδια προσαύξηση ανά byte εισόδου· τα βαριά φίλτρα, τα ζωντανά εφέ, οι εξαγωγείς και οι εισαγωγείς κρατούν τα δικά τους όρια.
@@ -4282,9 +4276,9 @@ digits	Malayalam	Μαλαγιάλαμ
 	On the desktop, exports to files and packages are written in the background while you keep editing, except 3D exports; off, you wait for them.	Στην έκδοση για υπολογιστή, οι εξαγωγές σε αρχεία και οι συσκευασίες γράφονται στο παρασκήνιο ενώ συνεχίζετε την επεξεργασία, εκτός από τις εξαγωγές 3D· όταν είναι ανενεργό, τις περιμένετε.
 	Every few minutes, keeps a recovery copy of each document with unsaved changes made since its last copy; off, no timed copies are made.	Κάθε λίγα λεπτά κρατά ένα αντίγραφο ανάκτησης κάθε εγγράφου με μη αποθηκευμένες αλλαγές από το τελευταίο του αντίγραφο· όταν είναι ανενεργό, δεν γίνονται περιοδικά αντίγραφα.
 	How many minutes pass between recovery copies while Automatically Save Recovery Data is on.	Πόσα λεπτά περνούν ανάμεσα στα αντίγραφα ανάκτησης όσο είναι ενεργή η Αυτόματη αποθήκευση δεδομένων ανάκτησης.
-	On the desktop, the folder recovery copies are kept in; leave it blank for VectorCraft's own folder. The web version keeps them in the browser.	Στην έκδοση για υπολογιστή, ο φάκελος όπου φυλάσσονται τα αντίγραφα ανάκτησης· αφήστε τον κενό για τον φάκελο του VectorCraft. Η έκδοση web τα φυλά στο πρόγραμμα περιήγησης.
+	On the desktop, the folder recovery copies are kept in; leave it blank for PAULGA Vector's own folder. The web version keeps them in the browser.	Στην έκδοση για υπολογιστή, ο φάκελος όπου φυλάσσονται τα αντίγραφα ανάκτησης· αφήστε τον κενό για τον φάκελο του PAULGA Vector. Η έκδοση web τα φυλά στο πρόγραμμα περιήγησης.
 	No timed recovery copies are made of documents with more than 20,000 objects.	Δεν γίνονται περιοδικά αντίγραφα ανάκτησης για έγγραφα με περισσότερα από 20.000 αντικείμενα.
-	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and VectorCraft still remembers up to 30.	Το Άνοιγμα πρόσφατων αρχείων και η Αρχική οθόνη δείχνουν το πολύ τόσα πρόσφατα αρχεία· το 0 δεν δείχνει κανένα, και το VectorCraft θυμάται ακόμη έως 30.
+	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and PAULGA Vector still remembers up to 30.	Το Άνοιγμα πρόσφατων αρχείων και η Αρχική οθόνη δείχνουν το πολύ τόσα πρόσφατα αρχεία· το 0 δεν δείχνει κανένα, και το PAULGA Vector θυμάται ακόμη έως 30.
 	When a document opens, a linked EPS image that shows its saved preview keeps it instead of reading the EPS file again; changed files still follow Update Links.	Όταν ανοίγει ένα έγγραφο, μια συνδεδεμένη εικόνα EPS που δείχνει την αποθηκευμένη προεπισκόπησή της την κρατά αντί να διαβάσει ξανά το αρχείο EPS· τα αλλαγμένα αρχεία ακολουθούν πάντα την Ενημέρωση συνδέσμων.
 	In Pixel Preview, images are drawn smoothed; off, their pixels show with hard edges. Outside Pixel Preview, images are always smoothed.	Στην Προεπισκόπηση εικονοστοιχείων οι εικόνες σχεδιάζονται εξομαλυμένες· όταν είναι ανενεργό, τα εικονοστοιχεία τους έχουν αιχμηρές άκρες. Εκτός Προεπισκόπησης εικονοστοιχείων οι εικόνες εξομαλύνονται πάντα.
 	PDF Text	Κείμενο PDF
@@ -4293,13 +4287,13 @@ digits	Malayalam	Μαλαγιάλαμ
 	When a linked file changes, Automatically reads it again, Ask When Modified asks you first, and Manually leaves it and shows a note in the status bar.	Όταν αλλάζει ένα συνδεδεμένο αρχείο, το Αυτόματα το διαβάζει ξανά, το Ερώτηση όταν τροποποιηθεί σας ρωτά πρώτα και το Χειροκίνητα το αφήνει ως έχει και δείχνει μια σημείωση στη γραμμή κατάστασης.
 	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for VectorCraft Templates in your documents folder.	Στην έκδοση για υπολογιστή, ο φάκελος όπου ξεκινούν το Νέο από πρότυπο… και η Αποθήκευση ως πρότυπο…· αφήστε τον κενό για το VectorCraft Templates στον φάκελο εγγράφων σας.
 	Edit Original opens a linked file in the system's default app for its type; off, a linked raster image opens in PhotoCraft where it is installed.	Η Επεξεργασία πρωτοτύπου ανοίγει ένα συνδεδεμένο αρχείο στην προεπιλεγμένη εφαρμογή του συστήματος για τον τύπο του· όταν είναι ανενεργό, μια συνδεδεμένη εικόνα raster ανοίγει στο PhotoCraft, αν είναι εγκατεστημένο.
-	A file saved by an older VectorCraft version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	Ένα αρχείο αποθηκευμένο από παλαιότερη έκδοση του VectorCraft ανοίγει με [Converted] μετά το όνομά του, και η Αποθήκευση ρωτά πού να το αποθηκεύσει· όταν είναι ανενεργό, η Αποθήκευση αντικαθιστά το αρχείο.
+	A file saved by an older PAULGA Vector version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	Ένα αρχείο αποθηκευμένο από παλαιότερη έκδοση του PAULGA Vector ανοίγει με [Converted] μετά το όνομά του, και η Αποθήκευση ρωτά πού να το αποθηκεύσει· όταν είναι ανενεργό, η Αποθήκευση αντικαθιστά το αρχείο.
 	VectorCraft files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	Τα αρχεία και τα πρότυπα του VectorCraft αποθηκεύονται συμπιεσμένα, άρα μικρότερα, εκτός αν μια αποθήκευση ορίζει κάτι άλλο· οι αποθηκεύσεις για εκδόσεις που δεν ανοίγουν συμπιεσμένα αρχεία μένουν ασυμπίεστες.
 	Copy and Cut also give other apps SVG code of the art; on the desktop, the code is not copied as text when the art embeds more than 1 MiB of images.	Η Αντιγραφή και η Αποκοπή δίνουν και κώδικα SVG του σχεδίου σε άλλες εφαρμογές· στην επιφάνεια εργασίας ο κώδικας δεν αντιγράφεται ως κείμενο όταν το σχέδιο ενσωματώνει εικόνες άνω του 1 MiB.
 	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	Στα Windows, η Αντιγραφή και η Αποκοπή δίνουν και ένα PDF του σχεδίου σε άλλες εφαρμογές· οι άλλες πλατφόρμες δεν αντιγράφουν ακόμη PDF.
-	VectorCraft stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	Το VectorCraft αποθηκεύει αυτή την επιλογή, αλλά η Αντιγραφή και η Αποκοπή δεν χρησιμοποιούν ακόμη μορφή του πρόχειρου διανυσμάτων παλαιού τύπου.
-	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; VectorCraft stores the choice but does not use it yet.	Διατήρηση διαδρομών ή Διατήρηση εμφάνισης και υπερεκτυπώσεων για το πρόχειρο διανυσμάτων παλαιού τύπου· το VectorCraft αποθηκεύει την επιλογή αλλά δεν τη χρησιμοποιεί ακόμη.
-	Keep Formatting keeps the styles of text copied from VectorCraft type when it is pasted into type; Keep Plain Text gives it the style where it lands.	Η Διατήρηση μορφοποίησης κρατά τα στυλ κειμένου από αντικείμενο κειμένου του VectorCraft όταν επικολλάται σε αντικείμενο κειμένου· η Διατήρηση απλού κειμένου του δίνει το στυλ του σημείου όπου καταλήγει.
+	PAULGA Vector stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	Το PAULGA Vector αποθηκεύει αυτή την επιλογή, αλλά η Αντιγραφή και η Αποκοπή δεν χρησιμοποιούν ακόμη μορφή του πρόχειρου διανυσμάτων παλαιού τύπου.
+	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; PAULGA Vector stores the choice but does not use it yet.	Διατήρηση διαδρομών ή Διατήρηση εμφάνισης και υπερεκτυπώσεων για το πρόχειρο διανυσμάτων παλαιού τύπου· το PAULGA Vector αποθηκεύει την επιλογή αλλά δεν τη χρησιμοποιεί ακόμη.
+	Keep Formatting keeps the styles of text copied from PAULGA Vector type when it is pasted into type; Keep Plain Text gives it the style where it lands.	Η Διατήρηση μορφοποίησης κρατά τα στυλ κειμένου από αντικείμενο κειμένου του PAULGA Vector όταν επικολλάται σε αντικείμενο κειμένου· η Διατήρηση απλού κειμένου του δίνει το στυλ του σημείου όπου καταλήγει.
 	Display All Blacks as Rich Black shows pure CMYK black (black ink alone at 100%) as RGB black on the canvas; Display All Blacks Accurately converts it through the CMYK working space.	Η Εμφάνιση όλων των μαύρων ως πλούσιο μαύρο δείχνει το καθαρό μαύρο CMYK (μόνο μαύρο μελάνι στο 100%) ως μαύρο RGB στον καμβά· η Ακριβής απεικόνιση όλων των μαύρων το μετατρέπει μέσω του χώρου εργασίας CMYK.
 	Output All Blacks as Rich Black draws pure CMYK black as RGB black in RGB and grayscale raster exports and Print as Bitmap; it does not change vector exports, CMYK JPEG, TIFF and PSD, or other printing.	Η Απόδοση όλων των μαύρων ως πλούσιο μαύρο σχεδιάζει το καθαρό μαύρο CMYK ως μαύρο RGB στις εξαγωγές raster RGB και κλίμακας του γκρι και με την Εκτύπωση ως bitmap· δεν αλλάζει τις διανυσματικές εξαγωγές, τα CMYK JPEG, TIFF και PSD ή την άλλη εκτύπωση.
 	On a touch screen, switches to the Touch workspace; turning this off, or losing the touch screen, goes back to the workspace it switched from.	Σε οθόνη αφής μεταβαίνει στον χώρο εργασίας αφής· η απενεργοποίηση ή η απώλεια της οθόνης αφής επαναφέρει τον χώρο εργασίας που υπήρχε πριν.
@@ -4319,9 +4313,9 @@ digits	Malayalam	Μαλαγιάλαμ
 	Reverse Spine	Αντιστροφή κεντρικής καμπύλης
 	Revert to the saved version of “{name}”?	Επαναφορά στην αποθηκευμένη έκδοση του «{name}»;
 	Replace “{name}”, the file this document was opened from?	Να αντικατασταθεί το «{name}», το αρχικό αρχείο του εγγράφου;
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Κατά το άνοιγμα παραλείφθηκαν στοιχεία που το VectorCraft δεν μπορεί ακόμη να διαβάσει ({what}). Αν αντικαταστήσετε το αρχείο, θα χαθούν οριστικά. Αποθηκεύστε με άλλο όνομα για να τα διατηρήσετε.
+	Opening it left out what PAULGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Κατά το άνοιγμα παραλείφθηκαν στοιχεία που το PAULGA Vector δεν μπορεί ακόμη να διαβάσει ({what}). Αν αντικαταστήσετε το αρχείο, θα χαθούν οριστικά. Αποθηκεύστε με άλλο όνομα για να τα διατηρήσετε.
 	“{name}” already exists. Replace it?	Το «{name}» υπάρχει ήδη. Να αντικατασταθεί;
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	Το όνομα στο παράθυρο αποθήκευσης ήταν «{typed}» και το VectorCraft πρόσθεσε την επέκταση του τύπου αρχείου. Αν αντικαταστήσετε το αρχείο, τα περιεχόμενά του θα χαθούν.
+	The name in the save panel was “{typed}”; PAULGA Vector added the file type's extension. Replacing the file overwrites its contents.	Το όνομα στο παράθυρο αποθήκευσης ήταν «{typed}» και το PAULGA Vector πρόσθεσε την επέκταση του τύπου αρχείου. Αν αντικαταστήσετε το αρχείο, τα περιεχόμενά του θα χαθούν.
 	Revolve…	Περιστροφή γύρω από άξονα…
 	Right Grid:	Δεξί πλέγμα:
 	Right in Front	Δεξιά εμπρός
@@ -5098,10 +5092,8 @@ digits	Malayalam	Μαλαγιάλαμ
 	Vector Halftone	Διανυσματικός ημιτονισμός
 	Vector Halftone…	Διανυσματικός ημιτονισμός…
 	Vector illustration — fast, open, scriptable.	Διανυσματική σχεδίαση — γρήγορη, ανοιχτή και αυτοματοποιήσιμη.
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	Το VectorCraft δεν τερματίστηκε κανονικά την προηγούμενη φορά. Τα ακόλουθα έγγραφα είχαν μη αποθηκευμένες αλλαγές:
-	VectorCraft Help…	Βοήθεια VectorCraft…
-	VectorCraft on getartcraft.com	VectorCraft στο getartcraft.com
-	VectorCraft on GitHub	VectorCraft στο GitHub
+	PAULGA Vector didn't quit normally last time. These documents had unsaved changes:	Το PAULGA Vector δεν τερματίστηκε κανονικά την προηγούμενη φορά. Τα ακόλουθα έγγραφα είχαν μη αποθηκευμένες αλλαγές:
+	PAULGA Vector Help…	Βοήθεια PAULGA Vector…
 	Vectors	Διανύσματα
 	Version {version} — open-source vector illustration in pure Rust.	Έκδοση {version} — διανυσματική σχεδίαση ανοιχτού κώδικα εξ ολοκλήρου σε Rust.
 	Vertical %	Κατακόρυφα %
@@ -5129,7 +5121,7 @@ digits	Malayalam	Μαλαγιάλαμ
 	Web Safe 216	216 ασφαλή χρώματα ιστού
 	Web Safe RGB	Ασφαλή χρώματα RGB ιστού
 	Web Shift	Μετατόπιση χρωμάτων ιστού
-	Welcome to VectorCraft	Καλώς ήρθατε στο VectorCraft
+	Welcome to PAULGA Vector	Καλώς ήρθατε στο PAULGA Vector
 	When pasting text	Κατά την επικόλληση κειμένου
 	Widget Position:	Θέση στοιχείου:
 	Width Point	Σημείο πλάτους
@@ -5284,7 +5276,7 @@ digits	Malayalam	Μαλαγιάλαμ
 @msg	can't encode the document: {0}	δεν είναι δυνατή η κωδικοποίηση εγγράφου: {0}
 @msg	can't parse shortcut `{c}`	δεν είναι δυνατή η ανάλυση της συντόμευσης `{c}`
 @msg	can't parse shortcut `{s}` for `{k}`	δεν είναι δυνατή η ανάλυση της συντόμευσης `{s}` για `{k}`
-@msg	can't save version {0}: VectorCraft writes versions {MIN_VERSION} to {VERSION}	δεν είναι δυνατή η αποθήκευση της έκδοσης {0}: το VectorCraft γράφει εκδόσεις από {MIN_VERSION} έως {VERSION}
+@msg	can't save version {0}: PAULGA Vector writes versions {MIN_VERSION} to {VERSION}	δεν είναι δυνατή η αποθήκευση της έκδοσης {0}: το PAULGA Vector γράφει εκδόσεις από {MIN_VERSION} έως {VERSION}
 @msg	can't write .{ext} images	δεν είναι δυνατή η εγγραφή εικόνων .{ext}
 @msg	cannot distort a zero-size bounding box	δεν είναι δυνατή η παραμόρφωση πλαισίου οριοθέτησης μηδενικού μεγέθους
 @msg	cannot read PDF: {0}	δεν είναι δυνατή η ανάγνωση PDF: {0}
@@ -5314,7 +5306,7 @@ digits	Malayalam	Μαλαγιάλαμ
 @msg	empty brush stroke	κενό περίγραμμα πινέλου
 @msg	empty cutter	κενό αντικείμενο αποκοπής
 @msg	empty path	κενή διαδρομή
-@msg	file version {0} is newer than this VectorCraft supports ({VERSION})	η έκδοση αρχείου {0} είναι νεότερη από αυτήν που υποστηρίζει το VectorCraft ({VERSION})
+@msg	file version {0} is newer than this PAULGA Vector supports ({VERSION})	η έκδοση αρχείου {0} είναι νεότερη από αυτήν που υποστηρίζει το PAULGA Vector ({VERSION})
 @msg	freeform point {i} needs `at` [x, y] and a valid `color`	το σημείο ελεύθερης μορφής {i} χρειάζεται `at` [x, y] και έγκυρο `color`
 @msg	freeform line {i} must be an array of point indices	η γραμμή ελεύθερης μορφής {i} πρέπει να είναι πίνακας δεικτών σημείων
 @msg	give both `start` and `end` [x, y] (or neither)	δώστε και τα δύο `start` και `end` [x, y] (ή κανένα)
@@ -5342,9 +5334,9 @@ digits	Malayalam	Μαλαγιάλαμ
 @msg	{label} files hold real numbers up to {max}, and the page of artboard {n}, {side} pt long, needs larger ones: choose PDF 1.6 or later without a PDF/X standard, or a smaller artboard	τα αρχεία {label} δέχονται πραγματικούς αριθμούς έως {max}, και η σελίδα του πίνακα σχεδίασης {n}, μήκους {side} pt, χρειάζεται μεγαλύτερους: επιλέξτε PDF 1.6 ή νεότερο χωρίς πρότυπο PDF/X, ή μικρότερο πίνακα σχεδίασης
 @msg	invalid image data for `{0}`	μη έγκυρα δεδομένα εικόνας για `{0}`
 @msg	invalid parameters for `{cmd}`: {msg}	μη έγκυρες παράμετροι για `{cmd}`: {msg}
-@msg	is not an image VectorCraft reads	δεν είναι μορφή εικόνας που μπορεί να διαβάσει το VectorCraft
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know	χρησιμοποιεί το `{at}`, το οποίο δεν αναγνωρίζει ο αναγνώστης PostScript του VectorCraft
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know, in {procs}	χρησιμοποιεί το `{at}`, το οποίο δεν αναγνωρίζει ο αναγνώστης PostScript του VectorCraft, στις διαδικασίες {procs}
+@msg	is not an image PAULGA Vector reads	δεν είναι μορφή εικόνας που μπορεί να διαβάσει το PAULGA Vector
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know	χρησιμοποιεί το `{at}`, το οποίο δεν αναγνωρίζει ο αναγνώστης PostScript του PAULGA Vector
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know, in {procs}	χρησιμοποιεί το `{at}`, το οποίο δεν αναγνωρίζει ο αναγνώστης PostScript του PAULGA Vector, στις διαδικασίες {procs}
 @msg	its Windows metafile preview was opened instead, which may simplify the art	αντί γι' αυτό ανοίχτηκε η προεπισκόπηση μετααρχείου Windows, η οποία μπορεί να απλοποιεί το σχέδιο
 @msg	its preview was placed instead, at screen resolution	τοποθετήθηκε η προεπισκόπησή του σε ανάλυση οθόνης
 @msg	join needs open paths	η ένωση απαιτεί ανοιχτές διαδρομές
@@ -5468,7 +5460,7 @@ digits	Malayalam	Μαλαγιάλαμ
 @msg	the action set file is larger than 8 MiB	το αρχείο συνόλου ενεργειών είναι μεγαλύτερο από 8 MiB
 @msg	`{ID}`: the reference would be larger than {MAX_BYTES} bytes	`{ID}`: η αναφορά θα ήταν μεγαλύτερη από {MAX_BYTES} byte
 @msg	the action set file holds more than 1,000 actions	το αρχείο συνόλου ενεργειών περιέχει περισσότερες από 1.000 ενέργειες
-@msg	the action set file needs a later version of VectorCraft	το αρχείο συνόλου ενεργειών απαιτεί νεότερη έκδοση του VectorCraft
+@msg	the action set file needs a later version of PAULGA Vector	το αρχείο συνόλου ενεργειών απαιτεί νεότερη έκδοση του PAULGA Vector
 @msg	an action in the action set file has more than 10,000 steps	μια ενέργεια στο αρχείο συνόλου ενεργειών έχει περισσότερα από 10.000 βήματα
 @msg	no such anchor	δεν υπάρχει τέτοιο σημείο αγκύρωσης
 @msg	no such artboard	δεν υπάρχει τέτοιος πίνακας σχεδίασης
@@ -5738,7 +5730,7 @@ digits	Malayalam	Μαλαγιάλαμ
 @msg	not a preferences file: no `format`	δεν είναι αρχείο προτιμήσεων: δεν υπάρχει `format`
 @msg	not a preferences file: no `version`	δεν είναι αρχείο προτιμήσεων: δεν υπάρχει `version`
 @msg	not a preferences file: no `prefs`	δεν είναι αρχείο προτιμήσεων: δεν υπάρχει `prefs`
-@msg	the file was saved by a newer version of VectorCraft (version {v})	το αρχείο αποθηκεύτηκε από νεότερη έκδοση του VectorCraft (έκδοση {v})
+@msg	the file was saved by a newer version of PAULGA Vector (version {v})	το αρχείο αποθηκεύτηκε από νεότερη έκδοση του PAULGA Vector (έκδοση {v})
 @msg	the file holds no preferences	το αρχείο δεν περιέχει προτιμήσεις
 @msg	`{key}` names a folder, which preferences files leave out	το `{key}` ορίζει φάκελο, και τα αρχεία προτιμήσεων δεν περιέχουν φακέλους
 @msg	the file is larger than 1 MB	το αρχείο είναι μεγαλύτερο από 1 MB
@@ -5856,11 +5848,11 @@ variable-list-end	{0}, {1}	{0} και {1}
 @msg	Sent to {_1}	Στάλθηκε στο {_1}
 @msg	{_1} files	{_1} αρχεία
 @msg	The graphics were lost and have been restarted	Η λειτουργία γραφικών διακόπηκε και επανεκκινήθηκε
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}	Ο αρχικός επεξεργαστής γραφικών δεν μπόρεσε να εμφανίσει το παράθυρο και το VectorCraft επανεκκίνησε στον {summary}
-@msg	The last start of VectorCraft ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Η τελευταία εκκίνηση του VectorCraft τερματίστηκε στον {name} πριν εμφανιστεί το παράθυρο, οπότε ξεκίνησε στον {summary}. Για να δοκιμάσετε ξανά αυτόν τον επεξεργαστή γραφικών, αλλάξτε Προτιμήσεις › Επιδόσεις › Επεξεργαστής γραφικών ή ξεκινήστε με ορισμένη τη μεταβλητή WGPU_BACKEND
-@msg	The last start of VectorCraft ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Η τελευταία εκκίνηση του VectorCraft τερματίστηκε κατά την απαρίθμηση των επεξεργαστών γραφικών, οπότε ξεκίνησε στον {summary} μόνο με OpenGL. Για να δοκιμάσετε ξανά τα άλλα συστήματα γραφικών, αλλάξτε Προτιμήσεις › Επιδόσεις › Επεξεργαστής γραφικών ή ξεκινήστε με ορισμένη τη μεταβλητή WGPU_BACKEND
-@msg	Loading VectorCraft…	Φόρτωση VectorCraft…
-@msg	VectorCraft failed to start: {e}	Η εκκίνηση του VectorCraft απέτυχε: {e}
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary}	Ο αρχικός επεξεργαστής γραφικών δεν μπόρεσε να εμφανίσει το παράθυρο και το PAULGA Vector επανεκκίνησε στον {summary}
+@msg	The last start of PAULGA Vector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Η τελευταία εκκίνηση του PAULGA Vector τερματίστηκε στον {name} πριν εμφανιστεί το παράθυρο, οπότε ξεκίνησε στον {summary}. Για να δοκιμάσετε ξανά αυτόν τον επεξεργαστή γραφικών, αλλάξτε Προτιμήσεις › Επιδόσεις › Επεξεργαστής γραφικών ή ξεκινήστε με ορισμένη τη μεταβλητή WGPU_BACKEND
+@msg	The last start of PAULGA Vector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Η τελευταία εκκίνηση του PAULGA Vector τερματίστηκε κατά την απαρίθμηση των επεξεργαστών γραφικών, οπότε ξεκίνησε στον {summary} μόνο με OpenGL. Για να δοκιμάσετε ξανά τα άλλα συστήματα γραφικών, αλλάξτε Προτιμήσεις › Επιδόσεις › Επεξεργαστής γραφικών ή ξεκινήστε με ορισμένη τη μεταβλητή WGPU_BACKEND
+@msg	Loading PAULGA Vector…	Φόρτωση PAULGA Vector…
+@msg	PAULGA Vector failed to start: {e}	Η εκκίνηση του PAULGA Vector απέτυχε: {e}
 @msg	A browser with WebGPU or WebGL2 is required.	Απαιτείται πρόγραμμα περιήγησης με WebGPU ή WebGL2.
 @msg	The graphics were lost and couldn't be restarted.	Η λειτουργία γραφικών διακόπηκε και δεν ήταν δυνατή η επανεκκίνησή της.
 @msg	Your unsaved changes are kept in this browser: reload the page to get them back.	Οι μη αποθηκευμένες αλλαγές διατηρούνται σε αυτό το πρόγραμμα περιήγησης: ανανεώστε τη σελίδα για ανάκτησή τους.
@@ -5894,21 +5886,21 @@ variable-list-end	{0}, {1}	{0} και {1}
 @msg	it has more than {MAX_NODES} objects	περιέχει περισσότερα από {MAX_NODES} αντικείμενα
 @msg	it has no layers	δεν περιέχει επίπεδα
 @msg	it has too many values in a row	περιέχει υπερβολικά πολλές τιμές σε μία γραμμή
-@msg	it has {_1}, which VectorCraft doesn't read from it yet	περιέχει {_1}, τα οποία το VectorCraft δεν μπορεί ακόμη να διαβάσει
+@msg	it has {_1}, which PAULGA Vector doesn't read from it yet	περιέχει {_1}, τα οποία το PAULGA Vector δεν μπορεί ακόμη να διαβάσει
 @msg	its objects are nested too deeply	τα αντικείμενά του έχουν υπερβολικά βαθιά ένθεση
 @msg	its section ending with `%{end}` doesn't end	η ενότητά του που τελειώνει σε `%{end}` δεν τερματίζεται
-@msg	brushes VectorCraft can't read yet were left out of the Brushes panel ({_1})	τα πινέλα που το VectorCraft δεν μπορεί ακόμη να διαβάσει παραλείφθηκαν από τον πίνακα Πινέλα ({_1})
+@msg	brushes PAULGA Vector can't read yet were left out of the Brushes panel ({_1})	τα πινέλα που το PAULGA Vector δεν μπορεί ακόμη να διαβάσει παραλείφθηκαν από τον πίνακα Πινέλα ({_1})
 @msg	objects with several fills or strokes, variable-width strokes, effects or brushes came in as their drawn look ({_1}): their appearance isn't editable yet	τα αντικείμενα με πολλαπλά γεμίσματα, περιγράμματα, περιγράμματα μεταβλητού πλάτους, εφέ ή πινέλα εισήχθησαν ως απεικονίσεις ({_1}): η εμφάνισή τους δεν είναι ακόμη επεξεργάσιμη
 @msg	the name `{name}` isn't UTF-8 and was read as {label}: if it looks wrong, open the file with another legacyNameEncoding	το όνομα `{name}` δεν είναι UTF-8 και διαβάστηκε ως {label}: αν φαίνεται λάθος, ανοίξτε το αρχείο με άλλο legacyNameEncoding
 @msg	the name `{name}` isn't UTF-8, and parts of it aren't valid {label} either: open the file with another legacyNameEncoding	το όνομα `{name}` δεν είναι UTF-8 και τμήματά του δεν είναι έγκυρα ούτε σε {label}: ανοίξτε το αρχείο με άλλο legacyNameEncoding
 @msg	more names that aren't UTF-8 were read as {label} ({count})	περισσότερα ονόματα που δεν είναι UTF-8 διαβάστηκαν ως {label} ({count})
 @msg	gradient “{name}” isn't defined in the file: a plain colour stands in for it	το ντεγκραντέ «{name}» δεν ορίζεται στο αρχείο: χρησιμοποιείται στη θέση του ένα συμπαγές χρώμα
-@msg	an image VectorCraft can't read was left out	παραλείφθηκε εικόνα που δεν μπορεί να διαβάσει το VectorCraft
+@msg	an image PAULGA Vector can't read was left out	παραλείφθηκε εικόνα που δεν μπορεί να διαβάσει το PAULGA Vector
 @msg	graphs come in as plain art, without their data or settings	τα γραφήματα εισάγονται ως απλή γραφική, χωρίς τα δεδομένα και τις ρυθμίσεις τους
 @msg	an image whose data is cut short was left out	παραλείφθηκε εικόνα με περικομμένα δεδομένα
 @msg	an embedded image of {_1} × {_2} pixels was reduced to {_3} × {_4} pixels to keep the layers	μια ενσωματωμένη εικόνα {_1} × {_2} pixel μειώθηκε σε {_3} × {_4} pixel για να διατηρηθούν τα επίπεδα
 @msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	οι συνδεδεμένες εικόνες εμφανίζουν την προεπισκόπηση χαμηλής ανάλυσης που έχει αποθηκευτεί, μέχρι να βρεθούν τα αρχεία τους: επανασυνδέστε τις στον πίνακα Σύνδεσμοι
-@msg	linked type areas past VectorCraft's limits were left out	οι συνδεδεμένες περιοχές κειμένου πέρα από τα όρια του VectorCraft παραλείφθηκαν
+@msg	linked type areas past PAULGA Vector's limits were left out	οι συνδεδεμένες περιοχές κειμένου πέρα από τα όρια του PAULGA Vector παραλείφθηκαν
 @msg	the Line Breaking setting of legacy type was left out	η ρύθμιση αλλαγής γραμμής του κειμένου παλιάς μορφής παραλείφθηκε
 @msg	the Japanese layout rules of legacy type were left out	οι ιαπωνικοί κανόνες διάταξης του κειμένου παλιάς μορφής παραλείφθηκαν
 @msg	type that changes writing direction inside a text object opens in the direction of its first character	το κείμενο που αλλάζει κατεύθυνση γραφής μέσα σε ένα αντικείμενο κειμένου ανοίγει με την κατεύθυνση του πρώτου χαρακτήρα του
@@ -5919,13 +5911,13 @@ variable-list-end	{0}, {1}	{0} και {1}
 @msg	this file was saved without PDF compatibility, and its editing data can't be read ({why})	το αρχείο αποθηκεύτηκε χωρίς συμβατότητα PDF και τα δεδομένα επεξεργασίας του δεν μπορούν να διαβαστούν ({why})
 @msg	the PDF part couldn't be read ({_1}): the file opened from its editing data	το τμήμα PDF δεν μπόρεσε να διαβαστεί ({_1}): το αρχείο άνοιξε από τα δεδομένα επεξεργασίας του
 @msg	No fonts are missing in this document	Δεν λείπουν γραμματοσειρές από αυτό το έγγραφο
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	Το VectorCraft δεν αναζητά στους φακέλους άλλων εφαρμογών ή του συστήματος: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	Το VectorCraft δεν αναζητά στους φακέλους Shared ή Public των Χρηστών: {path}
+@msg	PAULGA Vector doesn't search other apps' or the system's folders: {path}	Το PAULGA Vector δεν αναζητά στους φακέλους άλλων εφαρμογών ή του συστήματος: {path}
+@msg	PAULGA Vector doesn't search the Shared or Public folder in Users: {path}	Το PAULGA Vector δεν αναζητά στους φακέλους Shared ή Public των Χρηστών: {path}
 @msg	{path} is not a folder	το {path} δεν είναι φάκελος
 @msg	the search couldn't start: try again in a moment	η αναζήτηση δεν μπόρεσε να ξεκινήσει: δοκιμάστε ξανά
 @msg	searching a folder isn't available on the web	η αναζήτηση σε φάκελο δεν υποστηρίζεται στο web
 @msg	every search thread stopped on an internal error (please report this bug)	όλα τα νήματα αναζήτησης σταμάτησαν λόγω εσωτερικού σφάλματος (αναφέρετε το πρόβλημα)
-@msg	VectorCraft's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	ο φάκελος γραμματοσειρών του VectorCraft δεν έχει καθοριστεί εδώ: τον ορίζουν η εφαρμογή υπολογιστή και το vectorcraft-cli
+@msg	PAULGA Vector's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	ο φάκελος γραμματοσειρών του PAULGA Vector δεν έχει καθοριστεί εδώ: τον ορίζουν η εφαρμογή υπολογιστή και το vectorcraft-cli
 @msg	choose the font files to add	επιλέξτε τα αρχεία γραμματοσειρών που θέλετε να προσθέσετε
 @msg	not a file	δεν είναι αρχείο
 @msg	not a font file	δεν είναι αρχείο γραμματοσειράς
@@ -5938,7 +5930,7 @@ variable-list-end	{0}, {1}	{0} και {1}
 @msg	No linked files to look for	Δεν υπάρχουν συνδεδεμένα αρχεία για αναζήτηση
 @msg	The link is inside a symbol, graph design, pattern or opacity mask and has no place on the canvas	Ο σύνδεσμος βρίσκεται μέσα σε σύμβολο, σχεδιασμό γραφήματος, μοτίβο ή μάσκα αδιαφάνειας και δεν έχει θέση στον καμβά
 @msg	the art of a graph design in a graph series is drawn again from the design: edit the design to change it	το έργο ενός σχεδιασμού γραφήματος σε μια σειρά γραφήματος σχεδιάζεται ξανά από τον σχεδιασμό: επεξεργαστείτε τον σχεδιασμό για να το αλλάξετε
-	Hide VectorCraft	Απόκρυψη VectorCraft
+	Hide PAULGA Vector	Απόκρυψη PAULGA Vector
 	Bring All to Front	Μεταφορά όλων στο προσκήνιο
 	Break Link	Κατάργηση σύνδεσης
 	On: one locked object showing the document, updated when it changes.	Ενεργό: ένα κλειδωμένο αντικείμενο που εμφανίζει το έγγραφο και ενημερώνεται με τις αλλαγές του.
@@ -6027,11 +6019,11 @@ variable-list-end	{0}, {1}	{0} και {1}
 @msg	the HEIC or HEIF file can't be read	δεν είναι δυνατή η ανάγνωση του αρχείου HEIC ή HEIF
 @msg	the HEIC or HEIF file holds a kind of image that can't be read	το αρχείο HEIC ή HEIF περιέχει είδος εικόνας που δεν είναι δυνατό να διαβαστεί
 @msg	HEIC and HEIF images can't be opened in this build	οι εικόνες HEIC και HEIF δεν μπορούν να ανοίξουν σε αυτή την έκδοση
-@msg	CDR {version} drawings can't be opened: VectorCraft reads versions 1 to 27	δεν είναι δυνατό το άνοιγμα σχεδίων του CDR {version}: το VectorCraft διαβάζει τις εκδόσεις 1 έως 27
+@msg	CDR {version} drawings can't be opened: PAULGA Vector reads versions 1 to 27	δεν είναι δυνατό το άνοιγμα σχεδίων του CDR {version}: το PAULGA Vector διαβάζει τις εκδόσεις 1 έως 27
 @msg	this CDR drawing can't be read ({why})	δεν είναι δυνατή η ανάγνωση αυτού του σχεδίου CDR ({why})
-@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects VectorCraft doesn't read yet were left out	παραλείφθηκαν κείμενα, bitmap, αναμείξεις, ομόκεντρα περιγράμματα, πινελιές και άλλα αντικείμενα του CDR που το VectorCraft δεν διαβάζει ακόμη
+@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects PAULGA Vector doesn't read yet were left out	παραλείφθηκαν κείμενα, bitmap, αναμείξεις, ομόκεντρα περιγράμματα, πινελιές και άλλα αντικείμενα του CDR που το PAULGA Vector δεν διαβάζει ακόμη
 @msg	CDR fountain, pattern, texture and PostScript fills were left out	παραλείφθηκαν τα διαβαθμισμένα γεμίσματα και τα γεμίσματα μοτίβου, υφής και PostScript του CDR
-@msg	colors in CDR color models VectorCraft doesn't read were opened as black	τα χρώματα σε χρωματικά μοντέλα του CDR που δεν διαβάζει το VectorCraft ανοίχτηκαν ως μαύρα
+@msg	colors in CDR color models PAULGA Vector doesn't read were opened as black	τα χρώματα σε χρωματικά μοντέλα του CDR που δεν διαβάζει το PAULGA Vector ανοίχτηκαν ως μαύρα
 @msg	CDR library colors that the drawing stores only by number were opened as black spot colors	τα χρώματα βιβλιοθήκης του CDR που το σχέδιο αποθηκεύει μόνο με αριθμό ανοίχτηκαν ως μαύρα πλακάτα χρώματα
 @msg	CDR outline arrowheads were left out	παραλείφθηκαν οι αιχμές βελών των γραμμών περιγράμματος του CDR
 @msg	CDR envelopes were not applied, and the shapes under them keep their outlines	δεν εφαρμόστηκαν τα περιβλήματα του CDR, και τα σχήματα κάτω από αυτά διατηρούν τα περιγράμματά τους
@@ -6040,9 +6032,9 @@ variable-list-end	{0}, {1}	{0} και {1}
 @msg	damaged parts of the drawing were left out	παραλείφθηκαν κατεστραμμένα τμήματα του σχεδίου
 @msg	CDR pages longer than 163,830 pt were opened at that length, and art near their edges lies outside the artboard	οι σελίδες του CDR με μήκος πάνω από 163.830 pt ανοίχτηκαν σε αυτό το μήκος και το γραφικό κοντά στα άκρα τους βρίσκεται έξω από τον πίνακα σχεδίασης
 @msg	this CMX file can't be read ({why})	δεν είναι δυνατή η ανάγνωση αυτού του αρχείου CMX ({why})
-@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects VectorCraft doesn't read yet were left out	παραλείφθηκαν κείμενα, εικόνες, ορθογώνια, ελλείψεις, διαδρομές αποκοπής και άλλα αντικείμενα του CMX που το VectorCraft δεν διαβάζει ακόμη
+@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects PAULGA Vector doesn't read yet were left out	παραλείφθηκαν κείμενα, εικόνες, ορθογώνια, ελλείψεις, διαδρομές αποκοπής και άλλα αντικείμενα του CMX που το PAULGA Vector δεν διαβάζει ακόμη
 @msg	CMX fills other than uniform colors were left out	παραλείφθηκαν τα γεμίσματα του CMX εκτός από τα ενιαία χρώματα
-@msg	colors in CMX color models VectorCraft doesn't read were opened as black	τα χρώματα σε χρωματικά μοντέλα του CMX που δεν διαβάζει το VectorCraft ανοίχτηκαν ως μαύρα
+@msg	colors in CMX color models PAULGA Vector doesn't read were opened as black	τα χρώματα σε χρωματικά μοντέλα του CMX που δεν διαβάζει το PAULGA Vector ανοίχτηκαν ως μαύρα
 @msg	CMX library colors that the file stores only by number were opened as black spot colors	τα χρώματα βιβλιοθήκης του CMX που το αρχείο αποθηκεύει μόνο με αριθμό ανοίχτηκαν ως μαύρα πλακάτα χρώματα
 @msg	CMX outline arrowheads were left out	παραλείφθηκαν οι αιχμές βελών των γραμμών περιγράμματος του CMX
 @msg	CMX lenses were not applied	δεν εφαρμόστηκαν οι φακοί του CMX
@@ -6072,9 +6064,9 @@ variable-list-end	{0}, {1}	{0} και {1}
 @msg	{n} layers were left out (hidden layers and the layers clipped to them)	{n} επίπεδα παραλείφθηκαν (κρυφά επίπεδα και τα επίπεδα που αποκόπτονται σε αυτά)
 @msg	1 layer clipped to a fill layer that wasn't drawn was left out	1 επίπεδο που αποκόπτεται σε επίπεδο γεμίσματος που δεν σχεδιάστηκε παραλείφθηκε
 @msg	{n} layers clipped to fill layers that weren't drawn were left out	{n} επίπεδα που αποκόπτονται σε επίπεδα γεμίσματος που δεν σχεδιάστηκαν παραλείφθηκαν
-@msg	layers in blend modes VectorCraft doesn't have ({modes}) were merged with the layers below them	τα επίπεδα σε λειτουργίες ανάμειξης που δεν έχει το VectorCraft ({modes}) συγχωνεύτηκαν με τα επίπεδα από κάτω τους
-@msg	1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	1 επίπεδο σε λειτουργία ανάμειξης που δεν έχει το VectorCraft εισήχθη ως Κανονική: η συγχώνευση χρειάζεται περισσότερη μνήμη από όση επιτρέπεται
-@msg	{n} layers in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	{n} επίπεδα σε λειτουργίες ανάμειξης που δεν έχει το VectorCraft εισήχθησαν ως Κανονική: η συγχώνευση χρειάζεται περισσότερη μνήμη από όση επιτρέπεται
+@msg	layers in blend modes PAULGA Vector doesn't have ({modes}) were merged with the layers below them	τα επίπεδα σε λειτουργίες ανάμειξης που δεν έχει το PAULGA Vector ({modes}) συγχωνεύτηκαν με τα επίπεδα από κάτω τους
+@msg	1 layer in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	1 επίπεδο σε λειτουργία ανάμειξης που δεν έχει το PAULGA Vector εισήχθη ως Κανονική: η συγχώνευση χρειάζεται περισσότερη μνήμη από όση επιτρέπεται
+@msg	{n} layers in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	{n} επίπεδα σε λειτουργίες ανάμειξης που δεν έχει το PAULGA Vector εισήχθησαν ως Κανονική: η συγχώνευση χρειάζεται περισσότερη μνήμη από όση επιτρέπεται
 @msg	1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed	1 επίπεδο που αποκόπτεται στο επίπεδο από κάτω εισήχθη χωρίς αποκοπή: η συγχώνευση χρειάζεται περισσότερη μνήμη από όση επιτρέπεται
 @msg	{n} layers clipped to the layer below came in unclipped: the merge needs more memory than allowed	{n} επίπεδα που αποκόπτονται στο επίπεδο από κάτω εισήχθησαν χωρίς αποκοπή: η συγχώνευση χρειάζεται περισσότερη μνήμη από όση επιτρέπεται
 @msg	hiddenLayers applies to a PSD file placed with layers: true	το hiddenLayers ισχύει για αρχείο PSD που τοποθετείται με layers: true
@@ -6135,10 +6127,10 @@ variable-list-end	{0}, {1}	{0} και {1}
 @msg	`{path}` goes with `{key}`: "assign" only	το `{path}` συνδυάζεται μόνο με `{key}`: "assign"
 	The pasted colors come from a document whose {model} profile is “{from}”; this document's is “{to}”.	Τα χρώματα που επικολλήθηκαν προέρχονται από έγγραφο με προφίλ {model} «{from}»· το προφίλ αυτού του εγγράφου είναι «{to}».
 	System Title Bar	Γραμμή τίτλου συστήματος
-	VectorCraft Title Bar on Every Desktop	Γραμμή τίτλου του VectorCraft σε κάθε επιφάνεια εργασίας
+	PAULGA Vector Title Bar on Every Desktop	Γραμμή τίτλου του PAULGA Vector σε κάθε επιφάνεια εργασίας
 	The VECTORCRAFT_TITLEBAR environment variable chooses the title bar while it is set.	Όσο είναι ορισμένη, η μεταβλητή περιβάλλοντος VECTORCRAFT_TITLEBAR επιλέγει τη γραμμή τίτλου.
 	System Title Bar takes precedence over this option while it is on.	Όσο είναι ενεργή, η Γραμμή τίτλου συστήματος υπερισχύει αυτής της επιλογής.
-	This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off.	Όσο η Γραμμή τίτλου του VectorCraft σε κάθε επιφάνεια εργασίας είναι ανενεργή, αυτή η επιφάνεια εργασίας σχεδιάζει τη γραμμή τίτλου του παραθύρου, είτε αυτή η επιλογή είναι ενεργή είτε όχι.
+	This desktop draws the window's title bar with this option on or off while PAULGA Vector Title Bar on Every Desktop is off.	Όσο η Γραμμή τίτλου του PAULGA Vector σε κάθε επιφάνεια εργασίας είναι ανενεργή, αυτή η επιφάνεια εργασίας σχεδιάζει τη γραμμή τίτλου του παραθύρου, είτε αυτή η επιλογή είναι ενεργή είτε όχι.
 	Value Axis	Άξονας τιμών
 	On Left Side	Στην αριστερή πλευρά
 	On Right Side	Στη δεξιά πλευρά
@@ -6201,7 +6193,7 @@ variable-list-end	{0}, {1}	{0} και {1}
 	Low-Latency Drawing	Σχεδίαση χαμηλής καθυστέρησης
 	Ruler Origin	Αρχή χαράκων
 	Reset Ruler Origin	Επαναφορά αρχής χαράκων
-@msg	the compressed file unpacks to more than VectorCraft reads ({_1} MB of document, {_2} MB per image)	το αποσυμπιεσμένο αρχείο υπερβαίνει τα όρια ανάγνωσης του VectorCraft ({_1} MB ανά έγγραφο, {_2} MB ανά εικόνα)
+@msg	the compressed file unpacks to more than PAULGA Vector reads ({_1} MB of document, {_2} MB per image)	το αποσυμπιεσμένο αρχείο υπερβαίνει τα όρια ανάγνωσης του PAULGA Vector ({_1} MB ανά έγγραφο, {_2} MB ανά εικόνα)
 @msg	the document is too large to save compressed ({0}): save it with Use Compression off	το έγγραφο είναι πολύ μεγάλο για συμπιεσμένη αποθήκευση ({0}): αποθηκεύστε το με απενεργοποιημένη τη Χρήση συμπίεσης
 @msg	the file stopped being read (please report this bug)	η ανάγνωση του αρχείου διακόπηκε (αναφέρετε το σφάλμα)
 	Concentric Dividers:	Ομόκεντρα διαχωριστικά:
@@ -6335,7 +6327,7 @@ variable-list-end	{0}, {1}	{0} και {1}
 @msg	EPS doesn't take it (see document.formats)	το EPS δεν τη δέχεται (δείτε document.formats)
 @msg	DXF doesn't take it (see document.formats)	το DXF δεν τη δέχεται (δείτε document.formats)
 @msg	{name} must be {range} (got {v})	το {name} πρέπει να είναι {range} (δόθηκε {v})
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	Ο αρχικός επεξεργαστής γραφικών δεν μπόρεσε να εμφανίσει το παράθυρο και το VectorCraft επανεκκίνησε στον {summary} (Ρυθμίσεις › Επιδόσεις › Επεξεργαστής γραφικών › Αυτόματο: χρησιμοποιεί αυτόν που οδηγεί την οθόνη σας)
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	Ο αρχικός επεξεργαστής γραφικών δεν μπόρεσε να εμφανίσει το παράθυρο και το PAULGA Vector επανεκκίνησε στον {summary} (Ρυθμίσεις › Επιδόσεις › Επεξεργαστής γραφικών › Αυτόματο: χρησιμοποιεί αυτόν που οδηγεί την οθόνη σας)
 @msg	Sent “{title}” to {to}	Το “{title}” στάλθηκε: {to}
 @msg	Sent “{title}” to {to}. The spooler replied: {note}	Το “{title}” στάλθηκε: {to}. Απάντηση της ουράς εκτύπωσης: {note}
 @msg	the default printer	προεπιλεγμένος εκτυπωτής
@@ -6468,7 +6460,7 @@ arrowhead	Feather	Φτερό
 	Include tagged source profiles	Συμπερίληψη προφίλ πηγής με ετικέτα
 	Inserting, deleting and rotating pages	Εισαγωγή, διαγραφή και περιστροφή σελίδων
 	Joins:	Συνδέσεις:
-	Keeps the document editable: VectorCraft reopens the PDF with nothing lost. For files you'll edit again.	Διατηρεί το έγγραφο επεξεργάσιμο: το VectorCraft ανοίγει ξανά το PDF χωρίς απώλειες. Για αρχεία που θα επεξεργαστείτε ξανά.
+	Keeps the document editable: PAULGA Vector reopens the PDF with nothing lost. For files you'll edit again.	Διατηρεί το έγγραφο επεξεργάσιμο: το PAULGA Vector ανοίγει ξανά το PDF χωρίς απώλειες. Για αρχεία που θα επεξεργαστείτε ξανά.
 	Kite	Χαρταετός
 	LF (macOS, Linux)	LF (macOS, Linux)
 	Lab Spot Colors	Πλακάτα χρώματα Lab
@@ -8520,7 +8512,7 @@ breakText	Glyphs	Γλύφοι
 	Assamese	Ασαμικά
 	Konkani	Κονκανικά
 	Sindhi	Σίντι
-	VectorCraft {release} and later (version {n})	VectorCraft {release} και νεότερες (έκδοση {n})
+	PAULGA Vector {release} and later (version {n})	PAULGA Vector {release} και νεότερες (έκδοση {n})
 # Document Tools add-on: Export All Open Documents (#4920).
 	Export All Open Documents as PDF	Εξαγωγή όλων των ανοιχτών εγγράφων ως PDF
 	Export All Open Documents as SVG	Εξαγωγή όλων των ανοιχτών εγγράφων ως SVG
@@ -8672,21 +8664,21 @@ breakText	Glyphs	Γλύφοι
 # Copy Troubleshooting Info
 	Copy Troubleshooting Info	Αντιγραφή πληροφοριών αντιμετώπισης προβλημάτων
 @msg	Copied the troubleshooting info	Οι πληροφορίες αντιμετώπισης προβλημάτων αντιγράφηκαν
-@msg	The last session of VectorCraft stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	Η τελευταία συνεδρία του VectorCraft σταμάτησε να αποκρίνεται πριν κλείσει. Βοήθεια › Αντιγραφή πληροφοριών αντιμετώπισης προβλημάτων αντιγράφει τις λεπτομέρειες για αναφορά σφάλματος
+@msg	The last session of PAULGA Vector stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	Η τελευταία συνεδρία του PAULGA Vector σταμάτησε να αποκρίνεται πριν κλείσει. Βοήθεια › Αντιγραφή πληροφοριών αντιμετώπισης προβλημάτων αντιγράφει τις λεπτομέρειες για αναφορά σφάλματος
 
 # Safe Mode
 	Safe Mode…	Ασφαλής λειτουργία…
 	Safe Mode	Ασφαλής λειτουργία
 	Help › Safe Mode…	Βοήθεια › Ασφαλής λειτουργία…
 	Enable on Re-launch	Ενεργοποίηση στην επόμενη εκκίνηση
-	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	Η τελευταία εκκίνηση του VectorCraft σταμάτησε ενώ φορτωνόταν το πρόσθετο {name}. Ίσως δεν είναι αυτό η αιτία.
+	The last launch of PAULGA Vector stopped while the plug-in {name} was loading. It may not be what stopped it.	Η τελευταία εκκίνηση του PAULGA Vector σταμάτησε ενώ φορτωνόταν το πρόσθετο {name}. Ίσως δεν είναι αυτό η αιτία.
 	Disable and Continue	Απενεργοποίηση και συνέχεια
 	Start Normally	Κανονική εκκίνηση
 	Start in Safe Mode	Εκκίνηση σε ασφαλή λειτουργία
-	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	Το VectorCraft είναι σε ασφαλή λειτουργία: κανένα πρόσθετο δεν φορτώνεται ούτε εκτελείται μέχρι να ξεκινήσει κανονικά.
+	PAULGA Vector is in Safe Mode: no plug-ins load or run until it starts normally.	Το PAULGA Vector είναι σε ασφαλή λειτουργία: κανένα πρόσθετο δεν φορτώνεται ούτε εκτελείται μέχρι να ξεκινήσει κανονικά.
 	Disabled plug-ins	Απενεργοποιημένα πρόσθετα
 	No plug-ins are disabled.	Δεν υπάρχουν απενεργοποιημένα πρόσθετα.
-@msg	Safe Mode is on: plug-ins don't load or run until VectorCraft starts normally	Η ασφαλής λειτουργία είναι ενεργή: τα πρόσθετα δεν φορτώνονται ούτε εκτελούνται μέχρι το VectorCraft να ξεκινήσει κανονικά
+@msg	Safe Mode is on: plug-ins don't load or run until PAULGA Vector starts normally	Η ασφαλής λειτουργία είναι ενεργή: τα πρόσθετα δεν φορτώνονται ούτε εκτελούνται μέχρι το PAULGA Vector να ξεκινήσει κανονικά
 @msg	give `id` or `file` (see plugin.safeMode)	δώστε `id` ή `file` (δείτε plugin.safeMode)
 @msg	that plug-in isn't disabled (see plugin.safeMode)	αυτό το πρόσθετο δεν είναι απενεργοποιημένο (δείτε plugin.safeMode)
 @msg	Couldn't save the disabled plug-ins for the next launch	Δεν ήταν δυνατή η αποθήκευση των απενεργοποιημένων πρόσθετων για την επόμενη εκκίνηση
@@ -8857,7 +8849,7 @@ breakText	Glyphs	Γλύφοι
 @msg	The 3D shadow is too complex; turn Shadows off or simplify the art	Η σκιά 3D είναι πολύ σύνθετη· απενεργοποιήστε τις «Σκιές» ή απλοποιήστε το σχέδιο
 @msg	The shape contains invalid coordinates	Το σχήμα περιέχει μη έγκυρες συντεταγμένες
 @msg	Too many Revolve faces for visibility evaluation	Πάρα πολλές έδρες περιστροφής για τον έλεγχο ορατότητας
-@msg	VectorCraft reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	Το VectorCraft διαβάζει το πολύ {ASE_MAX_ENTRIES} χρώματα και ομάδες από ένα αρχείο ανταλλαγής δειγμάτων, και αυτή η βιβλιοθήκη έχει {entries}
+@msg	PAULGA Vector reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	Το PAULGA Vector διαβάζει το πολύ {ASE_MAX_ENTRIES} χρώματα και ομάδες από ένα αρχείο ανταλλαγής δειγμάτων, και αυτή η βιβλιοθήκη έχει {entries}
 @msg	WebP encoding failed: {e}	Η κωδικοποίηση WebP απέτυχε: {e}
 @msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	Η κωδικοποίηση WebP απέτυχε: η εικόνα είναι πολύ μεγάλη για WebP με απώλειες: μειώστε την ανάλυση ή επιλέξτε Χωρίς απώλειες
 @msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}

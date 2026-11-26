@@ -735,7 +735,7 @@ fn typed_palette_errors_keep_app_wording() {
         (PaletteError::TruncatedAcb, "the color book is cut short"),
         (
             PaletteError::AseWriteEntryLimit { limit: 3, entries: 4 },
-            "VectorCraft reads at most 3 colors and groups from a swatch exchange file, and this library has 4",
+            "PAULGA Vector reads at most 3 colors and groups from a swatch exchange file, and this library has 4",
         ),
         (PaletteError::AseReadEntryLimit { limit: 3 }, "the swatch exchange file holds more than 3 colors and groups"),
         (PaletteError::AseBlockCount, "too many swatch exchange blocks"),

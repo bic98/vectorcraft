@@ -53,7 +53,7 @@
 	A lower value follows the stroke closely; a higher one gives fewer points and smoother curves.	数值较小时紧贴所绘线条，较大时锚点较少、曲线更平滑。
 	A new preset starting from the selected one	以所选预设为基础的新预设
 	A saved copy of the selected preset	所选预设的副本
-	About VectorCraft	关于 VectorCraft
+	About PAULGA Vector	关于 PAULGA Vector
 	above	以上
 	Absolute Position	绝对位置
 	Accurate	精确
@@ -210,8 +210,6 @@ antiAlias	Sharp	锐利
 	Artboard {number}	画板 {number}
 	Artboard:	画板：
 	Artboards	画板
-	ArtCraft Website	ArtCraft 网站
-	ArtCraft website	ArtCraft 网站
 	Artwork Colors	图稿颜色
 	As Multiple Assets	作为多个资源
 	As Single Asset	作为单一资源
@@ -399,7 +397,7 @@ antiAlias	Sharp	锐利
 	Check Script	检查脚本
 	Check Script…	检查脚本…
 	Copy Report	复制报告
-	VectorCraft read this script without running it.	VectorCraft 读取了此脚本，但没有运行它。
+	PAULGA Vector read this script without running it.	PAULGA Vector 读取了此脚本，但没有运行它。
 	Needs nothing beyond plain JavaScript	只需要普通的 JavaScript
 	Needs the script language's own objects or directives	需要脚本语言自身的对象或指令
 	Needs the document model	需要文档模型
@@ -877,7 +875,6 @@ antiAlias	Sharp	锐利
 	Discard Empty Type	丢弃空文字
 	Discard Recovered Documents	丢弃已恢复的文档
 	Discard White Overprint in Output	输出时放弃白色叠印
-	Discord	Discord
 	Discretionary Hyphen	选择性连字号
 	Discretionary Ligatures	任意连字
 	Display All Blacks Accurately	准确显示所有黑色
@@ -1940,9 +1937,6 @@ file-filter	Templates	模板
 	Isolate Group	隔离编组
 	Italian	意大利语
 	Join	连接
-	Join Our Discord	加入 Discord
-	Join our Discord	加入我们的 Discord
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	在 Discord 加入 ArtCraft 社区 (discord.gg/artcraft)
 	Join the lines of each paragraph	合并每个段落的行
 	Join Tool	连接工具
 	Justification…	对齐设置…
@@ -2922,7 +2916,7 @@ digits	Malayalam	马拉雅拉姆数字
 	Quarter Space	四分之一空格
 	Quick Actions	快速操作
 	Quickly start a new file	快速新建文件
-	Quit VectorCraft	退出 VectorCraft
+	Quit PAULGA Vector	退出 PAULGA Vector
 	Radar Graph Tool	雷达图工具
 	Radial	径向
 	Radial Glows	径向光晕
@@ -3068,7 +3062,7 @@ digits	Malayalam	马拉雅拉姆数字
 @plural	{n} folder or file couldn't be read|{n} folders or files couldn't be read	有 {n} 个文件夹或文件无法读取
 	The search stopped at its limit: search a smaller folder.	搜索已达上限而停止：请搜索较小的文件夹。
 	Copy only fonts you own or are licensed to install.	只复制您拥有或已获得安装许可的字体。
-	VectorCraft copies the fonts to {folder}.	VectorCraft 会将字体复制到 {folder}。
+	PAULGA Vector copies the fonts to {folder}.	PAULGA Vector 会将字体复制到 {folder}。
 	Registered Trademark Symbol	注册商标符号
 	Registration marks	对位标记
 	Registry name:	登录名称：
@@ -3287,7 +3281,7 @@ digits	Malayalam	马拉雅拉姆数字
 	Snaps drawing, moving and scaling to the grid's subdivisions, even while the grid is hidden; while it is on, Snap to Pixel does not apply.	即使网格已隐藏，绘制、移动和缩放也会对齐到网格的细分；开启期间，“对齐像素”不起作用。
 	The color of guides that are not selected; an artboard with a Guide Label draws its own guides in the label's color instead.	未选中参考线的颜色；设置了参考线标签的画板会用标签颜色绘制自己的参考线。
 	Draws guides as solid lines or as dots, including the guides already in the document.	将参考线绘制为实线或点，包括文档中已有的参考线。
-	With this on, guides are locked when VectorCraft starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	开启后，VectorCraft 启动时参考线处于锁定状态；更改此选项会立即锁定或解锁参考线，“视图 › 参考线 › 锁定参考线”仍可更改锁定状态。
+	With this on, guides are locked when PAULGA Vector starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	开启后，PAULGA Vector 启动时参考线处于锁定状态；更改此选项会立即锁定或解锁参考线，“视图 › 参考线 › 锁定参考线”仍可更改锁定状态。
 	With this on, holding Cmd/Ctrl as you start dragging from a ruler makes a guide on the active artboard only, or a canvas guide with the Artboard tool.	开启后，从标尺开始拖动时按住 Cmd/Ctrl，会只在当前画板上创建参考线；使用画板工具时则创建贯穿整个画布的参考线。
 	The color of the grid; the lines between major gridlines are drawn in a fainter shade of it.	网格的颜色；主网格线之间的线条以该颜色较淡的色调绘制。
 	Draws the grid as lines, or as dots along the major gridlines at each subdivision.	将网格绘制为线条，或在每个细分处沿主网格线绘制为点。
@@ -3322,8 +3316,8 @@ digits	Malayalam	马拉雅拉姆数字
 	On the desktop, the .wasm plug-ins in this folder load at startup and when you click OK with a new folder here, except in Safe Mode; the web version does not load them.	在桌面版中，此文件夹中的 .wasm 增效工具会在启动时以及在此处指定新文件夹并单击“确定”时载入，安全模式除外；Web 版不会载入它们。
 	Normal keeps each plug-in's own limits; with Large, a plug-in filter or command may run at least 250 million instructions besides those for its input. The time limit stays the same.	“正常”保留每个增效工具自身的限制；选择“大”时，增效工具的滤镜或命令除处理其输入所需的指令外，至少可运行 2.5 亿条指令。时间限制不变。
 	How many instructions each run of a plug-in object filter may use; Large allows more than Normal with the same 60-second limit. Heavy filters keep their own budget.	增效工具的对象滤镜每次运行可使用的指令数；“大”比“正常”允许更多，60 秒的时间限制不变。重型滤镜保留自己的预算。
-	The first scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	第一个暂存盘选择：Startup、None 或文件夹路径；VectorCraft 会存储它，但尚未使用暂存盘。
-	The second scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	第二个暂存盘选择：Startup、None 或文件夹路径；VectorCraft 会存储它，但尚未使用暂存盘。
+	The first scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	第一个暂存盘选择：Startup、None 或文件夹路径；PAULGA Vector 会存储它，但尚未使用暂存盘。
+	The second scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	第二个暂存盘选择：Startup、None 或文件夹路径；PAULGA Vector 会存储它，但尚未使用暂存盘。
 	How light or dark the interface is.	界面的明暗程度。
 	The set of colors the interface is drawn in.	绘制界面所用的一组颜色。
 	The color of controls that are on, chosen or focused; the menu is dimmed while the Color Scheme has an accent of its own.	处于开启、选中或焦点状态的控件的颜色；当配色方案带有自己的强调色时，此菜单显示为灰色。
@@ -3332,10 +3326,10 @@ digits	Malayalam	马拉雅拉姆数字
 	Shows each tool group's name above its tools in the toolbar; off, the groups follow one another with nothing between them.	在工具栏中把每个工具组的名称显示在其工具上方；关闭此项后，各组依次排列，中间没有任何内容。
 	From now on, documents you open or create open as tabs; off, each opens in a floating window. Documents already open stay where they are.	从现在起，打开或新建的文档以标签页打开；关闭此项后，每个文档在浮动窗口中打开。已打开的文档保持原位。
 	Makes the document tabs taller and their names larger.	让文档标签页更高，标签上的名称更大。
-	From the next start, the system draws the window's title bar where VectorCraft would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	从下次启动起，在 VectorCraft 原本会自行绘制标题栏的地方，改由系统绘制窗口的标题栏；在 Linux 和 BSD 上，VECTORCRAFT_TITLEBAR 变量优先。
-	From the next start, VectorCraft draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	从下次启动起，即使桌面会绘制窗口的标题栏，VectorCraft 也会自行绘制，除非开启了系统标题栏或 VECTORCRAFT_TITLEBAR 变量选择了标题栏。
+	From the next start, the system draws the window's title bar where PAULGA Vector would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	从下次启动起，在 PAULGA Vector 原本会自行绘制标题栏的地方，改由系统绘制窗口的标题栏；在 Linux 和 BSD 上，VECTORCRAFT_TITLEBAR 变量优先。
+	From the next start, PAULGA Vector draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	从下次启动起，即使桌面会绘制窗口的标题栏，PAULGA Vector 也会自行绘制，除非开启了系统标题栏或 VECTORCRAFT_TITLEBAR 变量选择了标题栏。
 	Makes the interface larger or smaller; art on the canvas keeps its size at the same zoom.	放大或缩小界面；在相同缩放比例下，画布上的图稿保持原有大小。
-	The tool pointers VectorCraft draws grow and shrink with UI Scaling; off, they keep their size.	VectorCraft 绘制的工具指针随界面缩放一起变大变小；关闭此项后，指针保持原有大小。
+	The tool pointers PAULGA Vector draws grow and shrink with UI Scaling; off, they keep their size.	PAULGA Vector 绘制的工具指针随界面缩放一起变大变小；关闭此项后，指针保持原有大小。
 	The language of the interface; Auto uses the system's language. The dialog switches language as soon as you choose one.	界面的语言；“自动”使用系统的语言。选择一种语言后，对话框会立即切换到该语言。
 	Animated Zoom works only while this is on; off, Animated Zoom is dimmed and zooming does not animate.	只有开启此项时，动画缩放才会起作用；关闭此项后，动画缩放显示为灰色，缩放不带动画。
 	The wheel's zoom glides in, and the Zoom tool zooms as you drag sideways or hold it down; off, the Zoom tool zooms to the area you drag across.	用滚轮缩放时会平滑过渡，缩放工具在你向侧面拖动或按住不放时进行缩放；关闭此项后，缩放工具缩放到你拖过的区域。
@@ -3345,7 +3339,7 @@ digits	Malayalam	马拉雅拉姆数字
 	From the next start, the window shows frames without waiting for the display to refresh, at most 240 a second; off, the display paces them. A present mode set at launch overrides it.	从下次启动起，窗口不等待显示器刷新就显示帧，每秒最多 240 帧；关闭时由显示器决定帧的节奏。启动时设置的呈现模式优先。
 	The most undo steps each document keeps; lowering it drops the oldest steps when you click OK. Steps can also go sooner when they use too much memory.	每个文档保留的最大撤销步骤数；调低后，单击“确定”时会删除最早的步骤。步骤占用过多内存时也可能更早被删除。
 	Shows the artwork changing while you drag; off, outlines follow the drag and the artwork changes when you release. A ruler guide always moves as you drag.	拖动时显示图稿的变化；关闭此项后，由轮廓跟随拖动，松开后图稿才改变。标尺参考线在拖动时总是跟着移动。
-	How many worker threads draw the artwork; -1 uses one fewer than the cores VectorCraft may use, at most 8, and 0 uses none. The web version always uses none.	绘制图稿的工作线程数；-1 使用比 VectorCraft 可用核心数少一个的线程，最多 8 个，0 则不使用。Web 版始终不使用。
+	How many worker threads draw the artwork; -1 uses one fewer than the cores PAULGA Vector may use, at most 8, and 0 uses none. The web version always uses none.	绘制图稿的工作线程数；-1 使用比 PAULGA Vector 可用核心数少一个的线程，最多 8 个，0 则不使用。Web 版始终不使用。
 	From the next start on a Wayland desktop, X11 (XWayland) opens the window through XWayland; the other choices do so only when a pen is attached.	从下次启动起，在 Wayland 桌面上，X11 (XWayland) 通过 XWayland 打开窗口；其他选项仅在连接了笔时才这样做。
 	From the next start, the desktop version shows frames without waiting for the display's refresh, at most 240 a second; off, the display paces them.	从下次启动起，桌面版不等待显示器刷新即显示帧，每秒最多 240 帧；关闭此项后，由显示器控制帧的节奏。
 	The larger budget raises each object filter run's base instructions fivefold and keeps the same allowance per input byte; heavy filters, live effects, exporters and importers keep their own limits.	较大的预算将对象滤镜每次运行的基础指令数提高到五倍，每个输入字节的额外配额不变；重型滤镜、实时效果、导出器和导入器保留各自的限制。
@@ -3354,9 +3348,9 @@ digits	Malayalam	马拉雅拉姆数字
 	On the desktop, exports to files and packages are written in the background while you keep editing, except 3D exports; off, you wait for them.	在桌面版中，导出到文件和打包会在后台写入，你可以继续编辑（3D 导出除外）；关闭此项后，需要等它们完成。
 	Every few minutes, keeps a recovery copy of each document with unsaved changes made since its last copy; off, no timed copies are made.	每隔几分钟，为自上次副本以来有未保存更改的每个文档保留一份恢复副本；关闭此项后，不再定时制作副本。
 	How many minutes pass between recovery copies while Automatically Save Recovery Data is on.	开启“自动保存恢复数据”时，两份恢复副本之间相隔的分钟数。
-	On the desktop, the folder recovery copies are kept in; leave it blank for VectorCraft's own folder. The web version keeps them in the browser.	在桌面版中，存放恢复副本的文件夹；留空则使用 VectorCraft 自己的文件夹。Web 版把它们存放在浏览器中。
+	On the desktop, the folder recovery copies are kept in; leave it blank for PAULGA Vector's own folder. The web version keeps them in the browser.	在桌面版中，存放恢复副本的文件夹；留空则使用 PAULGA Vector 自己的文件夹。Web 版把它们存放在浏览器中。
 	No timed recovery copies are made of documents with more than 20,000 objects.	对象超过 20,000 个的文档不会定时制作恢复副本。
-	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and VectorCraft still remembers up to 30.	“打开最近文件”和主页屏幕最多列出这么多最近文件；为 0 时不列出，但 VectorCraft 仍会记住最多 30 个。
+	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and PAULGA Vector still remembers up to 30.	“打开最近文件”和主页屏幕最多列出这么多最近文件；为 0 时不列出，但 PAULGA Vector 仍会记住最多 30 个。
 	When a document opens, a linked EPS image that shows its saved preview keeps it instead of reading the EPS file again; changed files still follow Update Links.	打开文档时，显示已保存预览的链接 EPS 图像会保留该预览，而不重新读取 EPS 文件；已更改的文件仍按“更新链接”处理。
 	In Pixel Preview, images are drawn smoothed; off, their pixels show with hard edges. Outside Pixel Preview, images are always smoothed.	在像素预览中，图像以平滑方式绘制；关闭此项后，像素边缘清晰锐利。像素预览之外，图像始终平滑显示。
 	PDF Text	PDF 文本
@@ -3365,13 +3359,13 @@ digits	Malayalam	马拉雅拉姆数字
 	When a linked file changes, Automatically reads it again, Ask When Modified asks you first, and Manually leaves it and shows a note in the status bar.	链接文件更改时，“自动”会重新读取，“修改时询问”会先询问你，“手动”则保持不变并在状态栏显示提示。
 	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for VectorCraft Templates in your documents folder.	在桌面版中，“从模板新建…”和“存为模板…”打开时所在的文件夹；留空则使用文档文件夹中的 VectorCraft Templates。
 	Edit Original opens a linked file in the system's default app for its type; off, a linked raster image opens in PhotoCraft where it is installed.	“编辑原稿”用系统中该类型的默认应用打开链接文件；关闭此项后，若已安装 PhotoCraft，链接的栅格图像会在 PhotoCraft 中打开。
-	A file saved by an older VectorCraft version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	由旧版 VectorCraft 保存的文件打开时名称后会加上 [Converted]，“保存”会询问保存位置；关闭此项后，“保存”会替换该文件。
+	A file saved by an older PAULGA Vector version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	由旧版 PAULGA Vector 保存的文件打开时名称后会加上 [Converted]，“保存”会询问保存位置；关闭此项后，“保存”会替换该文件。
 	VectorCraft files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	除非保存时另有指定，VectorCraft 文件和模板以压缩形式保存，因此更小；为无法打开压缩文件的版本保存时不压缩。
 	Copy and Cut also give other apps SVG code of the art; on the desktop, the code is not copied as text when the art embeds more than 1 MiB of images.	复制和剪切还会将图稿的 SVG 代码提供给其他应用；在桌面版中，图稿嵌入的图像超过 1 MiB 时，代码不会作为文本复制。
 	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	在 Windows 上，复制和剪切还会将图稿的 PDF 提供给其他应用；其他平台尚不复制 PDF。
-	VectorCraft stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	VectorCraft 会存储此选项，但复制和剪切尚不使用旧版矢量剪贴板格式。
-	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; VectorCraft stores the choice but does not use it yet.	旧版矢量剪贴板的“保留路径”或“保留外观和叠印”；VectorCraft 会存储所选项，但尚未使用。
-	Keep Formatting keeps the styles of text copied from VectorCraft type when it is pasted into type; Keep Plain Text gives it the style where it lands.	将从 VectorCraft 文字对象复制的文本粘贴到文字对象时，“保留格式”保留其样式，“保留纯文本”则使用粘贴位置的样式。
+	PAULGA Vector stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	PAULGA Vector 会存储此选项，但复制和剪切尚不使用旧版矢量剪贴板格式。
+	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; PAULGA Vector stores the choice but does not use it yet.	旧版矢量剪贴板的“保留路径”或“保留外观和叠印”；PAULGA Vector 会存储所选项，但尚未使用。
+	Keep Formatting keeps the styles of text copied from PAULGA Vector type when it is pasted into type; Keep Plain Text gives it the style where it lands.	将从 PAULGA Vector 文字对象复制的文本粘贴到文字对象时，“保留格式”保留其样式，“保留纯文本”则使用粘贴位置的样式。
 	Display All Blacks as Rich Black shows pure CMYK black (black ink alone at 100%) as RGB black on the canvas; Display All Blacks Accurately converts it through the CMYK working space.	“将所有黑色显示为复合黑”在画布上将纯 CMYK 黑色（仅 100% 黑色油墨）显示为 RGB 黑色；“准确显示所有黑色”则通过工作 CMYK 空间转换它。
 	Output All Blacks as Rich Black draws pure CMYK black as RGB black in RGB and grayscale raster exports and Print as Bitmap; it does not change vector exports, CMYK JPEG, TIFF and PSD, or other printing.	“将所有黑色输出为复合黑”在 RGB 和灰度栅格导出和“以位图打印”中将纯 CMYK 黑色绘制为 RGB 黑色；不改变矢量导出、CMYK JPEG、TIFF 和 PSD 以及其他打印。
 	On a touch screen, switches to the Touch workspace; turning this off, or losing the touch screen, goes back to the workspace it switched from.	在触摸屏上切换到触控工作区；关闭此选项或触摸屏不再可用时，返回切换前的工作区。
@@ -3393,9 +3387,9 @@ digits	Malayalam	马拉雅拉姆数字
 	Revert	恢复
 	Revert to the saved version of “{name}”?	要恢复为“{name}”已存储的版本吗？
 	Replace “{name}”, the file this document was opened from?	要替换“{name}”（打开此文档的源文件）吗？
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	打开时略去了 VectorCraft 尚无法读取的内容（{what}），替换该文件会永久丢失这些内容。要保留它们，请以其他名称存储。
+	Opening it left out what PAULGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	打开时略去了 PAULGA Vector 尚无法读取的内容（{what}），替换该文件会永久丢失这些内容。要保留它们，请以其他名称存储。
 	“{name}” already exists. Replace it?	“{name}”已存在。要替换它吗？
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	存储面板中的名称是“{typed}”，VectorCraft 随后添加了文件类型的扩展名。替换该文件会覆盖其内容。
+	The name in the save panel was “{typed}”; PAULGA Vector added the file type's extension. Replacing the file overwrites its contents.	存储面板中的名称是“{typed}”，PAULGA Vector 随后添加了文件类型的扩展名。替换该文件会覆盖其内容。
 	Revolve…	回转…
 	RGB Color	RGB 颜色
 	Right	右
@@ -4351,7 +4345,7 @@ digits	Malayalam	马拉雅拉姆数字
 	Update Changed Links	更新已更改的链接
 @plural	{n} linked image changed on disk. Show the new version?|{n} linked images changed on disk. Show the new versions?	有 {n} 个链接图像已在磁盘上更改。要显示新版本吗？
 @msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	链接的图片在找到其文件之前显示文件中存储的低分辨率预览：请在“链接”面板中重新链接
-@msg	linked type areas past VectorCraft's limits were left out	超出 VectorCraft 限制的串接文字区域已省略
+@msg	linked type areas past PAULGA Vector's limits were left out	超出 PAULGA Vector 限制的串接文字区域已省略
 @msg	the Line Breaking setting of legacy type was left out	旧格式文字的换行设置已省略
 @msg	the Japanese layout rules of legacy type were left out	旧格式文字的日文排版规则已省略
 @msg	type that changes writing direction inside a text object opens in the direction of its first character	在文字对象内更改书写方向的文字按其第一个字符的方向打开
@@ -4464,11 +4458,9 @@ variable-list-end	{0}, {1}	{0}和{1}
 	Vector Halftone	矢量半色调
 	Vector Halftone…	矢量半调…
 	Vector illustration — fast, open, scriptable.	矢量插画　—　快速、开放、可脚本化。
-	VectorCraft	VectorCraft
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	VectorCraft 上次未正常退出。以下文档有未存储的更改：
-	VectorCraft Help…	VectorCraft 说明…
-	VectorCraft on getartcraft.com	getartcraft.com 上的 VectorCraft
-	VectorCraft on GitHub	GitHub 上的 VectorCraft
+	PAULGA Vector	PAULGA Vector
+	PAULGA Vector didn't quit normally last time. These documents had unsaved changes:	PAULGA Vector 上次未正常退出。以下文档有未存储的更改：
+	PAULGA Vector Help…	PAULGA Vector 说明…
 	Vectors	矢量
 	Version {version} — open-source vector illustration in pure Rust.	版本 {version} — 以纯 Rust 打造的开放原始码矢量插画软件。
 	Version:	版本：
@@ -4509,7 +4501,7 @@ variable-list-end	{0}, {1}	{0}和{1}
 	Web Snap:	Web 色偏：
 	Weight	粗细
 	Weight:	粗细：
-	Welcome to VectorCraft	欢迎使用 VectorCraft
+	Welcome to PAULGA Vector	欢迎使用 PAULGA Vector
 	When pasting text	粘贴文字时
 	White	白色
 	Widget Position:	Widget 位置：
@@ -4708,15 +4700,15 @@ imageTrace	Outline	轮廓
 @msg	its type is to come in as outlines, which only its page has	其文字需要以轮廓导入，而只有其页面中包含这些轮廓
 @msg	{_1} files	{_1} 文件
 @msg	A browser with WebGPU or WebGL2 is required.	需要支持 WebGPU 或 WebGL2 的浏览器。
-@msg	Loading VectorCraft…	正在加载 VectorCraft…
+@msg	Loading PAULGA Vector…	正在加载 PAULGA Vector…
 @msg	Reload the page to go on (changes not saved yet may be lost).	请重新加载页面以继续 (尚未保存的更改可能会丢失)。
 @msg	The graphics were lost and couldn't be restarted.	图形已丢失，且无法重新启动。
 @msg	The graphics were lost and have been restarted	图形已丢失，现已重新启动
-@msg	VectorCraft failed to start: {e}	VectorCraft 启动失败：{e}
+@msg	PAULGA Vector failed to start: {e}	PAULGA Vector 启动失败：{e}
 @msg	Your unsaved changes are kept in this browser: reload the page to get them back.	您未保存的更改保留在此浏览器中：重新加载页面即可找回。
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}	首先尝试的图形处理器无法显示窗口，因此 VectorCraft 已在 {summary} 上重新启动
-@msg	The last start of VectorCraft ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	VectorCraft 上次启动时在其窗口出现之前于 {name} 上终止，因此本次在 {summary} 上启动。要再次尝试该图形处理器，请更改“首选项 › 性能 › 图形处理器”，或在设置 WGPU_BACKEND 后启动
-@msg	The last start of VectorCraft ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	VectorCraft 上次启动时在列出图形处理器期间终止，因此本次仅使用 OpenGL 在 {summary} 上启动。要再次尝试其他图形后端，请更改“首选项 › 性能 › 图形处理器”，或在设置 WGPU_BACKEND 后启动
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary}	首先尝试的图形处理器无法显示窗口，因此 PAULGA Vector 已在 {summary} 上重新启动
+@msg	The last start of PAULGA Vector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	PAULGA Vector 上次启动时在其窗口出现之前于 {name} 上终止，因此本次在 {summary} 上启动。要再次尝试该图形处理器，请更改“首选项 › 性能 › 图形处理器”，或在设置 WGPU_BACKEND 后启动
+@msg	The last start of PAULGA Vector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	PAULGA Vector 上次启动时在列出图形处理器期间终止，因此本次仅使用 OpenGL 在 {summary} 上启动。要再次尝试其他图形后端，请更改“首选项 › 性能 › 图形处理器”，或在设置 WGPU_BACKEND 后启动
 @msg	not a DXF drawing	不是 DXF 图纸
 @msg	scale must be a number from {_1} to {_2}, not {s}	scale 必须是 {_1} 到 {_2} 之间的数字，而不是 {s}
 @msg	the artboard to fit must be a positive size up to {_1} pt	要适合的画板尺寸必须为正数，且不超过 {_1} pt
@@ -4994,7 +4986,7 @@ imageTrace	Outline	轮廓
 @msg	not a preferences file: no `format`	不是首选项文件：没有 `format`
 @msg	not a preferences file: no `version`	不是首选项文件：没有 `version`
 @msg	not a preferences file: no `prefs`	不是首选项文件：没有 `prefs`
-@msg	the file was saved by a newer version of VectorCraft (version {v})	该文件由更新版本的 VectorCraft 保存（版本 {v}）
+@msg	the file was saved by a newer version of PAULGA Vector (version {v})	该文件由更新版本的 PAULGA Vector 保存（版本 {v}）
 @msg	the file holds no preferences	该文件不包含首选项
 @msg	`{key}` names a folder, which preferences files leave out	`{key}` 指定的是文件夹，首选项文件不包含文件夹
 @msg	the file is larger than 1 MB	文件大于 1 MB
@@ -5082,15 +5074,15 @@ imageTrace	Outline	轮廓
 @msg	it has more than {MAX_NODES} objects	它包含超过 {MAX_NODES} 个对象
 @msg	it has no layers	它没有图层
 @msg	it has too many values in a row	它的一行中值过多
-@msg	it has {_1}, which VectorCraft doesn't read from it yet	它包含 {_1}，VectorCraft 尚不能从中读取
+@msg	it has {_1}, which PAULGA Vector doesn't read from it yet	它包含 {_1}，PAULGA Vector 尚不能从中读取
 @msg	its objects are nested too deeply	其对象嵌套过深
 @msg	its section ending with `%{end}` doesn't end	其以 `%{end}` 结束的部分没有结束
-@msg	an image VectorCraft can't read was left out	已略去 VectorCraft 无法读取的图像
+@msg	an image PAULGA Vector can't read was left out	已略去 PAULGA Vector 无法读取的图像
 @msg	graphs come in as plain art, without their data or settings	图表作为普通图稿导入，不保留其数据和设置
 @msg	an image whose data is cut short was left out	已略去数据不完整的图像
 @msg	an embedded image of {_1} × {_2} pixels was reduced to {_3} × {_4} pixels to keep the layers	为保留图层，{_1} × {_2} 像素的嵌入图像已缩小为 {_3} × {_4} 像素
 @msg	gradient “{name}” isn't defined in the file: a plain colour stands in for it	文件中未定义渐变“{name}”：已改用纯色代替
-@msg	brushes VectorCraft can't read yet were left out of the Brushes panel ({_1})	VectorCraft 尚无法读取的画笔未加入“画笔”面板 ({_1})
+@msg	brushes PAULGA Vector can't read yet were left out of the Brushes panel ({_1})	PAULGA Vector 尚无法读取的画笔未加入“画笔”面板 ({_1})
 @msg	objects with several fills or strokes, variable-width strokes, effects or brushes came in as their drawn look ({_1}): their appearance isn't editable yet	带有多个填色或描边、可变宽度描边、效果或画笔的对象已按其绘制外观导入 ({_1})：其外观尚不可编辑
 @msg	the name `{name}` isn't UTF-8 and was read as {label}: if it looks wrong, open the file with another legacyNameEncoding	名称 `{name}` 不是 UTF-8，已按 {label} 读取：如果显示不正确，请使用其他 legacyNameEncoding 打开文件
 @msg	the name `{name}` isn't UTF-8, and parts of it aren't valid {label} either: open the file with another legacyNameEncoding	名称 `{name}` 不是 UTF-8，且部分内容在 {label} 中也无效：请使用其他 legacyNameEncoding 打开文件
@@ -5125,7 +5117,7 @@ imageTrace	Outline	轮廓
 @msg	the program asks for a resource that isn't defined	程序请求了未定义的资源
 @msg	a calculation has no result, as in a division by zero	计算没有结果，例如除以零
 @msg	the operator looks for a mark on the stack and finds none	运算符在栈中找不到标记
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know	它使用了 `{at}`，VectorCraft 的 PostScript 读取器无法识别
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know	它使用了 `{at}`，PAULGA Vector 的 PostScript 读取器无法识别
 @msg	the file was read up to an error ({why}): what follows it was left out	文件已读取到出错处 ({why})：其后的内容已略去
 @msg	this file's PostScript couldn't be read ({why}): {what}	无法读取此文件的 PostScript ({why})：{what}
 @msg	it has no page	它没有页面
@@ -5143,7 +5135,7 @@ imageTrace	Outline	轮廓
 @msg	its Windows metafile preview was opened instead, which may simplify the art	已改为打开其 Windows 图元文件预览，图稿可能会被简化
 @msg	its preview was placed instead, at screen resolution	已改为以屏幕分辨率置入其预览
 @msg	shadings of more than 4096 patches or triangles were left out	已略去超过 4096 个面片或三角形的着色
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know, in {procs}	它在 {procs} 中使用了 `{at}`，VectorCraft 的 PostScript 读取器无法识别
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know, in {procs}	它在 {procs} 中使用了 `{at}`，PAULGA Vector 的 PostScript 读取器无法识别
 @msg	the export region is not finite	导出区域不是有限值
 @msg	a page out of range	页面超出范围
 @msg	a page's placement is not finite	页面的位置不是有限值
@@ -5152,8 +5144,8 @@ imageTrace	Outline	轮廓
 @msg	the preview image is empty	预览图像为空
 @msg	the thumbnail image is malformed	缩览图格式错误
 @msg	can't encode the document: {0}	无法编码文档：{0}
-@msg	can't save version {0}: VectorCraft writes versions {MIN_VERSION} to {VERSION}	无法保存版本 {0}：VectorCraft 写入的版本为 {MIN_VERSION} 到 {VERSION}
-@msg	file version {0} is newer than this VectorCraft supports ({VERSION})	文件版本 {0} 比此 VectorCraft 支持的版本 ({VERSION}) 更新
+@msg	can't save version {0}: PAULGA Vector writes versions {MIN_VERSION} to {VERSION}	无法保存版本 {0}：PAULGA Vector 写入的版本为 {MIN_VERSION} 到 {VERSION}
+@msg	file version {0} is newer than this PAULGA Vector supports ({VERSION})	文件版本 {0} 比此 PAULGA Vector 支持的版本 ({VERSION}) 更新
 @msg	invalid image data for `{0}`	`{0}` 的图像数据无效
 @msg	not a VectorCraft file: {0}	不是 VectorCraft 文件：{0}
 @msg	the compressed file unpacks to more than {_1} MB	压缩文件解压后超过 {_1} MB
@@ -5214,7 +5206,7 @@ imageTrace	Outline	轮廓
 @msg	plug-in output: {0}	增效工具输出：{0}
 @msg	plug-in parameters: {0}	增效工具参数：{0}
 @msg	plug-in trapped: {0}	增效工具运行时出错 (trap)：{0}
-@msg	is not an image VectorCraft reads	不是 VectorCraft 可读取的图像
+@msg	is not an image PAULGA Vector reads	不是 PAULGA Vector 可读取的图像
 @msg	not found	未找到
 @msg	SVG parse error: {0}	SVG 解析错误：{0}
 @msg	decimals must be {_1}–{_2} (got {_3})	decimals 必须为 {_1}–{_2} (实际为 {_3})
@@ -5430,7 +5422,7 @@ imageTrace	Outline	轮廓
 @msg	the action set file is larger than 8 MiB	动作组文件大于 8 MiB
 @msg	`{ID}`: the reference would be larger than {MAX_BYTES} bytes	`{ID}`：参考将大于 {MAX_BYTES} 字节
 @msg	the action set file holds more than 1,000 actions	动作组文件包含超过 1,000 个动作
-@msg	the action set file needs a later version of VectorCraft	动作组文件需要更高版本的 VectorCraft
+@msg	the action set file needs a later version of PAULGA Vector	动作组文件需要更高版本的 PAULGA Vector
 @msg	an action in the action set file has more than 10,000 steps	动作组文件中有动作超过 10,000 个步骤
 @msg	choose a folder to export to	请选择要导出到的文件夹
 @msg	the selection has no URL (or they differ)	所选对象没有 URL (或其 URL 各不相同)
@@ -5695,7 +5687,7 @@ liquify-list-end	{0}, {1}	{0}和{1}
 @msgplural	{notice}. Opened with {n} note: {first}|{notice}. Opened with {n} notes: {first}	{notice}。已打开，有 {n} 条注释：{first}
 @msgplural	Saved {path} with {n} note: {first}|Saved {path} with {n} notes: {first}	已保存 {path}，有 {n} 条注释：{first}
 @msg	Saving recovery data for {_1}	正在保存 {_1} 的恢复数据
-@msg	This shortcut file is in a form VectorCraft can't read.	此快捷键文件的格式 VectorCraft 无法读取。
+@msg	This shortcut file is in a form PAULGA Vector can't read.	此快捷键文件的格式 PAULGA Vector 无法读取。
 @msg	bad shortcut	快捷键无效
 @msg	can't parse shortcut `{c}`	无法解析快捷键 `{c}`
 @msg	can't parse shortcut `{s}` for `{k}`	无法解析 `{k}` 的快捷键 `{s}`
@@ -5729,13 +5721,13 @@ liquify-list-end	{0}, {1}	{0}和{1}
 @msg	unknown workspace (one of {_1})	未知工作区 (应为 {_1} 之一)
 @msg	workspace name can't be empty	工作区名称不能为空
 @msg	No fonts are missing in this document	此文档中没有缺失的字体
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	VectorCraft 不会搜索其他应用或系统的文件夹：{path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	VectorCraft 不会搜索“用户”中的 Shared 或 Public 文件夹：{path}
+@msg	PAULGA Vector doesn't search other apps' or the system's folders: {path}	PAULGA Vector 不会搜索其他应用或系统的文件夹：{path}
+@msg	PAULGA Vector doesn't search the Shared or Public folder in Users: {path}	PAULGA Vector 不会搜索“用户”中的 Shared 或 Public 文件夹：{path}
 @msg	{path} is not a folder	{path} 不是文件夹
 @msg	the search couldn't start: try again in a moment	无法开始搜索：请稍后重试
 @msg	searching a folder isn't available on the web	网页版无法搜索文件夹
 @msg	every search thread stopped on an internal error (please report this bug)	所有搜索线程均因内部错误而停止 (请报告此错误)
-@msg	VectorCraft's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	此处未设置 VectorCraft 的字体文件夹：桌面应用和 vectorcraft-cli 会设置该文件夹
+@msg	PAULGA Vector's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	此处未设置 PAULGA Vector 的字体文件夹：桌面应用和 vectorcraft-cli 会设置该文件夹
 @msg	choose the font files to add	请选择要添加的字体文件
 @msg	not a file	不是文件
 @msg	not a font file	不是字体文件
@@ -5793,11 +5785,11 @@ liquify-list-end	{0}, {1}	{0}和{1}
 @msg	the HEIC or HEIF file can't be read	无法读取 HEIC 或 HEIF 文件
 @msg	the HEIC or HEIF file holds a kind of image that can't be read	HEIC 或 HEIF 文件包含无法读取的图像类型
 @msg	HEIC and HEIF images can't be opened in this build	此版本无法打开 HEIC 和 HEIF 图像
-@msg	CDR {version} drawings can't be opened: VectorCraft reads versions 1 to 27	无法打开 CDR {version} 绘图：VectorCraft 读取的版本为 1 到 27
+@msg	CDR {version} drawings can't be opened: PAULGA Vector reads versions 1 to 27	无法打开 CDR {version} 绘图：PAULGA Vector 读取的版本为 1 到 27
 @msg	this CDR drawing can't be read ({why})	无法读取此 CDR 绘图 ({why})
-@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects VectorCraft doesn't read yet were left out	已略去 VectorCraft 尚不能读取的 CDR 文本、位图、调和、轮廓图、画笔描边和其他对象
+@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects PAULGA Vector doesn't read yet were left out	已略去 PAULGA Vector 尚不能读取的 CDR 文本、位图、调和、轮廓图、画笔描边和其他对象
 @msg	CDR fountain, pattern, texture and PostScript fills were left out	已略去 CDR 的渐变、图样、底纹和 PostScript 填充
-@msg	colors in CDR color models VectorCraft doesn't read were opened as black	VectorCraft 不能读取的 CDR 颜色模型中的颜色已作为黑色打开
+@msg	colors in CDR color models PAULGA Vector doesn't read were opened as black	PAULGA Vector 不能读取的 CDR 颜色模型中的颜色已作为黑色打开
 @msg	CDR library colors that the drawing stores only by number were opened as black spot colors	绘图仅按编号存储的 CDR 库颜色已作为黑色专色打开
 @msg	CDR outline arrowheads were left out	已略去 CDR 轮廓线的箭头
 @msg	CDR envelopes were not applied, and the shapes under them keep their outlines	未应用 CDR 封套，其中的形状保留原有轮廓
@@ -5806,9 +5798,9 @@ liquify-list-end	{0}, {1}	{0}和{1}
 @msg	damaged parts of the drawing were left out	已略去绘图中损坏的部分
 @msg	CDR pages longer than 163,830 pt were opened at that length, and art near their edges lies outside the artboard	长度超过 163,830 pt 的 CDR 页面已按该长度打开，其边缘附近的图稿位于画板之外
 @msg	this CMX file can't be read ({why})	无法读取此 CMX 文件 ({why})
-@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects VectorCraft doesn't read yet were left out	已略去 VectorCraft 尚不能读取的 CMX 文本、图像、矩形、椭圆、剪切路径和其他对象
+@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects PAULGA Vector doesn't read yet were left out	已略去 PAULGA Vector 尚不能读取的 CMX 文本、图像、矩形、椭圆、剪切路径和其他对象
 @msg	CMX fills other than uniform colors were left out	已略去 CMX 中均匀颜色以外的填充
-@msg	colors in CMX color models VectorCraft doesn't read were opened as black	VectorCraft 不能读取的 CMX 颜色模型中的颜色已作为黑色打开
+@msg	colors in CMX color models PAULGA Vector doesn't read were opened as black	PAULGA Vector 不能读取的 CMX 颜色模型中的颜色已作为黑色打开
 @msg	CMX library colors that the file stores only by number were opened as black spot colors	文件仅按编号存储的 CMX 库颜色已作为黑色专色打开
 @msg	CMX outline arrowheads were left out	已略去 CMX 轮廓线的箭头
 @msg	CMX lenses were not applied	未应用 CMX 透镜
@@ -5838,9 +5830,9 @@ liquify-list-end	{0}, {1}	{0}和{1}
 @msg	{n} layers were left out (hidden layers and the layers clipped to them)	已略去 {n} 个图层（隐藏的图层以及剪切到这些图层的图层）
 @msg	1 layer clipped to a fill layer that wasn't drawn was left out	已略去 1 个剪切到未绘制填充图层的图层
 @msg	{n} layers clipped to fill layers that weren't drawn were left out	已略去 {n} 个剪切到未绘制填充图层的图层
-@msg	layers in blend modes VectorCraft doesn't have ({modes}) were merged with the layers below them	使用 VectorCraft 没有的混合模式 ({modes}) 的图层已与其下方的图层合并
-@msg	1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	1 个使用 VectorCraft 没有的混合模式的图层以正常模式导入：合并需要的内存超出允许范围
-@msg	{n} layers in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	{n} 个使用 VectorCraft 没有的混合模式的图层以正常模式导入：合并需要的内存超出允许范围
+@msg	layers in blend modes PAULGA Vector doesn't have ({modes}) were merged with the layers below them	使用 PAULGA Vector 没有的混合模式 ({modes}) 的图层已与其下方的图层合并
+@msg	1 layer in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	1 个使用 PAULGA Vector 没有的混合模式的图层以正常模式导入：合并需要的内存超出允许范围
+@msg	{n} layers in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	{n} 个使用 PAULGA Vector 没有的混合模式的图层以正常模式导入：合并需要的内存超出允许范围
 @msg	1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed	1 个剪切到下方图层的图层未经剪切导入：合并需要的内存超出允许范围
 @msg	{n} layers clipped to the layer below came in unclipped: the merge needs more memory than allowed	{n} 个剪切到下方图层的图层未经剪切导入：合并需要的内存超出允许范围
 @msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers 适用于以 layers: true 置入的 PSD 文件
@@ -5894,7 +5886,7 @@ liquify-list-end	{0}, {1}	{0}和{1}
 @msg	invalid native panel set	原生面板集无效
 @msg	missing panel layout	缺少面板布局
 @msg	unsupported native docking operation	不支持的原生停靠操作
-@msg	the compressed file unpacks to more than VectorCraft reads ({_1} MB of document, {_2} MB per image)	压缩文件解压后超出 VectorCraft 的读取上限 (文档 {_1} MB，每张图像 {_2} MB)
+@msg	the compressed file unpacks to more than PAULGA Vector reads ({_1} MB of document, {_2} MB per image)	压缩文件解压后超出 PAULGA Vector 的读取上限 (文档 {_1} MB，每张图像 {_2} MB)
 @msg	the document is too large to save compressed ({0}): save it with Use Compression off	文档过大，无法压缩保存 ({0})：请关闭“使用压缩”后保存
 @msg	the file stopped being read (please report this bug)	文件读取已中断 (请报告此错误)
 @msg	the image can't be read as a texture	无法将图像作为纹理读取
@@ -5946,7 +5938,7 @@ liquify-list-end	{0}, {1}	{0}和{1}
 # Import Shortcut Set (Keyboard Shortcuts › Import…, File › Open of a .kys file) and its commands.
 	Import Shortcut Set	导入快捷键组
 	Import Shortcut Set…	导入快捷键组…
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	文件中的每个条目都会对应到 VectorCraft 的工具、命令或面板。请检查对应结果，并回答剩余的条目。
+	Each entry of the file is matched to a PAULGA Vector tool, command or panel. Check the matches and answer what is left.	文件中的每个条目都会对应到 PAULGA Vector 的工具、命令或面板。请检查对应结果，并回答剩余的条目。
 	Keys	按键
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	文件以代码记录按键和修饰键。请检查建议的含义，并回答尚未确定的代码。
 	Click, then press the key this code stands for (Esc cancels)	单击后按下此代码代表的键 (Esc 取消)
@@ -5956,7 +5948,7 @@ liquify-list-end	{0}, {1}	{0}和{1}
 	not known yet	尚未确定
 	Shortcuts	快捷键
 	In the File	文件中的名称
-	In VectorCraft	VectorCraft 中的对应
+	In PAULGA Vector	PAULGA Vector 中的对应
 	Needs Attention Only	仅显示需要处理的条目
 	Ready	就绪
 	Needs a choice	需要选择
@@ -6097,7 +6089,7 @@ liquify-list-end	{0}, {1}	{0}和{1}
 	Unsorted	不排序
 	Differences from VectorCraft Default:	与 VectorCraft 默认设置的差异：
 	Differences from [Default]:	与 [默认] 的差异：
-	Keeps the document editable: VectorCraft reopens the PDF with nothing lost. For files you'll edit again.	保持文档可编辑：VectorCraft 可无损重新打开该 PDF。适合还会再次编辑的文件。
+	Keeps the document editable: PAULGA Vector reopens the PDF with nothing lost. For files you'll edit again.	保持文档可编辑：PAULGA Vector 可无损重新打开该 PDF。适合还会再次编辑的文件。
 	VectorCraft Default	VectorCraft 默认设置
 	PDF 1.7	PDF 1.7
 	[Default]	[默认]
@@ -6229,7 +6221,7 @@ liquify-list-end	{0}, {1}	{0}和{1}
 	Any Kind	所有类型
 	Font Technology	字体技术
 font-technology	Variable	可变
-	Applies the next time VectorCraft starts.	下次启动 VectorCraft 时生效。
+	Applies the next time PAULGA Vector starts.	下次启动 PAULGA Vector 时生效。
 	Collapse to Icons	折叠为图标
 	Decorative	装饰
 	Dim Images to:	图像变暗至：
@@ -6400,7 +6392,7 @@ axis	Both	两者
 
 # The macOS menu bar (native_menu): the app and Window menus' system items, Settings pages.
 	Services	服务
-	Hide VectorCraft	隐藏 VectorCraft
+	Hide PAULGA Vector	隐藏 PAULGA Vector
 	Bring All to Front	前置全部窗口
 	Settings	设置
 	Break Link	断开链接
@@ -6529,10 +6521,10 @@ effect	Horizontal	水平
 effect	Vertical	垂直
 	Edge	边缘
 	System Title Bar	系统标题栏
-	VectorCraft Title Bar on Every Desktop	在所有桌面上使用 VectorCraft 标题栏
+	PAULGA Vector Title Bar on Every Desktop	在所有桌面上使用 PAULGA Vector 标题栏
 	The VECTORCRAFT_TITLEBAR environment variable chooses the title bar while it is set.	设置了环境变量 VECTORCRAFT_TITLEBAR 时，由它选择标题栏。
 	System Title Bar takes precedence over this option while it is on.	开启系统标题栏时，它优先于此选项。
-	This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off.	未开启“在所有桌面上使用 VectorCraft 标题栏”时，无论此选项是否开启，此桌面都会绘制窗口的标题栏。
+	This desktop draws the window's title bar with this option on or off while PAULGA Vector Title Bar on Every Desktop is off.	未开启“在所有桌面上使用 PAULGA Vector 标题栏”时，无论此选项是否开启，此桌面都会绘制窗口的标题栏。
 	Value Axis	数值轴
 	On Left Side	左侧
 	On Right Side	右侧
@@ -6816,7 +6808,7 @@ lighting	Light	光源
 @msg	EPS doesn't take it (see document.formats)	EPS 不接受它 (参见 document.formats)
 @msg	DXF doesn't take it (see document.formats)	DXF 不接受它 (参见 document.formats)
 @msg	{name} must be {range} (got {v})	{name} 必须为 {range} (实际为 {v})
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	首先尝试的图形处理器无法显示窗口，因此 VectorCraft 已在 {summary} 上重新启动 (设置 › 性能 › 图形处理器 › 自动 会使用驱动显示器的处理器)
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	首先尝试的图形处理器无法显示窗口，因此 PAULGA Vector 已在 {summary} 上重新启动 (设置 › 性能 › 图形处理器 › 自动 会使用驱动显示器的处理器)
 @msg	Sent “{title}” to {to}	已将 “{title}” 发送到 {to}
 @msg	Sent “{title}” to {to}. The spooler replied: {note}	已将 “{title}” 发送到 {to}。打印队列的回复：{note}
 @msg	the default printer	默认打印机
@@ -8398,7 +8390,7 @@ breakText	Glyphs	字形
 	Assamese	阿萨姆语
 	Konkani	孔卡尼语
 	Sindhi	信德语
-	VectorCraft {release} and later (version {n})	VectorCraft {release} 及更高版本 (版本 {n})
+	PAULGA Vector {release} and later (version {n})	PAULGA Vector {release} 及更高版本 (版本 {n})
 # Document Tools add-on: Export All Open Documents (#4920).
 	Export All Open Documents as PDF	将所有打开的文档导出为 PDF
 	Export All Open Documents as SVG	将所有打开的文档导出为 SVG
@@ -8550,21 +8542,21 @@ breakText	Glyphs	字形
 # Copy Troubleshooting Info
 	Copy Troubleshooting Info	复制故障排除信息
 @msg	Copied the troubleshooting info	已复制故障排除信息
-@msg	The last session of VectorCraft stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	上次的 VectorCraft 会话在关闭前停止了响应。帮助 › 复制故障排除信息 可复制用于错误报告的详细信息
+@msg	The last session of PAULGA Vector stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	上次的 PAULGA Vector 会话在关闭前停止了响应。帮助 › 复制故障排除信息 可复制用于错误报告的详细信息
 
 # Safe Mode
 	Safe Mode…	安全模式…
 	Safe Mode	安全模式
 	Help › Safe Mode…	帮助 › 安全模式…
 	Enable on Re-launch	下次启动时启用
-	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	VectorCraft 上次启动时在载入增效工具 {name} 期间停止。该增效工具不一定是原因。
+	The last launch of PAULGA Vector stopped while the plug-in {name} was loading. It may not be what stopped it.	PAULGA Vector 上次启动时在载入增效工具 {name} 期间停止。该增效工具不一定是原因。
 	Disable and Continue	停用并继续
 	Start Normally	正常启动
 	Start in Safe Mode	以安全模式启动
-	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	VectorCraft 处于安全模式：在正常启动之前，不会载入或运行任何增效工具。
+	PAULGA Vector is in Safe Mode: no plug-ins load or run until it starts normally.	PAULGA Vector 处于安全模式：在正常启动之前，不会载入或运行任何增效工具。
 	Disabled plug-ins	已停用的增效工具
 	No plug-ins are disabled.	没有停用的增效工具。
-@msg	Safe Mode is on: plug-ins don't load or run until VectorCraft starts normally	安全模式已开启：在 VectorCraft 正常启动之前，增效工具不会载入或运行
+@msg	Safe Mode is on: plug-ins don't load or run until PAULGA Vector starts normally	安全模式已开启：在 PAULGA Vector 正常启动之前，增效工具不会载入或运行
 @msg	give `id` or `file` (see plugin.safeMode)	请提供 `id` 或 `file` (请参阅 plugin.safeMode)
 @msg	that plug-in isn't disabled (see plugin.safeMode)	该增效工具未停用 (请参阅 plugin.safeMode)
 @msg	Couldn't save the disabled plug-ins for the next launch	无法为下次启动保存已停用的增效工具
@@ -9128,7 +9120,7 @@ breakText	Glyphs	字形
 @msg	Invalid dimension offset	尺寸标注的偏移无效
 @msg	Invalid point	点无效
 @msg	Join: a subpath went missing	连接：有一条子路径丢失
-@msg	Lock Workspace is not available in VectorCraft	VectorCraft 不提供锁定工作区
+@msg	Lock Workspace is not available in PAULGA Vector	PAULGA Vector 不提供锁定工作区
 @msg	Move Panel to New Window is not available: floating panels stay in the main window	无法将面板移到新窗口：浮动面板只能留在主窗口中
 @msg	Offset Path: the path is too complex to offset	偏移路径：路径过于复杂，无法偏移
 @msg	Offset Path: {e}	偏移路径：{e}
@@ -9307,7 +9299,7 @@ breakText	Glyphs	字形
 @msg	`{_1}` would be overwritten by the package: choose a different folder or name	打包会覆盖 `{_1}`：请选择其他文件夹或名称
 @msg	`{file}` has no art to place	`{file}` 中没有可置入的图稿
 @msg	`{file}` is over {_1} MB	`{file}` 超过 {_1} MB
-@msg	`{f}` belongs to a VectorCraft that is running	`{f}` 属于正在运行的 VectorCraft
+@msg	`{f}` belongs to a PAULGA Vector that is running	`{f}` 属于正在运行的 PAULGA Vector
 @msg	`{f}` is the copy of a document open now	`{f}` 是当前已打开文档的副本
 @msg	`{id}` is no writable format (see document.formats)	`{id}` 不是可写入的格式 (参见 document.formats)
 @msg	`{id}` isn't a loaded library	`{id}` 不是已载入的库
@@ -9510,8 +9502,8 @@ breakText	Glyphs	字形
 @msg	can't linearise the PDF: {why}	无法线性化 PDF：{why}
 @msg	can't open `{_1}`: {_2}	无法打开 `{_1}`：{_2}
 @msg	can't open `{_1}`: {e}	无法打开 `{_1}`：{e}
-@msg	can't open `{name}`: not a format VectorCraft reads (see document.formats)	无法打开 `{name}`：不是 VectorCraft 可读取的格式 (参见 document.formats)
-@msg	can't place `{name}`: not a format VectorCraft reads (see document.formats)	无法置入 `{name}`：不是 VectorCraft 可读取的格式 (参见 document.formats)
+@msg	can't open `{name}`: not a format PAULGA Vector reads (see document.formats)	无法打开 `{name}`：不是 PAULGA Vector 可读取的格式 (参见 document.formats)
+@msg	can't place `{name}`: not a format PAULGA Vector reads (see document.formats)	无法置入 `{name}`：不是 PAULGA Vector 可读取的格式 (参见 document.formats)
 @msg	can't read back the written PDF: {e}	无法读回已写出的 PDF：{e}
 @msg	can't read this Word document: {why}	无法读取此 Word 文档：{why}
 @msg	can't write .{e} images: use .png, .jpg, .gif, .webp, .tif or .bmp	无法写出 .{e} 图像：请使用 .png、.jpg、.gif、.webp、.tif 或 .bmp
@@ -9966,7 +9958,7 @@ breakText	Glyphs	字形
 @msg	not a stored or deflated central record	不是以存储或 deflate 方式保存的中央记录
 @msg	not a valid SVGZ file: {e}	不是有效的 SVGZ 文件：{e}
 @msg	not an RTF file: it doesn't start with {\\rtf	不是 RTF 文件：它不是以 {\\rtf 开头
-@msg	not an image VectorCraft reads (see document.formats)	不是 VectorCraft 可读取的图像 (参见 document.formats)
+@msg	not an image PAULGA Vector reads (see document.formats)	不是 PAULGA Vector 可读取的图像 (参见 document.formats)
 @msg	not area type (text in a frame) outside perspective	不是透视之外的区域文字 (文本框中的文本)
 @msg	not editing an opacity mask	当前没有在编辑不透明度蒙版
 @msg	not type on a path outside perspective	不是透视之外的路径文字
@@ -10208,8 +10200,8 @@ breakText	Glyphs	字形
 @msg	the Word document has too much text to place as type (at most {_1} MB)	Word 文档的文本过多，无法作为文字置入 (最多 {_1} MB)
 @msg	the Word document is encrypted or protected with a password; save it without one to place it	Word 文档已加密或受密码保护；请去掉密码保存后再置入
 @msg	the Word document is too large to place (its {name} stream holds more than {_1} MB)	Word 文档过大，无法置入 (其 {name} 流超过 {_1} MB)
-@msg	the Word document was last saved with fast save, which VectorCraft doesn't read; save it again with fast save turned off	Word 文档上次是以快速保存方式保存的，VectorCraft 无法读取；请关闭快速保存后重新保存
-@msg	the Word document was saved by Word 6.0 or Word 95, which VectorCraft doesn't read; save it as a Word 97-2003 document	Word 文档是由 Word 6.0 或 Word 95 保存的，VectorCraft 无法读取；请将其另存为 Word 97-2003 文档
+@msg	the Word document was last saved with fast save, which PAULGA Vector doesn't read; save it again with fast save turned off	Word 文档上次是以快速保存方式保存的，PAULGA Vector 无法读取；请关闭快速保存后重新保存
+@msg	the Word document was saved by Word 6.0 or Word 95, which PAULGA Vector doesn't read; save it as a Word 97-2003 document	Word 文档是由 Word 6.0 或 Word 95 保存的，PAULGA Vector 无法读取；请将其另存为 Word 97-2003 文档
 @msg	the Word document's text is made of more than {MAX_PIECES} pieces, too many to place	Word 文档的文本由超过 {MAX_PIECES} 个片段组成，过多而无法置入
 @msg	the action set ids are not a list	动作组 ID 不是列表
 @msg	the active paint is not a gradient	当前上色不是渐变
@@ -10556,7 +10548,7 @@ breakText	Glyphs	字形
 @msg	The 3D shadow is too complex; turn Shadows off or simplify the art	3D 阴影过于复杂；请关闭阴影或简化图稿
 @msg	The shape contains invalid coordinates	形状包含无效坐标
 @msg	Too many Revolve faces for visibility evaluation	回转的面过多，无法进行可见性计算
-@msg	VectorCraft reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	VectorCraft 最多从色板交换文件中读取 {ASE_MAX_ENTRIES} 个颜色和组，而此库有 {entries} 个
+@msg	PAULGA Vector reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	PAULGA Vector 最多从色板交换文件中读取 {ASE_MAX_ENTRIES} 个颜色和组，而此库有 {entries} 个
 @msg	WebP encoding failed: {e}	WebP 编码失败：{e}
 @msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	WebP 编码失败：图像太大，无法生成有失真 WebP：请降低分辨率或选择无失真
 @msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`：{why}

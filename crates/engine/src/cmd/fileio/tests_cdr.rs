@@ -598,7 +598,7 @@ fn other_versions_and_damaged_drawings_say_why() {
     let e = open_bytes(&mut s, "old.cdr", &synth::riff(200, &[]), None).unwrap_err().to_string();
     assert!(e.contains("can't be read (RIFF files of versions before 3 are not read)"), "{e}");
     let e = open_bytes(&mut s, "new.cdr", &synth::riff(2800, &[]), None).unwrap_err().to_string();
-    assert!(e.contains("CDR 28 drawings can't be opened: VectorCraft reads versions 1 to 27"), "{e}");
+    assert!(e.contains("CDR 28 drawings can't be opened: PAULGA Vector reads versions 1 to 27"), "{e}");
     // A file that starts like one of version 1 or 2 but whose offsets don't fit it.
     let e = open_bytes(&mut s, "odd.cdr", b"WLe\0 and no more", None).unwrap_err().to_string();
     assert!(e.contains("can't be read (not a CDR drawing)"), "{e}");

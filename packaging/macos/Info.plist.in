@@ -37,11 +37,11 @@
     <string>zh-Hant</string>
   </array>
   <key>CFBundleDisplayName</key>
-  <string>VectorCraft</string>
+  <string>PAULGA Vector</string>
   <key>CFBundleName</key>
-  <string>VectorCraft</string>
+  <string>PAULGA Vector</string>
   <key>CFBundleExecutable</key>
-  <string>VectorCraft</string>
+  <string>PAULGA Vector</string>
   <key>CFBundleIdentifier</key>
   <string>ai.storyteller.vectorcraft</string>
   <key>CFBundleInfoDictionaryVersion</key>
@@ -59,7 +59,7 @@
   <key>VectorCraftBuildCommit</key>
   <string>@BUILD_SHA@</string>
   <key>CFBundleIconFile</key>
-  <string>VectorCraft</string>
+  <string>PAULGA Vector</string>
   <key>LSApplicationCategoryType</key>
   <string>public.app-category.graphics-design</string>
   <!-- Must match MACOSX_DEPLOYMENT_TARGET in package.sh. Big Sur is the first release on
@@ -76,7 +76,7 @@
   <string>Copyright © the VectorCraft authors. MIT OR Apache-2.0.</string>
 
   <!-- Every format File › Open reads (OPEN_EXTS in crates/engine/src/cmd/fileio/formats.rs; a test in
-       apps/vectorcraft checks this list), so Finder offers VectorCraft for them (Open With,
+       apps/vectorcraft checks this list), so Finder offers PAULGA Vector for them (Open With,
        double-click, Dock drop). VectorCraft owns its own formats; for the others it is an
        alternate, so it doesn't take over another app's files. The app isn't NSDocument-based (no
        NSDocumentClass): it opens these files itself (apps/vectorcraft/src/open_documents.rs). -->
@@ -162,7 +162,7 @@
         <string>public.image</string>
       </array>
       <key>UTTypeIconFile</key>
-      <string>VectorCraft</string>
+      <string>PAULGA Vector</string>
       <key>UTTypeTagSpecification</key>
       <dict>
         <key>public.filename-extension</key>

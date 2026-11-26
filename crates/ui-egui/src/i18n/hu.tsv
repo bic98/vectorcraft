@@ -161,7 +161,7 @@
 	A5	A5
 	A6	A6
 	About	Névjegy
-	About VectorCraft	A VectorCraft névjegye
+	About PAULGA Vector	A PAULGA Vector névjegye
 	above	fölötte
 	Above Text	Szöveg fölött
 	Absolute	Abszolút
@@ -304,7 +304,7 @@ font-technology	Variable	Változó
 	Appearance of Black	A fekete megjelenése
 	Appearance panel	Megjelenés panel
 	Appearance Panel	Megjelenés panel
-	Applies the next time VectorCraft starts.	A VectorCraft következő indításakor lép életbe.
+	Applies the next time PAULGA Vector starts.	A PAULGA Vector következő indításakor lép életbe.
 	Applies when the linked file is relinked or updated.	A csatolt fájl újracsatolásakor vagy frissítésekor érvényes.
 	Apply	Alkalmaz
 	Apply Brush	Ecset alkalmazása
@@ -360,8 +360,6 @@ font-technology	Variable	Változó
 	Artboard:	Rajztábla:
 	Artboards	Rajztáblák
 	Artboards: {n}	Rajztáblák: {n}
-	ArtCraft Website	Az ArtCraft webhelye
-	ArtCraft website	Az ArtCraft webhelye
 	Artwork Colors	Grafika színei
 	As Multiple Assets	Több elemként
 	As Single Asset	Egy elemként
@@ -615,7 +613,7 @@ arrowhead	Target	Céltábla
 	Check Script	Szkript ellenőrzése
 	Check Script…	Szkript ellenőrzése…
 	Copy Report	Jelentés másolása
-	VectorCraft read this script without running it.	A VectorCraft futtatás nélkül olvasta be ezt a szkriptet.
+	PAULGA Vector read this script without running it.	A PAULGA Vector futtatás nélkül olvasta be ezt a szkriptet.
 	Needs nothing beyond plain JavaScript	Csak egyszerű JavaScript kell hozzá
 	Needs the script language's own objects or directives	A szkriptnyelv saját objektumai vagy direktívái kellenek hozzá
 	Needs the document model	A dokumentummodell kell hozzá
@@ -1203,7 +1201,6 @@ arrowhead	Target	Céltábla
 	Discard Empty Type	Üres szöveg elvetése
 	Discard Recovered Documents	Helyreállított dokumentumok elvetése
 	Discard White Overprint in Output	Fehér felülnyomás elvetése a kimenetben
-	Discord	Discord
 	Discretionary Hyphen	Feltételes elválasztójel
 	Discretionary Ligatures	Választható ligatúrák
 	Display All Blacks Accurately	Minden fekete pontos megjelenítése
@@ -2178,7 +2175,7 @@ file-filter	Templates	Sablonok
 	Hide Thumbnail	Bélyegkép elrejtése
 	Hide Thumbnails	Bélyegképek elrejtése
 	Hide Transparency Grid	Átlátszósági rács elrejtése
-	Hide VectorCraft	VectorCraft elrejtése
+	Hide PAULGA Vector	PAULGA Vector elrejtése
 	High	Magas
 	High (300 ppi)	Magas (300 ppi)
 	High Contrast	Erős kontraszt
@@ -2440,9 +2437,6 @@ file-filter	Templates	Sablonok
 	Its graphics, colors and text styles are deleted from this machine.	A grafikái, színei és szövegstílusai törlődnek erről a gépről.
 	Japanese	Japán
 	Join	Összekapcsolás
-	Join Our Discord	Csatlakozz a Discordunkhoz
-	Join our Discord	Csatlakozz a Discordunkhoz
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	Csatlakozz az ArtCraft-közösséghez a Discordon (discord.gg/artcraft)
 	Join the lines of each paragraph	Bekezdések sorainak összefűzése
 	Join Tool	Összekapcsolás
 	Joins	Csatlakozások
@@ -2467,7 +2461,7 @@ file-filter	Templates	Sablonok
 	Keep this row's colors (exclude)	A sor színeinek megtartása (kizárás)
 	Keep visible surfaces only when expanding	Kibontáskor csak a látható felületek megtartása
 	Keep:	Megtartás:
-	Keeps the document editable: VectorCraft reopens the PDF with nothing lost. For files you'll edit again.	Szerkeszthető marad a dokumentum: a VectorCraft veszteség nélkül nyitja meg újra a PDF-et. Azokhoz a fájlokhoz, amelyeket még szerkesztesz.
+	Keeps the document editable: PAULGA Vector reopens the PDF with nothing lost. For files you'll edit again.	Szerkeszthető marad a dokumentum: a PAULGA Vector veszteség nélkül nyitja meg újra a PDF-et. Azokhoz a fájlokhoz, amelyeket még szerkesztesz.
 	Key Color:	Kulcsszín:
 	Kerning	Alávágás
 	Keyboard Increment	Billentyűzetes lépésköz
@@ -2478,7 +2472,7 @@ file-filter	Templates	Sablonok
 # Import Shortcut Set (Keyboard Shortcuts › Import…, File › Open of a .kys file) and its commands.
 	Import Shortcut Set	Billentyűparancs-készlet importálása
 	Import Shortcut Set…	Billentyűparancs-készlet importálása…
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	A VectorCraft a fájl minden bejegyzését megfelelteti valamelyik eszközének, parancsának vagy paneljének. Ellenőrizd a megfeleltetéseket, és válaszolj a még nyitott kérdésekre.
+	Each entry of the file is matched to a PAULGA Vector tool, command or panel. Check the matches and answer what is left.	A PAULGA Vector a fájl minden bejegyzését megfelelteti valamelyik eszközének, parancsának vagy paneljének. Ellenőrizd a megfeleltetéseket, és válaszolj a még nyitott kérdésekre.
 	Keys	Billentyűk
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	A fájl a billentyűket és a módosítóbillentyűket kódként tárolja. Ellenőrizd a javasolt jelentéseket, és add meg a még ismeretlen kódok jelentését.
 	Click, then press the key this code stands for (Esc cancels)	Kattints, majd nyomd le azt a billentyűt, amelyet ez a kód jelöl (Esc: mégse)
@@ -2489,7 +2483,7 @@ file-filter	Templates	Sablonok
 	not known yet	még ismeretlen
 	Shortcuts	Billentyűparancsok
 	In the File	A fájlban
-	In VectorCraft	A VectorCraftban
+	In PAULGA Vector	A PAULGA Vectorban
 	Needs Attention Only	Csak a figyelmet igénylő sorok
 	Ready	Kész
 	Needs a choice	Választás szükséges
@@ -2513,7 +2507,7 @@ file-filter	Templates	Sablonok
 	Forget Import Matches	Importálási megfeleltetések elfelejtése
 @plural	agrees with {n} default shortcut|agrees with {n} default shortcuts	{n} alapértelmezett billentyűparanccsal egyezik|{n} alapértelmezett billentyűparanccsal egyezik
 @plural	{n} part of the file wasn't read|{n} parts of the file weren't read	Be nem olvasott fájlrész: {n}|Be nem olvasott fájlrész: {n}
-@msg	This shortcut file is in a form VectorCraft can't read.	Ez a billentyűparancsfájl olyan formátumú, amelyet a VectorCraft nem tud beolvasni.
+@msg	This shortcut file is in a form PAULGA Vector can't read.	Ez a billentyűparancsfájl olyan formátumú, amelyet a PAULGA Vector nem tud beolvasni.
 @msg	not a shortcut set: the text doesn't start with a slash name and an opening brace	nem billentyűparancs-készlet: a szöveg nem perjeles névvel és nyitó kapcsos zárójellel kezdődik
 	Keywords:	Kulcsszavak:
 	Kind	Típus
@@ -3166,9 +3160,9 @@ file-filter	Templates	Sablonok
 	Open Recent Files	Legutóbbi fájlok megnyitása
 	Open Swatch Library	Színminta-könyvtár megnyitása
 	Open the URL in the web browser	URL megnyitása a böngészőben
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Megnyitáskor kimaradt, amit a VectorCraft még nem tud beolvasni ({what}), ezért a fájl felülírásával ez végleg elvész. A megtartásához mentsd más néven.
+	Opening it left out what PAULGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Megnyitáskor kimaradt, amit a PAULGA Vector még nem tud beolvasni ({what}), ezért a fájl felülírásával ez végleg elvész. A megtartásához mentsd más néven.
 	“{name}” already exists. Replace it?	„{name}” már létezik. Felülírod?
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	A mentési panelen megadott név ez volt: „{typed}”, a VectorCraft pedig hozzáadta a fájltípus kiterjesztését. A fájl felülírásakor a tartalma elvész.
+	The name in the save panel was “{typed}”; PAULGA Vector added the file type's extension. Replacing the file overwrites its contents.	A mentési panelen megadott név ez volt: „{typed}”, a PAULGA Vector pedig hozzáadta a fájltípus kiterjesztését. A fájl felülírásakor a tartalma elvész.
 	Open…	Megnyitás…
 	Optical	Optikai
 	Optical Margin Alignment	Optikai margóigazítás
@@ -3593,7 +3587,7 @@ mark-style	Japanese	Japán
 	Quarter Space	Negyedkvirt-szóköz
 	Quick Actions	Gyorsműveletek
 	Quickly start a new file	Új fájl gyors létrehozása
-	Quit VectorCraft	Kilépés a VectorCraftból
+	Quit PAULGA Vector	Kilépés a PAULGA Vectorból
 	Radar Graph Tool	Sugárdiagram
 	Radial	Körkörös
 	Radial Blur	Körkörös elmosás
@@ -3985,7 +3979,7 @@ mark-style	Japanese	Japán
 	Snaps drawing, moving and scaling to the grid's subdivisions, even while the grid is hidden; while it is on, Snap to Pixel does not apply.	A rajzolást, mozgatást és méretezést a rács osztásaihoz illeszti, akkor is, ha a rács rejtve van; amíg be van kapcsolva, az Illesztés pixelhez nem érvényes.
 	The color of guides that are not selected; an artboard with a Guide Label draws its own guides in the label's color instead.	A nem kijelölt segédvonalak színe; a Segédvonalak címkéjével rendelkező rajztábla a saját segédvonalait a címke színével rajzolja.
 	Draws guides as solid lines or as dots, including the guides already in the document.	A segédvonalakat folytonos vonalként vagy pontokként rajzolja, a dokumentumban már meglévőket is.
-	With this on, guides are locked when VectorCraft starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Bekapcsolva a segédvonalak a VectorCraft indulásakor zárolva vannak; a beállítás módosítása azonnal zárolja vagy feloldja őket, és a Nézet › Segédvonalak › Segédvonalak zárolása továbbra is módosítja a zárolást.
+	With this on, guides are locked when PAULGA Vector starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Bekapcsolva a segédvonalak a PAULGA Vector indulásakor zárolva vannak; a beállítás módosítása azonnal zárolja vagy feloldja őket, és a Nézet › Segédvonalak › Segédvonalak zárolása továbbra is módosítja a zárolást.
 	With this on, holding Cmd/Ctrl as you start dragging from a ruler makes a guide on the active artboard only, or a canvas guide with the Artboard tool.	Bekapcsolva a vonalzóból való húzás kezdetén lenyomva tartott Cmd/Ctrl csak az aktív rajztáblán hoz létre segédvonalat, a Rajztábla eszközzel pedig a teljes vászonra kiterjedőt.
 	The color of the grid; the lines between major gridlines are drawn in a fainter shade of it.	A rács színe; a fő rácsvonalak közötti vonalak ennek halványabb árnyalatával jelennek meg.
 	Draws the grid as lines, or as dots along the major gridlines at each subdivision.	A rácsot vonalakként, vagy a fő rácsvonalak mentén minden osztásnál pontokként rajzolja.
@@ -4020,8 +4014,8 @@ mark-style	Japanese	Japán
 	On the desktop, the .wasm plug-ins in this folder load at startup and when you click OK with a new folder here, except in Safe Mode; the web version does not load them.	Az asztali változatban a mappa .wasm bővítményei indításkor töltődnek be, és amikor itt új mappával az OK gombra kattint, kivéve csökkentett módban; a webes változat nem tölti be őket.
 	Normal keeps each plug-in's own limits; with Large, a plug-in filter or command may run at least 250 million instructions besides those for its input. The time limit stays the same.	A Normál megtartja minden bővítmény saját korlátait; a Nagy beállítással egy bővítményszűrő vagy -parancs legalább 250 millió utasítást futtathat a bemenetéhez tartozókon felül. Az időkorlát nem változik.
 	How many instructions each run of a plug-in object filter may use; Large allows more than Normal with the same 60-second limit. Heavy filters keep their own budget.	Hány utasítást használhat egy bővítmény objektumszűrőjének egy-egy futása; a Nagy többet enged, mint a Normál, ugyanazzal a 60 másodperces korláttal. A nehéz szűrők megtartják saját keretüket.
-	The first scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	Az első munkalemez-választás: Startup, None vagy egy mappa elérési útja; a VectorCraft tárolja, de munkalemezeket még nem használ.
-	The second scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	A második munkalemez-választás: Startup, None vagy egy mappa elérési útja; a VectorCraft tárolja, de munkalemezeket még nem használ.
+	The first scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	Az első munkalemez-választás: Startup, None vagy egy mappa elérési útja; a PAULGA Vector tárolja, de munkalemezeket még nem használ.
+	The second scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	A második munkalemez-választás: Startup, None vagy egy mappa elérési útja; a PAULGA Vector tárolja, de munkalemezeket még nem használ.
 	How light or dark the interface is.	Milyen világos vagy sötét a felület.
 	The set of colors the interface is drawn in.	A színek, amelyekkel a felület rajzolódik.
 	The color of controls that are on, chosen or focused; the menu is dimmed while the Color Scheme has an accent of its own.	A bekapcsolt, kiválasztott vagy fókuszban lévő vezérlők színe; a menü halvány, amíg a Színsémának saját kiemelőszíne van.
@@ -4030,10 +4024,10 @@ mark-style	Japanese	Japán
 	Shows each tool group's name above its tools in the toolbar; off, the groups follow one another with nothing between them.	Az eszköztárban minden eszközcsoport nevét az eszközei fölött mutatja; kikapcsolva a csoportok egymás után következnek, semmi sincs köztük.
 	From now on, documents you open or create open as tabs; off, each opens in a floating window. Documents already open stay where they are.	Mostantól a megnyitott vagy létrehozott dokumentumok lapfülön nyílnak meg; kikapcsolva mindegyik lebegő ablakban nyílik meg. A már megnyitott dokumentumok a helyükön maradnak.
 	Makes the document tabs taller and their names larger.	Magasabbá teszi a dokumentumok lapfüleit, a nevüket pedig nagyobbá.
-	From the next start, the system draws the window's title bar where VectorCraft would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	A következő indítástól a rendszer rajzolja az ablak címsorát ott, ahol a VectorCraft egyébként a sajátját rajzolná; Linuxon és a BSD-rendszereken a VECTORCRAFT_TITLEBAR változó élvez elsőbbséget.
-	From the next start, VectorCraft draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	A következő indítástól a VectorCraft rajzolja az ablak címsorát ott is, ahol az asztali környezet rajzolná, hacsak nincs bekapcsolva a Rendszer címsora, vagy a VECTORCRAFT_TITLEBAR változó nem választja ki.
+	From the next start, the system draws the window's title bar where PAULGA Vector would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	A következő indítástól a rendszer rajzolja az ablak címsorát ott, ahol a PAULGA Vector egyébként a sajátját rajzolná; Linuxon és a BSD-rendszereken a VECTORCRAFT_TITLEBAR változó élvez elsőbbséget.
+	From the next start, PAULGA Vector draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	A következő indítástól a PAULGA Vector rajzolja az ablak címsorát ott is, ahol az asztali környezet rajzolná, hacsak nincs bekapcsolva a Rendszer címsora, vagy a VECTORCRAFT_TITLEBAR változó nem választja ki.
 	Makes the interface larger or smaller; art on the canvas keeps its size at the same zoom.	Nagyobbá vagy kisebbé teszi a felületet; a vásznon lévő grafika azonos nagyításnál megtartja a méretét.
-	The tool pointers VectorCraft draws grow and shrink with UI Scaling; off, they keep their size.	A VectorCraft által rajzolt eszközmutatók a Felület méretezésével együtt nőnek és kisebbednek; kikapcsolva megtartják a méretüket.
+	The tool pointers PAULGA Vector draws grow and shrink with UI Scaling; off, they keep their size.	A PAULGA Vector által rajzolt eszközmutatók a Felület méretezésével együtt nőnek és kisebbednek; kikapcsolva megtartják a méretüket.
 	The language of the interface; Auto uses the system's language. The dialog switches language as soon as you choose one.	A felület nyelve; az Automatikus a rendszer nyelvét használja. A párbeszédablak azonnal nyelvet vált, amint választ egyet.
 	Animated Zoom works only while this is on; off, Animated Zoom is dimmed and zooming does not animate.	Az Animált nagyítás csak akkor működik, ha ez be van kapcsolva; kikapcsolva az Animált nagyítás halvány, és a nagyítás nem animált.
 	The wheel's zoom glides in, and the Zoom tool zooms as you drag sideways or hold it down; off, the Zoom tool zooms to the area you drag across.	A görgős nagyítás simán úszik be, a Nagyító pedig akkor nagyít, amikor oldalra húz vagy lenyomva tartja; kikapcsolva a Nagyító arra a területre nagyít, amelyen áthúz.
@@ -4043,7 +4037,7 @@ mark-style	Japanese	Japán
 	From the next start, the window shows frames without waiting for the display to refresh, at most 240 a second; off, the display paces them. A present mode set at launch overrides it.	A következő indítástól az ablak a képkockákat a kijelző frissítésére várás nélkül jeleníti meg, legfeljebb másodpercenként 240-et; kikapcsolva a kijelző diktálja az ütemet. Az indításkor megadott megjelenítési mód felülírja.
 	The most undo steps each document keeps; lowering it drops the oldest steps when you click OK. Steps can also go sooner when they use too much memory.	A dokumentumonként megőrzött visszavonási lépések legnagyobb száma; kisebb szám az OK gombra kattintáskor törli a legrégebbi lépéseket. A lépések korábban is törlődhetnek, ha túl sok memóriát foglalnak.
 	Shows the artwork changing while you drag; off, outlines follow the drag and the artwork changes when you release. A ruler guide always moves as you drag.	Húzás közben mutatja a grafika változását; kikapcsolva körvonalak követik a húzást, és a grafika elengedéskor változik. A vonalzó segédvonala húzás közben mindig mozog.
-	How many worker threads draw the artwork; -1 uses one fewer than the cores VectorCraft may use, at most 8, and 0 uses none. The web version always uses none.	Hány munkaszál rajzolja a grafikát; a -1 eggyel kevesebbet használ, mint ahány magot a VectorCraft használhat, legfeljebb 8-at, a 0 egyet sem. A webes változat soha nem használ egyet sem.
+	How many worker threads draw the artwork; -1 uses one fewer than the cores PAULGA Vector may use, at most 8, and 0 uses none. The web version always uses none.	Hány munkaszál rajzolja a grafikát; a -1 eggyel kevesebbet használ, mint ahány magot a PAULGA Vector használhat, legfeljebb 8-at, a 0 egyet sem. A webes változat soha nem használ egyet sem.
 	From the next start on a Wayland desktop, X11 (XWayland) opens the window through XWayland; the other choices do so only when a pen is attached.	A következő indítástól Wayland asztalon az X11 (XWayland) az XWaylanden át nyitja meg az ablakot; a többi lehetőség csak akkor, ha toll van csatlakoztatva.
 	From the next start, the desktop version shows frames without waiting for the display's refresh, at most 240 a second; off, the display paces them.	A következő indítástól az asztali verzió a kijelző frissítésére való várakozás nélkül jeleníti meg a képkockákat, legfeljebb 240-et másodpercenként; kikapcsolva a kijelző diktálja az ütemüket.
 	The larger budget raises each object filter run's base instructions fivefold and keeps the same allowance per input byte; heavy filters, live effects, exporters and importers keep their own limits.	A nagyobb keret az objektumszűrők minden futtatásának alap utasításszámát ötszörösére emeli, a bemeneti bájtonkénti többletet pedig változatlanul hagyja; a nehéz szűrők, az élő effektusok, az exportálók és az importálók megtartják saját korlátaikat.
@@ -4052,9 +4046,9 @@ mark-style	Japanese	Japán
 	On the desktop, exports to files and packages are written in the background while you keep editing, except 3D exports; off, you wait for them.	Az asztali változatban a fájlokba exportálás és a csomagok a háttérben íródnak ki, miközben tovább szerkeszt, kivéve a 3D-exportokat; kikapcsolva megvárja őket.
 	Every few minutes, keeps a recovery copy of each document with unsaved changes made since its last copy; off, no timed copies are made.	Néhány percenként helyreállítási másolatot készít minden dokumentumról, amelyben az előző másolata óta mentetlen változások vannak; kikapcsolva nem készülnek időzített másolatok.
 	How many minutes pass between recovery copies while Automatically Save Recovery Data is on.	Hány perc telik el két helyreállítási másolat között, amíg a Helyreállítási adatok automatikus mentése be van kapcsolva.
-	On the desktop, the folder recovery copies are kept in; leave it blank for VectorCraft's own folder. The web version keeps them in the browser.	Az asztali változatban a mappa, ahol a helyreállítási másolatok vannak; hagyja üresen a VectorCraft saját mappájához. A webes változat a böngészőben tárolja őket.
+	On the desktop, the folder recovery copies are kept in; leave it blank for PAULGA Vector's own folder. The web version keeps them in the browser.	Az asztali változatban a mappa, ahol a helyreállítási másolatok vannak; hagyja üresen a PAULGA Vector saját mappájához. A webes változat a böngészőben tárolja őket.
 	No timed recovery copies are made of documents with more than 20,000 objects.	A 20 000-nél több objektumot tartalmazó dokumentumokról nem készülnek időzített helyreállítási másolatok.
-	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and VectorCraft still remembers up to 30.	A Legutóbbi fájlok megnyitása és a Kezdőképernyő legfeljebb ennyi legutóbbi fájlt sorol fel; 0 esetén egyet sem, és a VectorCraft ekkor is megjegyez legfeljebb 30-at.
+	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and PAULGA Vector still remembers up to 30.	A Legutóbbi fájlok megnyitása és a Kezdőképernyő legfeljebb ennyi legutóbbi fájlt sorol fel; 0 esetén egyet sem, és a PAULGA Vector ekkor is megjegyez legfeljebb 30-at.
 	When a document opens, a linked EPS image that shows its saved preview keeps it instead of reading the EPS file again; changed files still follow Update Links.	Dokumentum megnyitásakor a mentett előnézetét mutató csatolt EPS-kép megtartja azt, ahelyett hogy újra beolvasná az EPS-fájlt; a módosult fájlokra továbbra is a Csatolások frissítése érvényes.
 	In Pixel Preview, images are drawn smoothed; off, their pixels show with hard edges. Outside Pixel Preview, images are always smoothed.	Pixeles előnézetben a képek simítva jelennek meg; kikapcsolva a képpontjaik éles szélűek. A Pixeles előnézeten kívül a képek mindig simítottak.
 	PDF Text	PDF-szöveg
@@ -4063,13 +4057,13 @@ mark-style	Japanese	Japán
 	When a linked file changes, Automatically reads it again, Ask When Modified asks you first, and Manually leaves it and shows a note in the status bar.	Ha egy csatolt fájl megváltozik, az Automatikusan újra beolvassa, a Kérdés módosításkor előbb rákérdez, a Kézzel pedig változatlanul hagyja, és megjegyzést mutat az állapotsoron.
 	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for VectorCraft Templates in your documents folder.	Az asztali változatban a mappa, amelyből az Új sablonból… és a Mentés sablonként… indul; hagyja üresen a dokumentumok mappájában lévő VectorCraft Templates mappához.
 	Edit Original opens a linked file in the system's default app for its type; off, a linked raster image opens in PhotoCraft where it is installed.	Az Eredeti szerkesztése a csatolt fájlt a rendszer adott típushoz tartozó alapértelmezett alkalmazásában nyitja meg; kikapcsolva a csatolt raszterkép a PhotoCraftban nyílik meg, ha telepítve van.
-	A file saved by an older VectorCraft version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	A VectorCraft egy régebbi verziójával mentett fájl a neve után [Converted] jelöléssel nyílik meg, és a Mentés megkérdezi, hova mentse; kikapcsolva a Mentés felülírja a fájlt.
+	A file saved by an older PAULGA Vector version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	A PAULGA Vector egy régebbi verziójával mentett fájl a neve után [Converted] jelöléssel nyílik meg, és a Mentés megkérdezi, hova mentse; kikapcsolva a Mentés felülírja a fájlt.
 	VectorCraft files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	A VectorCraft-fájlok és -sablonok tömörítve, így kisebb méretben mentődnek, hacsak a mentés mást nem ad meg; a tömörített fájlokat meg nem nyitó verziókhoz készülő mentések tömörítetlenek maradnak.
 	Copy and Cut also give other apps SVG code of the art; on the desktop, the code is not copied as text when the art embeds more than 1 MiB of images.	A Másolás és a Kivágás a grafika SVG-kódját is átadja más alkalmazásoknak; asztali gépen a kód nem másolódik szövegként, ha a grafika 1 MiB-nál több képet ágyaz be.
 	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	Windowson a Másolás és a Kivágás a grafika PDF-jét is átadja más alkalmazásoknak; a többi platform még nem másol PDF-et.
-	VectorCraft stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	A VectorCraft menti ezt a választást, de a Másolás és a Kivágás még nem használ régi vektoros vágólapformátumot.
-	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; VectorCraft stores the choice but does not use it yet.	Útvonalak megtartása vagy Megjelenés és felülnyomások megtartása a régi vektoros vágólaphoz; a VectorCraft menti a választást, de még nem használja.
-	Keep Formatting keeps the styles of text copied from VectorCraft type when it is pasted into type; Keep Plain Text gives it the style where it lands.	A Formázás megtartása megőrzi a VectorCraft szövegobjektumából másolt szöveg stílusait, amikor szövegobjektumba illesztik; a Csak a szöveg megtartása a beillesztés helyének stílusát adja neki.
+	PAULGA Vector stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	A PAULGA Vector menti ezt a választást, de a Másolás és a Kivágás még nem használ régi vektoros vágólapformátumot.
+	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; PAULGA Vector stores the choice but does not use it yet.	Útvonalak megtartása vagy Megjelenés és felülnyomások megtartása a régi vektoros vágólaphoz; a PAULGA Vector menti a választást, de még nem használja.
+	Keep Formatting keeps the styles of text copied from PAULGA Vector type when it is pasted into type; Keep Plain Text gives it the style where it lands.	A Formázás megtartása megőrzi a PAULGA Vector szövegobjektumából másolt szöveg stílusait, amikor szövegobjektumba illesztik; a Csak a szöveg megtartása a beillesztés helyének stílusát adja neki.
 	Display All Blacks as Rich Black shows pure CMYK black (black ink alone at 100%) as RGB black on the canvas; Display All Blacks Accurately converts it through the CMYK working space.	A Minden fekete megjelenítése mélyfeketeként a tiszta CMYK feketét (csak fekete festék 100%-on) RGB feketeként mutatja a vásznon; a Minden fekete pontos megjelenítése a munka-CMYK színtéren keresztül alakítja át.
 	Output All Blacks as Rich Black draws pure CMYK black as RGB black in RGB and grayscale raster exports and Print as Bitmap; it does not change vector exports, CMYK JPEG, TIFF and PSD, or other printing.	A Minden fekete kimenete mélyfeketeként a tiszta CMYK feketét RGB feketeként rajzolja az RGB és szürkeárnyalatos raszteres exportokban és a Nyomtatás bitképként beállítással; nem változtatja meg a vektoros exportokat, a CMYK JPEG, TIFF és PSD fájlokat és a többi nyomtatást.
 	On a touch screen, switches to the Touch workspace; turning this off, or losing the touch screen, goes back to the workspace it switched from.	Bekapcsolva érintőképernyőn az érintéses munkaterületre vált; kikapcsolásakor, vagy ha az érintőképernyő már nem érhető el, visszavált az előző munkaterületre.
@@ -4904,10 +4898,10 @@ mark-style	Japanese	Japán
 	Symbols	Szimbólumok
 	System Layout	Rendszerszintű elrendezés
 	System Title Bar	Rendszer címsora
-	VectorCraft Title Bar on Every Desktop	A VectorCraft címsora minden asztali környezetben
+	PAULGA Vector Title Bar on Every Desktop	A PAULGA Vector címsora minden asztali környezetben
 	The VECTORCRAFT_TITLEBAR environment variable chooses the title bar while it is set.	Amíg a VECTORCRAFT_TITLEBAR környezeti változó be van állítva, az választja ki a címsort.
 	System Title Bar takes precedence over this option while it is on.	Amíg a Rendszer címsora be van kapcsolva, elsőbbséget élvez ezzel a beállítással szemben.
-	This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off.	Amíg a VectorCraft címsora minden asztali környezetben beállítás ki van kapcsolva, ez az asztali környezet rajzolja az ablak címsorát, akár be van kapcsolva ez a beállítás, akár nem.
+	This desktop draws the window's title bar with this option on or off while PAULGA Vector Title Bar on Every Desktop is off.	Amíg a PAULGA Vector címsora minden asztali környezetben beállítás ki van kapcsolva, ez az asztali környezet rajzolja az ablak címsorát, akár be van kapcsolva ez a beállítás, akár nem.
 	Tab	Tabulátor
 	Tab Stops	Tabulátorpontok
 	Table	Táblázat
@@ -5324,15 +5318,13 @@ mark-style	Japanese	Japán
 	Vector Halftone	Vektoros rácspontos raszter
 	Vector Halftone…	Vektoros rácspontos raszter…
 	Vector illustration — fast, open, scriptable.	Vektoros illusztráció – gyors, nyílt, szkriptelhető.
-	VectorCraft copies the fonts to {folder}.	A VectorCraft ide másolja a betűtípusokat: {folder}.
+	PAULGA Vector copies the fonts to {folder}.	A PAULGA Vector ide másolja a betűtípusokat: {folder}.
 	VectorCraft Default	VectorCraft alapértelmezés
 	VectorCraft Defaults	VectorCraft-alapértékek
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	A VectorCraft legutóbb nem szabályosan lépett ki. Ezekben a dokumentumokban mentetlen módosítások voltak:
+	PAULGA Vector didn't quit normally last time. These documents had unsaved changes:	A PAULGA Vector legutóbb nem szabályosan lépett ki. Ezekben a dokumentumokban mentetlen módosítások voltak:
 	VectorCraft documents: one locked object, updated when the file changes.	VectorCraft-dokumentumok: egyetlen zárolt objektum, amely a fájl változásakor frissül.
 	VectorCraft Generic CMYK (SWOP-like)	VectorCraft általános CMYK (SWOP-szerű)
-	VectorCraft Help…	VectorCraft súgó…
-	VectorCraft on getartcraft.com	A VectorCraft a getartcraft.com oldalon
-	VectorCraft on GitHub	A VectorCraft a GitHubon
+	PAULGA Vector Help…	PAULGA Vector súgó…
 	VectorCraft Swatches (.vcswatches)	VectorCraft-színminták (.vcswatches)
 	Vectors	Vektorok
 	Version	Verzió
@@ -5399,7 +5391,7 @@ mark-style	Japanese	Japán
 	WebP	WebP
 	Weight	Vastagság
 	Weight:	Vastagság:
-	Welcome to VectorCraft	Üdvözöl a VectorCraft
+	Welcome to PAULGA Vector	Üdvözöl a PAULGA Vector
 	When pasting text	Szöveg beillesztésekor
 	White	Fehér
 	White Intensity	Fehér erőssége
@@ -5659,12 +5651,12 @@ imageTrace	Outline	Körvonal
 @msg	action is required	az action kötelező
 @msg	add a format to export	adj meg egy exportálási formátumot
 @msg	already editing a pattern	már folyik egy mintázat szerkesztése
-@msg	an image VectorCraft can't read was left out	kimaradt egy kép, amelyet a VectorCraft nem tud olvasni
+@msg	an image PAULGA Vector can't read was left out	kimaradt egy kép, amelyet a PAULGA Vector nem tud olvasni
 @msg	graphs come in as plain art, without their data or settings	a diagramok egyszerű grafikaként kerülnek be, adataik és beállításaik nélkül
 @msg	an image whose data is cut short was left out	kimaradt egy csonka adatú kép
 @msg	an embedded image of {_1} × {_2} pixels was reduced to {_3} × {_4} pixels to keep the layers	egy {_1} × {_2} képpontos beágyazott kép {_3} × {_4} képpontosra lett kicsinyítve, hogy a rétegek megmaradjanak
 @msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	a csatolt képek a fájlban mentett kis felbontású előnézetet mutatják, amíg a fájljaik elő nem kerülnek: csatold őket újra a Csatolások panelen
-@msg	linked type areas past VectorCraft's limits were left out	a VectorCraft korlátain túli csatolt szövegterületek kimaradtak
+@msg	linked type areas past PAULGA Vector's limits were left out	a PAULGA Vector korlátain túli csatolt szövegterületek kimaradtak
 @msg	the Line Breaking setting of legacy type was left out	a régi formátumú szöveg sortörési beállítása kimaradt
 @msg	the Japanese layout rules of legacy type were left out	a régi formátumú szöveg japán tördelési szabályai kimaradtak
 @msg	type that changes writing direction inside a text object opens in the direction of its first character	a szövegobjektumon belül írásirányt váltó szöveg az első karakterének irányában nyílik meg
@@ -5720,7 +5712,7 @@ imageTrace	Outline	Körvonal
 @msg	can't encode the document: {0}	a dokumentum nem kódolható: {0}
 @msg	can't parse shortcut `{c}`	a billentyűparancs nem értelmezhető: `{c}`
 @msg	can't parse shortcut `{s}` for `{k}`	a billentyűparancs nem értelmezhető: `{s}` (ehhez: `{k}`)
-@msg	can't save version {0}: VectorCraft writes versions {MIN_VERSION} to {VERSION}	ez a verzió nem menthető: {0}; a VectorCraft ezeket a verziókat írja: {MIN_VERSION}–{VERSION}
+@msg	can't save version {0}: PAULGA Vector writes versions {MIN_VERSION} to {VERSION}	ez a verzió nem menthető: {0}; a PAULGA Vector ezeket a verziókat írja: {MIN_VERSION}–{VERSION}
 @msg	can't write .{ext} images	ilyen kép nem írható: .{ext}
 @msg	cannot distort a zero-size bounding box	nulla méretű befoglaló keret nem torzítható
 @msg	cannot read PDF: {0}	a PDF nem olvasható: {0}
@@ -5995,7 +5987,7 @@ liquify-list-end	{0}, {1}	{0} és {1}
 @msg	Packaging {_1}	Csomagolás: {_1}
 @msg	Placing {_1}	Elhelyezés: {_1}
 @msg	Pasting	Beillesztés
-@msg	file version {0} is newer than this VectorCraft supports ({VERSION})	a fájl verziója újabb, mint amit ez a VectorCraft támogat: {0} (támogatott: {VERSION})
+@msg	file version {0} is newer than this PAULGA Vector supports ({VERSION})	a fájl verziója újabb, mint amit ez a PAULGA Vector támogat: {0} (támogatott: {VERSION})
 @msg	Flatten Transparency: select objects to flatten	Átlátszóság lapítása: jelöld ki a lapítandó objektumokat
 @msg	Flatten Transparency: {e}	Átlátszóság lapítása: {e}
 @msg	freeform line {i} must be an array of point indices	a szabad formájú vonal pontindexek tömbje kell legyen: {i}
@@ -6044,7 +6036,7 @@ liquify-list-end	{0}, {1}	{0} és {1}
 @msg	the page of artboard {n} is {size}, too long and narrow for PDF's page sides of 3 to 14,400 units: it is written with a UserUnit of {unit}, which keeps the short side at 3 units or more, and apps that keep to the limit cut the long side to 14,400 units	a(z) {n}. rajztábla oldala {size}, túl hosszú és keskeny a PDF 3 és 14 400 egység közötti oldalaihoz: {unit} UserUnit értékkel íródik, amely a rövid oldalt legalább 3 egységen tartja, és a korlátot betartó alkalmazások a hosszú oldalt 14 400 egységre vágják
 @msg	{label} files hold real numbers up to {max}, and the page of artboard {n}, {side} pt long, needs larger ones: choose PDF 1.6 or later without a PDF/X standard, or a smaller artboard	a(z) {label} fájlok legfeljebb {max} értékű valós számokat tárolnak, a(z) {n}. rajztábla {side} pt hosszú oldalához pedig nagyobbak kellenek: válassza a PDF 1.6-os vagy újabb verziót PDF/X szabvány nélkül, vagy egy kisebb rajztáblát
 @msg	invalid restored panel group	érvénytelen visszaállított panelcsoport
-@msg	is not an image VectorCraft reads	nem olyan kép, amelyet a VectorCraft olvas
+@msg	is not an image PAULGA Vector reads	nem olyan kép, amelyet a PAULGA Vector olvas
 @msg	it ends inside a group or compound path	egy csoporton vagy összetett útvonalon belül ér véget
 @msg	it ends inside a layer	egy rétegen belül ér véget
 @msg	it ends inside a multi-layer mask	egy többrétegű maszkon belül ér véget
@@ -6059,9 +6051,9 @@ liquify-list-end	{0}, {1}	{0} és {1}
 @msg	it has too many text objects	túl sok szövegobjektumot tartalmaz
 @msg	it has too many values in a row	túl sok érték áll benne egymás után
 @msg	it has too much text	túl sok szöveget tartalmaz
-@msg	it has {_1}, which VectorCraft doesn't read from it yet	olyat tartalmaz, amelyet a VectorCraft még nem olvas be belőle: {_1}
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know	olyan elemet használ, amelyet a VectorCraft PostScript-olvasója nem ismer: `{at}`
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know, in {procs}	olyan elemet használ, amelyet a VectorCraft PostScript-olvasója nem ismer: `{at}` (itt: {procs})
+@msg	it has {_1}, which PAULGA Vector doesn't read from it yet	olyat tartalmaz, amelyet a PAULGA Vector még nem olvas be belőle: {_1}
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know	olyan elemet használ, amelyet a PAULGA Vector PostScript-olvasója nem ismer: `{at}`
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know, in {procs}	olyan elemet használ, amelyet a PAULGA Vector PostScript-olvasója nem ismer: `{at}` (itt: {procs})
 @msg	its editing data doesn't say where its art is	a szerkesztési adataiból nem derül ki, hol van a grafikája
 @msg	its editing data doesn't say where its artboard is	a szerkesztési adataiból nem derül ki, hol van a rajztáblája
 @msg	its editing data has no layers	a szerkesztési adataiban nincsenek rétegek
@@ -6090,7 +6082,7 @@ liquify-list-end	{0}, {1}	{0} és {1}
 @msg	Live Paint takes paths and compound paths: convert type, images and other objects to paths first	Az élő festés útvonalakat és összetett útvonalakat fogad: előbb alakítsd útvonallá a szöveget, a képeket és a többi objektumot
 @msg	Live Paint: select paths or compound paths	Élő festés: jelölj ki útvonalakat vagy összetett útvonalakat
 @msg	Live Paint: these paths are too degenerate to paint	Élő festés: ezek az útvonalak túlságosan elfajultak a festéshez
-@msg	Loading VectorCraft…	A VectorCraft betöltése…
+@msg	Loading PAULGA Vector…	A PAULGA Vector betöltése…
 @msg	Make Guides: select paths	Segédvonalak létrehozása: jelölj ki útvonalakat
 @msg	missing `folder`	hiányzik: `folder`
 @msg	missing `id` (see plugin.list)	hiányzik: `id` (lásd: plugin.list)
@@ -6216,7 +6208,7 @@ liquify-list-end	{0}, {1}	{0} és {1}
 @msg	the action set file is larger than 8 MiB	a műveletkészlet-fájl nagyobb 8 MiB-nál
 @msg	`{ID}`: the reference would be larger than {MAX_BYTES} bytes	`{ID}`: a referencia nagyobb lenne {MAX_BYTES} bájtnál
 @msg	the action set file holds more than 1,000 actions	a műveletkészlet-fájl több mint 1000 műveletet tartalmaz
-@msg	the action set file needs a later version of VectorCraft	a műveletkészlet-fájlhoz a VectorCraft újabb verziója kell
+@msg	the action set file needs a later version of PAULGA Vector	a műveletkészlet-fájlhoz a PAULGA Vector újabb verziója kell
 @msg	an action in the action set file has more than 10,000 steps	a műveletkészlet-fájl egyik műveletében több mint 10 000 lépés van
 @msg	no such anchor	nincs ilyen horgonypont
 @msg	no such artboard	nincs ilyen rajztábla
@@ -6299,7 +6291,7 @@ liquify-list-end	{0}, {1}	{0} és {1}
 @msg	object {0} cannot have children	ennek az objektumnak nem lehetnek gyermekei: {0}
 @msg	object {id} is not a path	az objektum nem útvonal: {id}
 @msg	object {id} is not a selected top-level object	az objektum nem kijelölt legfelső szintű objektum: {id}
-@msg	brushes VectorCraft can't read yet were left out of the Brushes panel ({_1})	a VectorCraft által még nem olvasható ecsetek kimaradtak az Ecsetek panelről ({_1})
+@msg	brushes PAULGA Vector can't read yet were left out of the Brushes panel ({_1})	a PAULGA Vector által még nem olvasható ecsetek kimaradtak az Ecsetek panelről ({_1})
 @msg	objects with several fills or strokes, variable-width strokes, effects or brushes came in as their drawn look ({_1}): their appearance isn't editable yet	a több kitöltésű vagy körvonalú, változó szélességű körvonalú, effektusos vagy ecsetes objektumok a megrajzolt kinézetükkel kerültek be ({_1}): a megjelenésük még nem szerkeszthető
 @msg	the name `{name}` isn't UTF-8 and was read as {label}: if it looks wrong, open the file with another legacyNameEncoding	a(z) `{name}` név nem UTF-8, ezért {label} kódolással lett beolvasva: ha hibásnak tűnik, nyissa meg a fájlt másik legacyNameEncoding értékkel
 @msg	the name `{name}` isn't UTF-8, and parts of it aren't valid {label} either: open the file with another legacyNameEncoding	a(z) `{name}` név nem UTF-8, és egyes részei {label} kódolásban sem érvényesek: nyissa meg a fájlt másik legacyNameEncoding értékkel
@@ -6525,9 +6517,9 @@ liquify-list-end	{0}, {1}	{0} és {1}
 @msg	the file was read up to an error ({why}): what follows it was left out	a fájl beolvasása egy hibáig jutott ({why}): az utána következő rész kimaradt
 @msg	the file's preview header points outside the file	a fájl előnézeti fejléce a fájlon kívülre mutat
 @msg	the files come to more than 1 GB: add fewer at a time	a fájlok együtt nagyobbak 1 GB-nál: egyszerre kevesebbet adj hozzá
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}	Az először kipróbált grafikus processzor nem tudta megjeleníteni az ablakot, ezért a VectorCraft újraindult ezen: {summary}
-@msg	The last start of VectorCraft ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	A VectorCraft legutóbbi indítása még az ablak megjelenése előtt véget ért ezen: {name}, ezért most ezen indult el: {summary}. Ha újra ki szeretnéd próbálni ezt a grafikus processzort, módosítsd a Beállítások › Teljesítmény › Grafikus processzor értékét, vagy indítsd a WGPU_BACKEND változó beállításával
-@msg	The last start of VectorCraft ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	A VectorCraft legutóbbi indítása a grafikus processzorok listázása közben ért véget, ezért most csak OpenGL-lel indult el ezen: {summary}. Ha újra ki szeretnéd próbálni a többi grafikus felületet, módosítsd a Beállítások › Teljesítmény › Grafikus processzor értékét, vagy indítsd a WGPU_BACKEND változó beállításával
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary}	Az először kipróbált grafikus processzor nem tudta megjeleníteni az ablakot, ezért a PAULGA Vector újraindult ezen: {summary}
+@msg	The last start of PAULGA Vector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	A PAULGA Vector legutóbbi indítása még az ablak megjelenése előtt véget ért ezen: {name}, ezért most ezen indult el: {summary}. Ha újra ki szeretnéd próbálni ezt a grafikus processzort, módosítsd a Beállítások › Teljesítmény › Grafikus processzor értékét, vagy indítsd a WGPU_BACKEND változó beállításával
+@msg	The last start of PAULGA Vector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	A PAULGA Vector legutóbbi indítása a grafikus processzorok listázása közben ért véget, ezért most csak OpenGL-lel indult el ezen: {summary}. Ha újra ki szeretnéd próbálni a többi grafikus felületet, módosítsd a Beállítások › Teljesítmény › Grafikus processzor értékét, vagy indítsd a WGPU_BACKEND változó beállításával
 @msg	The graphics were lost and couldn't be restarted.	A grafikus megjelenítés megszakadt, és nem sikerült újraindítani.
 @msg	The graphics were lost and have been restarted	A grafikus megjelenítés megszakadt, és újraindult
 @msg	the guide is on a hidden or locked layer	a segédvonal rejtett vagy zárolt rétegen van
@@ -6574,11 +6566,11 @@ liquify-list-end	{0}, {1}	{0} és {1}
 @msg	the HEIC or HEIF file can't be read	a HEIC- vagy HEIF-fájl nem olvasható
 @msg	the HEIC or HEIF file holds a kind of image that can't be read	a HEIC- vagy HEIF-fájl olyan képtípust tartalmaz, amely nem olvasható
 @msg	HEIC and HEIF images can't be opened in this build	a HEIC- és HEIF-képek ebben a buildben nem nyithatók meg
-@msg	CDR {version} drawings can't be opened: VectorCraft reads versions 1 to 27	a CDR {version} rajzai nem nyithatók meg; a VectorCraft ezeket a verziókat olvassa: 1–27
+@msg	CDR {version} drawings can't be opened: PAULGA Vector reads versions 1 to 27	a CDR {version} rajzai nem nyithatók meg; a PAULGA Vector ezeket a verziókat olvassa: 1–27
 @msg	this CDR drawing can't be read ({why})	ez a CDR-rajz nem olvasható ({why})
-@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects VectorCraft doesn't read yet were left out	kimaradtak a CDR szövegei, bitképei, összemosásai, kontúrjai, ecsetvonásai és egyéb objektumai, amelyeket a VectorCraft még nem olvas
+@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects PAULGA Vector doesn't read yet were left out	kimaradtak a CDR szövegei, bitképei, összemosásai, kontúrjai, ecsetvonásai és egyéb objektumai, amelyeket a PAULGA Vector még nem olvas
 @msg	CDR fountain, pattern, texture and PostScript fills were left out	kimaradtak a CDR színátmenetes, mintázatos, textúrás és PostScript-kitöltései
-@msg	colors in CDR color models VectorCraft doesn't read were opened as black	a CDR olyan színmodelljeiben megadott színek, amelyeket a VectorCraft nem olvas, feketeként nyíltak meg
+@msg	colors in CDR color models PAULGA Vector doesn't read were opened as black	a CDR olyan színmodelljeiben megadott színek, amelyeket a PAULGA Vector nem olvas, feketeként nyíltak meg
 @msg	CDR library colors that the drawing stores only by number were opened as black spot colors	a CDR könyvtári színei, amelyeket a rajz csak számként tárol, fekete direktszínként nyíltak meg
 @msg	CDR outline arrowheads were left out	kimaradtak a CDR körvonalainak nyílhegyei
 @msg	CDR envelopes were not applied, and the shapes under them keep their outlines	a CDR burkolók nem lettek alkalmazva, és az alattuk lévő alakzatok megtartják a körvonalukat
@@ -6587,9 +6579,9 @@ liquify-list-end	{0}, {1}	{0} és {1}
 @msg	damaged parts of the drawing were left out	kimaradtak a rajz sérült részei
 @msg	CDR pages longer than 163,830 pt were opened at that length, and art near their edges lies outside the artboard	a 163 830 pt-nál hosszabb CDR-oldalak ekkora hosszal nyíltak meg, és a szélük közelében lévő grafika a rajztáblán kívül esik
 @msg	this CMX file can't be read ({why})	ez a CMX-fájl nem olvasható ({why})
-@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects VectorCraft doesn't read yet were left out	kimaradtak a CMX szövegei, képei, téglalapjai, ellipszisei, vágógörbéi és egyéb objektumai, amelyeket a VectorCraft még nem olvas
+@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects PAULGA Vector doesn't read yet were left out	kimaradtak a CMX szövegei, képei, téglalapjai, ellipszisei, vágógörbéi és egyéb objektumai, amelyeket a PAULGA Vector még nem olvas
 @msg	CMX fills other than uniform colors were left out	kimaradtak a CMX kitöltései, amelyek nem egyszínűek
-@msg	colors in CMX color models VectorCraft doesn't read were opened as black	a CMX olyan színmodelljeiben megadott színek, amelyeket a VectorCraft nem olvas, feketeként nyíltak meg
+@msg	colors in CMX color models PAULGA Vector doesn't read were opened as black	a CMX olyan színmodelljeiben megadott színek, amelyeket a PAULGA Vector nem olvas, feketeként nyíltak meg
 @msg	CMX library colors that the file stores only by number were opened as black spot colors	a CMX könyvtári színei, amelyeket a fájl csak számként tárol, fekete direktszínként nyíltak meg
 @msg	CMX outline arrowheads were left out	kimaradtak a CMX körvonalainak nyílhegyei
 @msg	CMX lenses were not applied	a CMX lencsék nem lettek alkalmazva
@@ -6654,7 +6646,7 @@ liquify-list-end	{0}, {1}	{0} és {1}
 @msg	not a preferences file: no `format`	nem beállításfájl: nincs `format`
 @msg	not a preferences file: no `version`	nem beállításfájl: nincs `version`
 @msg	not a preferences file: no `prefs`	nem beállításfájl: nincs `prefs`
-@msg	the file was saved by a newer version of VectorCraft (version {v})	a fájlt a VectorCraft újabb verziója mentette (verzió: {v})
+@msg	the file was saved by a newer version of PAULGA Vector (version {v})	a fájlt a PAULGA Vector újabb verziója mentette (verzió: {v})
 @msg	the file holds no preferences	a fájl nem tartalmaz beállításokat
 @msg	`{key}` names a folder, which preferences files leave out	a(z) `{key}` mappát ad meg, a beállításfájlok pedig nem tartalmaznak mappákat
 @msg	the file is larger than 1 MB	a fájl nagyobb 1 MB-nál
@@ -6687,10 +6679,10 @@ variable-list-end	{0}, {1}	{0} és {1}
 @msg	a new document won't read these variables back with their kind: {names}	egy új dokumentum nem a fajtájukkal olvassa vissza ezeket a változókat: {names}
 @msg	a new document refuses this file because of these variables: {names}	egy új dokumentum ezen változók miatt elutasítja ezt a fájlt: {names}
 @msg	the header `{header}` for `{name}` would read back as the variable `{other}`: rename one of them	a(z) `{name}` változó `{header}` fejléce a(z) `{other}` változóként olvasódna vissza: nevezze át az egyiket
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	a VectorCraft nem keres más alkalmazások és a rendszer mappáiban: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	a VectorCraft nem keres a Users alatti Shared és Public mappában: {path}
-@msg	VectorCraft failed to start: {e}	A VectorCraft nem tudott elindulni: {e}
-@msg	VectorCraft's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	a VectorCraft Fonts mappája itt nincs beállítva: az asztali alkalmazás és a vectorcraft-cli állítja be
+@msg	PAULGA Vector doesn't search other apps' or the system's folders: {path}	a PAULGA Vector nem keres más alkalmazások és a rendszer mappáiban: {path}
+@msg	PAULGA Vector doesn't search the Shared or Public folder in Users: {path}	a PAULGA Vector nem keres a Users alatti Shared és Public mappában: {path}
+@msg	PAULGA Vector failed to start: {e}	A PAULGA Vector nem tudott elindulni: {e}
+@msg	PAULGA Vector's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	a PAULGA Vector Fonts mappája itt nincs beállítva: az asztali alkalmazás és a vectorcraft-cli állítja be
 @msg	`{key}: {top}` and `options.{key}: {inner}` disagree: give the option once	`{key}: {top}` és `options.{key}: {inner}` ellentmond egymásnak: a beállítást csak egyszer adja meg
 @msg	version {0} files can't be compressed: only version {COMPRESSED_SINCE} and later open compressed files	ilyen verziójú fájl nem tömöríthető: {0}; tömörített fájlt csak ez a verzió és az újabbak nyitnak meg: {COMPRESSED_SINCE}
 @msg	width and height are at least 1 pixel	a szélesség és a magasság legalább 1 pixel
@@ -6723,9 +6715,9 @@ variable-list-end	{0}, {1}	{0} és {1}
 @msg	{n} layers were left out (hidden layers and the layers clipped to them)	{n} réteg kimaradt (rejtett rétegek és a hozzájuk vágott rétegek)
 @msg	1 layer clipped to a fill layer that wasn't drawn was left out	kimaradt 1 réteg, amely egy meg nem rajzolt kitöltőréteghez van vágva
 @msg	{n} layers clipped to fill layers that weren't drawn were left out	kimaradt {n} réteg, amely meg nem rajzolt kitöltőrétegekhez van vágva
-@msg	layers in blend modes VectorCraft doesn't have ({modes}) were merged with the layers below them	a VectorCraftban nem létező keverési módú rétegek ({modes}) egyesítve lettek az alattuk lévő rétegekkel
-@msg	1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	1 réteg a VectorCraftban nem létező keverési módban Normál módban érkezett: az egyesítéshez több memória kell a megengedettnél
-@msg	{n} layers in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	{n} réteg a VectorCraftban nem létező keverési módokban Normál módban érkezett: az egyesítéshez több memória kell a megengedettnél
+@msg	layers in blend modes PAULGA Vector doesn't have ({modes}) were merged with the layers below them	a PAULGA Vectorban nem létező keverési módú rétegek ({modes}) egyesítve lettek az alattuk lévő rétegekkel
+@msg	1 layer in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	1 réteg a PAULGA Vectorban nem létező keverési módban Normál módban érkezett: az egyesítéshez több memória kell a megengedettnél
+@msg	{n} layers in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	{n} réteg a PAULGA Vectorban nem létező keverési módokban Normál módban érkezett: az egyesítéshez több memória kell a megengedettnél
 @msg	1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed	1 alatta lévő réteghez vágott réteg vágás nélkül érkezett: az egyesítéshez több memória kell a megengedettnél
 @msg	{n} layers clipped to the layer below came in unclipped: the merge needs more memory than allowed	{n} alatta lévő réteghez vágott réteg vágás nélkül érkezett: az egyesítéshez több memória kell a megengedettnél
 @msg	hiddenLayers applies to a PSD file placed with layers: true	a hiddenLayers a layers: true beállítással elhelyezett PSD-fájlra vonatkozik
@@ -6787,7 +6779,7 @@ variable-list-end	{0}, {1}	{0} és {1}
 @msg	{tool} isn't in a toolbar group of several tools	az eszköz nincs többeszközös eszköztár-csoportban: {tool}
 @msg	Presentation Mode hides the toolbars: change the screen mode to show them	a Bemutató mód elrejti az eszköztárakat: a megjelenítésükhöz váltson képernyőmódot
 @msg	Tab has hidden the toolbars: press Tab to show them	a Tab elrejtette az eszköztárakat: a megjelenítésükhöz nyomja meg a Tab billentyűt
-@msg	the compressed file unpacks to more than VectorCraft reads ({_1} MB of document, {_2} MB per image)	a tömörített fájl kicsomagolva nagyobb lenne, mint amennyit a VectorCraft beolvas ({_1} MB dokumentum, képenként {_2} MB)
+@msg	the compressed file unpacks to more than PAULGA Vector reads ({_1} MB of document, {_2} MB per image)	a tömörített fájl kicsomagolva nagyobb lenne, mint amennyit a PAULGA Vector beolvas ({_1} MB dokumentum, képenként {_2} MB)
 @msg	the document is too large to save compressed ({0}): save it with Use Compression off	a dokumentum túl nagy a tömörített mentéshez ({0}): mentsd a Tömörítés használata beállítás kikapcsolásával
 @msg	the file stopped being read (please report this bug)	a fájl beolvasása megszakadt (kérjük, jelentsd ezt a hibát)
 	Concentric Dividers:	Koncentrikus osztók:
@@ -6937,7 +6929,7 @@ variable-list-end	{0}, {1}	{0} és {1}
 @msg	EPS doesn't take it (see document.formats)	az EPS nem fogadja el (lásd: document.formats)
 @msg	DXF doesn't take it (see document.formats)	a DXF nem fogadja el (lásd: document.formats)
 @msg	{name} must be {range} (got {v})	a(z) {name} értéke {range} lehet (kapott érték: {v})
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	Az először kipróbált grafikus processzor nem tudta megjeleníteni az ablakot, ezért a VectorCraft újraindult ezen: {summary} (Beállítások › Teljesítmény › Grafikus processzor › Automatikus: azt használja, amelyik a kijelzőt hajtja)
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	Az először kipróbált grafikus processzor nem tudta megjeleníteni az ablakot, ezért a PAULGA Vector újraindult ezen: {summary} (Beállítások › Teljesítmény › Grafikus processzor › Automatikus: azt használja, amelyik a kijelzőt hajtja)
 @msg	Sent “{title}” to {to}	“{title}” elküldve ide: {to}
 @msg	Sent “{title}” to {to}. The spooler replied: {note}	“{title}” elküldve ide: {to}. A nyomtatási sor válasza: {note}
 @msg	the default printer	alapértelmezett nyomtató
@@ -8515,7 +8507,7 @@ breakText	Glyphs	Glifák
 	Assamese	Asszámi
 	Konkani	Konkani
 	Sindhi	Szindhi
-	VectorCraft {release} and later (version {n})	VectorCraft {release} és újabb (verzió: {n})
+	PAULGA Vector {release} and later (version {n})	PAULGA Vector {release} és újabb (verzió: {n})
 # Document Tools add-on: Export All Open Documents (#4920).
 	Export All Open Documents as PDF	Az összes megnyitott dokumentum exportálása PDF-ként
 	Export All Open Documents as SVG	Az összes megnyitott dokumentum exportálása SVG-ként
@@ -8667,21 +8659,21 @@ breakText	Glyphs	Glifák
 # Copy Troubleshooting Info
 	Copy Troubleshooting Info	Hibaelhárítási adatok másolása
 @msg	Copied the troubleshooting info	Hibaelhárítási adatok másolva
-@msg	The last session of VectorCraft stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	A VectorCraft legutóbbi munkamenete nem válaszolt, mielőtt bezárult. A Súgó › Hibaelhárítási adatok másolása kimásolja a részleteket egy hibajelentéshez
+@msg	The last session of PAULGA Vector stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	A PAULGA Vector legutóbbi munkamenete nem válaszolt, mielőtt bezárult. A Súgó › Hibaelhárítási adatok másolása kimásolja a részleteket egy hibajelentéshez
 
 # Safe Mode
 	Safe Mode…	Csökkentett mód…
 	Safe Mode	Csökkentett mód
 	Help › Safe Mode…	Súgó › Csökkentett mód…
 	Enable on Re-launch	Engedélyezés a következő indításkor
-	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	A VectorCraft legutóbbi indítása leállt, miközben a(z) {name} bővítmény betöltődött. Lehet, hogy nem ez okozta.
+	The last launch of PAULGA Vector stopped while the plug-in {name} was loading. It may not be what stopped it.	A PAULGA Vector legutóbbi indítása leállt, miközben a(z) {name} bővítmény betöltődött. Lehet, hogy nem ez okozta.
 	Disable and Continue	Letiltás és folytatás
 	Start Normally	Normál indítás
 	Start in Safe Mode	Indítás csökkentett módban
-	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	A VectorCraft csökkentett módban fut: a bővítmények nem töltődnek be és nem futnak, amíg normál módban el nem indul.
+	PAULGA Vector is in Safe Mode: no plug-ins load or run until it starts normally.	A PAULGA Vector csökkentett módban fut: a bővítmények nem töltődnek be és nem futnak, amíg normál módban el nem indul.
 	Disabled plug-ins	Letiltott bővítmények
 	No plug-ins are disabled.	Nincs letiltott bővítmény.
-@msg	Safe Mode is on: plug-ins don't load or run until VectorCraft starts normally	A csökkentett mód be van kapcsolva: a bővítmények nem töltődnek be és nem futnak, amíg a VectorCraft normál módban el nem indul
+@msg	Safe Mode is on: plug-ins don't load or run until PAULGA Vector starts normally	A csökkentett mód be van kapcsolva: a bővítmények nem töltődnek be és nem futnak, amíg a PAULGA Vector normál módban el nem indul
 @msg	give `id` or `file` (see plugin.safeMode)	adja meg: `id` vagy `file` (lásd: plugin.safeMode)
 @msg	that plug-in isn't disabled (see plugin.safeMode)	ez a bővítmény nincs letiltva (lásd: plugin.safeMode)
 @msg	Couldn't save the disabled plug-ins for the next launch	A letiltott bővítményeket nem sikerült menteni a következő indításhoz
@@ -8847,7 +8839,7 @@ breakText	Glyphs	Glifák
 @msg	JSON.stringify cannot write a structure that contains itself	a JSON.stringify nem tud olyan szerkezetet kiírni, amely önmagát tartalmazza
 @msg	Join: a subpath went missing	Összekapcsolás: egy részútvonal eltűnt
 @msg	Line Gap must be a number	A Sorköz szám kell legyen
-@msg	Lock Workspace is not available in VectorCraft	A Munkaterület zárolása nem érhető el a VectorCraftban
+@msg	Lock Workspace is not available in PAULGA Vector	A Munkaterület zárolása nem érhető el a PAULGA Vectorban
 @msg	Move Panel to New Window is not available: floating panels stay in the main window	A Panel áthelyezése új ablakba nem érhető el: a lebegő panelek a főablakban maradnak
 @msg	Namespace.prototype.toString needs a Namespace	a Namespace.prototype.toString hívásához Namespace kell
 @msg	New Document profiles need the preferences folder, which this run doesn't have	Az új dokumentumok profiljaihoz a beállítások mappája kell, amely ebben a futásban nincs meg
@@ -9118,7 +9110,7 @@ breakText	Glyphs	Glifák
 @msg	`{base}` is not in the DCS file's folder	nincs a DCS-fájl mappájában: `{base}`
 @msg	`{file}` has no art to place	nincs benne elhelyezhető grafika: `{file}`
 @msg	`{file}` is over {_1} MB	nagyobb, mint {_1} MB: `{file}`
-@msg	`{f}` belongs to a VectorCraft that is running	egy futó VectorCrafthoz tartozik: `{f}`
+@msg	`{f}` belongs to a PAULGA Vector that is running	egy futó PAULGA Vectorhoz tartozik: `{f}`
 @msg	`{f}` is the copy of a document open now	egy most megnyitott dokumentum másolata: `{f}`
 @msg	`{id}` is no writable format (see document.formats)	nem írható formátum: `{id}` (lásd: document.formats)
 @msg	`{id}` isn't a loaded library	nem betöltött könyvtár: `{id}`
@@ -9385,8 +9377,8 @@ breakText	Glyphs	Glifák
 @msg	can't linearise the PDF: {why}	a PDF nem linearizálható: {why}
 @msg	can't open `{_1}`: {_2}	nem nyitható meg: `{_1}`: {_2}
 @msg	can't open `{_1}`: {e}	nem nyitható meg: `{_1}`: {e}
-@msg	can't open `{name}`: not a format VectorCraft reads (see document.formats)	nem nyitható meg: `{name}`; ezt a formátumot a VectorCraft nem olvassa (lásd: document.formats)
-@msg	can't place `{name}`: not a format VectorCraft reads (see document.formats)	nem helyezhető el: `{name}`; ezt a formátumot a VectorCraft nem olvassa (lásd: document.formats)
+@msg	can't open `{name}`: not a format PAULGA Vector reads (see document.formats)	nem nyitható meg: `{name}`; ezt a formátumot a PAULGA Vector nem olvassa (lásd: document.formats)
+@msg	can't place `{name}`: not a format PAULGA Vector reads (see document.formats)	nem helyezhető el: `{name}`; ezt a formátumot a PAULGA Vector nem olvassa (lásd: document.formats)
 @msg	can't read back the written PDF: {e}	a kiírt PDF nem olvasható vissza: {e}
 @msg	can't read this Word document: {why}	ez a Word-dokumentum nem olvasható: {why}
 @msg	can't write .{e} images: use .png, .jpg, .gif, .webp, .tif or .bmp	.{e} képek nem írhatók: használd a .png, .jpg, .gif, .webp, .tif vagy .bmp formátumot
@@ -9930,7 +9922,7 @@ breakText	Glyphs	Glifák
 @msg	not a valid SVGZ file: {e}	nem érvényes SVGZ-fájl: {e}
 @msg	not an RTF file: it doesn't start with {\\rtf	nem RTF-fájl: nem ezzel kezdődik: {\\rtf
 @msg	not an action set: the text doesn't start with /version and a number	nem műveletkészlet: a szöveg nem a /version szóval és egy számmal kezdődik
-@msg	not an image VectorCraft reads (see document.formats)	nem olyan kép, amelyet a VectorCraft olvas (lásd: document.formats)
+@msg	not an image PAULGA Vector reads (see document.formats)	nem olyan kép, amelyet a PAULGA Vector olvas (lásd: document.formats)
 @msg	not area type (text in a frame) outside perspective	nem perspektíván kívüli területszöveg (keretben lévő szöveg)
 @msg	not editing an opacity mask	nem folyik átlátszósági maszk szerkesztése
 @msg	not type on a path outside perspective	nem perspektíván kívüli útvonalszöveg
@@ -10209,8 +10201,8 @@ breakText	Glyphs	Glifák
 @msg	the Word document has too much text to place as type (at most {_1} MB)	a Word-dokumentumban túl sok a szöveg ahhoz, hogy szövegként elhelyezhető legyen (legfeljebb {_1} MB)
 @msg	the Word document is encrypted or protected with a password; save it without one to place it	a Word-dokumentum titkosított vagy jelszóval védett; az elhelyezéshez mentsd jelszó nélkül
 @msg	the Word document is too large to place (its {name} stream holds more than {_1} MB)	a Word-dokumentum túl nagy az elhelyezéshez (a(z) {name} adatfolyama több mint {_1} MB)
-@msg	the Word document was last saved with fast save, which VectorCraft doesn't read; save it again with fast save turned off	a Word-dokumentum utoljára gyorsmentéssel lett mentve, amelyet a VectorCraft nem olvas; mentsd újra kikapcsolt gyorsmentéssel
-@msg	the Word document was saved by Word 6.0 or Word 95, which VectorCraft doesn't read; save it as a Word 97-2003 document	a Word-dokumentumot a Word 6.0 vagy a Word 95 mentette, ezt a VectorCraft nem olvassa; mentsd Word 97-2003 dokumentumként
+@msg	the Word document was last saved with fast save, which PAULGA Vector doesn't read; save it again with fast save turned off	a Word-dokumentum utoljára gyorsmentéssel lett mentve, amelyet a PAULGA Vector nem olvas; mentsd újra kikapcsolt gyorsmentéssel
+@msg	the Word document was saved by Word 6.0 or Word 95, which PAULGA Vector doesn't read; save it as a Word 97-2003 document	a Word-dokumentumot a Word 6.0 vagy a Word 95 mentette, ezt a PAULGA Vector nem olvassa; mentsd Word 97-2003 dokumentumként
 @msg	the Word document's text is made of more than {MAX_PIECES} pieces, too many to place	a Word-dokumentum szövege több mint {MAX_PIECES} darabból áll, ez túl sok az elhelyezéshez
 @msg	the XML operation needs an XML or XMLList value	az XML-művelethez XML vagy XMLList érték kell
 @msg	the XPath expression does not evaluate to a node-set	az XPath-kifejezés eredménye nem csomóponthalmaz
@@ -10667,7 +10659,7 @@ breakText	Glyphs	Glifák
 @msg	The 3D shadow is too complex; turn Shadows off or simplify the art	A 3D árnyék túl összetett; kapcsold ki az Árnyékok beállítást, vagy egyszerűsítsd a rajzot
 @msg	The shape contains invalid coordinates	Az alakzat érvénytelen koordinátákat tartalmaz
 @msg	Too many Revolve faces for visibility evaluation	Túl sok lap a láthatóság kiértékeléséhez (Forgatás tengely körül)
-@msg	VectorCraft reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	A VectorCraft legfeljebb {ASE_MAX_ENTRIES} színt és csoportot olvas be egy színmintacsere-fájlból, ebben a könyvtárban pedig ennyi van: {entries}
+@msg	PAULGA Vector reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	A PAULGA Vector legfeljebb {ASE_MAX_ENTRIES} színt és csoportot olvas be egy színmintacsere-fájlból, ebben a könyvtárban pedig ennyi van: {entries}
 @msg	WebP encoding failed: {e}	A WebP-kódolás sikertelen: {e}
 @msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	A WebP-kódolás sikertelen: a kép túl nagy a veszteséges WebP-hez: csökkentse a felbontást, vagy válassza a Veszteségmentes lehetőséget
 @msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}

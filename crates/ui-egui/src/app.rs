@@ -49,7 +49,7 @@ pub(crate) mod view;
 pub use fonts::MAX_RECENT_FONTS;
 
 /// VectorCraft as the framework's services know it: the settings folder, the name and the version.
-const APP_INFO: AppInfo = AppInfo { id: "vectorcraft", name: "VectorCraft", version: env!("CARGO_PKG_VERSION") };
+const APP_INFO: AppInfo = AppInfo { id: "vectorcraft", name: "PAULGA Vector", version: env!("CARGO_PKG_VERSION") };
 
 /// Monotonic seconds of the app's clock, which recovery, the clipboard look and the frame rate
 /// count in.
@@ -252,6 +252,8 @@ impl VectorcraftApp {
             prefs_changed: false,
             touch_screen: false,
             automation_roots: None,
+            studio: None,
+            studio_requests: None,
             pending_plugin_install: None,
             pending_profile_open: None,
             queued_profile_opens: Default::default(),
@@ -268,6 +270,18 @@ impl VectorcraftApp {
     /// Answers the control channel whose requests arrive on `rx`.
     pub fn with_control(mut self, rx: Receiver<ControlRequest>) -> Self {
         self.channel = Some(ControlChannel::new(rx));
+        self
+    }
+
+    /// Attach the host's PAULGA Studio connection, so the panel and the `studio.*` commands reach it.
+    pub fn with_studio(mut self, link: Arc<crate::studio::Link>) -> Self {
+        self.studio = Some(link);
+        self
+    }
+
+    /// Run the tools that connection asks for, which arrive on `requests`.
+    pub fn with_studio_requests(mut self, requests: Receiver<crate::studio::ToolRequest>) -> Self {
+        self.studio_requests = Some(requests);
         self
     }
 
@@ -504,6 +518,9 @@ impl VectorcraftApp {
         crate::keymap::note_os(ctx);
         prefs_dialog::apply_runtime(self, ctx);
         self.run_control(ctx);
+        // The tools PAULGA Studio asked for, then what the person is told about its connection.
+        crate::studio::serve(self);
+        crate::studio::frame(self);
         // In the next frame's first pass, as production's one-pass frames did: a second pass of the frame that asked
         // for it (one a background run's result can bring) doesn't open it early.
         if ctx.current_pass_index() == 0

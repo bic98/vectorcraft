@@ -34,7 +34,7 @@ impl Gate {
 /// where the test says.
 pub(crate) fn with_jobs(app: &mut VectorcraftApp, jobs: Arc<dyn craft::host::Jobs>) {
     let ctx = crate::testing::ui_context();
-    craft::host::Host::builder(craft::host::AppInfo { id: "vectorcraft", name: "VectorCraft", version: env!("CARGO_PKG_VERSION") })
+    craft::host::Host::builder(craft::host::AppInfo { id: "vectorcraft", name: "PAULGA Vector", version: env!("CARGO_PKG_VERSION") })
         .jobs(jobs)
         .install(&ctx);
     app.ui_ctx = Some(ctx);

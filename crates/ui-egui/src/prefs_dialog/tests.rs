@@ -450,7 +450,7 @@ fn app_with_files() -> VectorcraftApp {
 #[test]
 fn export_and_import_preferences_buttons_round_trip() {
     let dir = temp_folder("prefs-file");
-    let path = dir.join("VectorCraft Preferences.json").to_string_lossy().into_owned();
+    let path = dir.join("PAULGA Vector Preferences.json").to_string_lossy().into_owned();
     let mut a = app_with_files();
     a.run("file.new", json!({"width": 400, "height": 400})).unwrap();
     a.run("document.setUnits", json!({"units": "Millimeters"})).unwrap();
@@ -494,7 +494,7 @@ fn import_preferences_of_a_bad_file_changes_nothing() {
     open(&mut a, Some("General"));
     set_field(&mut a, "keyboardIncrement", json!(9)).unwrap();
     let err = a.run("prefs.import", json!({"path": path})).unwrap_err();
-    assert!(err.contains("newer version of VectorCraft"), "{err}");
+    assert!(err.contains("newer version of PAULGA Vector"), "{err}");
     assert_eq!(a.session.prefs.to_json(), before);
     assert!(same(&field(&a, "keyboardIncrement"), &json!(9)), "the window keeps its edits");
     let _ = std::fs::remove_dir_all(&dir);

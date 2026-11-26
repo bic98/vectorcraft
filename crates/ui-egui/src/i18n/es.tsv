@@ -104,7 +104,7 @@
 	A lower value follows the stroke closely; a higher one gives fewer points and smoother curves.	Un valor menor sigue el trazo de cerca; uno mayor da menos puntos y curvas más suaves.
 	A new preset starting from the selected one	Un preajuste nuevo a partir del seleccionado
 	A saved copy of the selected preset	Una copia guardada del preajuste seleccionado
-	About VectorCraft	Acerca de VectorCraft
+	About PAULGA Vector	Acerca de PAULGA Vector
 	above	arriba
 	Absolute Position	Posición absoluta
 	Accurate	Preciso
@@ -223,7 +223,7 @@ font-technology	Variable	Variables
 	Appearance Panel	Panel Apariencia
 	Appearance panel	Panel Apariencia
 	Applies when the linked file is relinked or updated.	Se aplica al volver a vincular o actualizar el archivo vinculado.
-	Applies the next time VectorCraft starts.	Se aplica la próxima vez que se inicie VectorCraft.
+	Applies the next time PAULGA Vector starts.	Se aplica la próxima vez que se inicie PAULGA Vector.
 	Apply	Aplicar
 	Apply Brush	Aplicar pincel
 	Apply Character Style	Aplicar estilo de carácter
@@ -264,8 +264,6 @@ font-technology	Variable	Variables
 	Artboard {number}	Mesa de trabajo {number}
 	Artboard:	Mesa de trabajo:
 	Artboards	Mesas de trabajo
-	ArtCraft Website	Sitio web de ArtCraft
-	ArtCraft website	Sitio web de ArtCraft
 	Artwork Colors	Colores de la ilustración
 	As Multiple Assets	Como varios recursos
 	As Single Asset	Como un solo recurso
@@ -450,7 +448,7 @@ font-technology	Variable	Variables
 	Check Script	Comprobar script
 	Check Script…	Comprobar script…
 	Copy Report	Copiar informe
-	VectorCraft read this script without running it.	VectorCraft leyó este script sin ejecutarlo.
+	PAULGA Vector read this script without running it.	PAULGA Vector leyó este script sin ejecutarlo.
 	Needs nothing beyond plain JavaScript	Solo necesita JavaScript simple
 	Needs the script language's own objects or directives	Necesita objetos o directivas propios del lenguaje del script
 	Needs the document model	Necesita el modelo de documento
@@ -934,7 +932,6 @@ font-technology	Variable	Variables
 	Discard Empty Type	Descartar texto vacío
 	Discard Recovered Documents	Descartar documentos recuperados
 	Discard White Overprint in Output	Descartar sobreimpresión de blanco en la salida
-	Discord	Discord
 	Discretionary Hyphen	Guion discrecional
 	Discretionary Ligatures	Ligaduras discrecionales
 	Display All Blacks Accurately	Mostrar todos los negros con precisión
@@ -1986,9 +1983,6 @@ font-technology	Variable	Variables
 	Italian	Italiano
 	Japanese	Japonés
 	Join	Unir
-	Join Our Discord	Únete a nuestro Discord
-	Join our Discord	Únete a nuestro Discord
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	Únete a la comunidad de ArtCraft en Discord (discord.gg/artcraft)
 	Join the lines of each paragraph	Unir las líneas de cada párrafo
 	Join Tool	Herramienta Unir
 	Justification…	Justificación…
@@ -2016,7 +2010,7 @@ font-technology	Variable	Variables
 # Import Shortcut Set (Keyboard Shortcuts › Import…, File › Open of a .kys file) and its commands.
 	Import Shortcut Set	Importar conjunto de métodos abreviados
 	Import Shortcut Set…	Importar conjunto de métodos abreviados…
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	Cada entrada del archivo se asocia con una herramienta, un comando o un panel de VectorCraft. Revisa las asociaciones y responde lo que falta.
+	Each entry of the file is matched to a PAULGA Vector tool, command or panel. Check the matches and answer what is left.	Cada entrada del archivo se asocia con una herramienta, un comando o un panel de PAULGA Vector. Revisa las asociaciones y responde lo que falta.
 	Keys	Teclas
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	El archivo guarda las teclas y los modificadores como códigos. Revisa los significados propuestos y responde los códigos que aún no se conocen.
 	Click, then press the key this code stands for (Esc cancels)	Haz clic y luego presiona la tecla que representa este código (Esc cancela)
@@ -2026,7 +2020,7 @@ font-technology	Variable	Variables
 	not known yet	aún desconocido
 	Shortcuts	Métodos abreviados
 	In the File	En el archivo
-	In VectorCraft	En VectorCraft
+	In PAULGA Vector	En PAULGA Vector
 	Needs Attention Only	Solo lo que requiere atención
 	Ready	Listo
 	Needs a choice	Requiere una elección
@@ -3030,7 +3024,7 @@ digits	Malayalam	Malayálam
 	Quarter Space	Cuarto de espacio
 	Quick Actions	Acciones rápidas
 	Quickly start a new file	Empieza rápidamente un archivo nuevo
-	Quit VectorCraft	Salir de VectorCraft
+	Quit PAULGA Vector	Salir de PAULGA Vector
 	Radar Graph Tool	Herramienta Gráfico de radar
 	Radial	Radial
 	Radial Glows	Resplandores radiales
@@ -3176,7 +3170,7 @@ digits	Malayalam	Malayálam
 @plural	{n} folder or file couldn't be read|{n} folders or files couldn't be read	No se pudo leer {n} carpeta o archivo|No se pudieron leer {n} carpetas o archivos
 	The search stopped at its limit: search a smaller folder.	La búsqueda se detuvo en su límite: busca en una carpeta más pequeña.
 	Copy only fonts you own or are licensed to install.	Copia solo fuentes que te pertenezcan o cuya licencia te permita instalarlas.
-	VectorCraft copies the fonts to {folder}.	VectorCraft copia las fuentes en {folder}.
+	PAULGA Vector copies the fonts to {folder}.	PAULGA Vector copia las fuentes en {folder}.
 	Registered Trademark Symbol	Símbolo de marca registrada
 	Registration marks	Marcas de registro
 	Registry name:	Nombre del registro:
@@ -3397,7 +3391,7 @@ digits	Malayalam	Malayálam
 	Snaps drawing, moving and scaling to the grid's subdivisions, even while the grid is hidden; while it is on, Snap to Pixel does not apply.	Ajusta el dibujo, el desplazamiento y el escalado a las subdivisiones de la cuadrícula, aunque la cuadrícula esté oculta; mientras está activado, Ajustar a píxel no se aplica.
 	The color of guides that are not selected; an artboard with a Guide Label draws its own guides in the label's color instead.	El color de las guías no seleccionadas; una mesa de trabajo con una Etiqueta de las guías dibuja sus propias guías en el color de la etiqueta.
 	Draws guides as solid lines or as dots, including the guides already in the document.	Dibuja las guías como líneas continuas o como puntos, incluidas las guías que ya están en el documento.
-	With this on, guides are locked when VectorCraft starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Con esta opción activada, las guías quedan bloqueadas al iniciar VectorCraft; cambiar la opción las bloquea o desbloquea al momento, y Ver › Guías › Bloquear guías sigue cambiando el bloqueo.
+	With this on, guides are locked when PAULGA Vector starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Con esta opción activada, las guías quedan bloqueadas al iniciar PAULGA Vector; cambiar la opción las bloquea o desbloquea al momento, y Ver › Guías › Bloquear guías sigue cambiando el bloqueo.
 	With this on, holding Cmd/Ctrl as you start dragging from a ruler makes a guide on the active artboard only, or a canvas guide with the Artboard tool.	Con esta opción activada, mantener pulsada Cmd/Ctrl al empezar a arrastrar desde una regla crea una guía solo en la mesa de trabajo activa, o una guía de todo el lienzo con la herramienta Mesa de trabajo.
 	The color of the grid; the lines between major gridlines are drawn in a fainter shade of it.	El color de la cuadrícula; las líneas entre las líneas principales se dibujan en un tono más tenue de ese color.
 	Draws the grid as lines, or as dots along the major gridlines at each subdivision.	Dibuja la cuadrícula como líneas, o como puntos a lo largo de las líneas principales en cada subdivisión.
@@ -3433,8 +3427,8 @@ digits	Malayalam	Malayálam
 	On the desktop, the .wasm plug-ins in this folder load at startup and when you click OK with a new folder here, except in Safe Mode; the web version does not load them.	En la versión de escritorio, los plugins .wasm de esta carpeta se cargan al iniciar y al hacer clic en Aceptar con una carpeta nueva aquí, salvo en Modo seguro; la versión web no los carga.
 	Normal keeps each plug-in's own limits; with Large, a plug-in filter or command may run at least 250 million instructions besides those for its input. The time limit stays the same.	Normal mantiene los límites propios de cada plugin; con Grande, un filtro o un comando de un plugin puede ejecutar al menos 250 millones de instrucciones además de las de su entrada. El límite de tiempo no cambia.
 	How many instructions each run of a plug-in object filter may use; Large allows more than Normal with the same 60-second limit. Heavy filters keep their own budget.	Cuántas instrucciones puede usar cada ejecución de un filtro de objetos de un plugin; Grande permite más que Normal con el mismo límite de 60 segundos. Los filtros pesados conservan su propio presupuesto.
-	The first scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	La primera opción de disco de memoria virtual: Startup, None o la ruta de una carpeta; VectorCraft la guarda, pero aún no usa discos de memoria virtual.
-	The second scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	La segunda opción de disco de memoria virtual: Startup, None o la ruta de una carpeta; VectorCraft la guarda, pero aún no usa discos de memoria virtual.
+	The first scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	La primera opción de disco de memoria virtual: Startup, None o la ruta de una carpeta; PAULGA Vector la guarda, pero aún no usa discos de memoria virtual.
+	The second scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	La segunda opción de disco de memoria virtual: Startup, None o la ruta de una carpeta; PAULGA Vector la guarda, pero aún no usa discos de memoria virtual.
 	How light or dark the interface is.	Lo clara u oscura que es la interfaz.
 	The set of colors the interface is drawn in.	El conjunto de colores con que se dibuja la interfaz.
 	The color of controls that are on, chosen or focused; the menu is dimmed while the Color Scheme has an accent of its own.	El color de los controles activados, elegidos o con el foco; el menú se atenúa mientras el Esquema de color tenga un color de acento propio.
@@ -3443,10 +3437,10 @@ digits	Malayalam	Malayálam
 	Shows each tool group's name above its tools in the toolbar; off, the groups follow one another with nothing between them.	Muestra el nombre de cada grupo de herramientas encima de sus herramientas en la barra de herramientas; desactivado, los grupos se suceden sin nada entre ellos.
 	From now on, documents you open or create open as tabs; off, each opens in a floating window. Documents already open stay where they are.	A partir de ahora, los documentos que abra o cree se abren como pestañas; desactivado, cada uno se abre en una ventana flotante. Los documentos ya abiertos se quedan donde están.
 	Makes the document tabs taller and their names larger.	Hace más altas las pestañas de los documentos y más grandes sus nombres.
-	From the next start, the system draws the window's title bar where VectorCraft would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	A partir del próximo inicio, el sistema dibuja la barra de título de la ventana donde, si no, VectorCraft dibujaría la suya; en Linux y los BSD, la variable VECTORCRAFT_TITLEBAR tiene prioridad.
-	From the next start, VectorCraft draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	A partir del próximo inicio, VectorCraft dibuja la barra de título de la ventana incluso donde la dibujaría el escritorio, salvo que Barra de título del sistema esté activada o la variable VECTORCRAFT_TITLEBAR la elija.
+	From the next start, the system draws the window's title bar where PAULGA Vector would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	A partir del próximo inicio, el sistema dibuja la barra de título de la ventana donde, si no, PAULGA Vector dibujaría la suya; en Linux y los BSD, la variable VECTORCRAFT_TITLEBAR tiene prioridad.
+	From the next start, PAULGA Vector draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	A partir del próximo inicio, PAULGA Vector dibuja la barra de título de la ventana incluso donde la dibujaría el escritorio, salvo que Barra de título del sistema esté activada o la variable VECTORCRAFT_TITLEBAR la elija.
 	Makes the interface larger or smaller; art on the canvas keeps its size at the same zoom.	Agranda o reduce la interfaz; el arte del lienzo conserva su tamaño con el mismo zoom.
-	The tool pointers VectorCraft draws grow and shrink with UI Scaling; off, they keep their size.	Los punteros de herramienta que dibuja VectorCraft crecen y se reducen con la Escala de la interfaz; desactivado, conservan su tamaño.
+	The tool pointers PAULGA Vector draws grow and shrink with UI Scaling; off, they keep their size.	Los punteros de herramienta que dibuja PAULGA Vector crecen y se reducen con la Escala de la interfaz; desactivado, conservan su tamaño.
 	The language of the interface; Auto uses the system's language. The dialog switches language as soon as you choose one.	El idioma de la interfaz; Auto usa el idioma del sistema. El cuadro de diálogo cambia de idioma en cuanto elige uno.
 	Animated Zoom works only while this is on; off, Animated Zoom is dimmed and zooming does not animate.	El Zoom animado solo funciona mientras esto está activado; desactivado, el Zoom animado aparece atenuado y el zoom no se anima.
 	The wheel's zoom glides in, and the Zoom tool zooms as you drag sideways or hold it down; off, the Zoom tool zooms to the area you drag across.	El zoom con la rueda se desliza suavemente, y la Herramienta Zoom amplía mientras arrastra de lado o la mantiene pulsada; desactivado, la Herramienta Zoom amplía el área que arrastra.
@@ -3456,7 +3450,7 @@ digits	Malayalam	Malayálam
 	From the next start, the window shows frames without waiting for the display to refresh, at most 240 a second; off, the display paces them. A present mode set at launch overrides it.	A partir del próximo inicio, la ventana muestra los fotogramas sin esperar a que la pantalla se actualice, como máximo 240 por segundo; desactivado, la pantalla marca el ritmo. Un modo de presentación definido al iniciar tiene prioridad.
 	The most undo steps each document keeps; lowering it drops the oldest steps when you click OK. Steps can also go sooner when they use too much memory.	El máximo de pasos de deshacer que conserva cada documento; un número menor quita los pasos más antiguos al hacer clic en Aceptar. Los pasos también pueden irse antes si ocupan demasiada memoria.
 	Shows the artwork changing while you drag; off, outlines follow the drag and the artwork changes when you release. A ruler guide always moves as you drag.	Muestra cómo cambia el arte mientras arrastra; desactivado, los contornos siguen el arrastre y el arte cambia al soltar. Una guía de regla siempre se mueve mientras arrastra.
-	How many worker threads draw the artwork; -1 uses one fewer than the cores VectorCraft may use, at most 8, and 0 uses none. The web version always uses none.	Cuántos hilos de trabajo dibujan el arte; -1 usa uno menos que los núcleos que VectorCraft puede usar, como máximo 8, y 0 ninguno. La versión web nunca usa ninguno.
+	How many worker threads draw the artwork; -1 uses one fewer than the cores PAULGA Vector may use, at most 8, and 0 uses none. The web version always uses none.	Cuántos hilos de trabajo dibujan el arte; -1 usa uno menos que los núcleos que PAULGA Vector puede usar, como máximo 8, y 0 ninguno. La versión web nunca usa ninguno.
 	From the next start on a Wayland desktop, X11 (XWayland) opens the window through XWayland; the other choices do so only when a pen is attached.	A partir del próximo inicio en un escritorio Wayland, X11 (XWayland) abre la ventana a través de XWayland; las demás opciones lo hacen solo cuando hay un lápiz conectado.
 	From the next start, the desktop version shows frames without waiting for the display's refresh, at most 240 a second; off, the display paces them.	Desde el próximo inicio, la versión de escritorio muestra los fotogramas sin esperar al refresco de la pantalla, como máximo 240 por segundo; desactivado, la pantalla marca su ritmo.
 	The larger budget raises each object filter run's base instructions fivefold and keeps the same allowance per input byte; heavy filters, live effects, exporters and importers keep their own limits.	El presupuesto mayor quintuplica las instrucciones base de cada ejecución de un filtro de objetos y mantiene la misma asignación por byte de entrada; los filtros pesados, los efectos en vivo, los exportadores y los importadores conservan sus propios límites.
@@ -3465,9 +3459,9 @@ digits	Malayalam	Malayálam
 	On the desktop, exports to files and packages are written in the background while you keep editing, except 3D exports; off, you wait for them.	En la versión de escritorio, las exportaciones a archivos y los paquetes se escriben en segundo plano mientras sigue editando, salvo las exportaciones 3D; desactivado, los espera.
 	Every few minutes, keeps a recovery copy of each document with unsaved changes made since its last copy; off, no timed copies are made.	Cada pocos minutos, guarda una copia de recuperación de cada documento con cambios sin guardar hechos desde su última copia; desactivado, no se hacen copias periódicas.
 	How many minutes pass between recovery copies while Automatically Save Recovery Data is on.	Cuántos minutos pasan entre copias de recuperación mientras Guardar datos de recuperación automáticamente está activado.
-	On the desktop, the folder recovery copies are kept in; leave it blank for VectorCraft's own folder. The web version keeps them in the browser.	En la versión de escritorio, la carpeta donde se guardan las copias de recuperación; déjela vacía para usar la carpeta propia de VectorCraft. La versión web las guarda en el navegador.
+	On the desktop, the folder recovery copies are kept in; leave it blank for PAULGA Vector's own folder. The web version keeps them in the browser.	En la versión de escritorio, la carpeta donde se guardan las copias de recuperación; déjela vacía para usar la carpeta propia de PAULGA Vector. La versión web las guarda en el navegador.
 	No timed recovery copies are made of documents with more than 20,000 objects.	No se hacen copias de recuperación periódicas de los documentos con más de 20.000 objetos.
-	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and VectorCraft still remembers up to 30.	Abrir archivos recientes y la pantalla de Inicio muestran como máximo este número de archivos recientes; 0 no muestra ninguno, y VectorCraft sigue recordando hasta 30.
+	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and PAULGA Vector still remembers up to 30.	Abrir archivos recientes y la pantalla de Inicio muestran como máximo este número de archivos recientes; 0 no muestra ninguno, y PAULGA Vector sigue recordando hasta 30.
 	When a document opens, a linked EPS image that shows its saved preview keeps it instead of reading the EPS file again; changed files still follow Update Links.	Al abrir un documento, una imagen EPS vinculada que muestra su vista previa guardada la conserva en lugar de volver a leer el archivo EPS; los archivos modificados siguen Actualizar vínculos.
 	In Pixel Preview, images are drawn smoothed; off, their pixels show with hard edges. Outside Pixel Preview, images are always smoothed.	En Vista previa de píxeles, las imágenes se dibujan suavizadas; desactivado, sus píxeles muestran bordes duros. Fuera de Vista previa de píxeles, las imágenes siempre se suavizan.
 	PDF Text	Texto de PDF
@@ -3476,13 +3470,13 @@ digits	Malayalam	Malayálam
 	When a linked file changes, Automatically reads it again, Ask When Modified asks you first, and Manually leaves it and shows a note in the status bar.	Cuando un archivo vinculado cambia, Automáticamente lo vuelve a leer, Preguntar al modificar le pregunta primero, y Manualmente lo deja como está y muestra un aviso en la barra de estado.
 	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for VectorCraft Templates in your documents folder.	En la versión de escritorio, la carpeta en la que empiezan Nuevo a partir de plantilla… y Guardar como plantilla…; déjela vacía para VectorCraft Templates en su carpeta de documentos.
 	Edit Original opens a linked file in the system's default app for its type; off, a linked raster image opens in PhotoCraft where it is installed.	Editar original abre un archivo vinculado en la aplicación predeterminada del sistema para su tipo; desactivado, una imagen rasterizada vinculada se abre en PhotoCraft si está instalado.
-	A file saved by an older VectorCraft version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	Un archivo guardado por una versión anterior de VectorCraft se abre con [Converted] tras su nombre, y Guardar pregunta dónde guardarlo; desactivado, Guardar reemplaza el archivo.
+	A file saved by an older PAULGA Vector version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	Un archivo guardado por una versión anterior de PAULGA Vector se abre con [Converted] tras su nombre, y Guardar pregunta dónde guardarlo; desactivado, Guardar reemplaza el archivo.
 	VectorCraft files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	Los archivos y plantillas de VectorCraft se guardan comprimidos, por lo que ocupan menos, salvo que un guardado indique otra cosa; lo que se guarda para versiones que no abren archivos comprimidos queda sin comprimir.
 	Copy and Cut also give other apps SVG code of the art; on the desktop, the code is not copied as text when the art embeds more than 1 MiB of images.	Copiar y Cortar también dan a otras aplicaciones el código SVG del dibujo; en el escritorio, el código no se copia como texto cuando el dibujo incrusta más de 1 MiB de imágenes.
 	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	En Windows, Copiar y Cortar también dan a otras aplicaciones un PDF del dibujo; las demás plataformas aún no copian ningún PDF.
-	VectorCraft stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	VectorCraft guarda esta opción, pero Copiar y Cortar aún no usan ningún formato de portapapeles vectorial heredado.
-	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; VectorCraft stores the choice but does not use it yet.	Conservar trazados o Conservar apariencia y sobreimpresiones para el portapapeles vectorial heredado; VectorCraft guarda la opción, pero aún no la usa.
-	Keep Formatting keeps the styles of text copied from VectorCraft type when it is pasted into type; Keep Plain Text gives it the style where it lands.	Mantener formato conserva los estilos del texto copiado de un objeto de texto de VectorCraft al pegarlo en un objeto de texto; Mantener texto sin formato le da el estilo del lugar donde cae.
+	PAULGA Vector stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	PAULGA Vector guarda esta opción, pero Copiar y Cortar aún no usan ningún formato de portapapeles vectorial heredado.
+	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; PAULGA Vector stores the choice but does not use it yet.	Conservar trazados o Conservar apariencia y sobreimpresiones para el portapapeles vectorial heredado; PAULGA Vector guarda la opción, pero aún no la usa.
+	Keep Formatting keeps the styles of text copied from PAULGA Vector type when it is pasted into type; Keep Plain Text gives it the style where it lands.	Mantener formato conserva los estilos del texto copiado de un objeto de texto de PAULGA Vector al pegarlo en un objeto de texto; Mantener texto sin formato le da el estilo del lugar donde cae.
 	Display All Blacks as Rich Black shows pure CMYK black (black ink alone at 100%) as RGB black on the canvas; Display All Blacks Accurately converts it through the CMYK working space.	Mostrar todos los negros como negro enriquecido muestra el negro CMYK puro (solo tinta negra al 100 %) como negro RGB en el lienzo; Mostrar todos los negros con precisión lo convierte mediante el espacio CMYK de trabajo.
 	Output All Blacks as Rich Black draws pure CMYK black as RGB black in RGB and grayscale raster exports and Print as Bitmap; it does not change vector exports, CMYK JPEG, TIFF and PSD, or other printing.	Imprimir todos los negros como negro enriquecido dibuja el negro CMYK puro como negro RGB en las exportaciones ráster RGB y en escala de grises y con Imprimir como mapa de bits; no cambia las exportaciones vectoriales, los JPEG, TIFF y PSD CMYK ni otras impresiones.
 	On a touch screen, switches to the Touch workspace; turning this off, or losing the touch screen, goes back to the workspace it switched from.	En una pantalla táctil, cambia al espacio de trabajo táctil; al desactivarlo o dejar de detectarse la pantalla táctil, vuelve al espacio de trabajo anterior al cambio.
@@ -3503,9 +3497,9 @@ digits	Malayalam	Malayálam
 	Revert	Revertir
 	Revert to the saved version of “{name}”?	¿Revertir a la versión guardada de “{name}”?
 	Replace “{name}”, the file this document was opened from?	¿Reemplazar “{name}”, el archivo desde el que se abrió este documento?
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Al abrirlo quedó fuera lo que VectorCraft aún no puede leer ({what}), así que reemplazarlo lo pierde para siempre. Guárdelo con otro nombre para conservarlo.
+	Opening it left out what PAULGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Al abrirlo quedó fuera lo que PAULGA Vector aún no puede leer ({what}), así que reemplazarlo lo pierde para siempre. Guárdelo con otro nombre para conservarlo.
 	“{name}” already exists. Replace it?	“{name}” ya existe. ¿Reemplazarlo?
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	El nombre en el panel de guardado era “{typed}”, y VectorCraft añadió la extensión del tipo de archivo. Reemplazar el archivo sobrescribe su contenido.
+	The name in the save panel was “{typed}”; PAULGA Vector added the file type's extension. Replacing the file overwrites its contents.	El nombre en el panel de guardado era “{typed}”, y PAULGA Vector añadió la extensión del tipo de archivo. Reemplazar el archivo sobrescribe su contenido.
 	Revolve…	Revolución…
 	RGB Color	Color RGB
 	Right	Derecha
@@ -4586,10 +4580,8 @@ digits	Malayalam	Malayálam
 	Vector Halftone	Semitono vectorial
 	Vector Halftone…	Semitono vectorial…
 	Vector illustration — fast, open, scriptable.	Ilustración vectorial: rápida, abierta y programable.
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	VectorCraft no se cerró correctamente la última vez. Estos documentos tenían cambios sin guardar:
-	VectorCraft Help…	Ayuda de VectorCraft…
-	VectorCraft on getartcraft.com	VectorCraft en getartcraft.com
-	VectorCraft on GitHub	VectorCraft en GitHub
+	PAULGA Vector didn't quit normally last time. These documents had unsaved changes:	PAULGA Vector no se cerró correctamente la última vez. Estos documentos tenían cambios sin guardar:
+	PAULGA Vector Help…	Ayuda de PAULGA Vector…
 	Vectors	Vectores
 	Version {version} — open-source vector illustration in pure Rust.	Versión {version}: ilustración vectorial de código abierto en Rust puro.
 	Version:	Versión:
@@ -4629,7 +4621,7 @@ digits	Malayalam	Malayálam
 	Web Snap:	Ajuste a web:
 	Weight	Grosor
 	Weight:	Grosor:
-	Welcome to VectorCraft	Te damos la bienvenida a VectorCraft
+	Welcome to PAULGA Vector	Te damos la bienvenida a PAULGA Vector
 	When pasting text	Al pegar texto
 	White	Blanco
 	Widget Position:	Posición del widget:
@@ -5190,7 +5182,7 @@ liquify-list-end	{0}, {1}	{0}, {1}
 @msg	Split Into Grid: select paths large enough for the grid	Dividir en cuadrícula: selecciona trazados lo bastante grandes para la cuadrícula
 @msg	Targa files are RGB: colorModel rgb	los archivos Targa son RGB: colorModel rgb
 @msg	Text Wrap: select a wrap object	Ceñir texto: selecciona un objeto para ceñir
-@msg	This shortcut file is in a form VectorCraft can't read.	Este archivo de métodos abreviados tiene un formato que VectorCraft no puede leer.
+@msg	This shortcut file is in a form PAULGA Vector can't read.	Este archivo de métodos abreviados tiene un formato que PAULGA Vector no puede leer.
 @msg	`antiAlias` must be "none", "sharp", "crisp" or "strong"	`antiAlias` debe ser "none", "sharp", "crisp" o "strong"
 @msg	`aspect` must be a number (%)	`aspect` debe ser un número (%)
 @msg	`at` must be [x, y]	`at` debe ser [x, y]
@@ -5338,7 +5330,7 @@ liquify-list-end	{0}, {1}	{0}, {1}
 @msg	can't encode the document: {0}	no se puede codificar el documento: {0}
 @msg	can't parse shortcut `{c}`	no se puede interpretar el atajo `{c}`
 @msg	can't parse shortcut `{s}` for `{k}`	no se puede interpretar el atajo `{s}` de `{k}`
-@msg	can't save version {0}: VectorCraft writes versions {MIN_VERSION} to {VERSION}	no se puede guardar la versión {0}: VectorCraft escribe las versiones {MIN_VERSION} a {VERSION}
+@msg	can't save version {0}: PAULGA Vector writes versions {MIN_VERSION} to {VERSION}	no se puede guardar la versión {0}: PAULGA Vector escribe las versiones {MIN_VERSION} a {VERSION}
 @msg	can't write .{ext} images	no se pueden escribir imágenes .{ext}
 @msg	cannot distort a zero-size bounding box	no se puede distorsionar un cuadro delimitador de tamaño cero
 @msg	cannot read PDF: {0}	no se puede leer el PDF: {0}
@@ -5368,7 +5360,7 @@ liquify-list-end	{0}, {1}	{0}, {1}
 @msg	empty brush stroke	trazo de pincel vacío
 @msg	empty cutter	cortador vacío
 @msg	empty path	trazado vacío
-@msg	file version {0} is newer than this VectorCraft supports ({VERSION})	la versión de archivo {0} es más reciente de lo que admite este VectorCraft ({VERSION})
+@msg	file version {0} is newer than this PAULGA Vector supports ({VERSION})	la versión de archivo {0} es más reciente de lo que admite este PAULGA Vector ({VERSION})
 @msg	freeform point {i} needs `at` [x, y] and a valid `color`	el punto de forma libre {i} necesita `at` [x, y] y un `color` válido
 @msg	freeform line {i} must be an array of point indices	la línea de forma libre {i} debe ser una lista de índices de puntos
 @msg	give both `start` and `end` [x, y] (or neither)	indica `start` y `end` [x, y] (o ninguno de los dos)
@@ -5396,9 +5388,9 @@ liquify-list-end	{0}, {1}	{0}, {1}
 @msg	{label} files hold real numbers up to {max}, and the page of artboard {n}, {side} pt long, needs larger ones: choose PDF 1.6 or later without a PDF/X standard, or a smaller artboard	los archivos {label} admiten números reales de hasta {max}, y la página de la mesa de trabajo {n}, de {side} pt, necesita otros mayores: elija PDF 1.6 o posterior sin estándar PDF/X, o una mesa de trabajo más pequeña
 @msg	invalid image data for `{0}`	datos de imagen no válidos para `{0}`
 @msg	invalid parameters for `{cmd}`: {msg}	parámetros no válidos para `{cmd}`: {msg}
-@msg	is not an image VectorCraft reads	no es una imagen que VectorCraft pueda leer
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know	usa `{at}`, que el lector de PostScript de VectorCraft no conoce
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know, in {procs}	usa `{at}`, que el lector de PostScript de VectorCraft no conoce, en {procs}
+@msg	is not an image PAULGA Vector reads	no es una imagen que PAULGA Vector pueda leer
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know	usa `{at}`, que el lector de PostScript de PAULGA Vector no conoce
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know, in {procs}	usa `{at}`, que el lector de PostScript de PAULGA Vector no conoce, en {procs}
 @msg	its Windows metafile preview was opened instead, which may simplify the art	en su lugar se abrió su previsualización de metarchivo de Windows, que puede simplificar la ilustración
 @msg	its preview was placed instead, at screen resolution	en su lugar se colocó su previsualización, a resolución de pantalla
 @msg	join needs open paths	unir necesita trazados abiertos
@@ -5521,7 +5513,7 @@ liquify-list-end	{0}, {1}	{0}, {1}
 @msg	the action set file is larger than 8 MiB	el archivo de conjunto de acciones supera los 8 MiB
 @msg	`{ID}`: the reference would be larger than {MAX_BYTES} bytes	`{ID}`: la referencia superaría los {MAX_BYTES} bytes
 @msg	the action set file holds more than 1,000 actions	el archivo de conjunto de acciones contiene más de 1000 acciones
-@msg	the action set file needs a later version of VectorCraft	el archivo de conjunto de acciones necesita una versión más reciente de VectorCraft
+@msg	the action set file needs a later version of PAULGA Vector	el archivo de conjunto de acciones necesita una versión más reciente de PAULGA Vector
 @msg	an action in the action set file has more than 10,000 steps	una acción del archivo de conjunto de acciones tiene más de 10 000 pasos
 @msg	no such anchor	no existe ese punto de ancla
 @msg	no such artboard	no existe esa mesa de trabajo
@@ -5798,7 +5790,7 @@ liquify-list-end	{0}, {1}	{0}, {1}
 @msg	not a preferences file: no `format`	no es un archivo de preferencias: falta `format`
 @msg	not a preferences file: no `version`	no es un archivo de preferencias: falta `version`
 @msg	not a preferences file: no `prefs`	no es un archivo de preferencias: falta `prefs`
-@msg	the file was saved by a newer version of VectorCraft (version {v})	el archivo se guardó con una versión más reciente de VectorCraft (versión {v})
+@msg	the file was saved by a newer version of PAULGA Vector (version {v})	el archivo se guardó con una versión más reciente de PAULGA Vector (versión {v})
 @msg	the file holds no preferences	el archivo no contiene preferencias
 @msg	`{key}` names a folder, which preferences files leave out	`{key}` indica una carpeta, y los archivos de preferencias no incluyen carpetas
 @msg	the file is larger than 1 MB	el archivo ocupa más de 1 MB
@@ -5916,11 +5908,11 @@ variable-list-end	{0}, {1}	{0} y {1}
 @msg	Sent to {_1}	Se envió a {_1}
 @msg	{_1} files	{_1} archivos
 @msg	The graphics were lost and have been restarted	Se perdieron los gráficos y se reiniciaron
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}	El procesador gráfico probado primero no pudo mostrar la ventana, así que VectorCraft se inició de nuevo con {summary}
-@msg	The last start of VectorCraft ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	El último inicio de VectorCraft terminó en {name} antes de que apareciera la ventana, así que se inició con {summary}. Para volver a probar ese procesador gráfico, cambia Preferencias › Rendimiento › Procesador gráfico o inicia con la variable WGPU_BACKEND definida
-@msg	The last start of VectorCraft ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	El último inicio de VectorCraft terminó mientras enumeraba los procesadores gráficos, así que se inició solo con OpenGL, en {summary}. Para volver a probar las demás interfaces gráficas, cambia Preferencias › Rendimiento › Procesador gráfico o inicia con la variable WGPU_BACKEND definida
-@msg	Loading VectorCraft…	Cargando VectorCraft…
-@msg	VectorCraft failed to start: {e}	VectorCraft no pudo iniciarse: {e}
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary}	El procesador gráfico probado primero no pudo mostrar la ventana, así que PAULGA Vector se inició de nuevo con {summary}
+@msg	The last start of PAULGA Vector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	El último inicio de PAULGA Vector terminó en {name} antes de que apareciera la ventana, así que se inició con {summary}. Para volver a probar ese procesador gráfico, cambia Preferencias › Rendimiento › Procesador gráfico o inicia con la variable WGPU_BACKEND definida
+@msg	The last start of PAULGA Vector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	El último inicio de PAULGA Vector terminó mientras enumeraba los procesadores gráficos, así que se inició solo con OpenGL, en {summary}. Para volver a probar las demás interfaces gráficas, cambia Preferencias › Rendimiento › Procesador gráfico o inicia con la variable WGPU_BACKEND definida
+@msg	Loading PAULGA Vector…	Cargando PAULGA Vector…
+@msg	PAULGA Vector failed to start: {e}	PAULGA Vector no pudo iniciarse: {e}
 @msg	A browser with WebGPU or WebGL2 is required.	Se necesita un navegador con WebGPU o WebGL2.
 @msg	The graphics were lost and couldn't be restarted.	Se perdieron los gráficos y no se pudieron reiniciar.
 @msg	Your unsaved changes are kept in this browser: reload the page to get them back.	Tus cambios sin guardar se conservan en este navegador: vuelve a cargar la página para recuperarlos.
@@ -5954,21 +5946,21 @@ variable-list-end	{0}, {1}	{0} y {1}
 @msg	it has more than {MAX_NODES} objects	tienen más de {MAX_NODES} objetos
 @msg	it has no layers	no tienen capas
 @msg	it has too many values in a row	tienen demasiados valores seguidos
-@msg	it has {_1}, which VectorCraft doesn't read from it yet	tienen {_1}, que VectorCraft aún no lee de ellos
+@msg	it has {_1}, which PAULGA Vector doesn't read from it yet	tienen {_1}, que PAULGA Vector aún no lee de ellos
 @msg	its objects are nested too deeply	sus objetos están anidados a demasiada profundidad
 @msg	its section ending with `%{end}` doesn't end	su sección que termina con `%{end}` no termina
-@msg	brushes VectorCraft can't read yet were left out of the Brushes panel ({_1})	los pinceles que VectorCraft aún no puede leer se omitieron del panel Pinceles ({_1})
+@msg	brushes PAULGA Vector can't read yet were left out of the Brushes panel ({_1})	los pinceles que PAULGA Vector aún no puede leer se omitieron del panel Pinceles ({_1})
 @msg	objects with several fills or strokes, variable-width strokes, effects or brushes came in as their drawn look ({_1}): their appearance isn't editable yet	los objetos con varios rellenos o trazos, trazos de ancho variable, efectos o pinceles se importaron con su aspecto dibujado ({_1}): su aspecto aún no se puede editar
 @msg	the name `{name}` isn't UTF-8 and was read as {label}: if it looks wrong, open the file with another legacyNameEncoding	el nombre `{name}` no está en UTF-8 y se leyó como {label}: si no se ve bien, abre el archivo con otro legacyNameEncoding
 @msg	the name `{name}` isn't UTF-8, and parts of it aren't valid {label} either: open the file with another legacyNameEncoding	el nombre `{name}` no está en UTF-8 y partes de él tampoco son {label} válido: abre el archivo con otro legacyNameEncoding
 @msg	more names that aren't UTF-8 were read as {label} ({count})	se leyeron como {label} más nombres que no están en UTF-8 ({count})
 @msg	gradient “{name}” isn't defined in the file: a plain colour stands in for it	el degradado “{name}” no está definido en el archivo: lo sustituye un color sólido
-@msg	an image VectorCraft can't read was left out	se omitió una imagen que VectorCraft no puede leer
+@msg	an image PAULGA Vector can't read was left out	se omitió una imagen que PAULGA Vector no puede leer
 @msg	graphs come in as plain art, without their data or settings	los gráficos se importan como ilustración normal, sin sus datos ni sus ajustes
 @msg	an image whose data is cut short was left out	se omitió una imagen con datos incompletos
 @msg	an embedded image of {_1} × {_2} pixels was reduced to {_3} × {_4} pixels to keep the layers	una imagen incrustada de {_1} × {_2} píxeles se redujo a {_3} × {_4} píxeles para conservar las capas
 @msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	las imágenes vinculadas muestran la vista previa de baja resolución guardada en el archivo hasta que se encuentren sus archivos: vuelva a vincularlas en el panel Vínculos
-@msg	linked type areas past VectorCraft's limits were left out	se omitieron las áreas de texto enlazadas que superan los límites de VectorCraft
+@msg	linked type areas past PAULGA Vector's limits were left out	se omitieron las áreas de texto enlazadas que superan los límites de PAULGA Vector
 @msg	the Line Breaking setting of legacy type was left out	se omitió el ajuste de salto de línea del texto en formato antiguo
 @msg	the Japanese layout rules of legacy type were left out	se omitieron las reglas de composición japonesa del texto en formato antiguo
 @msg	type that changes writing direction inside a text object opens in the direction of its first character	el texto que cambia de dirección de escritura dentro de un objeto de texto se abre en la dirección de su primer carácter
@@ -5979,13 +5971,13 @@ variable-list-end	{0}, {1}	{0} y {1}
 @msg	this file was saved without PDF compatibility, and its editing data can't be read ({why})	este archivo se guardó sin compatibilidad con PDF y sus datos de edición no se pueden leer ({why})
 @msg	the PDF part couldn't be read ({_1}): the file opened from its editing data	no se pudo leer la parte PDF ({_1}): el archivo se abrió desde sus datos de edición
 @msg	No fonts are missing in this document	No faltan fuentes en este documento
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	VectorCraft no busca en carpetas de otras aplicaciones ni del sistema: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	VectorCraft no busca en las carpetas Shared ni Public de Users: {path}
+@msg	PAULGA Vector doesn't search other apps' or the system's folders: {path}	PAULGA Vector no busca en carpetas de otras aplicaciones ni del sistema: {path}
+@msg	PAULGA Vector doesn't search the Shared or Public folder in Users: {path}	PAULGA Vector no busca en las carpetas Shared ni Public de Users: {path}
 @msg	{path} is not a folder	{path} no es una carpeta
 @msg	the search couldn't start: try again in a moment	no se pudo iniciar la búsqueda: inténtalo de nuevo en un momento
 @msg	searching a folder isn't available on the web	en la web no se puede buscar en una carpeta
 @msg	every search thread stopped on an internal error (please report this bug)	todos los hilos de búsqueda se detuvieron por un error interno (informa de este error)
-@msg	VectorCraft's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	La carpeta Fonts de VectorCraft no está configurada aquí: la configuran la aplicación de escritorio y vectorcraft-cli
+@msg	PAULGA Vector's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	La carpeta Fonts de PAULGA Vector no está configurada aquí: la configuran la aplicación de escritorio y vectorcraft-cli
 @msg	choose the font files to add	elige los archivos de fuentes que quieres agregar
 @msg	not a file	no es un archivo
 @msg	not a font file	no es un archivo de fuente
@@ -6001,7 +5993,7 @@ variable-list-end	{0}, {1}	{0} y {1}
 
 # The macOS menu bar (native_menu): the app and Window menus' system items, Settings pages.
 	Services	Servicios
-	Hide VectorCraft	Ocultar VectorCraft
+	Hide PAULGA Vector	Ocultar PAULGA Vector
 	Zoom	Zoom
 	Bring All to Front	Traer todo al frente
 	Settings	Ajustes
@@ -6069,11 +6061,11 @@ variable-list-end	{0}, {1}	{0} y {1}
 @msg	the HEIC or HEIF file can't be read	no se puede leer el archivo HEIC o HEIF
 @msg	the HEIC or HEIF file holds a kind of image that can't be read	el archivo HEIC o HEIF contiene un tipo de imagen que no se puede leer
 @msg	HEIC and HEIF images can't be opened in this build	las imágenes HEIC y HEIF no se pueden abrir en esta compilación
-@msg	CDR {version} drawings can't be opened: VectorCraft reads versions 1 to 27	no se pueden abrir dibujos de CDR {version}: VectorCraft lee las versiones 1 a 27
+@msg	CDR {version} drawings can't be opened: PAULGA Vector reads versions 1 to 27	no se pueden abrir dibujos de CDR {version}: PAULGA Vector lee las versiones 1 a 27
 @msg	this CDR drawing can't be read ({why})	no se puede leer este dibujo de CDR ({why})
-@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects VectorCraft doesn't read yet were left out	se omitieron textos, mapas de bits, mezclas, siluetas, trazos de pincel y otros objetos de CDR que VectorCraft aún no lee
+@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects PAULGA Vector doesn't read yet were left out	se omitieron textos, mapas de bits, mezclas, siluetas, trazos de pincel y otros objetos de CDR que PAULGA Vector aún no lee
 @msg	CDR fountain, pattern, texture and PostScript fills were left out	se omitieron los rellenos degradados, de patrón, de textura y PostScript de CDR
-@msg	colors in CDR color models VectorCraft doesn't read were opened as black	los colores en modelos de color de CDR que VectorCraft no lee se abrieron en negro
+@msg	colors in CDR color models PAULGA Vector doesn't read were opened as black	los colores en modelos de color de CDR que PAULGA Vector no lee se abrieron en negro
 @msg	CDR library colors that the drawing stores only by number were opened as black spot colors	los colores de biblioteca de CDR que el dibujo guarda solo por número se abrieron como tintas planas negras
 @msg	CDR outline arrowheads were left out	se omitieron las puntas de flecha de los contornos de CDR
 @msg	CDR envelopes were not applied, and the shapes under them keep their outlines	no se aplicaron las envolventes de CDR, y las formas que contienen conservan sus contornos
@@ -6082,9 +6074,9 @@ variable-list-end	{0}, {1}	{0} y {1}
 @msg	damaged parts of the drawing were left out	se omitieron partes dañadas del dibujo
 @msg	CDR pages longer than 163,830 pt were opened at that length, and art near their edges lies outside the artboard	las páginas de CDR de más de 163.830 pt se abrieron con esa longitud, y el arte cerca de sus bordes queda fuera de la mesa de trabajo
 @msg	this CMX file can't be read ({why})	no se puede leer este archivo CMX ({why})
-@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects VectorCraft doesn't read yet were left out	se omitieron textos, imágenes, rectángulos, elipses, trazados de recorte y otros objetos de CMX que VectorCraft aún no lee
+@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects PAULGA Vector doesn't read yet were left out	se omitieron textos, imágenes, rectángulos, elipses, trazados de recorte y otros objetos de CMX que PAULGA Vector aún no lee
 @msg	CMX fills other than uniform colors were left out	se omitieron los rellenos de CMX que no son colores uniformes
-@msg	colors in CMX color models VectorCraft doesn't read were opened as black	los colores en modelos de color de CMX que VectorCraft no lee se abrieron en negro
+@msg	colors in CMX color models PAULGA Vector doesn't read were opened as black	los colores en modelos de color de CMX que PAULGA Vector no lee se abrieron en negro
 @msg	CMX library colors that the file stores only by number were opened as black spot colors	los colores de biblioteca de CMX que el archivo guarda solo por número se abrieron como tintas planas negras
 @msg	CMX outline arrowheads were left out	se omitieron las puntas de flecha de los contornos de CMX
 @msg	CMX lenses were not applied	no se aplicaron las lentes de CMX
@@ -6114,9 +6106,9 @@ variable-list-end	{0}, {1}	{0} y {1}
 @msg	{n} layers were left out (hidden layers and the layers clipped to them)	{n} capas se omitieron (capas ocultas y las capas recortadas a ellas)
 @msg	1 layer clipped to a fill layer that wasn't drawn was left out	1 capa recortada a una capa de relleno que no se dibujó se omitió
 @msg	{n} layers clipped to fill layers that weren't drawn were left out	{n} capas recortadas a capas de relleno que no se dibujaron se omitieron
-@msg	layers in blend modes VectorCraft doesn't have ({modes}) were merged with the layers below them	las capas en modos de fusión que VectorCraft no tiene ({modes}) se combinaron con las capas de debajo
-@msg	1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	1 capa en un modo de fusión que VectorCraft no tiene se importó como Normal: la combinación necesita más memoria de la permitida
-@msg	{n} layers in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	{n} capas en modos de fusión que VectorCraft no tiene se importaron como Normal: la combinación necesita más memoria de la permitida
+@msg	layers in blend modes PAULGA Vector doesn't have ({modes}) were merged with the layers below them	las capas en modos de fusión que PAULGA Vector no tiene ({modes}) se combinaron con las capas de debajo
+@msg	1 layer in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	1 capa en un modo de fusión que PAULGA Vector no tiene se importó como Normal: la combinación necesita más memoria de la permitida
+@msg	{n} layers in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	{n} capas en modos de fusión que PAULGA Vector no tiene se importaron como Normal: la combinación necesita más memoria de la permitida
 @msg	1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed	1 capa recortada a la capa de debajo se importó sin recortar: la combinación necesita más memoria de la permitida
 @msg	{n} layers clipped to the layer below came in unclipped: the merge needs more memory than allowed	{n} capas recortadas a la capa de debajo se importaron sin recortar: la combinación necesita más memoria de la permitida
 @msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers se aplica a un archivo PSD colocado con layers: true
@@ -6227,10 +6219,10 @@ variable-list-end	{0}, {1}	{0} y {1}
 	Bottom Right	Abajo a la derecha
 	Edge	Borde
 	System Title Bar	Barra de título del sistema
-	VectorCraft Title Bar on Every Desktop	Barra de título de VectorCraft en todos los escritorios
+	PAULGA Vector Title Bar on Every Desktop	Barra de título de PAULGA Vector en todos los escritorios
 	The VECTORCRAFT_TITLEBAR environment variable chooses the title bar while it is set.	Mientras está definida, la variable de entorno VECTORCRAFT_TITLEBAR elige la barra de título.
 	System Title Bar takes precedence over this option while it is on.	Mientras está activada, Barra de título del sistema tiene prioridad sobre esta opción.
-	This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off.	Mientras Barra de título de VectorCraft en todos los escritorios está desactivada, este escritorio dibuja la barra de título de la ventana tanto si esta opción está activada como si no.
+	This desktop draws the window's title bar with this option on or off while PAULGA Vector Title Bar on Every Desktop is off.	Mientras Barra de título de PAULGA Vector en todos los escritorios está desactivada, este escritorio dibuja la barra de título de la ventana tanto si esta opción está activada como si no.
 	Value Axis	Eje de valores
 	On Left Side	En el lado izquierdo
 	On Right Side	En el lado derecho
@@ -6391,7 +6383,7 @@ lighting	Light	Luz
 	Edge Intensity	Intensidad de bordes
 	Posterization	Posterización
 	Highlight Area	Área de iluminaciones
-@msg	the compressed file unpacks to more than VectorCraft reads ({_1} MB of document, {_2} MB per image)	el archivo comprimido ocupa al descomprimirse más de lo que VectorCraft lee ({_1} MB de documento, {_2} MB por imagen)
+@msg	the compressed file unpacks to more than PAULGA Vector reads ({_1} MB of document, {_2} MB per image)	el archivo comprimido ocupa al descomprimirse más de lo que PAULGA Vector lee ({_1} MB de documento, {_2} MB por imagen)
 @msg	the document is too large to save compressed ({0}): save it with Use Compression off	el documento es demasiado grande para guardarlo comprimido ({0}): guárdelo con Usar compresión desactivado
 @msg	the file stopped being read (please report this bug)	se dejó de leer el archivo (informe de este error)
 	Concentric Dividers:	Divisiones concéntricas:
@@ -6733,7 +6725,7 @@ mark-style	Japanese	Japonesas
 	High Fidelity Photo	Foto de alta fidelidad
 	Image Trace (Make and Expand)	Calco de imagen (crear y expandir)
 	Joins:	Uniones:
-	Keeps the document editable: VectorCraft reopens the PDF with nothing lost. For files you'll edit again.	Mantiene el documento editable: VectorCraft vuelve a abrir el PDF sin perder nada. Para archivos que volverás a editar.
+	Keeps the document editable: PAULGA Vector reopens the PDF with nothing lost. For files you'll edit again.	Mantiene el documento editable: PAULGA Vector vuelve a abrir el PDF sin perder nada. Para archivos que volverás a editar.
 	Lab Spot Colors	Tintas planas Lab
 	Lasso	Lazo
 	Length:	Longitud:
@@ -6926,7 +6918,7 @@ mark-style	Japanese	Japonesas
 @msg	EPS doesn't take it (see document.formats)	EPS no lo acepta (consulte document.formats)
 @msg	DXF doesn't take it (see document.formats)	DXF no lo acepta (consulte document.formats)
 @msg	{name} must be {range} (got {v})	{name} debe ser {range} (se recibió {v})
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	El procesador gráfico probado primero no pudo mostrar la ventana, así que VectorCraft se inició de nuevo con {summary} (Ajustes › Rendimiento › Procesador gráfico › Automático usa el que controla su pantalla)
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	El procesador gráfico probado primero no pudo mostrar la ventana, así que PAULGA Vector se inició de nuevo con {summary} (Ajustes › Rendimiento › Procesador gráfico › Automático usa el que controla su pantalla)
 @msg	Sent “{title}” to {to}	Se envió “{title}” a {to}
 @msg	Sent “{title}” to {to}. The spooler replied: {note}	Se envió “{title}” a {to}. Respuesta de la cola de impresión: {note}
 @msg	the default printer	la impresora predeterminada
@@ -8506,7 +8498,7 @@ breakText	Glyphs	Glifos
 	Assamese	Asamés
 	Konkani	Konkaní
 	Sindhi	Sindi
-	VectorCraft {release} and later (version {n})	VectorCraft {release} y posteriores (versión {n})
+	PAULGA Vector {release} and later (version {n})	PAULGA Vector {release} y posteriores (versión {n})
 # Document Tools add-on: Export All Open Documents (#4920).
 	Export All Open Documents as PDF	Exportar todos los documentos abiertos como PDF
 	Export All Open Documents as SVG	Exportar todos los documentos abiertos como SVG
@@ -8697,7 +8689,7 @@ breakText	Glyphs	Glifos
 @msg	The 3D shadow is too complex; turn Shadows off or simplify the art	La sombra 3D es demasiado compleja; desactiva Sombras o simplifica la ilustración
 @msg	The shape contains invalid coordinates	La forma contiene coordenadas no válidas
 @msg	Too many Revolve faces for visibility evaluation	Demasiadas caras de Revolución para evaluar la visibilidad
-@msg	VectorCraft reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	VectorCraft lee como máximo {ASE_MAX_ENTRIES} colores y grupos de un archivo de intercambio de muestras, y esta biblioteca tiene {entries}
+@msg	PAULGA Vector reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	PAULGA Vector lee como máximo {ASE_MAX_ENTRIES} colores y grupos de un archivo de intercambio de muestras, y esta biblioteca tiene {entries}
 @msg	WebP encoding failed: {e}	Error al codificar WebP: {e}
 @msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	Error al codificar WebP: la imagen es demasiado grande para WebP con pérdida: reduzca la resolución o elija Sin pérdida
 @msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}
@@ -8775,21 +8767,21 @@ breakText	Glyphs	Glifos
 # Copy Troubleshooting Info
 	Copy Troubleshooting Info	Copiar información de solución de problemas
 @msg	Copied the troubleshooting info	Se copió la información de solución de problemas
-@msg	The last session of VectorCraft stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	La última sesión de VectorCraft dejó de responder antes de cerrarse. Ayuda › Copiar información de solución de problemas copia los detalles para un informe de error
+@msg	The last session of PAULGA Vector stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	La última sesión de PAULGA Vector dejó de responder antes de cerrarse. Ayuda › Copiar información de solución de problemas copia los detalles para un informe de error
 
 # Safe Mode
 	Safe Mode…	Modo seguro…
 	Safe Mode	Modo seguro
 	Help › Safe Mode…	Ayuda › Modo seguro…
 	Enable on Re-launch	Activar en el próximo inicio
-	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	El último inicio de VectorCraft se detuvo mientras se cargaba el plugin {name}. Puede que no sea la causa.
+	The last launch of PAULGA Vector stopped while the plug-in {name} was loading. It may not be what stopped it.	El último inicio de PAULGA Vector se detuvo mientras se cargaba el plugin {name}. Puede que no sea la causa.
 	Disable and Continue	Desactivar y continuar
 	Start Normally	Iniciar normalmente
 	Start in Safe Mode	Iniciar en modo seguro
-	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	VectorCraft está en modo seguro: ningún plugin se carga ni se ejecuta hasta que se inicie normalmente.
+	PAULGA Vector is in Safe Mode: no plug-ins load or run until it starts normally.	PAULGA Vector está en modo seguro: ningún plugin se carga ni se ejecuta hasta que se inicie normalmente.
 	Disabled plug-ins	Plugins desactivados
 	No plug-ins are disabled.	No hay plugins desactivados.
-@msg	Safe Mode is on: plug-ins don't load or run until VectorCraft starts normally	El modo seguro está activado: los plugins no se cargan ni se ejecutan hasta que VectorCraft se inicie normalmente
+@msg	Safe Mode is on: plug-ins don't load or run until PAULGA Vector starts normally	El modo seguro está activado: los plugins no se cargan ni se ejecutan hasta que PAULGA Vector se inicie normalmente
 @msg	give `id` or `file` (see plugin.safeMode)	indica `id` o `file` (consulta plugin.safeMode)
 @msg	that plug-in isn't disabled (see plugin.safeMode)	ese plugin no está desactivado (consulta plugin.safeMode)
 @msg	Couldn't save the disabled plug-ins for the next launch	No se pudieron guardar los plugins desactivados para el próximo inicio
@@ -9299,7 +9291,7 @@ breakText	Glyphs	Glifos
 @msg	Invalid dimension offset	Desplazamiento de cota no válido
 @msg	Invalid point	Punto no válido
 @msg	Join: a subpath went missing	Unir: falta un subtrazado
-@msg	Lock Workspace is not available in VectorCraft	Bloquear espacio de trabajo no está disponible en VectorCraft
+@msg	Lock Workspace is not available in PAULGA Vector	Bloquear espacio de trabajo no está disponible en PAULGA Vector
 @msg	Move Panel to New Window is not available: floating panels stay in the main window	Mover panel a una ventana nueva no está disponible: los paneles flotantes permanecen en la ventana principal
 @msg	Offset Path: the path is too complex to offset	Desplazar trazado: el trazado es demasiado complejo para desplazarlo
 @msg	Offset Path: {e}	Desplazar trazado: {e}
@@ -9478,7 +9470,7 @@ breakText	Glyphs	Glifos
 @msg	`{_1}` would be overwritten by the package: choose a different folder or name	el paquete sobrescribiría `{_1}`: elige otra carpeta u otro nombre
 @msg	`{file}` has no art to place	`{file}` no tiene ilustración que colocar
 @msg	`{file}` is over {_1} MB	`{file}` ocupa más de {_1} MB
-@msg	`{f}` belongs to a VectorCraft that is running	`{f}` pertenece a un VectorCraft que se está ejecutando
+@msg	`{f}` belongs to a PAULGA Vector that is running	`{f}` pertenece a un PAULGA Vector que se está ejecutando
 @msg	`{f}` is the copy of a document open now	`{f}` es la copia de un documento abierto ahora
 @msg	`{id}` is no writable format (see document.formats)	`{id}` no es un formato con escritura (consulta document.formats)
 @msg	`{id}` isn't a loaded library	`{id}` no es una biblioteca cargada
@@ -9678,8 +9670,8 @@ breakText	Glyphs	Glifos
 @msg	can't linearise the PDF: {why}	no se puede linealizar el PDF: {why}
 @msg	can't open `{_1}`: {_2}	no se puede abrir `{_1}`: {_2}
 @msg	can't open `{_1}`: {e}	no se puede abrir `{_1}`: {e}
-@msg	can't open `{name}`: not a format VectorCraft reads (see document.formats)	no se puede abrir `{name}`: no es un formato que VectorCraft lea (consulta document.formats)
-@msg	can't place `{name}`: not a format VectorCraft reads (see document.formats)	no se puede colocar `{name}`: no es un formato que VectorCraft lea (consulta document.formats)
+@msg	can't open `{name}`: not a format PAULGA Vector reads (see document.formats)	no se puede abrir `{name}`: no es un formato que PAULGA Vector lea (consulta document.formats)
+@msg	can't place `{name}`: not a format PAULGA Vector reads (see document.formats)	no se puede colocar `{name}`: no es un formato que PAULGA Vector lea (consulta document.formats)
 @msg	can't read back the written PDF: {e}	no se puede volver a leer el PDF escrito: {e}
 @msg	can't read this Word document: {why}	no se puede leer este documento de Word: {why}
 @msg	can't write .{e} images: use .png, .jpg, .gif, .webp, .tif or .bmp	no se pueden escribir imágenes .{e}: usa .png, .jpg, .gif, .webp, .tif o .bmp
@@ -10122,7 +10114,7 @@ breakText	Glyphs	Glifos
 @msg	not a stored or deflated central record	no es un registro central almacenado ni comprimido con deflate
 @msg	not a valid SVGZ file: {e}	no es un archivo SVGZ válido: {e}
 @msg	not an RTF file: it doesn't start with {\\rtf	no es un archivo RTF: no empieza con {\\rtf
-@msg	not an image VectorCraft reads (see document.formats)	no es una imagen que VectorCraft lea (consulta document.formats)
+@msg	not an image PAULGA Vector reads (see document.formats)	no es una imagen que PAULGA Vector lea (consulta document.formats)
 @msg	not area type (text in a frame) outside perspective	no es texto de área (texto en un marco) fuera de la perspectiva
 @msg	not editing an opacity mask	no se está editando una máscara de opacidad
 @msg	not type on a path outside perspective	no es texto en trazado fuera de la perspectiva
@@ -10359,8 +10351,8 @@ breakText	Glyphs	Glifos
 @msg	the Word document has too much text to place as type (at most {_1} MB)	el documento de Word tiene demasiado texto para colocarlo como texto (como máximo {_1} MB)
 @msg	the Word document is encrypted or protected with a password; save it without one to place it	el documento de Word está cifrado o protegido con contraseña; guárdalo sin ella para colocarlo
 @msg	the Word document is too large to place (its {name} stream holds more than {_1} MB)	el documento de Word es demasiado grande para colocarlo (su flujo {name} contiene más de {_1} MB)
-@msg	the Word document was last saved with fast save, which VectorCraft doesn't read; save it again with fast save turned off	el documento de Word se guardó por última vez con guardado rápido, que VectorCraft no lee; guárdalo de nuevo con el guardado rápido desactivado
-@msg	the Word document was saved by Word 6.0 or Word 95, which VectorCraft doesn't read; save it as a Word 97-2003 document	el documento de Word se guardó con Word 6.0 o Word 95, que VectorCraft no lee; guárdalo como documento de Word 97-2003
+@msg	the Word document was last saved with fast save, which PAULGA Vector doesn't read; save it again with fast save turned off	el documento de Word se guardó por última vez con guardado rápido, que PAULGA Vector no lee; guárdalo de nuevo con el guardado rápido desactivado
+@msg	the Word document was saved by Word 6.0 or Word 95, which PAULGA Vector doesn't read; save it as a Word 97-2003 document	el documento de Word se guardó con Word 6.0 o Word 95, que PAULGA Vector no lee; guárdalo como documento de Word 97-2003
 @msg	the Word document's text is made of more than {MAX_PIECES} pieces, too many to place	el texto del documento de Word consta de más de {MAX_PIECES} piezas, demasiadas para colocarlo
 @msg	the action set ids are not a list	los ids de los conjuntos de acciones no son una lista
 @msg	the active paint is not a gradient	la pintura activa no es un degradado

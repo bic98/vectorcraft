@@ -404,7 +404,7 @@ fn ui_dock(app: &mut VectorcraftApp, params: &Value) -> Result<Value, String> {
             let open = params.get("open").and_then(Value::as_bool).ok_or("open must be true or false")?;
             shared_command(app, "window.panel.minimize", &json!({"panel": panel, "minimized": !open}))
         }
-        "resizeStack" | "resizeSplit" => Err(format!("ui.dock `{operation}` is not available in VectorCraft")),
+        "resizeStack" | "resizeSplit" => Err(format!("ui.dock `{operation}` is not available in PAULGA Vector")),
         other => Err(format!("unknown ui.dock operation `{other}`")),
     }
 }

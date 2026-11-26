@@ -99,7 +99,7 @@ fn item_of(v: &Value) -> Item {
 fn stopped_prompt(item: &Value) -> StandardPrompt {
     let name = item_of(item).label();
     let text = crate::i18n::fmt(
-        tl!("The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it."),
+        tl!("The last launch of PAULGA Vector stopped while the plug-in {name} was loading. It may not be what stopped it."),
         &[("name", &name)],
     );
     StandardPrompt::custom(text)
@@ -136,7 +136,7 @@ pub fn open(app: &mut VectorcraftApp) -> Result<Value, String> {
     let mut params = Vec::new();
     if safe_mode::active() {
         params.push(
-            Param::read_only_text("note", "", tl!("VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.").to_string())
+            Param::read_only_text("note", "", tl!("PAULGA Vector is in Safe Mode: no plug-ins load or run until it starts normally.").to_string())
                 .full_width(),
         );
     }

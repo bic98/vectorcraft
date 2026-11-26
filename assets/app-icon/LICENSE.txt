@@ -1,12 +1,10 @@
-VectorCraft app icon (vectorcraft.svg, vectorcraft-small.svg and every file derived from them in this
-directory: vectorcraft-1024.png, vectorcraft-macos-512.png, vectorcraft.icns, vectorcraft.ico, hicolor/).
+PAULGA Vector app icon (paulga-logo.svg, vectorcraft.svg, vectorcraft-small.svg and every file of the
+same mark in this directory: vectorcraft-1024.png, vectorcraft-macos-512.png, vectorcraft.icns,
+vectorcraft.ico, hicolor/).
 
-Original artwork made for this project by the project owner, drawn in ArtCraft and vectorised for
-VectorCraft (no third-party material). Licensed like the rest of VectorCraft, under either of
+The PAULGA mark is PAULGA's own artwork, supplied by the owner of this fork (no third-party
+material). It is a PAULGA brand asset: it identifies PAULGA products and is not licensed under the
+MIT or Apache-2.0 licences that cover the code.
 
-  * Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
-  * MIT license (https://opensource.org/licenses/MIT)
-
-at your option.
-
-Regenerate the derived files with packaging/icons.sh.
+The original project's icon (VectorCraft's engraved dragon, by the ArtCraft team, MIT OR Apache-2.0)
+was replaced by this mark and is no longer in this directory.

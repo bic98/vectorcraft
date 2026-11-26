@@ -30,6 +30,8 @@
 //!   modified document: `ui.dialog.confirm` saves, set `discard: true` then confirm to discard)
 //! - `app.export {path?, format?, …document.export options}`: encoded by the engine, written through
 //!   the host; the document keeps its path. No path → `{dataBase64, format, bytes}` (as headless)
+//! - `studio.tool {name, parameters?, expectedRuntimeDocumentId?}`: run a PAULGA Studio tool
+//!   ([`crate::studio::tools`]; `get-capabilities` lists them)
 //! - `wait: true` on `app.save` and `app.export`: the file is written before the reply, even with
 //!   Background Save or Background Export on. A `wait` other than true, false or null is refused
 
@@ -1591,6 +1593,8 @@ fn dispatch(app: &mut VectorcraftApp, ctx: &egui::Context, method: &str, p: &Val
         // As the menu's Quit: `{"pending": "saveChanges"}` while a modified document is asked
         // about; otherwise null, and the host closes the window (#830).
         "app.quit" => wrap(app.run("app.quit", json!({}))),
+        // A tool PAULGA Studio's connection runs ([`crate::studio`]), for a caller of this channel.
+        "studio.tool" => wrap(crate::studio::tools::call(app, p)),
         other => err(format!("unknown method `{other}`")),
     }
 }

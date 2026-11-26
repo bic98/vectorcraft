@@ -1,7 +1,7 @@
 {
   "id": "vectorcraft",
-  "name": "VectorCraft",
-  "upgradeCode": "601C6437-08AE-4645-ADCC-27F036C2EA2F",
+  "name": "PAULGA Vector",
+  "upgradeCode": "C57A7599-079F-4B03-9B83-1B295A554D0B",
   "sources": [
     "vectorcraft.wxs"
   ],
@@ -26,13 +26,13 @@
     ],
     [
       "-1",
-      "Software\\VectorCraft",
+      "Software\\PAULGA Vector",
       "InstallDir",
       "[INSTALLFOLDER]"
     ],
     [
       "-1",
-      "Software\\VectorCraft",
+      "Software\\PAULGA Vector",
       "DesktopShortcut",
       "#1"
     ]

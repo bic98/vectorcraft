@@ -79,6 +79,7 @@ pub mod shortcut_editor;
 pub mod shortcut_sheet;
 pub mod shortcuts;
 pub mod state;
+pub mod studio;
 pub mod stylus;
 pub mod sysclip;
 pub mod theme;
@@ -170,6 +171,10 @@ pub struct VectorcraftApp {
     run_count: u64,
     /// The control channel's requests and their replies, while the host opened one.
     pub(crate) channel: Option<ControlChannel>,
+    /// The PAULGA Studio connection the host attached ([`studio`]); `None` where there is none.
+    pub studio: Option<Arc<studio::Link>>,
+    /// The tools that connection asks for, which [`studio::serve`] runs.
+    pub(crate) studio_requests: Option<Receiver<studio::ToolRequest>>,
     /// A `ui.pointer` or `ui.tool.select` held until the synthetic input sent before it reached the tool.
     deferred_control: Option<ControlRequest>,
     /// Where a control-channel Rotate View drag began, kept between its requests.

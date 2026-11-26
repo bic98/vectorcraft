@@ -101,7 +101,7 @@
 @msg	JSON.stringify cannot write a structure that contains itself	JSON.stringify ვერ ჩაწერს სტრუქტურას, რომელიც თავის თავს შეიცავს
 @msg	Join: a subpath went missing	შეერთება: ერთ-ერთი ქვეტრაექტორია დაიკარგა
 @msg	Line Gap must be a number	„სტრიქონებს შორის ღრეჩო“ უნდა იყოს რიცხვი
-@msg	Lock Workspace is not available in VectorCraft	„სამუშაო სივრცის ჩაკეტვა“ VectorCraft-ში მიუწვდომელია
+@msg	Lock Workspace is not available in PAULGA Vector	„სამუშაო სივრცის ჩაკეტვა“ PAULGA Vector-ში მიუწვდომელია
 @msg	Move Panel to New Window is not available: floating panels stay in the main window	„პანელის ახალ ფანჯარაში გადატანა“ მიუწვდომელია: მცურავი პანელები მთავარ ფანჯარაში რჩება
 @msg	Namespace.prototype.toString needs a Namespace	Namespace.prototype.toString-ს სჭირდება Namespace
 @msg	New Document profiles need the preferences folder, which this run doesn't have	ახალი დოკუმენტის პროფილებს სჭირდება პარამეტრების საქაღალდე, რომელიც ამ გაშვებას არ აქვს
@@ -161,7 +161,7 @@
 @msg	The {name} profile could not be read, so the new document has the default settings: {reason}	პროფილის „{name}“ წაკითხვა ვერ მოხერხდა, ამიტომ ახალ დოკუმენტს ნაგულისხმევი პარამეტრები აქვს: {reason}
 @msg	Too many Revolve faces for visibility evaluation	ხილვადობის შესაფასებლად ბრუნვას ზედმეტად ბევრი წახნაგი აქვს
 @msg	Trap: more than {_1} pairs of objects lie close enough to trap, or too many objects share a horizontal range; trap fewer objects at a time	ტრეპინგი: ობიექტების {_1}-ზე მეტი წყვილი ტრეპინგისთვის საკმარისად ახლოს მდებარეობს, ან ზედმეტად ბევრ ობიექტს საერთო ჰორიზონტალური დიაპაზონი აქვს; ერთდროულად ნაკლებ ობიექტზე გამოიყენეთ ტრეპინგი
-@msg	VectorCraft reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	VectorCraft ფერის ნიმუშების გაცვლის ფაილიდან კითხულობს მაქსიმუმ {ASE_MAX_ENTRIES} ფერსა და ჯგუფს, ამ ბიბლიოთეკაში კი არის {entries}
+@msg	PAULGA Vector reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	PAULGA Vector ფერის ნიმუშების გაცვლის ფაილიდან კითხულობს მაქსიმუმ {ASE_MAX_ENTRIES} ფერსა და ჯგუფს, ამ ბიბლიოთეკაში კი არის {entries}
 @msg	WebP encoding failed: {e}	WebP-ის კოდირება ვერ მოხერხდა: {e}
 @msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	WebP-ის კოდირება ვერ მოხერხდა: სურათი ძალიან დიდია დანაკარგიანი WebP-ისთვის: შეამცირეთ გარჩევადობა ან აირჩიეთ უდანაკარგო
 @msg	Weed Box and Lines: no weeding line fits outside the art, and the weed box is off	ნარჩენის მოსაცილებელი ჩარჩო და ხაზები: ნახატის გარეთ ნარჩენის მოსაცილებელი არცერთი ხაზი არ ეტევა, ნარჩენის ჩარჩო კი გამორთულია
@@ -409,7 +409,7 @@
 @msg	`{base}` is not in the DCS file's folder	`{base}` DCS ფაილის საქაღალდეში არ არის
 @msg	`{file}` has no art to place	`{file}`: განსათავსებელი ნახატი არ არის
 @msg	`{file}` is over {_1} MB	`{file}` {_1} MB-ს აღემატება
-@msg	`{f}` belongs to a VectorCraft that is running	`{f}` ეკუთვნის გაშვებულ VectorCraft-ს
+@msg	`{f}` belongs to a PAULGA Vector that is running	`{f}` ეკუთვნის გაშვებულ PAULGA Vector-ს
 @msg	`{f}` is the copy of a document open now	`{f}` ახლა გახსნილი დოკუმენტის ასლია
 @msg	`{id}` is no writable format (see document.formats)	`{id}` ჩაწერადი ფორმატი არ არის (იხ. document.formats)
 @msg	`{id}` isn't a loaded library	`{id}` ჩატვირთული ბიბლიოთეკა არ არის
@@ -689,9 +689,9 @@
 @msg	can't linearise the PDF: {why}	PDF-ის ლინეარიზაცია ვერ ხერხდება: {why}
 @msg	can't open `{_1}`: {_2}	`{_1}` ვერ იხსნება: {_2}
 @msg	can't open `{_1}`: {e}	`{_1}` ვერ იხსნება: {e}
-@msg	can't open `{name}`: not a format VectorCraft reads (see document.formats)	`{name}` ვერ იხსნება: VectorCraft ამ ფორმატს არ კითხულობს (იხ. document.formats)
+@msg	can't open `{name}`: not a format PAULGA Vector reads (see document.formats)	`{name}` ვერ იხსნება: PAULGA Vector ამ ფორმატს არ კითხულობს (იხ. document.formats)
 @msg	can't open “{name}”: {e}	„{name}“ ვერ იხსნება: {e}
-@msg	can't place `{name}`: not a format VectorCraft reads (see document.formats)	`{name}` ვერ განთავსდება: VectorCraft ამ ფორმატს არ კითხულობს (იხ. document.formats)
+@msg	can't place `{name}`: not a format PAULGA Vector reads (see document.formats)	`{name}` ვერ განთავსდება: PAULGA Vector ამ ფორმატს არ კითხულობს (იხ. document.formats)
 @msg	can't read back the written PDF: {e}	ჩაწერილი PDF-ის ხელახლა წაკითხვა ვერ ხერხდება: {e}
 @msg	can't read this Word document: {why}	ამ Word დოკუმენტის წაკითხვა ვერ ხერხდება: {why}
 @msg	can't write .{e} images: use .png, .jpg, .gif, .webp, .tif or .bmp	გამოსახულებების .{e} ფორმატში ჩაწერა შეუძლებელია: გამოიყენეთ .png, .jpg, .gif, .webp, .tif ან .bmp
@@ -1252,7 +1252,7 @@
 @msg	not a valid SVGZ file: {e}	ეს არ არის სწორი SVGZ ფაილი: {e}
 @msg	not an action set file ({e})	ეს არ არის მოქმედებების ნაკრების ფაილი ({e})
 @msg	not an action set: the text doesn't start with /version and a number	ეს არ არის მოქმედებების ნაკრები: ტექსტი არ იწყება /version-ით და რიცხვით
-@msg	not an image VectorCraft reads (see document.formats)	ეს არ არის გამოსახულება, რომელსაც VectorCraft კითხულობს (იხ. document.formats)
+@msg	not an image PAULGA Vector reads (see document.formats)	ეს არ არის გამოსახულება, რომელსაც PAULGA Vector კითხულობს (იხ. document.formats)
 @msg	not area type (text in a frame) outside perspective	ეს არ არის არის ტექსტი (ტექსტი ჩარჩოში) პერსპექტივის გარეთ
 @msg	not editing an opacity mask	გაუმჭვირვალობის ნიღბის რედაქტირება არ მიმდინარეობს
 @msg	not type on a path outside perspective	ეს არ არის ტრაექტორიაზე ტექსტი პერსპექტივის გარეთ
@@ -1532,8 +1532,8 @@
 @msg	the Word document has too much text to place as type (at most {_1} MB)	Word-ის დოკუმენტს ზედმეტად ბევრი ტექსტი აქვს ტექსტად განსათავსებლად (მაქსიმუმ {_1} MB)
 @msg	the Word document is encrypted or protected with a password; save it without one to place it	Word-ის დოკუმენტი დაშიფრული ან პაროლით დაცულია; განსათავსებლად შეინახეთ ის პაროლის გარეშე
 @msg	the Word document is too large to place (its {name} stream holds more than {_1} MB)	Word-ის დოკუმენტი ზედმეტად დიდია განსათავსებლად (ნაკადი {name} {_1} MB-ზე მეტს შეიცავს)
-@msg	the Word document was last saved with fast save, which VectorCraft doesn't read; save it again with fast save turned off	Word-ის დოკუმენტი ბოლოს სწრაფი შენახვით არის შენახული, რასაც VectorCraft ვერ კითხულობს; ხელახლა შეინახეთ ის გამორთული სწრაფი შენახვით
-@msg	the Word document was saved by Word 6.0 or Word 95, which VectorCraft doesn't read; save it as a Word 97-2003 document	Word-ის დოკუმენტი შენახულია Word 6.0-ით ან Word 95-ით, რომელსაც VectorCraft ვერ კითხულობს; შეინახეთ ის Word 97-2003 დოკუმენტად
+@msg	the Word document was last saved with fast save, which PAULGA Vector doesn't read; save it again with fast save turned off	Word-ის დოკუმენტი ბოლოს სწრაფი შენახვით არის შენახული, რასაც PAULGA Vector ვერ კითხულობს; ხელახლა შეინახეთ ის გამორთული სწრაფი შენახვით
+@msg	the Word document was saved by Word 6.0 or Word 95, which PAULGA Vector doesn't read; save it as a Word 97-2003 document	Word-ის დოკუმენტი შენახულია Word 6.0-ით ან Word 95-ით, რომელსაც PAULGA Vector ვერ კითხულობს; შეინახეთ ის Word 97-2003 დოკუმენტად
 @msg	the Word document's text is made of more than {MAX_PIECES} pieces, too many to place	Word-ის დოკუმენტის ტექსტი {MAX_PIECES}-ზე მეტი ნაწილისგან შედგება, განსათავსებლად ზედმეტად ბევრი
 @msg	the XML operation needs an XML or XMLList value	XML ოპერაციას XML ან XMLList მნიშვნელობა სჭირდება
 @msg	the XPath expression does not evaluate to a node-set	XPath გამოსახულების შედეგი კვანძების სიმრავლე არ არის
@@ -2223,17 +2223,16 @@
 @msg	trim keeps the image's pixels as they are: leave out ppi	trim გამოსახულების პიქსელებს უცვლელად ტოვებს: ppi არ მიუთითოთ
 
 	Glowing Edges…	მანათობელი კიდეები…
-	About VectorCraft	VectorCraft-ის შესახებ
+	About PAULGA Vector	PAULGA Vector-ის შესახებ
 	Align to Path	ტრაექტორიაზე სწორება
 	Cut Path at Selected Anchor Points	ტრაექტორიის გაჭრა მონიშნულ საყრდენ წერტილებზე
-	Join Our Discord	შემოგვიერთდით Discord-ზე
 	Language	ენა
 	UI Brightness	ინტერფეისის სიკაშკაშე
 	Dark	ბნელი
 	Medium Dark	საშუალოდ ბნელი
 	Medium Light	საშუალოდ ღია
 	Light	ღია
-	Quit VectorCraft	VectorCraft-იდან გასვლა
+	Quit PAULGA Vector	PAULGA Vector-იდან გასვლა
 # Artwork drag between document tabs.
 	Drop Artwork	ნამუშევრის განთავსება
 @msg	{key} must be [x, y] with finite coordinates	{key} უნდა იყოს [x, y] სასრული კოორდინატებით
@@ -3071,11 +3070,8 @@
 	Save Swatch Library…	ფერის ნიმუშების ბიბლიოთეკის შენახვა…
 	Symbol Libraries	სიმბოლოების ბიბლიოთეკები
 	Help	დახმარება
-	ArtCraft Website	ArtCraft-ის ვებსაიტი
-	VectorCraft on getartcraft.com	VectorCraft getartcraft.com-ზე
-	VectorCraft on GitHub	VectorCraft GitHub-ზე
 	Search Commands…	ბრძანებების ძიება…
-	VectorCraft Help…	VectorCraft-ის დახმარება…
+	PAULGA Vector Help…	PAULGA Vector-ის დახმარება…
 	Automatic	ავტომატური
 	Isolate Selected Group	მონიშნული ჯგუფის იზოლირება
 	Isolate Selected Path	მონიშნული ტრაექტორიის იზოლირება
@@ -3138,7 +3134,7 @@
 	Dock Control Bar	მართვის ზოლის მიმაგრება
 	Float Tool Group	მცურავი ხელსაწყოთა ჯგუფი
 	Services	სერვისები
-	Hide VectorCraft	VectorCraft-ის დამალვა
+	Hide PAULGA Vector	PAULGA Vector-ის დამალვა
 	Hide Others	სხვების დამალვა
 	Minimize	ჩაკეცვა
 	Zoom	მასშტაბი
@@ -3218,10 +3214,10 @@
 	Stained Glass…	ვიტრაჟი…
 	Texturizer…	ტექსტურირება…
 	System Title Bar	სისტემის სათაურის ზოლი
-	VectorCraft Title Bar on Every Desktop	VectorCraft-ის სათაურის ზოლი ყველა სამუშაო მაგიდაზე
+	PAULGA Vector Title Bar on Every Desktop	PAULGA Vector-ის სათაურის ზოლი ყველა სამუშაო მაგიდაზე
 	The VECTORCRAFT_TITLEBAR environment variable chooses the title bar while it is set.	სანამ გარემოს ცვლადი VECTORCRAFT_TITLEBAR დაყენებულია, სათაურის ზოლს ის ირჩევს.
 	System Title Bar takes precedence over this option while it is on.	სანამ სისტემის სათაურის ზოლი ჩართულია, მას ამ პარამეტრზე უპირატესობა აქვს.
-	This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off.	სანამ VectorCraft-ის სათაურის ზოლი ყველა სამუშაო მაგიდაზე გამორთულია, ეს სამუშაო მაგიდა ფანჯრის სათაურის ზოლს ხატავს, ეს პარამეტრი ჩართულია თუ გამორთული.
+	This desktop draws the window's title bar with this option on or off while PAULGA Vector Title Bar on Every Desktop is off.	სანამ PAULGA Vector-ის სათაურის ზოლი ყველა სამუშაო მაგიდაზე გამორთულია, ეს სამუშაო მაგიდა ფანჯრის სათაურის ზოლს ხატავს, ეს პარამეტრი ჩართულია თუ გამორთული.
 	Exit	გასვლა
 	Distort	დეფორმაცია
 	Diffuse Glow…	გაბნეული ნათება…
@@ -4857,7 +4853,7 @@ digits	Malayalam	მალაიალამური
 @plural	{n} folder or file couldn't be read|{n} folders or files couldn't be read	საქაღალდეების ან ფაილების წაკითხვა ვერ მოხერხდა: {n}|საქაღალდეების ან ფაილების წაკითხვა ვერ მოხერხდა: {n}
 	The search stopped at its limit: search a smaller folder.	ძიება ზღვარზე შეჩერდა: მოძებნეთ უფრო პატარა საქაღალდეში.
 	Copy only fonts you own or are licensed to install.	დააკოპირეთ მხოლოდ ის შრიფტები, რომლებიც გეკუთვნით ან რომელთა დაყენების ლიცენზია გაქვთ.
-	VectorCraft copies the fonts to {folder}.	VectorCraft შრიფტებს აკოპირებს აქ: {folder}.
+	PAULGA Vector copies the fonts to {folder}.	PAULGA Vector შრიფტებს აკოპირებს აქ: {folder}.
 @plural	Apply to All ({n} more missing)|Apply to All ({n} more missing)	ყველაზე გამოყენება (კიდევ დაკარგული: {n})|ყველაზე გამოყენება (კიდევ დაკარგული: {n})
 	Ignore	უგულებელყოფა
 	Linked File Not Found	დაკავშირებული ფაილი ვერ მოიძებნა
@@ -5125,7 +5121,7 @@ digits	Malayalam	მალაიალამური
 	3 Color Job	3-ფერიანი ბეჭდვა
 	Recover Documents	დოკუმენტების აღდგენა
 	Restored documents open unsaved: save them to keep them.	აღდგენილი დოკუმენტები შეუნახავად იხსნება: შესანარჩუნებლად შეინახეთ ისინი.
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	VectorCraft ბოლოს ნორმალურად არ დახურულა. ამ დოკუმენტებს შეუნახავი ცვლილებები ჰქონდა:
+	PAULGA Vector didn't quit normally last time. These documents had unsaved changes:	PAULGA Vector ბოლოს ნორმალურად არ დახურულა. ამ დოკუმენტებს შეუნახავი ცვლილებები ჰქონდა:
 	Do you want to save the changes you made to “{name}”?	შევინახო „{name}“-ში შეტანილი ცვლილებები?
 	Don't Save	არ შეინახო
 	Your changes will be lost if you don't save them.	თუ ცვლილებებს არ შეინახავთ, ისინი დაიკარგება.
@@ -6431,11 +6427,7 @@ effect	Regular	ჩვეულებრივი
 	Quickly start a new file	ახალი ფაილის სწრაფად შექმნა
 	Recent Files	ბოლოს გახსნილი ფაილები
 	Vector illustration — fast, open, scriptable.	ვექტორული ილუსტრაცია — სწრაფი, ღია, სკრიპტებით მართვადი.
-	Welcome to VectorCraft	კეთილი იყოს თქვენი მობრძანება VectorCraft-ში
-	ArtCraft website	ArtCraft-ის ვებსაიტი
-	Discord	Discord
-	Join our Discord	შემოგვიერთდით Discord-ზე
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	შემოუერთდით ArtCraft-ის საზოგადოებას Discord-ზე (discord.gg/artcraft)
+	Welcome to PAULGA Vector	კეთილი იყოს თქვენი მობრძანება PAULGA Vector-ში
 	Source code on GitHub	საწყისი კოდი GitHub-ზე
 	All Tools	ყველა ხელსაწყო
 	Draw	ხატვა
@@ -6478,7 +6470,7 @@ font-technology	Variable	ცვლადი
 	Installed plug-in {}	დაინსტალირდა პლაგინი {}
 	Revert to the saved version of “{name}”?	დაბრუნდეს „{name}“-ის შენახული ვერსია?
 	Replace “{name}”, the file this document was opened from?	ჩანაცვლდეს „{name}“, ფაილი, რომლიდანაც ეს დოკუმენტი გაიხსნა?
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	გახსნისას გამოტოვდა ის, რისი წაკითხვაც VectorCraft-ს ჯერ არ შეუძლია ({what}), ამიტომ ჩანაცვლება მას სამუდამოდ დაკარგავს. შესანარჩუნებლად შეინახეთ სხვა სახელით.
+	Opening it left out what PAULGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	გახსნისას გამოტოვდა ის, რისი წაკითხვაც PAULGA Vector-ს ჯერ არ შეუძლია ({what}), ამიტომ ჩანაცვლება მას სამუდამოდ დაკარგავს. შესანარჩუნებლად შეინახეთ სხვა სახელით.
 	Saved {path}	შენახულია: {path}
 	Saving	შენახვა
 	Saving {}	ინახება: {}
@@ -6500,7 +6492,7 @@ font-technology	Variable	ცვლადი
 	Dashed Line	ტირეებიანი ხაზი
 	Panel menu	პანელის მენიუ
 	Unembed…	ჩაშენების მოხსნა…
-	Applies the next time VectorCraft starts.	ძალაში შევა VectorCraft-ის მომდევნო გაშვებისას.
+	Applies the next time PAULGA Vector starts.	ძალაში შევა PAULGA Vector-ის მომდევნო გაშვებისას.
 	Enable Contextual Task Bar	კონტექსტური ამოცანების ზოლის ჩართვა
 	Next	შემდეგი
 	OK	OK
@@ -6591,7 +6583,7 @@ font-technology	Variable	ცვლადი
 	Snaps drawing, moving and scaling to the grid's subdivisions, even while the grid is hidden; while it is on, Snap to Pixel does not apply.	ხატვას, გადაადგილებასა და მასშტაბირებას ბადის დაყოფებზე მიაბამს, მაშინაც კი, როცა ბადე დამალულია; სანამ ჩართულია, პიქსელზე მიბმა არ მოქმედებს.
 	The color of guides that are not selected; an artboard with a Guide Label draws its own guides in the label's color instead.	მოუნიშნავი დამხმარე ხაზების ფერი; სამუშაო დაფა, რომელსაც დამხმარე ხაზების იარლიყი აქვს, საკუთარ დამხმარე ხაზებს იარლიყის ფერით ხატავს.
 	Draws guides as solid lines or as dots, including the guides already in the document.	დამხმარე ხაზებს უწყვეტი ხაზებით ან წერტილებით ხატავს, დოკუმენტში უკვე არსებულების ჩათვლით.
-	With this on, guides are locked when VectorCraft starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	ჩართვისას დამხმარე ხაზები VectorCraft-ის გაშვებისას ჩაკეტილია; პარამეტრის შეცვლა მათ მაშინვე კეტავს ან ხსნის, ხოლო ხედი › დამხმარე ხაზები › დამხმარე ხაზების ჩაკეტვა კვლავ ცვლის ჩაკეტვას.
+	With this on, guides are locked when PAULGA Vector starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	ჩართვისას დამხმარე ხაზები PAULGA Vector-ის გაშვებისას ჩაკეტილია; პარამეტრის შეცვლა მათ მაშინვე კეტავს ან ხსნის, ხოლო ხედი › დამხმარე ხაზები › დამხმარე ხაზების ჩაკეტვა კვლავ ცვლის ჩაკეტვას.
 	With this on, holding Cmd/Ctrl as you start dragging from a ruler makes a guide on the active artboard only, or a canvas guide with the Artboard tool.	ჩართვისას სახაზავიდან გადათრევის დაწყებისას დაჭერილი Cmd/Ctrl დამხმარე ხაზს მხოლოდ აქტიურ სამუშაო დაფაზე ქმნის, სამუშაო დაფის ხელსაწყოთი კი — ტილოს დამხმარე ხაზს.
 	The color of the grid; the lines between major gridlines are drawn in a fainter shade of it.	ბადის ფერი; მთავარ ხაზებს შორის ხაზები მისი უფრო მკრთალი ფერით იხატება.
 	Draws the grid as lines, or as dots along the major gridlines at each subdivision.	ბადეს ხაზებით ხატავს, ან წერტილებით მთავარი ხაზების გასწვრივ ყოველ დაყოფაზე.
@@ -6627,8 +6619,8 @@ font-technology	Variable	ცვლადი
 	On the desktop, the .wasm plug-ins in this folder load at startup and when you click OK with a new folder here, except in Safe Mode; the web version does not load them.	დესკტოპის ვერსიაში ამ საქაღალდის .wasm პლაგინები იტვირთება გაშვებისას და როცა აქ ახალი საქაღალდით OK-ს დააწკაპუნებთ, გარდა უსაფრთხო რეჟიმისა; ვებ-ვერსია მათ არ ტვირთავს.
 	Normal keeps each plug-in's own limits; with Large, a plug-in filter or command may run at least 250 million instructions besides those for its input. The time limit stays the same.	ჩვეულებრივი ინარჩუნებს თითოეული პლაგინის საკუთარ ლიმიტებს; დიდით პლაგინის ფილტრს ან ბრძანებას შეუძლია შეასრულოს მინიმუმ 250 მილიონი ინსტრუქცია მისი შეყვანისთვის საჭირო ინსტრუქციების გარდა. დროის ლიმიტი იგივე რჩება.
 	How many instructions each run of a plug-in object filter may use; Large allows more than Normal with the same 60-second limit. Heavy filters keep their own budget.	რამდენი ინსტრუქციის გამოყენება შეუძლია პლაგინის ობიექტების ფილტრის თითოეულ გაშვებას; დიდი ჩვეულებრივზე მეტს უშვებს, იმავე 60-წამიანი ლიმიტით. მძიმე ფილტრები საკუთარ ბიუჯეტს ინარჩუნებენ.
-	The first scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	სამუშაო დისკის პირველი არჩევანი: Startup, None ან საქაღალდის მისამართი; VectorCraft მას ინახავს, მაგრამ სამუშაო დისკებს ჯერ არ იყენებს.
-	The second scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	სამუშაო დისკის მეორე არჩევანი: Startup, None ან საქაღალდის მისამართი; VectorCraft მას ინახავს, მაგრამ სამუშაო დისკებს ჯერ არ იყენებს.
+	The first scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	სამუშაო დისკის პირველი არჩევანი: Startup, None ან საქაღალდის მისამართი; PAULGA Vector მას ინახავს, მაგრამ სამუშაო დისკებს ჯერ არ იყენებს.
+	The second scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	სამუშაო დისკის მეორე არჩევანი: Startup, None ან საქაღალდის მისამართი; PAULGA Vector მას ინახავს, მაგრამ სამუშაო დისკებს ჯერ არ იყენებს.
 	How light or dark the interface is.	რამდენად ღია ან მუქია ინტერფეისი.
 	The set of colors the interface is drawn in.	ფერების ნაკრები, რომლითაც ინტერფეისი იხატება.
 	The color of controls that are on, chosen or focused; the menu is dimmed while the Color Scheme has an accent of its own.	ჩართული, არჩეული ან ფოკუსში მყოფი მართვის ელემენტების ფერი; მენიუ მკრთალია, სანამ ფერის სქემას საკუთარი აქცენტის ფერი აქვს.
@@ -6637,10 +6629,10 @@ font-technology	Variable	ცვლადი
 	Shows each tool group's name above its tools in the toolbar; off, the groups follow one another with nothing between them.	ხელსაწყოთა ზოლში თითოეული ხელსაწყოების ჯგუფის სახელს მისი ხელსაწყოების ზემოთ აჩვენებს; გამორთულისას ჯგუფები ერთმანეთს მიჰყვება და მათ შორის არაფერია.
 	From now on, documents you open or create open as tabs; off, each opens in a floating window. Documents already open stay where they are.	ამიერიდან თქვენ მიერ გახსნილი ან შექმნილი დოკუმენტები ჩანართებად იხსნება; გამორთულისას თითოეული მცურავ ფანჯარაში იხსნება. უკვე გახსნილი დოკუმენტები თავის ადგილას რჩება.
 	Makes the document tabs taller and their names larger.	დოკუმენტების ჩანართებს უფრო მაღალს, მათ სახელებს კი უფრო დიდს ხდის.
-	From the next start, the system draws the window's title bar where VectorCraft would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	შემდეგი გაშვებიდან სისტემა ხატავს ფანჯრის სათაურის ზოლს იქ, სადაც VectorCraft სხვა შემთხვევაში საკუთარს დახატავდა; Linux-სა და BSD-ზე უპირატესობა VECTORCRAFT_TITLEBAR ცვლადს აქვს.
-	From the next start, VectorCraft draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	შემდეგი გაშვებიდან VectorCraft ფანჯრის სათაურის ზოლს იქაც ხატავს, სადაც მას სამუშაო გარემო დახატავდა, თუ სისტემის სათაურის ზოლი არ არის ჩართული და მას VECTORCRAFT_TITLEBAR ცვლადი არ ირჩევს.
+	From the next start, the system draws the window's title bar where PAULGA Vector would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	შემდეგი გაშვებიდან სისტემა ხატავს ფანჯრის სათაურის ზოლს იქ, სადაც PAULGA Vector სხვა შემთხვევაში საკუთარს დახატავდა; Linux-სა და BSD-ზე უპირატესობა VECTORCRAFT_TITLEBAR ცვლადს აქვს.
+	From the next start, PAULGA Vector draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	შემდეგი გაშვებიდან PAULGA Vector ფანჯრის სათაურის ზოლს იქაც ხატავს, სადაც მას სამუშაო გარემო დახატავდა, თუ სისტემის სათაურის ზოლი არ არის ჩართული და მას VECTORCRAFT_TITLEBAR ცვლადი არ ირჩევს.
 	Makes the interface larger or smaller; art on the canvas keeps its size at the same zoom.	ინტერფეისს ადიდებს ან ამცირებს; ტილოზე არსებული ნახატი იმავე მასშტაბზე ზომას ინარჩუნებს.
-	The tool pointers VectorCraft draws grow and shrink with UI Scaling; off, they keep their size.	VectorCraft-ის მიერ დახატული ხელსაწყოების მაჩვენებლები ინტერფეისის მასშტაბირებასთან ერთად იზრდება და მცირდება; გამორთულისას ზომას ინარჩუნებს.
+	The tool pointers PAULGA Vector draws grow and shrink with UI Scaling; off, they keep their size.	PAULGA Vector-ის მიერ დახატული ხელსაწყოების მაჩვენებლები ინტერფეისის მასშტაბირებასთან ერთად იზრდება და მცირდება; გამორთულისას ზომას ინარჩუნებს.
 	The language of the interface; Auto uses the system's language. The dialog switches language as soon as you choose one.	ინტერფეისის ენა; ავტომატური სისტემის ენას იყენებს. დიალოგი ენას იცვლის, როგორც კი რომელიმეს აირჩევთ.
 	Animated Zoom works only while this is on; off, Animated Zoom is dimmed and zooming does not animate.	ანიმირებული მასშტაბირება მუშაობს მხოლოდ მაშინ, როცა ეს ჩართულია; გამორთულისას ანიმირებული მასშტაბირება მკრთალია და მასშტაბირება არ ანიმირდება.
 	The wheel's zoom glides in, and the Zoom tool zooms as you drag sideways or hold it down; off, the Zoom tool zooms to the area you drag across.	ბორბლით მასშტაბირება რბილად სრიალებს, მასშტაბის ხელსაწყო კი ადიდებს, როცა გვერდზე გადაათრევთ ან დაჭერილს გაჩერებთ; გამორთულისას ის ადიდებს არეს, რომელზეც გადაათრევთ.
@@ -6650,7 +6642,7 @@ font-technology	Variable	ცვლადი
 	From the next start, the window shows frames without waiting for the display to refresh, at most 240 a second; off, the display paces them. A present mode set at launch overrides it.	შემდეგი გაშვებიდან ფანჯარა აჩვენებს კადრებს ეკრანის განახლების მოლოდინის გარეშე, წამში არაუმეტეს 240-ისა; გამორთულისას ტემპს ეკრანი განსაზღვრავს. უპირატესობა აქვს გაშვებისას დაყენებულ ჩვენების რეჟიმს.
 	The most undo steps each document keeps; lowering it drops the oldest steps when you click OK. Steps can also go sooner when they use too much memory.	გაუქმების ნაბიჯების მაქსიმალური რაოდენობა თითო დოკუმენტში; მცირე რიცხვი OK-ზე დაწკაპუნებისას შლის უძველეს ნაბიჯებს. ნაბიჯები შეიძლება ადრეც წაიშალოს, თუ ბევრ მეხსიერებას იკავებს.
 	Shows the artwork changing while you drag; off, outlines follow the drag and the artwork changes when you release. A ruler guide always moves as you drag.	აჩვენებს, როგორ იცვლება ნახატი გადათრევისას; გამორთულისას კონტურები მისდევს გადათრევას, ნახატი კი ხელის აშვებისას იცვლება. სახაზავის დამხმარე ხაზი გადათრევისას ყოველთვის მოძრაობს.
-	How many worker threads draw the artwork; -1 uses one fewer than the cores VectorCraft may use, at most 8, and 0 uses none. The web version always uses none.	რამდენი სამუშაო ნაკადი ხატავს ნახატს; -1 იყენებს ერთით ნაკლებს VectorCraft-ისთვის ხელმისაწვდომ ბირთვებზე, მაქსიმუმ 8-ს, 0 კი არცერთს. ვებ-ვერსია არასდროს იყენებს.
+	How many worker threads draw the artwork; -1 uses one fewer than the cores PAULGA Vector may use, at most 8, and 0 uses none. The web version always uses none.	რამდენი სამუშაო ნაკადი ხატავს ნახატს; -1 იყენებს ერთით ნაკლებს PAULGA Vector-ისთვის ხელმისაწვდომ ბირთვებზე, მაქსიმუმ 8-ს, 0 კი არცერთს. ვებ-ვერსია არასდროს იყენებს.
 	From the next start on a Wayland desktop, X11 (XWayland) opens the window through XWayland; the other choices do so only when a pen is attached.	შემდეგი გაშვებიდან Wayland-ის სამუშაო მაგიდაზე X11 (XWayland) ფანჯარას XWayland-ით ხსნის; სხვა არჩევანი ამას მხოლოდ მაშინ აკეთებს, როცა კალამი მიერთებულია.
 	From the next start, the desktop version shows frames without waiting for the display's refresh, at most 240 a second; off, the display paces them.	შემდეგი გაშვებიდან დესკტოპის ვერსია კადრებს აჩვენებს ეკრანის განახლების მოლოდინის გარეშე, წამში მაქსიმუმ 240-ს; გამორთულისას ტემპს ეკრანი განსაზღვრავს.
 	The larger budget raises each object filter run's base instructions fivefold and keeps the same allowance per input byte; heavy filters, live effects, exporters and importers keep their own limits.	დიდი ბიუჯეტი ობიექტის ფილტრის ყოველი გაშვების საბაზო ინსტრუქციებს ხუთჯერ ზრდის, შეყვანის ბაიტზე დანამატი კი იგივე რჩება; მძიმე ფილტრებს, ცოცხალ ეფექტებს, ექსპორტერებსა და იმპორტერებს თავისი ლიმიტები აქვთ.
@@ -6659,9 +6651,9 @@ font-technology	Variable	ცვლადი
 	On the desktop, exports to files and packages are written in the background while you keep editing, except 3D exports; off, you wait for them.	დესკტოპის ვერსიაში ფაილებში ექსპორტი და შეფუთვა ფონურ რეჟიმში იწერება, სანამ რედაქტირებას აგრძელებთ, გარდა 3D ექსპორტისა; გამორთულისას მათ ელოდებით.
 	Every few minutes, keeps a recovery copy of each document with unsaved changes made since its last copy; off, no timed copies are made.	ყოველ რამდენიმე წუთში ინახავს აღდგენის ასლს ყველა დოკუმენტისთვის, რომელსაც ბოლო ასლის შემდეგ შეუნახავი ცვლილებები აქვს; გამორთულისას პერიოდული ასლები არ კეთდება.
 	How many minutes pass between recovery copies while Automatically Save Recovery Data is on.	რამდენი წუთი გადის აღდგენის ასლებს შორის, სანამ „აღდგენის მონაცემების ავტომატური შენახვა“ ჩართულია.
-	On the desktop, the folder recovery copies are kept in; leave it blank for VectorCraft's own folder. The web version keeps them in the browser.	დესკტოპის ვერსიაში საქაღალდე, სადაც აღდგენის ასლები ინახება; დატოვეთ ცარიელი VectorCraft-ის საკუთარი საქაღალდისთვის. ვებ-ვერსია მათ ბრაუზერში ინახავს.
+	On the desktop, the folder recovery copies are kept in; leave it blank for PAULGA Vector's own folder. The web version keeps them in the browser.	დესკტოპის ვერსიაში საქაღალდე, სადაც აღდგენის ასლები ინახება; დატოვეთ ცარიელი PAULGA Vector-ის საკუთარი საქაღალდისთვის. ვებ-ვერსია მათ ბრაუზერში ინახავს.
 	No timed recovery copies are made of documents with more than 20,000 objects.	20 000-ზე მეტი ობიექტის მქონე დოკუმენტებისთვის პერიოდული აღდგენის ასლები არ კეთდება.
-	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and VectorCraft still remembers up to 30.	„ბოლოს გახსნილი ფაილების გახსნა“ და „საწყისი ეკრანი“ აჩვენებს მაქსიმუმ ამდენ ბოლო ფაილს; 0 არცერთს არ აჩვენებს, VectorCraft კი მაინც იმახსოვრებს 30-მდე ფაილს.
+	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and PAULGA Vector still remembers up to 30.	„ბოლოს გახსნილი ფაილების გახსნა“ და „საწყისი ეკრანი“ აჩვენებს მაქსიმუმ ამდენ ბოლო ფაილს; 0 არცერთს არ აჩვენებს, PAULGA Vector კი მაინც იმახსოვრებს 30-მდე ფაილს.
 	When a document opens, a linked EPS image that shows its saved preview keeps it instead of reading the EPS file again; changed files still follow Update Links.	დოკუმენტის გახსნისას მიბმული EPS გამოსახულება, რომელიც თავის შენახულ გადახედვას აჩვენებს, ინარჩუნებს მას EPS ფაილის ხელახლა წაკითხვის ნაცვლად; შეცვლილი ფაილები კვლავ „ბმულების განახლებას“ მისდევს.
 	In Pixel Preview, images are drawn smoothed; off, their pixels show with hard edges. Outside Pixel Preview, images are always smoothed.	„პიქსელების წინასწარ ნახვაში“ გამოსახულებები გლუვად იხატება; გამორთულისას მათი პიქსელები მკვეთრი კიდეებით ჩანს. მის გარეთ გამოსახულებები ყოველთვის გლუვდება.
 	PDF Text	PDF-ის ტექსტი
@@ -6670,13 +6662,13 @@ font-technology	Variable	ცვლადი
 	When a linked file changes, Automatically reads it again, Ask When Modified asks you first, and Manually leaves it and shows a note in the status bar.	როცა მიბმული ფაილი იცვლება, „ავტომატურად“ მას ხელახლა კითხულობს, „შეკითხვა ცვლილებისას“ ჯერ გეკითხებათ, „ხელით“ კი უცვლელად ტოვებს და სტატუსის ზოლში შენიშვნას აჩვენებს.
 	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for VectorCraft Templates in your documents folder.	დესკტოპის ვერსიაში საქაღალდე, საიდანაც „შაბლონიდან შექმნა…“ და „შაბლონად შენახვა…“ იწყება; დატოვეთ ცარიელი თქვენი დოკუმენტების საქაღალდეში არსებული VectorCraft Templates-ისთვის.
 	Edit Original opens a linked file in the system's default app for its type; off, a linked raster image opens in PhotoCraft where it is installed.	„ორიგინალის რედაქტირება“ მიბმულ ფაილს მისი ტიპისთვის სისტემის ნაგულისხმევ აპში ხსნის; გამორთულისას მიბმული რასტრული გამოსახულება PhotoCraft-ში იხსნება, თუ ის დაინსტალირებულია.
-	A file saved by an older VectorCraft version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	VectorCraft-ის ძველი ვერსიით შენახული ფაილი სახელის შემდეგ [Converted]-ით იხსნება, „შენახვა“ კი გეკითხებათ, სად შეინახოს; გამორთულისას „შენახვა“ ფაილს ცვლის.
+	A file saved by an older PAULGA Vector version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	PAULGA Vector-ის ძველი ვერსიით შენახული ფაილი სახელის შემდეგ [Converted]-ით იხსნება, „შენახვა“ კი გეკითხებათ, სად შეინახოს; გამორთულისას „შენახვა“ ფაილს ცვლის.
 	VectorCraft files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	VectorCraft-ის ფაილები და შაბლონები შეკუმშულად, ანუ უფრო მცირე ზომით ინახება, თუ შენახვა სხვას არ მიუთითებს; შენახვები ვერსიებისთვის, რომლებიც შეკუმშულ ფაილებს ვერ ხსნის, შეუკუმშავი რჩება.
 	Copy and Cut also give other apps SVG code of the art; on the desktop, the code is not copied as text when the art embeds more than 1 MiB of images.	კოპირება და ამოჭრა სხვა აპებს ნახატის SVG კოდსაც აძლევს; დესკტოპზე კოდი ტექსტად არ კოპირდება, როცა ნახატში 1 MiB-ზე მეტი სურათია ჩაშენებული.
 	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	Windows-ზე კოპირება და ამოჭრა სხვა აპებს ნახატის PDF-საც აძლევს; სხვა პლატფორმები PDF-ს ჯერ არ აკოპირებს.
-	VectorCraft stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	VectorCraft ამ არჩევანს ინახავს, მაგრამ კოპირება და ამოჭრა ძველი ვექტორული ბუფერის ფორმატს ჯერ არ იყენებს.
-	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; VectorCraft stores the choice but does not use it yet.	ტრაექტორიების შენარჩუნება ან იერსახისა და ზედდაბეჭდვების შენარჩუნება ძველი ვექტორული ბუფერისთვის; VectorCraft არჩევანს ინახავს, მაგრამ ჯერ არ იყენებს.
-	Keep Formatting keeps the styles of text copied from VectorCraft type when it is pasted into type; Keep Plain Text gives it the style where it lands.	ფორმატირების შენარჩუნება VectorCraft-ის ტექსტური ობიექტიდან კოპირებული ტექსტის სტილებს ინახავს ტექსტურ ობიექტში ჩასმისას; მხოლოდ ტექსტის შენარჩუნება მას ჩასმის ადგილის სტილს აძლევს.
+	PAULGA Vector stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	PAULGA Vector ამ არჩევანს ინახავს, მაგრამ კოპირება და ამოჭრა ძველი ვექტორული ბუფერის ფორმატს ჯერ არ იყენებს.
+	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; PAULGA Vector stores the choice but does not use it yet.	ტრაექტორიების შენარჩუნება ან იერსახისა და ზედდაბეჭდვების შენარჩუნება ძველი ვექტორული ბუფერისთვის; PAULGA Vector არჩევანს ინახავს, მაგრამ ჯერ არ იყენებს.
+	Keep Formatting keeps the styles of text copied from PAULGA Vector type when it is pasted into type; Keep Plain Text gives it the style where it lands.	ფორმატირების შენარჩუნება PAULGA Vector-ის ტექსტური ობიექტიდან კოპირებული ტექსტის სტილებს ინახავს ტექსტურ ობიექტში ჩასმისას; მხოლოდ ტექსტის შენარჩუნება მას ჩასმის ადგილის სტილს აძლევს.
 	Display All Blacks as Rich Black shows pure CMYK black (black ink alone at 100%) as RGB black on the canvas; Display All Blacks Accurately converts it through the CMYK working space.	ყველა შავის მდიდარ შავად ჩვენება სუფთა CMYK შავს (მხოლოდ შავი მელანი 100%-ზე) ტილოზე RGB შავად აჩვენებს; ყველა შავის ზუსტად ჩვენება მას სამუშაო CMYK სივრცით გარდაქმნის.
 	Output All Blacks as Rich Black draws pure CMYK black as RGB black in RGB and grayscale raster exports and Print as Bitmap; it does not change vector exports, CMYK JPEG, TIFF and PSD, or other printing.	ყველა შავის მდიდარ შავად გამოტანა სუფთა CMYK შავს RGB შავად ხატავს RGB და ნაცრისფერი გრადაციების რასტრულ ექსპორტებში და ბიტმაპად ბეჭდვისას; ის არ ცვლის ვექტორულ ექსპორტებს, CMYK JPEG-ს, TIFF-სა და PSD-ს ან სხვა ბეჭდვას.
 	On a touch screen, switches to the Touch workspace; turning this off, or losing the touch screen, goes back to the workspace it switched from.	სენსორულ ეკრანზე გადადის სენსორულ სამუშაო სივრცეზე; პარამეტრის გამორთვისას ან სენსორული ეკრანის დაკარგვისას ბრუნდება წინა სამუშაო სივრცეზე.
@@ -7117,7 +7109,7 @@ font-technology	Variable	ცვლადი
 @msg	can't encode the document: {0}	დოკუმენტის კოდირება ვერ ხერხდება: {0}
 @msg	can't parse shortcut `{c}`	მალსახმობის `{c}` ანალიზი ვერ ხერხდება
 @msg	can't parse shortcut `{s}` for `{k}`	მალსახმობის `{s}` ანალიზი `{k}`-სთვის ვერ ხერხდება
-@msg	can't save version {0}: VectorCraft writes versions {MIN_VERSION} to {VERSION}	ვერსიის {0} შენახვა ვერ ხერხდება: VectorCraft წერს ვერსიებს {MIN_VERSION}-დან {VERSION}-მდე
+@msg	can't save version {0}: PAULGA Vector writes versions {MIN_VERSION} to {VERSION}	ვერსიის {0} შენახვა ვერ ხერხდება: PAULGA Vector წერს ვერსიებს {MIN_VERSION}-დან {VERSION}-მდე
 @msg	can't write .{ext} images	.{ext} გამოსახულებების ჩაწერა ვერ ხერხდება
 @msg	cannot distort a zero-size bounding box	ნულოვანი ზომის შემომსაზღვრელი ჩარჩოს დეფორმაცია შეუძლებელია
 @msg	cannot read PDF: {0}	PDF-ის წაკითხვა ვერ ხერხდება: {0}
@@ -7145,7 +7137,7 @@ font-technology	Variable	ცვლადი
 @msg	empty brush stroke	ცარიელი ფუნჯის შტრიხი
 @msg	empty cutter	ცარიელი საჭრელი
 @msg	empty path	ცარიელი ტრაექტორია
-@msg	file version {0} is newer than this VectorCraft supports ({VERSION})	ფაილის ვერსია {0} უფრო ახალია, ვიდრე ამ VectorCraft-ის მხარდაჭერილი ({VERSION})
+@msg	file version {0} is newer than this PAULGA Vector supports ({VERSION})	ფაილის ვერსია {0} უფრო ახალია, ვიდრე ამ PAULGA Vector-ის მხარდაჭერილი ({VERSION})
 @msg	freeform point {i} needs `at` [x, y] and a valid `color`	თავისუფალ წერტილს {i} სჭირდება `at` [x, y] და სწორი `color`
 @msg	freeform line {i} must be an array of point indices	თავისუფალი ხაზი {i} უნდა იყოს წერტილების ინდექსების მასივი
 @msg	give both `start` and `end` [x, y] (or neither)	მიუთითეთ `start` და `end` [x, y] ორივე (ან არცერთი)
@@ -7171,9 +7163,9 @@ font-technology	Variable	ცვლადი
 @msg	{label} files hold real numbers up to {max}, and the page of artboard {n}, {side} pt long, needs larger ones: choose PDF 1.6 or later without a PDF/X standard, or a smaller artboard	{label} ფაილები ინახავს ნამდვილ რიცხვებს {max}-მდე, სამუშაო დაფა {n}-ის {side} pt სიგრძის გვერდს კი უფრო დიდი სჭირდება: აირჩიეთ PDF 1.6 ან უფრო ახალი PDF/X სტანდარტის გარეშე, ან უფრო პატარა სამუშაო დაფა
 @msg	invalid image data for `{0}`	არასწორი გამოსახულების მონაცემები `{0}`-სთვის
 @msg	invalid parameters for `{cmd}`: {msg}	`{cmd}`: არასწორი პარამეტრები — {msg}
-@msg	is not an image VectorCraft reads	ეს არ არის გამოსახულება, რომელსაც VectorCraft კითხულობს
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know	ის იყენებს `{at}`-ს, რომელიც VectorCraft-ის PostScript-ის წამკითხველმა არ იცის
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know, in {procs}	ის იყენებს `{at}`-ს, რომელიც VectorCraft-ის PostScript-ის წამკითხველმა არ იცის, {procs}-ში
+@msg	is not an image PAULGA Vector reads	ეს არ არის გამოსახულება, რომელსაც PAULGA Vector კითხულობს
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know	ის იყენებს `{at}`-ს, რომელიც PAULGA Vector-ის PostScript-ის წამკითხველმა არ იცის
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know, in {procs}	ის იყენებს `{at}`-ს, რომელიც PAULGA Vector-ის PostScript-ის წამკითხველმა არ იცის, {procs}-ში
 @msg	its Windows metafile preview was opened instead, which may simplify the art	სამაგიეროდ გაიხსნა მისი Windows metafile გადახედვა, რამაც შეიძლება ნახატი გაამარტივოს
 @msg	its preview was placed instead, at screen resolution	სამაგიეროდ განთავსდა მისი გადახედვა, ეკრანის გარჩევადობით
 @msg	join needs open paths	შეერთებას ღია ტრაექტორიები სჭირდება
@@ -7287,7 +7279,7 @@ font-technology	Variable	ცვლადი
 @msg	the action set file is larger than 8 MiB	მოქმედებების ნაკრების ფაილი 8 MiB-ზე დიდია
 @msg	`{ID}`: the reference would be larger than {MAX_BYTES} bytes	`{ID}`: ცნობარი {MAX_BYTES} ბაიტზე დიდი იქნებოდა
 @msg	the action set file holds more than 1,000 actions	მოქმედებების ნაკრების ფაილი 1000-ზე მეტ მოქმედებას შეიცავს
-@msg	the action set file needs a later version of VectorCraft	მოქმედებების ნაკრების ფაილს VectorCraft-ის უფრო ახალი ვერსია სჭირდება
+@msg	the action set file needs a later version of PAULGA Vector	მოქმედებების ნაკრების ფაილს PAULGA Vector-ის უფრო ახალი ვერსია სჭირდება
 @msg	an action in the action set file has more than 10,000 steps	მოქმედებების ნაკრების ფაილში ერთ-ერთ მოქმედებას 10 000-ზე მეტი ნაბიჯი აქვს
 @msg	no such anchor	ასეთი საყრდენი წერტილი არ არის
 @msg	no such artboard	ასეთი სამუშაო დაფა არ არის
@@ -7536,7 +7528,7 @@ font-technology	Variable	ცვლადი
 @msg	not a preferences file: no `format`	ეს არ არის პარამეტრების ფაილი: `format` არ არის
 @msg	not a preferences file: no `version`	ეს არ არის პარამეტრების ფაილი: `version` არ არის
 @msg	not a preferences file: no `prefs`	ეს არ არის პარამეტრების ფაილი: `prefs` არ არის
-@msg	the file was saved by a newer version of VectorCraft (version {v})	ფაილი შენახულია VectorCraft-ის უფრო ახალი ვერსიით (ვერსია {v})
+@msg	the file was saved by a newer version of PAULGA Vector (version {v})	ფაილი შენახულია PAULGA Vector-ის უფრო ახალი ვერსიით (ვერსია {v})
 @msg	the file holds no preferences	ფაილში პარამეტრები არ არის
 @msg	`{key}` names a folder, which preferences files leave out	`{key}` საქაღალდეს მიუთითებს, პარამეტრების ფაილები კი საქაღალდეებს არ შეიცავს
 @msg	the file is larger than 1 MB	ფაილი 1 MB-ზე დიდია
@@ -7637,9 +7629,9 @@ font-technology	Variable	ცვლადი
 @msg	Sent to {_1}	გაგზავნილია: {_1}
 @msg	{_1} files	ფაილები: {_1}
 @msg	The graphics were lost and have been restarted	გრაფიკა დაიკარგა და ხელახლა გაეშვა
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}	პირველად ნაცდმა გრაფიკულმა პროცესორმა ფანჯარა ვერ აჩვენა, ამიტომ VectorCraft ხელახლა გაეშვა: {summary}
-@msg	Loading VectorCraft…	VectorCraft იტვირთება…
-@msg	VectorCraft failed to start: {e}	VectorCraft-ის გაშვება ვერ მოხერხდა: {e}
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary}	პირველად ნაცდმა გრაფიკულმა პროცესორმა ფანჯარა ვერ აჩვენა, ამიტომ PAULGA Vector ხელახლა გაეშვა: {summary}
+@msg	Loading PAULGA Vector…	PAULGA Vector იტვირთება…
+@msg	PAULGA Vector failed to start: {e}	PAULGA Vector-ის გაშვება ვერ მოხერხდა: {e}
 @msg	A browser with WebGPU or WebGL2 is required.	საჭიროა ბრაუზერი WebGPU-ით ან WebGL2-ით.
 @msg	The graphics were lost and couldn't be restarted.	გრაფიკა დაიკარგა და ხელახლა ვერ გაეშვა.
 @msg	Your unsaved changes are kept in this browser: reload the page to get them back.	შეუნახავი ცვლილებები ამ ბრაუზერშია შენახული: დასაბრუნებლად გადატვირთეთ გვერდი.
@@ -7673,16 +7665,16 @@ font-technology	Variable	ცვლადი
 @msg	it has more than {MAX_NODES} objects	მას {MAX_NODES}-ზე მეტი ობიექტი აქვს
 @msg	it has no layers	მას შრეები არ აქვს
 @msg	it has too many values in a row	მას ერთ რიგში ზედმეტად ბევრი მნიშვნელობა აქვს
-@msg	it has {_1}, which VectorCraft doesn't read from it yet	მას აქვს {_1}, რასაც VectorCraft მისგან ჯერ ვერ კითხულობს
+@msg	it has {_1}, which PAULGA Vector doesn't read from it yet	მას აქვს {_1}, რასაც PAULGA Vector მისგან ჯერ ვერ კითხულობს
 @msg	its objects are nested too deeply	მისი ობიექტები ზედმეტად ღრმადაა ჩადგმული
 @msg	its section ending with `%{end}` doesn't end	მისი სექცია, რომელიც `%{end}`-ით მთავრდება, არ სრულდება
-@msg	brushes VectorCraft can't read yet were left out of the Brushes panel ({_1})	ფუნჯები, რომლებსაც VectorCraft ჯერ ვერ კითხულობს, ფუნჯების პანელში არ დაემატა ({_1})
+@msg	brushes PAULGA Vector can't read yet were left out of the Brushes panel ({_1})	ფუნჯები, რომლებსაც PAULGA Vector ჯერ ვერ კითხულობს, ფუნჯების პანელში არ დაემატა ({_1})
 @msg	objects with several fills or strokes, variable-width strokes, effects or brushes came in as their drawn look ({_1}): their appearance isn't editable yet	რამდენიმე შევსების ან კონტურის, ცვლადი სისქის კონტურის, ეფექტის ან ფუნჯის მქონე ობიექტები შემოვიდა დახატული სახით ({_1}): მათი იერსახე ჯერ არ რედაქტირდება
 @msg	the name `{name}` isn't UTF-8 and was read as {label}: if it looks wrong, open the file with another legacyNameEncoding	სახელი `{name}` არ არის UTF-8 და წაკითხულია როგორც {label}: თუ არასწორად გამოიყურება, გახსენით ფაილი სხვა legacyNameEncoding-ით
 @msg	the name `{name}` isn't UTF-8, and parts of it aren't valid {label} either: open the file with another legacyNameEncoding	სახელი `{name}` არ არის UTF-8 და მისი ნაწილები არც {label}-ში არის სწორი: გახსენით ფაილი სხვა legacyNameEncoding-ით
 @msg	more names that aren't UTF-8 were read as {label} ({count})	სხვა სახელები, რომლებიც არ არის UTF-8, წაკითხულია როგორც {label} ({count})
 @msg	gradient “{name}” isn't defined in the file: a plain colour stands in for it	გრადიენტი „{name}“ ფაილში განსაზღვრული არ არის: მის ნაცვლად ერთგვაროვანი ფერია
-@msg	an image VectorCraft can't read was left out	გამოსახულება, რომელსაც VectorCraft ვერ კითხულობს, გამოტოვებულია
+@msg	an image PAULGA Vector can't read was left out	გამოსახულება, რომელსაც PAULGA Vector ვერ კითხულობს, გამოტოვებულია
 @msg	graphs come in as plain art, without their data or settings	დიაგრამები შემოდის როგორც ჩვეულებრივი გრაფიკა, მათი მონაცემებისა და პარამეტრების გარეშე
 @msg	an image whose data is cut short was left out	გამოსახულება, რომლის მონაცემებიც შეკვეცილია, გამოტოვებულია
 @msg	an embedded image of {_1} × {_2} pixels was reduced to {_3} × {_4} pixels to keep the layers	ჩაშენებული გამოსახულება ზომით {_1} × {_2} პიქსელი შემცირდა {_3} × {_4} პიქსელამდე, რომ შრეები შენარჩუნდეს
@@ -7690,13 +7682,13 @@ font-technology	Variable	ცვლადი
 @msg	this file was saved without PDF compatibility, and its editing data can't be read ({why})	ეს ფაილი PDF-თავსებადობის გარეშეა შენახული და მისი რედაქტირების მონაცემების წაკითხვა ვერ ხერხდება ({why})
 @msg	the PDF part couldn't be read ({_1}): the file opened from its editing data	PDF ნაწილის წაკითხვა ვერ მოხერხდა ({_1}): ფაილი რედაქტირების მონაცემებიდან გაიხსნა
 @msg	No fonts are missing in this document	ამ დოკუმენტში შრიფტები არ აკლია
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	VectorCraft არ ეძებს სხვა აპების ან სისტემის საქაღალდეებში: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	VectorCraft არ ეძებს Users-ის Shared ან Public საქაღალდეში: {path}
+@msg	PAULGA Vector doesn't search other apps' or the system's folders: {path}	PAULGA Vector არ ეძებს სხვა აპების ან სისტემის საქაღალდეებში: {path}
+@msg	PAULGA Vector doesn't search the Shared or Public folder in Users: {path}	PAULGA Vector არ ეძებს Users-ის Shared ან Public საქაღალდეში: {path}
 @msg	{path} is not a folder	{path} საქაღალდე არ არის
 @msg	the search couldn't start: try again in a moment	ძიება ვერ დაიწყო: ცოტა ხანში სცადეთ ხელახლა
 @msg	searching a folder isn't available on the web	საქაღალდეში ძიება ვებში მიუწვდომელია
 @msg	every search thread stopped on an internal error (please report this bug)	ძიების ყველა ნაკადი შიდა შეცდომით შეჩერდა (გთხოვთ, შეგვატყობინოთ ეს ხარვეზი)
-@msg	VectorCraft's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	VectorCraft-ის შრიფტების საქაღალდე აქ დაყენებული არ არის: მას აყენებს სამაგიდო აპი და vectorcraft-cli
+@msg	PAULGA Vector's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	PAULGA Vector-ის შრიფტების საქაღალდე აქ დაყენებული არ არის: მას აყენებს სამაგიდო აპი და vectorcraft-cli
 @msg	choose the font files to add	აირჩიეთ დასამატებელი შრიფტის ფაილები
 @msg	not a file	ფაილი არ არის
 @msg	not a font file	შრიფტის ფაილი არ არის
@@ -7749,11 +7741,11 @@ font-technology	Variable	ცვლადი
 @msg	the HEIC or HEIF file can't be read	HEIC ან HEIF ფაილის წაკითხვა შეუძლებელია
 @msg	the HEIC or HEIF file holds a kind of image that can't be read	HEIC ან HEIF ფაილი შეიცავს გამოსახულების ტიპს, რომლის წაკითხვაც შეუძლებელია
 @msg	HEIC and HEIF images can't be opened in this build	ამ ვერსიაში HEIC და HEIF გამოსახულებების გახსნა შეუძლებელია
-@msg	CDR {version} drawings can't be opened: VectorCraft reads versions 1 to 27	CDR {version}-ის ნახაზების გახსნა შეუძლებელია: VectorCraft კითხულობს ვერსიებს 1-დან 27-მდე
+@msg	CDR {version} drawings can't be opened: PAULGA Vector reads versions 1 to 27	CDR {version}-ის ნახაზების გახსნა შეუძლებელია: PAULGA Vector კითხულობს ვერსიებს 1-დან 27-მდე
 @msg	this CDR drawing can't be read ({why})	ამ CDR ნახაზის წაკითხვა შეუძლებელია ({why})
-@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects VectorCraft doesn't read yet were left out	CDR-ის ტექსტები, ბიტმაპები, გადასვლები, კონტურები, ფუნჯის შტრიხები და სხვა ობიექტები, რომლებსაც VectorCraft ჯერ ვერ კითხულობს, გამოტოვებულია
+@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects PAULGA Vector doesn't read yet were left out	CDR-ის ტექსტები, ბიტმაპები, გადასვლები, კონტურები, ფუნჯის შტრიხები და სხვა ობიექტები, რომლებსაც PAULGA Vector ჯერ ვერ კითხულობს, გამოტოვებულია
 @msg	CDR fountain, pattern, texture and PostScript fills were left out	CDR-ის გრადიენტული, ნიმუშის, ტექსტურის და PostScript შევსებები გამოტოვებულია
-@msg	colors in CDR color models VectorCraft doesn't read were opened as black	CDR-ის იმ ფერის მოდელების ფერები, რომლებსაც VectorCraft ვერ კითხულობს, შავად გაიხსნა
+@msg	colors in CDR color models PAULGA Vector doesn't read were opened as black	CDR-ის იმ ფერის მოდელების ფერები, რომლებსაც PAULGA Vector ვერ კითხულობს, შავად გაიხსნა
 @msg	CDR library colors that the drawing stores only by number were opened as black spot colors	CDR-ის ბიბლიოთეკის ფერები, რომლებსაც ნახაზი მხოლოდ ნომრით ინახავს, შავ სპოტ-ფერებად გაიხსნა
 @msg	CDR outline arrowheads were left out	CDR-ის მოხაზულობების ისრისპირები გამოტოვებულია
 @msg	CDR envelopes were not applied, and the shapes under them keep their outlines	CDR-ის კონვერტები არ იქნა გამოყენებული, და მათ ქვეშ მყოფი ფორმები ინარჩუნებენ თავიანთ მოხაზულობას
@@ -7762,9 +7754,9 @@ font-technology	Variable	ცვლადი
 @msg	damaged parts of the drawing were left out	ნახაზის დაზიანებული ნაწილები გამოტოვებულია
 @msg	CDR pages longer than 163,830 pt were opened at that length, and art near their edges lies outside the artboard	163 830 pt-ზე გრძელი CDR-ის გვერდები ამ სიგრძით გაიხსნა და მათ კიდეებთან ახლოს მყოფი გრაფიკა სამუშაო დაფის გარეთაა
 @msg	this CMX file can't be read ({why})	ამ CMX ფაილის წაკითხვა შეუძლებელია ({why})
-@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects VectorCraft doesn't read yet were left out	CMX-ის ტექსტები, გამოსახულებები, მართკუთხედები, ელიფსები, ამოჭრის კონტურები და სხვა ობიექტები, რომლებსაც VectorCraft ჯერ ვერ კითხულობს, გამოტოვებულია
+@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects PAULGA Vector doesn't read yet were left out	CMX-ის ტექსტები, გამოსახულებები, მართკუთხედები, ელიფსები, ამოჭრის კონტურები და სხვა ობიექტები, რომლებსაც PAULGA Vector ჯერ ვერ კითხულობს, გამოტოვებულია
 @msg	CMX fills other than uniform colors were left out	CMX-ის შევსებები, გარდა ერთგვაროვანი ფერებისა, გამოტოვებულია
-@msg	colors in CMX color models VectorCraft doesn't read were opened as black	CMX-ის იმ ფერის მოდელების ფერები, რომლებსაც VectorCraft ვერ კითხულობს, შავად გაიხსნა
+@msg	colors in CMX color models PAULGA Vector doesn't read were opened as black	CMX-ის იმ ფერის მოდელების ფერები, რომლებსაც PAULGA Vector ვერ კითხულობს, შავად გაიხსნა
 @msg	CMX library colors that the file stores only by number were opened as black spot colors	CMX-ის ბიბლიოთეკის ფერები, რომლებსაც ფაილი მხოლოდ ნომრით ინახავს, შავ სპოტ-ფერებად გაიხსნა
 @msg	CMX outline arrowheads were left out	CMX-ის მოხაზულობების ისრისპირები გამოტოვებულია
 @msg	CMX lenses were not applied	CMX-ის ლინზები არ იქნა გამოყენებული
@@ -7793,9 +7785,9 @@ font-technology	Variable	ცვლადი
 @msg	{n} layers were left out (hidden layers and the layers clipped to them)	{n} შრე გამოტოვებულია (დამალული შრეები და მათზე მოჭრილი შრეები)
 @msg	1 layer clipped to a fill layer that wasn't drawn was left out	დაუხატავ შევსების შრეზე მოჭრილი 1 შრე გამოტოვებულია
 @msg	{n} layers clipped to fill layers that weren't drawn were left out	დაუხატავ შევსების შრეებზე მოჭრილი {n} შრე გამოტოვებულია
-@msg	layers in blend modes VectorCraft doesn't have ({modes}) were merged with the layers below them	შრეები შერევის რეჟიმებში, რომლებიც VectorCraft-ს არ აქვს ({modes}), გაერთიანდა მათ ქვემოთ მყოფ შრეებთან
-@msg	1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	1 შრე შერევის რეჟიმში, რომელიც VectorCraft-ს არ აქვს, შემოვიდა როგორც ჩვეულებრივი: გაერთიანებას დასაშვებზე მეტი მეხსიერება სჭირდება
-@msg	{n} layers in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	{n} შრე შერევის რეჟიმებში, რომლებიც VectorCraft-ს არ აქვს, შემოვიდა როგორც ჩვეულებრივი: გაერთიანებას დასაშვებზე მეტი მეხსიერება სჭირდება
+@msg	layers in blend modes PAULGA Vector doesn't have ({modes}) were merged with the layers below them	შრეები შერევის რეჟიმებში, რომლებიც PAULGA Vector-ს არ აქვს ({modes}), გაერთიანდა მათ ქვემოთ მყოფ შრეებთან
+@msg	1 layer in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	1 შრე შერევის რეჟიმში, რომელიც PAULGA Vector-ს არ აქვს, შემოვიდა როგორც ჩვეულებრივი: გაერთიანებას დასაშვებზე მეტი მეხსიერება სჭირდება
+@msg	{n} layers in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	{n} შრე შერევის რეჟიმებში, რომლებიც PAULGA Vector-ს არ აქვს, შემოვიდა როგორც ჩვეულებრივი: გაერთიანებას დასაშვებზე მეტი მეხსიერება სჭირდება
 @msg	1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed	ქვედა შრეზე მოჭრილი 1 შრე შემოვიდა მოუჭრელად: გაერთიანებას დასაშვებზე მეტი მეხსიერება სჭირდება
 @msg	{n} layers clipped to the layer below came in unclipped: the merge needs more memory than allowed	ქვედა შრეზე მოჭრილი {n} შრე შემოვიდა მოუჭრელად: გაერთიანებას დასაშვებზე მეტი მეხსიერება სჭირდება
 @msg	the slices can't be read ({e}) and were left out	ნაჭრების წაკითხვა ვერ ხერხდება ({e}) და ისინი გამოტოვებულია
@@ -8127,7 +8119,7 @@ arrowhead	Feather	ბუმბული
 	Even	თანაბრად
 	Stacked	დასტად
 @msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	დაკავშირებული გამოსახულებები ფაილში შენახულ დაბალი გარჩევადობის მინიატურას აჩვენებს, სანამ მათი ფაილები არ მოიძებნება: დაუკავშირეთ ისინი ხელახლა ბმულების პანელში
-@msg	linked type areas past VectorCraft's limits were left out	VectorCraft-ის ლიმიტების მიღმა დაკავშირებული ტექსტის არეები გამოტოვებულია
+@msg	linked type areas past PAULGA Vector's limits were left out	PAULGA Vector-ის ლიმიტების მიღმა დაკავშირებული ტექსტის არეები გამოტოვებულია
 @msg	the Line Breaking setting of legacy type was left out	ძველი ფორმატის ტექსტის სტრიქონის გადატანის პარამეტრი გამოტოვებულია
 @msg	the Japanese layout rules of legacy type were left out	ძველი ფორმატის ტექსტის იაპონური განლაგების წესები გამოტოვებულია
 @msg	type that changes writing direction inside a text object opens in the direction of its first character	ტექსტი, რომელიც ტექსტური ობიექტის შიგნით ცვლის წერის მიმართულებას, იხსნება მისი პირველი სიმბოლოს მიმართულებით
@@ -8144,7 +8136,7 @@ arrowhead	Feather	ბუმბული
 	Artistic	მხატვრული
 	Film Grain…	ფირის მარცვლოვნება…
 	Highlight Area	ნათელი არე
-@msg	the compressed file unpacks to more than VectorCraft reads ({_1} MB of document, {_2} MB per image)	შეკუმშული ფაილი იმაზე მეტად იშლება, ვიდრე VectorCraft კითხულობს ({_1} მბ დოკუმენტი, {_2} მბ თითო გამოსახულებაზე)
+@msg	the compressed file unpacks to more than PAULGA Vector reads ({_1} MB of document, {_2} MB per image)	შეკუმშული ფაილი იმაზე მეტად იშლება, ვიდრე PAULGA Vector კითხულობს ({_1} მბ დოკუმენტი, {_2} მბ თითო გამოსახულებაზე)
 @msg	the document is too large to save compressed ({0}): save it with Use Compression off	დოკუმენტი შეკუმშვით შესანახად ზედმეტად დიდია ({0}): შეინახეთ გამორთული „შეკუმშვის გამოყენებით“
 @msg	the file stopped being read (please report this bug)	ფაილის წაკითხვა შეწყდა (გთხოვთ, შეგვატყობინოთ ამ შეცდომის შესახებ)
 	Concentric Dividers:	კონცენტრული გამყოფები:
@@ -8277,7 +8269,7 @@ arrowhead	Feather	ბუმბული
 @msg	EPS doesn't take it (see document.formats)	EPS არ იღებს მას (იხილეთ document.formats)
 @msg	DXF doesn't take it (see document.formats)	DXF არ იღებს მას (იხილეთ document.formats)
 @msg	{name} must be {range} (got {v})	{name} უნდა იყოს {range} (მიღებულია {v})
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	პირველად ნაცდმა გრაფიკულმა პროცესორმა ფანჯარა ვერ აჩვენა, ამიტომ VectorCraft ხელახლა გაეშვა: {summary} (პარამეტრები › წარმადობა › გრაფიკული პროცესორი › ავტომატური იყენებს იმას, რომელიც თქვენს ეკრანს მართავს)
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	პირველად ნაცდმა გრაფიკულმა პროცესორმა ფანჯარა ვერ აჩვენა, ამიტომ PAULGA Vector ხელახლა გაეშვა: {summary} (პარამეტრები › წარმადობა › გრაფიკული პროცესორი › ავტომატური იყენებს იმას, რომელიც თქვენს ეკრანს მართავს)
 @msg	Sent “{title}” to {to}	“{title}” გაგზავნილია: {to}
 @msg	Sent “{title}” to {to}. The spooler replied: {note}	“{title}” გაგზავნილია: {to}. ბეჭდვის რიგის პასუხი: {note}
 @msg	the default printer	ნაგულისხმევი პრინტერი
@@ -8341,7 +8333,7 @@ mark-style	Japanese	იაპონური
 	High Fidelity Photo	მაღალი სიზუსტის ფოტო
 	Image Trace (Make and Expand)	გამოსახულების ვექტორიზაცია (შექმნა და გაშლა)
 	Joins:	შეერთებები:
-	Keeps the document editable: VectorCraft reopens the PDF with nothing lost. For files you'll edit again.	დოკუმენტს რედაქტირებადს ტოვებს: VectorCraft PDF-ს ხელახლა ხსნის ყველაფრის შენარჩუნებით. ფაილებისთვის, რომლებსაც კიდევ დაარედაქტირებთ.
+	Keeps the document editable: PAULGA Vector reopens the PDF with nothing lost. For files you'll edit again.	დოკუმენტს რედაქტირებადს ტოვებს: PAULGA Vector PDF-ს ხელახლა ხსნის ყველაფრის შენარჩუნებით. ფაილებისთვის, რომლებსაც კიდევ დაარედაქტირებთ.
 	Lab Spot Colors	Lab სპოტ-ფერები
 	Lasso	ლასო
 	Length:	სიგრძე:
@@ -8397,7 +8389,7 @@ mark-style	Japanese	იაპონური
 	Check Script	სკრიპტის შემოწმება
 	Check Script…	სკრიპტის შემოწმება…
 	Copy Report	ანგარიშის კოპირება
-	VectorCraft read this script without running it.	VectorCraft-მა ეს სკრიპტი წაიკითხა მისი გაშვების გარეშე.
+	PAULGA Vector read this script without running it.	PAULGA Vector-მა ეს სკრიპტი წაიკითხა მისი გაშვების გარეშე.
 	Needs nothing beyond plain JavaScript	საკმარისია ჩვეულებრივი JavaScript
 	Needs the script language's own objects or directives	სჭირდება სკრიპტის ენის საკუთარი ობიექტები ან დირექტივები
 	Needs the document model	სჭირდება დოკუმენტის მოდელი
@@ -8655,14 +8647,14 @@ liquify-list-end	{0}, {1}	{0} და {1}
 	Coloring Controls	ფერის მართვის ელემენტები
 	Draw Mode Controls	ხატვის რეჟიმის მართვის ელემენტები
 	Drawer menu	ხელსაწყოების ჩამოსაშლელი მენიუ
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	ფაილის თითოეულ ჩანაწერს შეესაბამება VectorCraft-ის ხელსაწყო, ბრძანება ან პანელი. შეამოწმეთ შესაბამისობები და უპასუხეთ დარჩენილს.
+	Each entry of the file is matched to a PAULGA Vector tool, command or panel. Check the matches and answer what is left.	ფაილის თითოეულ ჩანაწერს შეესაბამება PAULGA Vector-ის ხელსაწყო, ბრძანება ან პანელი. შეამოწმეთ შესაბამისობები და უპასუხეთ დარჩენილს.
 	Enhanced	გაუმჯობესებული
 	Fill and Stroke Controls	შევსებისა და კონტურის მართვის ელემენტები
 	Forget Import Matches	იმპორტის შესაბამისობების დავიწყება
 	Import Matches	იმპორტის შესაბამისობები
 	Import Shortcut Set	მალსახმობების ნაკრების იმპორტი
 	Import Shortcut Set…	მალსახმობების ნაკრების იმპორტი…
-	In VectorCraft	VectorCraft-ში
+	In PAULGA Vector	PAULGA Vector-ში
 	In the File	ფაილში
 	Keys	კლავიშები
 	Light behind the object	სინათლე ობიექტის უკან
@@ -8708,7 +8700,7 @@ liquify-list-end	{0}, {1}	{0} და {1}
 	from your earlier imports	თქვენი წინა იმპორტებიდან
 	not known yet	ჯერ უცნობია
 	{ready} of {total} ready	მზადაა: {ready} / {total}
-@msg	This shortcut file is in a form VectorCraft can't read.	მალსახმობების ეს ფაილი ისეთ ფორმატშია, რომელსაც VectorCraft ვერ კითხულობს.
+@msg	This shortcut file is in a form PAULGA Vector can't read.	მალსახმობების ეს ფაილი ისეთ ფორმატშია, რომელსაც PAULGA Vector ვერ კითხულობს.
 @msg	control must be fillStroke, coloring, drawMode or screenMode	control უნდა იყოს fillStroke, coloring, drawMode ან screenMode
 @msg	give a fraction `t` from 0 to 1	მიუთითეთ წილი `t` 0-დან 1-მდე
 @msg	give the path `id`	მიუთითეთ ტრაექტორიის `id`
@@ -8997,8 +8989,8 @@ liquify-list-end	{0}, {1}	{0} და {1}
 @msg	the action “{_1}” sets the folder preference {_2}; delete that step to save the set	მოქმედება „{_1}“ აყენებს საქაღალდის პარამეტრს {_2}; ნაკრების შესანახად წაშალეთ ეს ნაბიჯი
 @msg	no symbol named `{n}`	სიმბოლო სახელით `{n}` არ არის
 @msg	no saved selection recalled	შენახული მონიშვნა გამოძახებული არ არის
-@msg	The last start of VectorCraft ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	VectorCraft-ის ბოლო გაშვება ფანჯრის გამოჩენამდე შეწყდა (გრაფიკული პროცესორი: {name}), ამიტომ VectorCraft გაეშვა: {summary}. ამ გრაფიკული პროცესორის ხელახლა საცდელად შეცვალეთ პარამეტრები › წარმადობა › გრაფიკული პროცესორი ან გაუშვით WGPU_BACKEND ცვლადის მითითებით
-@msg	The last start of VectorCraft ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	VectorCraft-ის ბოლო გაშვება გრაფიკული პროცესორების ჩამოთვლისას შეწყდა, ამიტომ VectorCraft გაეშვა მხოლოდ OpenGL-ით: {summary}. სხვა გრაფიკული ინტერფეისების ხელახლა საცდელად შეცვალეთ პარამეტრები › წარმადობა › გრაფიკული პროცესორი ან გაუშვით WGPU_BACKEND ცვლადის მითითებით
+@msg	The last start of PAULGA Vector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	PAULGA Vector-ის ბოლო გაშვება ფანჯრის გამოჩენამდე შეწყდა (გრაფიკული პროცესორი: {name}), ამიტომ PAULGA Vector გაეშვა: {summary}. ამ გრაფიკული პროცესორის ხელახლა საცდელად შეცვალეთ პარამეტრები › წარმადობა › გრაფიკული პროცესორი ან გაუშვით WGPU_BACKEND ცვლადის მითითებით
+@msg	The last start of PAULGA Vector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	PAULGA Vector-ის ბოლო გაშვება გრაფიკული პროცესორების ჩამოთვლისას შეწყდა, ამიტომ PAULGA Vector გაეშვა მხოლოდ OpenGL-ით: {summary}. სხვა გრაფიკული ინტერფეისების ხელახლა საცდელად შეცვალეთ პარამეტრები › წარმადობა › გრაფიკული პროცესორი ან გაუშვით WGPU_BACKEND ცვლადის მითითებით
 @msg	the image can't be read as a texture	გამოსახულების ტექსტურად წაკითხვა ვერ ხერხდება
 # Upstream sync 2026-10-18 (5e681065): SVG Interactivity, Live Paint gaps, graph column designs, Cutout/Neon Glow/Poster Edges, undo step names, blend spine errors.
 	Add Event	მოვლენის დამატება
@@ -9170,7 +9162,7 @@ liquify-list-end	{0}, {1}	{0} და {1}
 	Symbol Stainer	სიმბოლოების შეფერადება
 	Symbol Styler	სიმბოლოების სტილიზაცია
 	Text Orientation	ტექსტის ორიენტაცია
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	შენახვის პანელში სახელი იყო „{typed}“; VectorCraft-მა ფაილის ტიპის გაფართოება დაამატა. ფაილის ჩანაცვლება მის შიგთავსს გადააწერს.
+	The name in the save panel was “{typed}”; PAULGA Vector added the file type's extension. Replacing the file overwrites its contents.	შენახვის პანელში სახელი იყო „{typed}“; PAULGA Vector-მა ფაილის ტიპის გაფართოება დაამატა. ფაილის ჩანაცვლება მის შიგთავსს გადააწერს.
 	Thread Text	ტექსტის დაკავშირება
 	Trackpad Gesture to Rotate View	ხედის შემობრუნება ტრეკპადის ჟესტით
 	Hold a Tool Shortcut to Use the Tool Temporarily	ხელსაწყოს დროებით გამოყენება მისი მალსახმობის დაჭერით
@@ -10720,7 +10712,7 @@ breakText	Glyphs	გლიფები
 	Croatian	ხორვატული
 	Turkish	თურქული
 	Chinese	ჩინური
-	VectorCraft {release} and later (version {n})	VectorCraft {release} და უფრო ახალი (ვერსია {n})
+	PAULGA Vector {release} and later (version {n})	PAULGA Vector {release} და უფრო ახალი (ვერსია {n})
 # Document Tools add-on: Export All Open Documents (#4920).
 	Export All Open Documents as PDF	ყველა ღია დოკუმენტის ექსპორტი PDF-ად
 	Export All Open Documents as SVG	ყველა ღია დოკუმენტის ექსპორტი SVG-ად
@@ -10786,7 +10778,7 @@ breakText	Glyphs	გლიფები
 	HEX	HEX
 	Help Bar	დახმარების ზოლი
 	Check for Updates…	განახლებების შემოწმება…
-	VectorCraft Updates	VectorCraft-ის განახლებები
+	PAULGA Vector Updates	PAULGA Vector-ის განახლებები
 	Preparing the image…	გამოსახულების მომზადება…
 	Tracing the colors…	ფერების ვექტორიზაცია…
 	Invalid panel layout; restored the default dock	პანელების განლაგება არასწორია; აღდგენილია ნაგულისხმევი დოკი
@@ -10938,21 +10930,21 @@ font-script	Japanese	იაპონური
 # Copy Troubleshooting Info
 	Copy Troubleshooting Info	პრობლემების მოგვარების ინფორმაციის კოპირება
 @msg	Copied the troubleshooting info	პრობლემების მოგვარების ინფორმაცია კოპირებულია
-@msg	The last session of VectorCraft stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	VectorCraft-ის ბოლო სესიამ დახურვამდე პასუხის გაცემა შეწყვიტა. დახმარება › პრობლემების მოგვარების ინფორმაციის კოპირება აკოპირებს დეტალებს შეცდომის ანგარიშისთვის
+@msg	The last session of PAULGA Vector stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	PAULGA Vector-ის ბოლო სესიამ დახურვამდე პასუხის გაცემა შეწყვიტა. დახმარება › პრობლემების მოგვარების ინფორმაციის კოპირება აკოპირებს დეტალებს შეცდომის ანგარიშისთვის
 
 # Safe Mode
 	Safe Mode…	უსაფრთხო რეჟიმი…
 	Safe Mode	უსაფრთხო რეჟიმი
 	Help › Safe Mode…	დახმარება › უსაფრთხო რეჟიმი…
 	Enable on Re-launch	ჩართვა შემდეგ გაშვებისას
-	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	VectorCraft-ის ბოლო გაშვება შეჩერდა, როცა პლაგინი {name} იტვირთებოდა. შესაძლოა, მიზეზი ის არ იყოს.
+	The last launch of PAULGA Vector stopped while the plug-in {name} was loading. It may not be what stopped it.	PAULGA Vector-ის ბოლო გაშვება შეჩერდა, როცა პლაგინი {name} იტვირთებოდა. შესაძლოა, მიზეზი ის არ იყოს.
 	Disable and Continue	გამორთვა და გაგრძელება
 	Start Normally	ჩვეულებრივ გაშვება
 	Start in Safe Mode	უსაფრთხო რეჟიმში გაშვება
-	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	VectorCraft უსაფრთხო რეჟიმშია: პლაგინები არ იტვირთება და არ ეშვება, სანამ პროგრამა ჩვეულებრივ არ გაეშვება.
+	PAULGA Vector is in Safe Mode: no plug-ins load or run until it starts normally.	PAULGA Vector უსაფრთხო რეჟიმშია: პლაგინები არ იტვირთება და არ ეშვება, სანამ პროგრამა ჩვეულებრივ არ გაეშვება.
 	Disabled plug-ins	გამორთული პლაგინები
 	No plug-ins are disabled.	გამორთული პლაგინები არ არის.
-@msg	Safe Mode is on: plug-ins don't load or run until VectorCraft starts normally	უსაფრთხო რეჟიმი ჩართულია: პლაგინები არ იტვირთება და არ ეშვება, სანამ VectorCraft ჩვეულებრივ არ გაეშვება
+@msg	Safe Mode is on: plug-ins don't load or run until PAULGA Vector starts normally	უსაფრთხო რეჟიმი ჩართულია: პლაგინები არ იტვირთება და არ ეშვება, სანამ PAULGA Vector ჩვეულებრივ არ გაეშვება
 @msg	give `id` or `file` (see plugin.safeMode)	მიუთითეთ `id` ან `file` (იხ. plugin.safeMode)
 @msg	that plug-in isn't disabled (see plugin.safeMode)	ეს პლაგინი გამორთული არ არის (იხ. plugin.safeMode)
 @msg	Couldn't save the disabled plug-ins for the next launch	გამორთული პლაგინების შენახვა შემდეგი გაშვებისთვის ვერ მოხერხდა

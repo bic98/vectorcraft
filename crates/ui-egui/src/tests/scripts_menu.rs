@@ -19,7 +19,7 @@ use crate::{VectorcraftApp, script_runs, scripts_menu};
 fn ctx() -> egui::Context {
     thread_local!(static CTX: egui::Context = {
         let ctx = crate::testing::ui_context();
-        Host::builder(AppInfo { id: "vectorcraft", name: "VectorCraft", version: "0" }).jobs(Arc::new(ThreadJobs)).install(&ctx);
+        Host::builder(AppInfo { id: "vectorcraft", name: "PAULGA Vector", version: "0" }).jobs(Arc::new(ThreadJobs)).install(&ctx);
         ctx
     });
     CTX.with(Clone::clone)

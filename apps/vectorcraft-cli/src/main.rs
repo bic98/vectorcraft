@@ -70,7 +70,7 @@ fn stdout_failed(e: std::io::Error) -> ! {
 }
 
 const USAGE: &str = "\
-vectorcraft-cli — VectorCraft automation
+vectorcraft-cli — PAULGA Vector automation
 
 USAGE:
   vectorcraft-cli --safe-mode SUBCOMMAND ...

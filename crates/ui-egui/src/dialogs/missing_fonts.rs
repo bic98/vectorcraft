@@ -301,7 +301,7 @@ impl StackDialog for MissingFontsDialog {
                     if any_found {
                         Text::new(tl!("Copy only fonts you own or are licensed to install.")).shade(Shade::Muted).show(ui);
                         if let Some(dir) = vectorcraft_text::app_font_dir() {
-                            let text = crate::i18n::fmt(tl!("VectorCraft copies the fonts to {folder}."), &[("folder", &dir.to_string_lossy())]);
+                            let text = crate::i18n::fmt(tl!("PAULGA Vector copies the fonts to {folder}."), &[("folder", &dir.to_string_lossy())]);
                             Text::new(text).shade(Shade::Muted).show(ui);
                         }
                     }

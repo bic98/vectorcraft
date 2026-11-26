@@ -242,7 +242,7 @@ fn groups(r: &Value) -> Vec<ReportGroup> {
 /// The hosted report of `r`, `script.check`'s result: the verdict sentence and the groups.
 fn build(r: &Value) -> HostedReport {
     let summary = match r["kind"].as_str() {
-        Some("script") => tl!("VectorCraft read this script without running it."),
+        Some("script") => tl!("PAULGA Vector read this script without running it."),
         Some("compiled") => tl!("Compiled script: ask its author for the .jsx file"),
         Some("tooLarge") => tl!("Too large to check"),
         _ => tl!("Not a script for the reference app"),

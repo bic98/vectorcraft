@@ -58,7 +58,7 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
         (
             // The application menu, shown on macOS only: the layout merges it with the items the
             // other menus tag with a role (Settings, Quit). It stays first.
-            "VectorCraft",
+            "PAULGA Vector",
             app_menu(),
         ),
         (
@@ -760,6 +760,7 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
                 panel("Navigator", "navigator"),
                 panel("Pathfinder", "pathfinder"),
                 panel("Pattern Options", "patternOptions"),
+                panel("PAULGA Studio", crate::studio::PANEL),
                 panel("Properties", "properties"),
                 panel("Production Preflight", crate::panels::preflight::ID),
                 panel("Retype", crate::panels::retype::ID),
@@ -804,17 +805,16 @@ fn built_in_tree(english_names: bool, listed: &Listed) -> Vec<(&'static str, Vec
             vec![
                 c("Search Commands…", "help.commandPalette"),
                 Sep,
-                c("Join Our Discord", "help.discord"),
-                c("ArtCraft Website", "help.website"),
-                c("VectorCraft on getartcraft.com", "help.appPage"),
-                c("VectorCraft on GitHub", "help.github"),
+                c("PAULGA Studio Website", "help.discord"),
+                c("PAULGA Website", "help.website"),
+                c("VectorCraft, the Original Project", "help.appPage"),
+                c("PAULGA Vector on GitHub", "help.github"),
                 Sep,
-                c("VectorCraft Help…", "help.discover"),
+                c("PAULGA Vector Help…", "help.discover"),
                 c("Safe Mode…", "help.safeMode"),
                 c("Copy Troubleshooting Info", "help.copyTroubleshootingInfo"),
                 Sep,
-                c("Check for Updates…", "help.checkForUpdates"),
-                c("About VectorCraft", "help.about").role(ItemRole::About).platforms(not_mac()),
+                c("About PAULGA Vector", "help.about").role(ItemRole::About).platforms(not_mac()),
             ],
         ),
     ]
@@ -904,8 +904,8 @@ fn app_menu() -> Vec<Node> {
         crate::theme::Brightness::ALL.iter().map(|b| cp(b.label(), "window.brightness", json!({ "brightness": b.id() }))).collect();
     let mac = Platforms::MAC;
     vec![
-        c("About VectorCraft", "help.about").role(ItemRole::About).platforms(mac),
-        c("Join Our Discord", "help.discord").platforms(mac),
+        c("About PAULGA Vector", "help.about").role(ItemRole::About).platforms(mac),
+        c("PAULGA Studio Website", "help.discord").platforms(mac),
         sub("Settings", settings).role(ItemRole::Settings).platforms(mac),
         sub("Language", language).role(ItemRole::Language).platforms(mac),
         sub("Appearance", appearance).role(ItemRole::Appearance).platforms(mac),

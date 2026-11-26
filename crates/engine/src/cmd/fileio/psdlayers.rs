@@ -872,8 +872,8 @@ pub const LAYER_WARNINGS: [(&str, &str); 10] = [
     ),
     ("1 layer clipped to a fill layer that wasn't drawn was left out", "{n} layers clipped to fill layers that weren't drawn were left out"),
     (
-        "1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed",
-        "{n} layers in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed",
+        "1 layer in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed",
+        "{n} layers in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed",
     ),
     (
         "1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed",
@@ -882,7 +882,7 @@ pub const LAYER_WARNINGS: [(&str, &str); 10] = [
 ];
 
 /// The warning for layers merged with the layers below them, `{modes}` the blend modes' names.
-pub const MERGED_WARNING: &str = "layers in blend modes VectorCraft doesn't have ({modes}) were merged with the layers below them";
+pub const MERGED_WARNING: &str = "layers in blend modes PAULGA Vector doesn't have ({modes}) were merged with the layers below them";
 
 impl Notes {
     fn warnings(self) -> Vec<String> {

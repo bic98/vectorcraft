@@ -334,7 +334,7 @@ fn load_actions_refuses_a_file_that_is_not_an_action_set() {
         (json!(" ".repeat(files::MAX_SET_FILE + 1)), "the action set file is larger than 8 MiB"),
         (
             json!("{\"format\": \"vcactions\", \"version\": 8, \"name\": \"S\", \"actions\": []}"),
-            "the action set file needs a later version of VectorCraft",
+            "the action set file needs a later version of PAULGA Vector",
         ),
     ] {
         assert_eq!(app.run(LOAD_SET, json!({ "data": data })).unwrap_err(), want);
@@ -884,7 +884,7 @@ fn a_saved_stop_survives_and_older_files_still_load() {
         assert_eq!(files::read_set(&old.to_string(), "Test").unwrap().1[0].steps.len(), 1, "version {version}");
     }
     let later = json!({"format": "vcactions", "version": 8, "name": "New", "actions": []});
-    assert_eq!(files::read_set(&later.to_string(), "Test").unwrap_err(), "the action set file needs a later version of VectorCraft");
+    assert_eq!(files::read_set(&later.to_string(), "Test").unwrap_err(), "the action set file needs a later version of PAULGA Vector");
     for params in [json!({"message": 5}), json!({"allowContinue": "yes"}), json!(42)] {
         let stop = json!({"command": "action.stop", "params": params});
         for step in [stop.clone(), json!({"command": "command.batch", "params": {"commands": [stop]}})] {

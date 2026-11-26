@@ -443,7 +443,7 @@ impl Files {
                 let inside = *inside.get_or_insert_with(|| depth::height(xml, MAX_ELEMENT_DEPTH).unwrap_or(MAX_ELEMENT_DEPTH));
                 Some(self.svg_file(svg, file, inside, counted, reading))
             }
-            source => Some(source.map_or_else(|| Outcome::not_read("is not an image VectorCraft reads"), Outcome::shown)),
+            source => Some(source.map_or_else(|| Outcome::not_read("is not an image PAULGA Vector reads"), Outcome::shown)),
         }
     }
 

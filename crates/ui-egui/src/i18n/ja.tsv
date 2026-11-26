@@ -14,9 +14,9 @@
 # `untranslated_report` lists gaps) — and the status and error messages (`@msg` rows at the end, `COMPLETE_MESSAGES`, `untranslated_report` lists gaps).
 # Left in English on purpose (`MENU_KEEP_AS_IS` in the tests): the product name, language
 # names, OpenType, the built-in workspace names and the bracketed perspective grid preset names.
-	About VectorCraft	VectorCraft について
+	About PAULGA Vector	PAULGA Vector について
 	Check for Updates…	アップデートを確認…
-	VectorCraft Updates	VectorCraft のアップデート
+	PAULGA Vector Updates	PAULGA Vector のアップデート
 	All Scripts	すべての文字
 	Anchors:	アンカー:
 	Any Kind	すべての種類
@@ -83,7 +83,6 @@ digits	Malayalam	マラヤーラム数字
 	Favorites	お気に入り
 	Flip	反転
 	Japanese	日本語
-	Join Our Discord	Discord に参加
 	Line-end Punctuation Half Width	行末・連続約物半角
 	Insert Kashidas	カシーダを挿入
 	Kashidas	カシーダ
@@ -128,7 +127,7 @@ digits	Malayalam	マラヤーラム数字
 	Medium Dark	やや暗い
 	Medium Light	やや明るい
 	Light	明るい
-	Quit VectorCraft	VectorCraft を終了
+	Quit PAULGA Vector	PAULGA Vector を終了
 # Artwork drag between document tabs.
 	Drop Artwork	アートワークをドロップ
 @msg	{key} must be [x, y] with finite coordinates	{key} は有限の座標を持つ [x, y] である必要があります
@@ -1029,11 +1028,8 @@ digits	Malayalam	マラヤーラム数字
 	Save Swatch Library…	スウォッチライブラリを保存…
 	Symbol Libraries	シンボルライブラリ
 	Help	ヘルプ
-	ArtCraft Website	ArtCraft の Web サイト
-	VectorCraft on getartcraft.com	getartcraft.com の VectorCraft
-	VectorCraft on GitHub	GitHub の VectorCraft
 	Search Commands…	コマンドを検索…
-	VectorCraft Help…	VectorCraft ヘルプ…
+	PAULGA Vector Help…	PAULGA Vector ヘルプ…
 	Preview	プレビュー
 	Preview:	プレビュー:
 	Show Edges	エッジを表示
@@ -1239,7 +1235,7 @@ antiAlias	Sharp	シャープ
 	Appearance Panel	アピアランスパネル
 	Appearance of Black	ブラックのアピアランス
 	Appearance panel	アピアランスパネル
-	Applies the next time VectorCraft starts.	VectorCraft の次回起動時に適用されます。
+	Applies the next time PAULGA Vector starts.	PAULGA Vector の次回起動時に適用されます。
 	Applies when the linked file is relinked or updated.	リンクファイルを再リンクまたは更新したときに適用されます。
 	Apply Brush	ブラシを適用
 	Apply Character Style	文字スタイルを適用
@@ -1263,7 +1259,6 @@ antiAlias	Sharp	シャープ
 	Arrange: Bring to Front	重ね順: 最前面へ
 	Arrowheads:	矢印:
 	Art using a deleted global swatch keeps its colour.	削除したグローバルスウォッチを使っているアートは、そのカラーを保持します。
-	ArtCraft website	ArtCraft の Web サイト
 	Artboard Options	アートボードオプション
 	Artboard Options…	アートボードオプション…
 	Artboard Tool	アートボードツール
@@ -1371,7 +1366,7 @@ antiAlias	Sharp	シャープ
 	Check Script	スクリプトをチェック
 	Check Script…	スクリプトをチェック…
 	Copy Report	レポートをコピー
-	VectorCraft read this script without running it.	VectorCraft はこのスクリプトを実行せずに読み取りました。
+	PAULGA Vector read this script without running it.	PAULGA Vector はこのスクリプトを実行せずに読み取りました。
 	Needs nothing beyond plain JavaScript	通常の JavaScript 以外は不要
 	Needs the script language's own objects or directives	スクリプト言語固有のオブジェクトまたはディレクティブが必要
 	Needs the document model	ドキュメントモデルが必要
@@ -2349,8 +2344,6 @@ antiAlias	Sharp	シャープ
 	Isolate Group	グループを分離
 	Italian	イタリア語
 	Join Tool	結合ツール
-	Join our Discord	Discord に参加
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	Discord で ArtCraft コミュニティに参加 (discord.gg/artcraft)
 	Join the lines of each paragraph	段落内の行を連結
 	Justification…	文字組み…
 	Keep Formatting	書式を保持
@@ -2365,7 +2358,7 @@ antiAlias	Sharp	シャープ
 # Import Shortcut Set (Keyboard Shortcuts › Import…, File › Open of a .kys file) and its commands.
 	Import Shortcut Set	ショートカットセットを読み込み
 	Import Shortcut Set…	ショートカットセットを読み込み…
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	ファイルの各項目を VectorCraft のツール、コマンド、パネルに対応付けます。対応を確認して、残りの項目を指定してください。
+	Each entry of the file is matched to a PAULGA Vector tool, command or panel. Check the matches and answer what is left.	ファイルの各項目を PAULGA Vector のツール、コマンド、パネルに対応付けます。対応を確認して、残りの項目を指定してください。
 	Keys	キー
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	このファイルはキーと修飾キーをコードで記録しています。提案された意味を確認して、まだ分からないコードを指定してください。
 	Click, then press the key this code stands for (Esc cancels)	クリックしてから、このコードが表すキーを押します (Esc でキャンセル)
@@ -2376,7 +2369,7 @@ antiAlias	Sharp	シャープ
 	Shortcuts	ショートカット
 	Shortcut	ショートカット
 	In the File	ファイル内の名前
-	In VectorCraft	VectorCraft での対応
+	In PAULGA Vector	PAULGA Vector での対応
 	Needs Attention Only	要確認の行のみ
 	Ready	適用可能
 	Needs a choice	選択が必要
@@ -3224,7 +3217,7 @@ mark-style	Japanese	日本式
 @plural	{n} folder or file couldn't be read|{n} folders or files couldn't be read	{n} 個のフォルダーまたはファイルを読み込めませんでした
 	The search stopped at its limit: search a smaller folder.	検索は上限で停止しました。より小さなフォルダーを検索してください。
 	Copy only fonts you own or are licensed to install.	所有しているフォント、またはインストールするライセンスがあるフォントだけをコピーしてください。
-	VectorCraft copies the fonts to {folder}.	VectorCraft はフォントを {folder} にコピーします。
+	PAULGA Vector copies the fonts to {folder}.	PAULGA Vector はフォントを {folder} にコピーします。
 	Registry name:	レジストリ名:
 	Release Compound Shape	複合シェイプを解除
 	Release Opacity Mask	不透明マスクを解除
@@ -3414,7 +3407,7 @@ mark-style	Japanese	日本式
 	Snaps drawing, moving and scaling to the grid's subdivisions, even while the grid is hidden; while it is on, Snap to Pixel does not apply.	グリッドが非表示でも、描画、移動、拡大・縮小をグリッドの分割位置にスナップします。オンの間は「ピクセルにスナップ」は働きません。
 	The color of guides that are not selected; an artboard with a Guide Label draws its own guides in the label's color instead.	選択されていないガイドの色です。ガイドのラベルを設定したアートボードは、自身のガイドをラベルの色で描きます。
 	Draws guides as solid lines or as dots, including the guides already in the document.	ドキュメントにすでにあるガイドも含め、ガイドを実線または点線で描きます。
-	With this on, guides are locked when VectorCraft starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	オンにすると、VectorCraft の起動時にガイドがロックされます。このオプションを変更するとすぐにロックまたはロック解除され、表示 › ガイド › ガイドをロックでも引き続きロックを切り替えられます。
+	With this on, guides are locked when PAULGA Vector starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	オンにすると、PAULGA Vector の起動時にガイドがロックされます。このオプションを変更するとすぐにロックまたはロック解除され、表示 › ガイド › ガイドをロックでも引き続きロックを切り替えられます。
 	With this on, holding Cmd/Ctrl as you start dragging from a ruler makes a guide on the active artboard only, or a canvas guide with the Artboard tool.	オンにすると、定規からドラッグを始めるときに Cmd/Ctrl を押していると、アクティブなアートボードだけのガイドを作成し、アートボードツールではカンバス全体のガイドを作成します。
 	The color of the grid; the lines between major gridlines are drawn in a fainter shade of it.	グリッドの色です。主グリッド線の間の線は、この色の薄い色合いで描かれます。
 	Draws the grid as lines, or as dots along the major gridlines at each subdivision.	グリッドを線で描くか、主グリッド線に沿って各分割位置に点で描きます。
@@ -3449,8 +3442,8 @@ mark-style	Japanese	日本式
 	On the desktop, the .wasm plug-ins in this folder load at startup and when you click OK with a new folder here, except in Safe Mode; the web version does not load them.	デスクトップ版では、このフォルダーの .wasm プラグインが起動時と、ここに新しいフォルダーを指定して OK をクリックしたときに読み込まれます (セーフモードを除く)。Web 版では読み込まれません。
 	Normal keeps each plug-in's own limits; with Large, a plug-in filter or command may run at least 250 million instructions besides those for its input. The time limit stays the same.	通常では各プラグイン自身の制限が使われます。大では、プラグインのフィルターやコマンドは入力のための命令に加えて少なくとも 2 億 5000 万命令を実行できます。時間の制限は変わりません。
 	How many instructions each run of a plug-in object filter may use; Large allows more than Normal with the same 60-second limit. Heavy filters keep their own budget.	プラグインのオブジェクトフィルターを 1 回実行するときに使える命令の数です。大では通常より多く使え、60 秒の制限は変わりません。重いフィルターは独自の予算を保ちます。
-	The first scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	1 つ目の仮想記憶ディスクの選択です。Startup、None またはフォルダーのパスを指定します。VectorCraft は保存しますが、仮想記憶ディスクはまだ使用しません。
-	The second scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	2 つ目の仮想記憶ディスクの選択です。Startup、None またはフォルダーのパスを指定します。VectorCraft は保存しますが、仮想記憶ディスクはまだ使用しません。
+	The first scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	1 つ目の仮想記憶ディスクの選択です。Startup、None またはフォルダーのパスを指定します。PAULGA Vector は保存しますが、仮想記憶ディスクはまだ使用しません。
+	The second scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	2 つ目の仮想記憶ディスクの選択です。Startup、None またはフォルダーのパスを指定します。PAULGA Vector は保存しますが、仮想記憶ディスクはまだ使用しません。
 	How light or dark the interface is.	インターフェイスをどの程度明るく、または暗く表示するかです。
 	The set of colors the interface is drawn in.	インターフェイスの描画に使う色の組み合わせです。
 	The color of controls that are on, chosen or focused; the menu is dimmed while the Color Scheme has an accent of its own.	オン、選択中、またはフォーカスのあるコントロールの色です。配色に独自のアクセントカラーがある間、メニューは淡色表示になります。
@@ -3459,10 +3452,10 @@ mark-style	Japanese	日本式
 	Shows each tool group's name above its tools in the toolbar; off, the groups follow one another with nothing between them.	ツールバーで、各ツールグループの名前をそのツールの上に表示します。オフの場合、グループは間に何も入らずに続けて並びます。
 	From now on, documents you open or create open as tabs; off, each opens in a floating window. Documents already open stay where they are.	今後開くまたは作成するドキュメントをタブで開きます。オフの場合は、それぞれフローティングウィンドウで開きます。すでに開いているドキュメントはそのままです。
 	Makes the document tabs taller and their names larger.	ドキュメントのタブを高くし、名前を大きく表示します。
-	From the next start, the system draws the window's title bar where VectorCraft would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	次回の起動から、VectorCraft が独自のタイトルバーを描画する場所で、代わりにシステムがウィンドウのタイトルバーを描画します。Linux と BSD では VECTORCRAFT_TITLEBAR 変数が優先されます。
-	From the next start, VectorCraft draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	次回の起動から、デスクトップがタイトルバーを描画する場所でも VectorCraft がウィンドウのタイトルバーを描画します。ただし、システムのタイトルバーがオンの場合と、VECTORCRAFT_TITLEBAR 変数が選択する場合を除きます。
+	From the next start, the system draws the window's title bar where PAULGA Vector would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	次回の起動から、PAULGA Vector が独自のタイトルバーを描画する場所で、代わりにシステムがウィンドウのタイトルバーを描画します。Linux と BSD では VECTORCRAFT_TITLEBAR 変数が優先されます。
+	From the next start, PAULGA Vector draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	次回の起動から、デスクトップがタイトルバーを描画する場所でも PAULGA Vector がウィンドウのタイトルバーを描画します。ただし、システムのタイトルバーがオンの場合と、VECTORCRAFT_TITLEBAR 変数が選択する場合を除きます。
 	Makes the interface larger or smaller; art on the canvas keeps its size at the same zoom.	インターフェイスを拡大または縮小します。同じズームでは、カンバス上のアートワークのサイズは変わりません。
-	The tool pointers VectorCraft draws grow and shrink with UI Scaling; off, they keep their size.	VectorCraft が描画するツールのポインターを UI のスケーリングに合わせて拡大・縮小します。オフの場合はサイズを保ちます。
+	The tool pointers PAULGA Vector draws grow and shrink with UI Scaling; off, they keep their size.	PAULGA Vector が描画するツールのポインターを UI のスケーリングに合わせて拡大・縮小します。オフの場合はサイズを保ちます。
 	The language of the interface; Auto uses the system's language. The dialog switches language as soon as you choose one.	インターフェイスの言語です。自動ではシステムの言語を使います。言語を選ぶとすぐにダイアログの表示が切り替わります。
 	Animated Zoom works only while this is on; off, Animated Zoom is dimmed and zooming does not animate.	アニメーションズームは、これがオンのときだけ働きます。オフの場合、アニメーションズームは淡色表示になり、ズームはアニメーションしません。
 	The wheel's zoom glides in, and the Zoom tool zooms as you drag sideways or hold it down; off, the Zoom tool zooms to the area you drag across.	ホイールによるズームはなめらかに動き、ズームツールは横にドラッグするか押したままにするとズームします。オフの場合、ズームツールはドラッグした範囲にズームします。
@@ -3472,7 +3465,7 @@ mark-style	Japanese	日本式
 	From the next start, the window shows frames without waiting for the display to refresh, at most 240 a second; off, the display paces them. A present mode set at launch overrides it.	次回の起動から、ウィンドウはディスプレイの更新を待たずにフレームを表示します。上限は毎秒 240 フレームです。オフにすると、ディスプレイがフレームの間隔を決めます。起動時に指定した表示モードが優先されます。
 	The most undo steps each document keeps; lowering it drops the oldest steps when you click OK. Steps can also go sooner when they use too much memory.	各ドキュメントが保持する取り消しステップの最大数です。値を下げると、OK をクリックしたときに古いステップから削除されます。メモリを使いすぎる場合は、さらに早く削除されることがあります。
 	Shows the artwork changing while you drag; off, outlines follow the drag and the artwork changes when you release. A ruler guide always moves as you drag.	ドラッグ中にアートワークが変わる様子を表示します。オフの場合、ドラッグ中はアウトラインが動き、ボタンを離すとアートワークが変わります。定規ガイドはドラッグ中も常に動きます。
-	How many worker threads draw the artwork; -1 uses one fewer than the cores VectorCraft may use, at most 8, and 0 uses none. The web version always uses none.	アートワークを描画するワーカースレッドの数です。-1 は VectorCraft が使えるコア数より 1 つ少なく (最大 8)、0 はワーカーを使いません。Web 版では常に使いません。
+	How many worker threads draw the artwork; -1 uses one fewer than the cores PAULGA Vector may use, at most 8, and 0 uses none. The web version always uses none.	アートワークを描画するワーカースレッドの数です。-1 は PAULGA Vector が使えるコア数より 1 つ少なく (最大 8)、0 はワーカーを使いません。Web 版では常に使いません。
 	From the next start on a Wayland desktop, X11 (XWayland) opens the window through XWayland; the other choices do so only when a pen is attached.	次回の起動から、Wayland デスクトップでは X11 (XWayland) がウィンドウを XWayland 経由で開きます。ほかの選択肢では、ペンが接続されているときだけそうします。
 	From the next start, the desktop version shows frames without waiting for the display's refresh, at most 240 a second; off, the display paces them.	次回の起動から、デスクトップ版はディスプレイのリフレッシュを待たずにフレームを表示します。表示は毎秒 240 フレームまでです。オフの場合、ディスプレイがフレームの間隔を決めます。
 	The larger budget raises each object filter run's base instructions fivefold and keeps the same allowance per input byte; heavy filters, live effects, exporters and importers keep their own limits.	大きい予算では、オブジェクトフィルターの各実行の基本命令数が 5 倍になり、入力 1 バイトごとの追加分は変わりません。重いフィルター、ライブエフェクト、書き出し機能、読み込み機能はそれぞれの上限を保ちます。
@@ -3481,9 +3474,9 @@ mark-style	Japanese	日本式
 	On the desktop, exports to files and packages are written in the background while you keep editing, except 3D exports; off, you wait for them.	デスクトップ版では、ファイルへの書き出しとパッケージは編集を続けている間にバックグラウンドで書き込まれます（3D の書き出しを除く）。オフの場合、終わるまで待ちます。
 	Every few minutes, keeps a recovery copy of each document with unsaved changes made since its last copy; off, no timed copies are made.	数分ごとに、前回のコピー以降に未保存の変更がある各ドキュメントの復帰用コピーを作ります。オフの場合、定期的なコピーは作りません。
 	How many minutes pass between recovery copies while Automatically Save Recovery Data is on.	復帰用データを自動保存がオンの間、復帰用コピーを作る間隔（分）です。
-	On the desktop, the folder recovery copies are kept in; leave it blank for VectorCraft's own folder. The web version keeps them in the browser.	デスクトップ版で復帰用コピーを置くフォルダーです。空欄にすると VectorCraft 独自のフォルダーを使います。Web 版ではブラウザーに保存します。
+	On the desktop, the folder recovery copies are kept in; leave it blank for PAULGA Vector's own folder. The web version keeps them in the browser.	デスクトップ版で復帰用コピーを置くフォルダーです。空欄にすると PAULGA Vector 独自のフォルダーを使います。Web 版ではブラウザーに保存します。
 	No timed recovery copies are made of documents with more than 20,000 objects.	オブジェクトが 20,000 個を超えるドキュメントでは、定期的な復帰用コピーを作りません。
-	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and VectorCraft still remembers up to 30.	最近使用したファイルを開くとホーム画面に表示する最近のファイルの最大数です。0 では表示しませんが、VectorCraft は最大 30 個まで覚えています。
+	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and PAULGA Vector still remembers up to 30.	最近使用したファイルを開くとホーム画面に表示する最近のファイルの最大数です。0 では表示しませんが、PAULGA Vector は最大 30 個まで覚えています。
 	When a document opens, a linked EPS image that shows its saved preview keeps it instead of reading the EPS file again; changed files still follow Update Links.	ドキュメントを開くとき、保存済みのプレビューを表示しているリンクされた EPS 画像は、EPS ファイルを読み直さずにそのプレビューを保ちます。変更されたファイルには引き続きリンクを更新の設定が適用されます。
 	In Pixel Preview, images are drawn smoothed; off, their pixels show with hard edges. Outside Pixel Preview, images are always smoothed.	ピクセルプレビューで画像を滑らかに描画します。オフの場合、ピクセルの端がはっきり表示されます。ピクセルプレビュー以外では画像は常に滑らかです。
 	PDF Text	PDF のテキスト
@@ -3492,13 +3485,13 @@ mark-style	Japanese	日本式
 	When a linked file changes, Automatically reads it again, Ask When Modified asks you first, and Manually leaves it and shows a note in the status bar.	リンクされたファイルが変更されたとき、自動では読み直し、変更時に確認では先に確認し、手動ではそのままにしてステータスバーにメモを表示します。
 	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for VectorCraft Templates in your documents folder.	デスクトップ版で、テンプレートから新規…とテンプレートとして保存…が最初に開くフォルダーです。空欄にすると書類フォルダー内の VectorCraft Templates を使います。
 	Edit Original opens a linked file in the system's default app for its type; off, a linked raster image opens in PhotoCraft where it is installed.	オリジナルを編集で、リンクされたファイルを種類に応じたシステムの既定のアプリで開きます。オフの場合、リンクされたラスター画像はインストールされていれば PhotoCraft で開きます。
-	A file saved by an older VectorCraft version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	古いバージョンの VectorCraft で保存されたファイルは名前の後に [Converted] が付いて開き、保存では保存先を確認します。オフの場合、保存でファイルを置き換えます。
+	A file saved by an older PAULGA Vector version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	古いバージョンの PAULGA Vector で保存されたファイルは名前の後に [Converted] が付いて開き、保存では保存先を確認します。オフの場合、保存でファイルを置き換えます。
 	VectorCraft files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	VectorCraft のファイルとテンプレートは、保存で別の指定がない限り圧縮して小さく保存します。圧縮ファイルを開けないバージョン向けの保存は圧縮しません。
 	Copy and Cut also give other apps SVG code of the art; on the desktop, the code is not copied as text when the art embeds more than 1 MiB of images.	コピーと切り取りは、アートの SVG コードも他のアプリに渡します。デスクトップでは、アートに 1 MiB を超える画像が埋め込まれていると、コードはテキストとしてコピーされません。
 	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	Windows では、コピーと切り取りはアートの PDF も他のアプリに渡します。他のプラットフォームはまだ PDF をコピーしません。
-	VectorCraft stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	VectorCraft はこの選択を保存しますが、コピーと切り取りはまだ従来のベクタークリップボードの形式を使用しません。
-	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; VectorCraft stores the choice but does not use it yet.	従来のベクタークリップボードの「パスを保持」または「アピアランスとオーバープリントを保持」です。VectorCraft は選択を保存しますが、まだ使用しません。
-	Keep Formatting keeps the styles of text copied from VectorCraft type when it is pasted into type; Keep Plain Text gives it the style where it lands.	「書式を保持」では、VectorCraft のテキストオブジェクトからコピーしたテキストをテキストオブジェクトに貼り付けるとスタイルを保持します。「テキストのみを保持」では、貼り付け先のスタイルになります。
+	PAULGA Vector stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	PAULGA Vector はこの選択を保存しますが、コピーと切り取りはまだ従来のベクタークリップボードの形式を使用しません。
+	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; PAULGA Vector stores the choice but does not use it yet.	従来のベクタークリップボードの「パスを保持」または「アピアランスとオーバープリントを保持」です。PAULGA Vector は選択を保存しますが、まだ使用しません。
+	Keep Formatting keeps the styles of text copied from PAULGA Vector type when it is pasted into type; Keep Plain Text gives it the style where it lands.	「書式を保持」では、PAULGA Vector のテキストオブジェクトからコピーしたテキストをテキストオブジェクトに貼り付けるとスタイルを保持します。「テキストのみを保持」では、貼り付け先のスタイルになります。
 	Display All Blacks as Rich Black shows pure CMYK black (black ink alone at 100%) as RGB black on the canvas; Display All Blacks Accurately converts it through the CMYK working space.	「すべてのブラックをリッチブラックで表示」では、純粋な CMYK ブラック（ブラックインキのみ 100%）をカンバス上で RGB ブラックとして表示します。「すべてのブラックを正確に表示」では、作業用 CMYK スペースを通して変換します。
 	Output All Blacks as Rich Black draws pure CMYK black as RGB black in RGB and grayscale raster exports and Print as Bitmap; it does not change vector exports, CMYK JPEG, TIFF and PSD, or other printing.	「すべてのブラックをリッチブラックで出力」では、RGB とグレースケールのラスター書き出しと「ビットマップとしてプリント」で純粋な CMYK ブラックを RGB ブラックとして描画します。ベクター書き出し、CMYK の JPEG、TIFF と PSD、その他のプリントは変わりません。
 	On a touch screen, switches to the Touch workspace; turning this off, or losing the touch screen, goes back to the workspace it switched from.	タッチスクリーンではタッチワークスペースに切り替えます。オフにするか、タッチスクリーンが使えなくなると、切り替える前のワークスペースに戻ります。
@@ -3515,9 +3508,9 @@ mark-style	Japanese	日本式
 	Reverse Path Direction On	パスの方向を反転: オン
 	Revert to the saved version of “{name}”?	「{name}」を保存済みの状態に戻しますか？
 	Replace “{name}”, the file this document was opened from?	このドキュメントの開き元のファイル「{name}」を置き換えますか？
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	開いたときに VectorCraft がまだ読み込めない内容（{what}）が除外されたため、置き換えるとそれは完全に失われます。保持するには別の名前で保存してください。
+	Opening it left out what PAULGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	開いたときに PAULGA Vector がまだ読み込めない内容（{what}）が除外されたため、置き換えるとそれは完全に失われます。保持するには別の名前で保存してください。
 	“{name}” already exists. Replace it?	「{name}」は既に存在します。置き換えますか？
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	保存パネルの名前は「{typed}」で、VectorCraft がファイル形式の拡張子を付加しました。ファイルを置き換えると内容が上書きされます。
+	The name in the save panel was “{typed}”; PAULGA Vector added the file type's extension. Replacing the file overwrites its contents.	保存パネルの名前は「{typed}」で、PAULGA Vector がファイル形式の拡張子を付加しました。ファイルを置き換えると内容が上書きされます。
 	Right Grid:	右グリッド:
 	Right Indent	右インデント
 	Right Plane	右面
@@ -4129,7 +4122,7 @@ mark-style	Japanese	日本式
 	Variation:	バリエーション:
 	Vector Halftone	ベクトルハーフトーン
 	Vector illustration — fast, open, scriptable.	ベクターイラスト — 高速・オープン・スクリプト対応
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	VectorCraft は前回正常に終了しませんでした。次のドキュメントに未保存の変更があります:
+	PAULGA Vector didn't quit normally last time. These documents had unsaved changes:	PAULGA Vector は前回正常に終了しませんでした。次のドキュメントに未保存の変更があります:
 	Vectors	ベクター
 	Version {version} — open-source vector illustration in pure Rust.	バージョン {version} — Rust だけで書かれたオープンソースのベクターイラストアプリ。
 	Version:	バージョン:
@@ -4150,7 +4143,7 @@ mark-style	Japanese	日本式
 	Web Shift	Web シフト
 	Web Snap:	Web スナップ:
 	Weight:	線幅:
-	Welcome to VectorCraft	VectorCraft へようこそ
+	Welcome to PAULGA Vector	PAULGA Vector へようこそ
 	When pasting text	テキストをペーストするとき
 	White	白
 	Widget Position:	ウィジェットの位置:
@@ -4302,7 +4295,6 @@ gradient-kind	Radial	円形
 	Default Printer	デフォルトのプリンター
 	Delete these {n} graphic styles?	これら {n} 個のグラフィックスタイルを削除しますか？
 	Delete this {n} graphic style?	この {n} 個のグラフィックスタイルを削除しますか？
-	Discord	Discord
 	Do Not Move	移動しない
 	Document Swatches	ドキュメントのスウォッチ
 	Document profile	ドキュメントプロファイル
@@ -4851,7 +4843,7 @@ axis	Both	両方
 
 # The macOS menu bar (native_menu): the app and Window menus' system items, Settings pages.
 	Services	サービス
-	Hide VectorCraft	VectorCraft を隠す
+	Hide PAULGA Vector	PAULGA Vector を隠す
 	Zoom	拡大/縮小
 	Bring All to Front	すべてを手前に移動
 	Settings	環境設定
@@ -4998,15 +4990,15 @@ swatch	Bright Violet	ビビッドバイオレット
 @msg	its type is to come in as outlines, which only its page has	文字をアウトラインとして読み込む設定ですが、アウトラインはページにしかありません
 @msg	{_1} files	{_1} 個のファイル
 @msg	A browser with WebGPU or WebGL2 is required.	WebGPU または WebGL2 に対応したブラウザーが必要です。
-@msg	Loading VectorCraft…	VectorCraft を読み込んでいます…
+@msg	Loading PAULGA Vector…	PAULGA Vector を読み込んでいます…
 @msg	Reload the page to go on (changes not saved yet may be lost).	続けるにはページを再読み込みしてください (未保存の変更は失われる場合があります)。
 @msg	The graphics were lost and couldn't be restarted.	グラフィックス機能が利用できなくなり、再起動できませんでした。
 @msg	The graphics were lost and have been restarted	グラフィックス機能が利用できなくなったため、再起動しました
-@msg	VectorCraft failed to start: {e}	VectorCraft を起動できませんでした: {e}
+@msg	PAULGA Vector failed to start: {e}	PAULGA Vector を起動できませんでした: {e}
 @msg	Your unsaved changes are kept in this browser: reload the page to get them back.	未保存の変更はこのブラウザーに残っています: 復元するにはページを再読み込みしてください。
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}	最初に試したグラフィックスプロセッサーではウィンドウを表示できなかったため、{summary} で VectorCraft を再起動しました
-@msg	The last start of VectorCraft ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	前回の VectorCraft の起動はウィンドウが表示される前に {name} で終了したため、{summary} で起動しました。このグラフィックプロセッサーをもう一度試すには、「環境設定 › パフォーマンス › グラフィックプロセッサー」を変更するか、WGPU_BACKEND を設定して起動してください
-@msg	The last start of VectorCraft ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	前回の VectorCraft の起動はグラフィックプロセッサーの一覧を取得している間に終了したため、OpenGL のみを使って {summary} で起動しました。ほかのグラフィックバックエンドをもう一度試すには、「環境設定 › パフォーマンス › グラフィックプロセッサー」を変更するか、WGPU_BACKEND を設定して起動してください
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary}	最初に試したグラフィックスプロセッサーではウィンドウを表示できなかったため、{summary} で PAULGA Vector を再起動しました
+@msg	The last start of PAULGA Vector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	前回の PAULGA Vector の起動はウィンドウが表示される前に {name} で終了したため、{summary} で起動しました。このグラフィックプロセッサーをもう一度試すには、「環境設定 › パフォーマンス › グラフィックプロセッサー」を変更するか、WGPU_BACKEND を設定して起動してください
+@msg	The last start of PAULGA Vector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	前回の PAULGA Vector の起動はグラフィックプロセッサーの一覧を取得している間に終了したため、OpenGL のみを使って {summary} で起動しました。ほかのグラフィックバックエンドをもう一度試すには、「環境設定 › パフォーマンス › グラフィックプロセッサー」を変更するか、WGPU_BACKEND を設定して起動してください
 @msg	not a DXF drawing	DXF 図面ではありません
 @msg	scale must be a number from {_1} to {_2}, not {s}	scale は {_1} から {_2} までの数値にしてください ({s} は指定できません)
 @msg	the artboard to fit must be a positive size up to {_1} pt	合わせる先のアートボードのサイズは 0 より大きく {_1} pt 以下にしてください
@@ -5313,7 +5305,7 @@ variable-list-end	{0}, {1}	{0}、{1}
 @msg	not a preferences file: no `format`	環境設定ファイルではありません: `format` がありません
 @msg	not a preferences file: no `version`	環境設定ファイルではありません: `version` がありません
 @msg	not a preferences file: no `prefs`	環境設定ファイルではありません: `prefs` がありません
-@msg	the file was saved by a newer version of VectorCraft (version {v})	ファイルは新しいバージョンの VectorCraft で保存されています (バージョン {v})
+@msg	the file was saved by a newer version of PAULGA Vector (version {v})	ファイルは新しいバージョンの PAULGA Vector で保存されています (バージョン {v})
 @msg	the file holds no preferences	ファイルに環境設定がありません
 @msg	`{key}` names a folder, which preferences files leave out	`{key}` はフォルダーを指定しますが、環境設定ファイルにはフォルダーを含めません
 @msg	the file is larger than 1 MB	ファイルが 1 MB を超えています
@@ -5403,15 +5395,15 @@ variable-list-end	{0}, {1}	{0}、{1}
 @msg	it has more than {MAX_NODES} objects	オブジェクトが {MAX_NODES} 個を超えています
 @msg	it has no layers	レイヤーがありません
 @msg	it has too many values in a row	連続する値が多すぎます
-@msg	it has {_1}, which VectorCraft doesn't read from it yet	{_1} が含まれていますが、VectorCraft はまだこのファイルからは読み込めません
+@msg	it has {_1}, which PAULGA Vector doesn't read from it yet	{_1} が含まれていますが、PAULGA Vector はまだこのファイルからは読み込めません
 @msg	its objects are nested too deeply	オブジェクトの入れ子が深すぎます
 @msg	its section ending with `%{end}` doesn't end	`%{end}` で終わるはずのセクションが終わっていません
-@msg	an image VectorCraft can't read was left out	VectorCraft で読み込めない画像は除外されました
+@msg	an image PAULGA Vector can't read was left out	PAULGA Vector で読み込めない画像は除外されました
 @msg	graphs come in as plain art, without their data or settings	グラフは通常のアートとして読み込まれ、データと設定は保持されません
 @msg	an image whose data is cut short was left out	データが途中で切れている画像は除外されました
 @msg	an embedded image of {_1} × {_2} pixels was reduced to {_3} × {_4} pixels to keep the layers	レイヤーを保持するため、{_1} × {_2} ピクセルの埋め込み画像を {_3} × {_4} ピクセルに縮小しました
 @msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	リンク画像は、元のファイルが見つかるまで、ファイルに保存された低解像度のプレビューで表示されます：リンクパネルで再リンクしてください
-@msg	linked type areas past VectorCraft's limits were left out	VectorCraft の上限を超えるリンクされたテキストエリアは省略されました
+@msg	linked type areas past PAULGA Vector's limits were left out	PAULGA Vector の上限を超えるリンクされたテキストエリアは省略されました
 @msg	the Line Breaking setting of legacy type was left out	旧形式のテキストの行分割の設定は読み込まれませんでした
 @msg	the Japanese layout rules of legacy type were left out	旧形式のテキストの日本語組版ルールは読み込まれませんでした
 @msg	type that changes writing direction inside a text object opens in the direction of its first character	テキストオブジェクト内で書字方向が変わる文字は、最初の文字の方向で開きます
@@ -5419,7 +5411,7 @@ variable-list-end	{0}, {1}	{0}、{1}
 @msg	linked pictures with no preview in the file show a placeholder until their files are found: relink them in the Links panel	ファイルにプレビューのないリンク画像は、元のファイルが見つかるまでプレースホルダーで表示されます：リンクパネルで再リンクしてください
 @msg	area type in frames too short for a line of the font it shows in got taller frames ({_1}): their type wouldn't show otherwise	表示に使われるフォントの 1 行に対して低すぎるフレーム内のエリア内文字は、フレームを高くしました ({_1}): そうしないと文字が表示されません
 @msg	gradient “{name}” isn't defined in the file: a plain colour stands in for it	グラデーション「{name}」はファイル内で定義されていません: 代わりに単色を使用しています
-@msg	brushes VectorCraft can't read yet were left out of the Brushes panel ({_1})	VectorCraft がまだ読み込めないブラシ {_1} 個はブラシパネルに追加されませんでした
+@msg	brushes PAULGA Vector can't read yet were left out of the Brushes panel ({_1})	PAULGA Vector がまだ読み込めないブラシ {_1} 個はブラシパネルに追加されませんでした
 @msg	objects with several fills or strokes, variable-width strokes, effects or brushes came in as their drawn look ({_1}): their appearance isn't editable yet	塗りや線が複数ある、可変幅の線がある、または効果やブラシを適用したオブジェクト {_1} 個は見た目のまま読み込まれました: アピアランスはまだ編集できません
 @msg	the name `{name}` isn't UTF-8 and was read as {label}: if it looks wrong, open the file with another legacyNameEncoding	名前 `{name}` は UTF-8 ではないため {label} として読み込みました: 正しくない場合は別の legacyNameEncoding でファイルを開いてください
 @msg	the name `{name}` isn't UTF-8, and parts of it aren't valid {label} either: open the file with another legacyNameEncoding	名前 `{name}` は UTF-8 ではなく、一部は {label} としても無効です: 別の legacyNameEncoding でファイルを開いてください
@@ -5454,7 +5446,7 @@ variable-list-end	{0}, {1}	{0}、{1}
 @msg	the program asks for a resource that isn't defined	プログラムが定義されていないリソースを要求しています
 @msg	a calculation has no result, as in a division by zero	ゼロによる除算などで、計算の結果が得られません
 @msg	the operator looks for a mark on the stack and finds none	オペレーターがスタック上のマークを探しましたが、見つかりません
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know	VectorCraft の PostScript 読み込み機能が対応していない `{at}` を使用しています
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know	PAULGA Vector の PostScript 読み込み機能が対応していない `{at}` を使用しています
 @msg	the file was read up to an error ({why}): what follows it was left out	ファイルはエラーが発生した箇所まで読み込まれました ({why}): それ以降の内容は除外されました
 @msg	this file's PostScript couldn't be read ({why}): {what}	このファイルの PostScript を読み込めませんでした ({why}): {what}
 @msg	it has no page	ページがありません
@@ -5472,7 +5464,7 @@ variable-list-end	{0}, {1}	{0}、{1}
 @msg	its Windows metafile preview was opened instead, which may simplify the art	代わりに Windows メタファイルのプレビューを開いたため、アートが簡略化されている場合があります
 @msg	its preview was placed instead, at screen resolution	代わりにプレビューを画面解像度で配置しました
 @msg	shadings of more than 4096 patches or triangles were left out	パッチまたは三角形が 4096 個を超えるシェーディングは除外されました
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know, in {procs}	{procs} 内で、VectorCraft の PostScript 読み込み機能が対応していない `{at}` を使用しています
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know, in {procs}	{procs} 内で、PAULGA Vector の PostScript 読み込み機能が対応していない `{at}` を使用しています
 @msg	the export region is not finite	書き出し範囲に無効な数値が含まれています
 @msg	a page out of range	範囲外のページがあります
 @msg	a page's placement is not finite	ページの配置に無効な数値が含まれています
@@ -5481,8 +5473,8 @@ variable-list-end	{0}, {1}	{0}、{1}
 @msg	the preview image is empty	プレビュー画像が空です
 @msg	the thumbnail image is malformed	サムネール画像の形式が正しくありません
 @msg	can't encode the document: {0}	ドキュメントをエンコードできません: {0}
-@msg	can't save version {0}: VectorCraft writes versions {MIN_VERSION} to {VERSION}	バージョン {0} では保存できません: VectorCraft で保存できるのはバージョン {MIN_VERSION} から {VERSION} までです
-@msg	file version {0} is newer than this VectorCraft supports ({VERSION})	ファイルのバージョン {0} は、この VectorCraft が対応するバージョン ({VERSION}) より新しいものです
+@msg	can't save version {0}: PAULGA Vector writes versions {MIN_VERSION} to {VERSION}	バージョン {0} では保存できません: PAULGA Vector で保存できるのはバージョン {MIN_VERSION} から {VERSION} までです
+@msg	file version {0} is newer than this PAULGA Vector supports ({VERSION})	ファイルのバージョン {0} は、この PAULGA Vector が対応するバージョン ({VERSION}) より新しいものです
 @msg	invalid image data for `{0}`	`{0}` の画像データが正しくありません
 @msg	not a VectorCraft file: {0}	VectorCraft ファイルではありません: {0}
 @msg	the compressed file unpacks to more than {_1} MB	圧縮ファイルを展開すると {_1} MB を超えます
@@ -5543,7 +5535,7 @@ variable-list-end	{0}, {1}	{0}、{1}
 @msg	plug-in output: {0}	プラグインの出力に問題があります: {0}
 @msg	plug-in parameters: {0}	プラグインのパラメーターに問題があります: {0}
 @msg	plug-in trapped: {0}	プラグインが異常終了しました: {0}
-@msg	is not an image VectorCraft reads	VectorCraft で読み込める画像ではありません
+@msg	is not an image PAULGA Vector reads	PAULGA Vector で読み込める画像ではありません
 @msg	not found	見つかりません
 @msg	SVG parse error: {0}	SVG を解析できませんでした: {0}
 @msg	decimals must be {_1}–{_2} (got {_3})	decimals は {_1} から {_2} までにしてください (指定値: {_3})
@@ -5765,7 +5757,7 @@ variable-list-end	{0}, {1}	{0}、{1}
 @msg	the action set file is larger than 8 MiB	アクションセットファイルが 8 MiB を超えています
 @msg	`{ID}`: the reference would be larger than {MAX_BYTES} bytes	`{ID}`: リファレンスが {MAX_BYTES} バイトを超えます
 @msg	the action set file holds more than 1,000 actions	アクションセットファイルのアクションが 1,000 個を超えています
-@msg	the action set file needs a later version of VectorCraft	このアクションセットファイルには新しいバージョンの VectorCraft が必要です
+@msg	the action set file needs a later version of PAULGA Vector	このアクションセットファイルには新しいバージョンの PAULGA Vector が必要です
 @msg	an action in the action set file has more than 10,000 steps	アクションセットファイルに 10,000 ステップを超えるアクションがあります
 @msg	choose a folder to export to	書き出し先のフォルダーを選択してください
 @msg	the selection has no URL (or they differ)	選択したオブジェクトに URL がありません (または URL がそれぞれ異なります)
@@ -6039,7 +6031,7 @@ liquify-list-end	{0}, {1}	{0}、{1}
 @msgplural	{notice}. Opened with {n} note: {first}|{notice}. Opened with {n} notes: {first}	{notice}。ドキュメントを開きました (注意 {n} 件): {first}
 @msgplural	Saved {path} with {n} note: {first}|Saved {path} with {n} notes: {first}	{path} を保存しましたが、注意事項が {n} 件あります: {first}
 @msg	Saving recovery data for {_1}	{_1} の復帰用データを保存中
-@msg	This shortcut file is in a form VectorCraft can't read.	このショートカットファイルは VectorCraft で読み込めない形式です。
+@msg	This shortcut file is in a form PAULGA Vector can't read.	このショートカットファイルは PAULGA Vector で読み込めない形式です。
 @msg	bad shortcut	ショートカットが正しくありません
 @msg	can't parse shortcut `{c}`	ショートカット `{c}` を解釈できません
 @msg	can't parse shortcut `{s}` for `{k}`	`{k}` のショートカット `{s}` を解釈できません
@@ -6076,13 +6068,13 @@ liquify-list-end	{0}, {1}	{0}、{1}
 @msg	x and y must be finite	x と y には有限の数値を指定してください
 @msg	t, dx and dy must be finite	t、dx、dy には有限の数値を指定してください
 @msg	No fonts are missing in this document	このドキュメントには見つからないフォントはありません
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	VectorCraft は他のアプリやシステムのフォルダーを検索しません: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	VectorCraft は Users 内の Shared フォルダーと Public フォルダーを検索しません: {path}
+@msg	PAULGA Vector doesn't search other apps' or the system's folders: {path}	PAULGA Vector は他のアプリやシステムのフォルダーを検索しません: {path}
+@msg	PAULGA Vector doesn't search the Shared or Public folder in Users: {path}	PAULGA Vector は Users 内の Shared フォルダーと Public フォルダーを検索しません: {path}
 @msg	{path} is not a folder	{path} はフォルダーではありません
 @msg	the search couldn't start: try again in a moment	検索を開始できませんでした: しばらくしてからもう一度お試しください
 @msg	searching a folder isn't available on the web	Web 版ではフォルダーを検索できません
 @msg	every search thread stopped on an internal error (please report this bug)	すべての検索スレッドが内部エラーで停止しました (このバグを報告してください)
-@msg	VectorCraft's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	この環境では VectorCraft の Fonts フォルダーが設定されていません: デスクトップアプリと vectorcraft-cli が設定します
+@msg	PAULGA Vector's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	この環境では PAULGA Vector の Fonts フォルダーが設定されていません: デスクトップアプリと vectorcraft-cli が設定します
 @msg	choose the font files to add	追加するフォントファイルを選択してください
 @msg	not a file	ファイルではありません
 @msg	not a font file	フォントファイルではありません
@@ -6140,11 +6132,11 @@ liquify-list-end	{0}, {1}	{0}、{1}
 @msg	the HEIC or HEIF file can't be read	HEIC または HEIF ファイルを読み込めません
 @msg	the HEIC or HEIF file holds a kind of image that can't be read	HEIC または HEIF ファイルには読み込めない種類の画像が含まれています
 @msg	HEIC and HEIF images can't be opened in this build	このビルドでは HEIC と HEIF の画像を開けません
-@msg	CDR {version} drawings can't be opened: VectorCraft reads versions 1 to 27	CDR {version} の図面は開けません: VectorCraft で読み込めるのはバージョン 1 から 27 までです
+@msg	CDR {version} drawings can't be opened: PAULGA Vector reads versions 1 to 27	CDR {version} の図面は開けません: PAULGA Vector で読み込めるのはバージョン 1 から 27 までです
 @msg	this CDR drawing can't be read ({why})	この CDR 図面は読み込めません ({why})
-@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects VectorCraft doesn't read yet were left out	VectorCraft でまだ読み込めない CDR のテキスト、ビットマップ、ブレンド、コンター、ブラシストローク、その他のオブジェクトは除外されました
+@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects PAULGA Vector doesn't read yet were left out	PAULGA Vector でまだ読み込めない CDR のテキスト、ビットマップ、ブレンド、コンター、ブラシストローク、その他のオブジェクトは除外されました
 @msg	CDR fountain, pattern, texture and PostScript fills were left out	CDR のグラデーション、パターン、テクスチャ、PostScript の塗りは除外されました
-@msg	colors in CDR color models VectorCraft doesn't read were opened as black	VectorCraft で読み込めない CDR のカラーモデルの色は黒として開きました
+@msg	colors in CDR color models PAULGA Vector doesn't read were opened as black	PAULGA Vector で読み込めない CDR のカラーモデルの色は黒として開きました
 @msg	CDR library colors that the drawing stores only by number were opened as black spot colors	図面が番号だけで保存している CDR のライブラリカラーは黒の特色として開きました
 @msg	CDR outline arrowheads were left out	CDR のアウトラインの矢印は除外されました
 @msg	CDR envelopes were not applied, and the shapes under them keep their outlines	CDR のエンベロープは適用されず、その下のシェイプは元のアウトラインのままです
@@ -6153,9 +6145,9 @@ liquify-list-end	{0}, {1}	{0}、{1}
 @msg	damaged parts of the drawing were left out	図面の破損した部分は除外されました
 @msg	CDR pages longer than 163,830 pt were opened at that length, and art near their edges lies outside the artboard	163,830 pt より長い CDR のページはその長さで開いたため、端の近くのアートはアートボードの外にあります
 @msg	this CMX file can't be read ({why})	この CMX ファイルは読み込めません ({why})
-@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects VectorCraft doesn't read yet were left out	VectorCraft でまだ読み込めない CMX のテキスト、画像、長方形、楕円、クリッピングパス、その他のオブジェクトは除外されました
+@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects PAULGA Vector doesn't read yet were left out	PAULGA Vector でまだ読み込めない CMX のテキスト、画像、長方形、楕円、クリッピングパス、その他のオブジェクトは除外されました
 @msg	CMX fills other than uniform colors were left out	均一な色以外の CMX の塗りは除外されました
-@msg	colors in CMX color models VectorCraft doesn't read were opened as black	VectorCraft で読み込めない CMX のカラーモデルの色は黒として開きました
+@msg	colors in CMX color models PAULGA Vector doesn't read were opened as black	PAULGA Vector で読み込めない CMX のカラーモデルの色は黒として開きました
 @msg	CMX library colors that the file stores only by number were opened as black spot colors	ファイルが番号だけで保存している CMX のライブラリカラーは黒の特色として開きました
 @msg	CMX outline arrowheads were left out	CMX のアウトラインの矢印は除外されました
 @msg	CMX lenses were not applied	CMX のレンズは適用されませんでした
@@ -6185,9 +6177,9 @@ liquify-list-end	{0}, {1}	{0}、{1}
 @msg	{n} layers were left out (hidden layers and the layers clipped to them)	レイヤー {n} 個を除外しました（非表示のレイヤーと、それにクリップされたレイヤー）
 @msg	1 layer clipped to a fill layer that wasn't drawn was left out	描画されなかった塗りつぶしレイヤーにクリップされたレイヤー 1 個を除外しました
 @msg	{n} layers clipped to fill layers that weren't drawn were left out	描画されなかった塗りつぶしレイヤーにクリップされたレイヤー {n} 個を除外しました
-@msg	layers in blend modes VectorCraft doesn't have ({modes}) were merged with the layers below them	VectorCraft にない描画モード（{modes}）のレイヤーは下のレイヤーと統合されました
-@msg	1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	VectorCraft にない描画モードのレイヤー 1 個は通常として読み込まれました：統合には許容量を超えるメモリが必要です
-@msg	{n} layers in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	VectorCraft にない描画モードのレイヤー {n} 個は通常として読み込まれました：統合には許容量を超えるメモリが必要です
+@msg	layers in blend modes PAULGA Vector doesn't have ({modes}) were merged with the layers below them	PAULGA Vector にない描画モード（{modes}）のレイヤーは下のレイヤーと統合されました
+@msg	1 layer in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	PAULGA Vector にない描画モードのレイヤー 1 個は通常として読み込まれました：統合には許容量を超えるメモリが必要です
+@msg	{n} layers in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	PAULGA Vector にない描画モードのレイヤー {n} 個は通常として読み込まれました：統合には許容量を超えるメモリが必要です
 @msg	1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed	下のレイヤーにクリップされたレイヤー 1 個はクリップなしで読み込まれました：統合には許容量を超えるメモリが必要です
 @msg	{n} layers clipped to the layer below came in unclipped: the merge needs more memory than allowed	下のレイヤーにクリップされたレイヤー {n} 個はクリップなしで読み込まれました：統合には許容量を超えるメモリが必要です
 @msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers は layers: true で配置する PSD ファイルに適用されます
@@ -6301,10 +6293,10 @@ effect	Horizontal	水平
 effect	Vertical	垂直
 	Edge	エッジ
 	System Title Bar	システムのタイトルバー
-	VectorCraft Title Bar on Every Desktop	すべてのデスクトップで VectorCraft のタイトルバー
+	PAULGA Vector Title Bar on Every Desktop	すべてのデスクトップで PAULGA Vector のタイトルバー
 	The VECTORCRAFT_TITLEBAR environment variable chooses the title bar while it is set.	環境変数 VECTORCRAFT_TITLEBAR が設定されている間は、この変数でタイトルバーが決まります。
 	System Title Bar takes precedence over this option while it is on.	システムのタイトルバーがオンの間は、そちらがこのオプションより優先されます。
-	This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off.	すべてのデスクトップで VectorCraft のタイトルバーがオフの間は、このオプションのオンとオフにかかわらず、このデスクトップがウィンドウのタイトルバーを描画します。
+	This desktop draws the window's title bar with this option on or off while PAULGA Vector Title Bar on Every Desktop is off.	すべてのデスクトップで PAULGA Vector のタイトルバーがオフの間は、このオプションのオンとオフにかかわらず、このデスクトップがウィンドウのタイトルバーを描画します。
 	Value Axis	数値軸
 	On Left Side	左側
 	On Right Side	右側
@@ -6465,7 +6457,7 @@ lighting	Light	ライト
 	Edge Intensity	エッジの強さ
 	Posterization	ポスタリゼーション
 	Highlight Area	ハイライト領域
-@msg	the compressed file unpacks to more than VectorCraft reads ({_1} MB of document, {_2} MB per image)	圧縮ファイルを展開すると VectorCraft が読み込める量を超えます (ドキュメント {_1} MB、画像 1 枚あたり {_2} MB)
+@msg	the compressed file unpacks to more than PAULGA Vector reads ({_1} MB of document, {_2} MB per image)	圧縮ファイルを展開すると PAULGA Vector が読み込める量を超えます (ドキュメント {_1} MB、画像 1 枚あたり {_2} MB)
 @msg	the document is too large to save compressed ({0}): save it with Use Compression off	ドキュメントが大きすぎて圧縮保存できません ({0}): 「圧縮を使用」をオフにして保存してください
 @msg	the file stopped being read (please report this bug)	ファイルの読み込みが中断されました (このバグを報告してください)
 	Concentric Dividers:	同心円の分割線:
@@ -6616,7 +6608,7 @@ lighting	Light	ライト
 @msg	EPS doesn't take it (see document.formats)	EPS では使えません (document.formats を参照)
 @msg	DXF doesn't take it (see document.formats)	DXF では使えません (document.formats を参照)
 @msg	{name} must be {range} (got {v})	{name} は {range} にしてください (指定値: {v})
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	最初に試したグラフィックスプロセッサーではウィンドウを表示できなかったため、{summary} で VectorCraft を再起動しました (環境設定 › パフォーマンス › グラフィックプロセッサー › 自動 では、ディスプレイを駆動しているプロセッサーを使います)
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	最初に試したグラフィックスプロセッサーではウィンドウを表示できなかったため、{summary} で PAULGA Vector を再起動しました (環境設定 › パフォーマンス › グラフィックプロセッサー › 自動 では、ディスプレイを駆動しているプロセッサーを使います)
 @msg	Sent “{title}” to {to}	“{title}” を {to} に送信しました
 @msg	Sent “{title}” to {to}. The spooler replied: {note}	“{title}” を {to} に送信しました。印刷キューの応答: {note}
 @msg	the default printer	デフォルトのプリンター
@@ -7726,7 +7718,7 @@ axis	Y Axis	Y 軸
 @msg	Invalid dimension offset	寸法のオフセットが無効です
 @msg	Invalid point	点が無効です
 @msg	Join: a subpath went missing	連結: サブパスが見つからなくなりました
-@msg	Lock Workspace is not available in VectorCraft	「ワークスペースをロック」は VectorCraft では使用できません
+@msg	Lock Workspace is not available in PAULGA Vector	「ワークスペースをロック」は PAULGA Vector では使用できません
 @msg	Move Panel to New Window is not available: floating panels stay in the main window	「パネルを新規ウィンドウに移動」は使用できません: フローティングパネルはメインウィンドウ内に表示されます
 @msg	Offset Path: the path is too complex to offset	パスのオフセット: パスが複雑すぎてオフセットできません
 @msg	Offset Path: {e}	パスのオフセット: {e}
@@ -7905,7 +7897,7 @@ axis	Y Axis	Y 軸
 @msg	`{_1}` would be overwritten by the package: choose a different folder or name	`{_1}` がパッケージで上書きされます: 別のフォルダーまたは名前を選択してください
 @msg	`{file}` has no art to place	`{file}` に配置できるアートがありません
 @msg	`{file}` is over {_1} MB	`{file}` が {_1} MB を超えています
-@msg	`{f}` belongs to a VectorCraft that is running	`{f}` は実行中の VectorCraft が使用しています
+@msg	`{f}` belongs to a PAULGA Vector that is running	`{f}` は実行中の PAULGA Vector が使用しています
 @msg	`{f}` is the copy of a document open now	`{f}` は現在開いているドキュメントのコピーです
 @msg	`{id}` is no writable format (see document.formats)	`{id}` は書き出せる形式ではありません (document.formats を参照)
 @msg	`{id}` isn't a loaded library	`{id}` は読み込まれているライブラリではありません
@@ -8108,8 +8100,8 @@ axis	Y Axis	Y 軸
 @msg	can't linearise the PDF: {why}	PDF をリニアライズできません: {why}
 @msg	can't open `{_1}`: {_2}	`{_1}` を開けません: {_2}
 @msg	can't open `{_1}`: {e}	`{_1}` を開けません: {e}
-@msg	can't open `{name}`: not a format VectorCraft reads (see document.formats)	`{name}` を開けません: VectorCraft で読み込める形式ではありません (document.formats を参照)
-@msg	can't place `{name}`: not a format VectorCraft reads (see document.formats)	`{name}` を配置できません: VectorCraft で読み込める形式ではありません (document.formats を参照)
+@msg	can't open `{name}`: not a format PAULGA Vector reads (see document.formats)	`{name}` を開けません: PAULGA Vector で読み込める形式ではありません (document.formats を参照)
+@msg	can't place `{name}`: not a format PAULGA Vector reads (see document.formats)	`{name}` を配置できません: PAULGA Vector で読み込める形式ではありません (document.formats を参照)
 @msg	can't read back the written PDF: {e}	書き出した PDF を読み戻せません: {e}
 @msg	can't read this Word document: {why}	この Word 文書を読み込めません: {why}
 @msg	can't write .{e} images: use .png, .jpg, .gif, .webp, .tif or .bmp	.{e} 画像は書き出せません: .png、.jpg、.gif、.webp、.tif、.bmp のいずれかを使用してください
@@ -8564,7 +8556,7 @@ axis	Y Axis	Y 軸
 @msg	not a stored or deflated central record	無圧縮または Deflate 圧縮のセントラルレコードではありません
 @msg	not a valid SVGZ file: {e}	有効な SVGZ ファイルではありません: {e}
 @msg	not an RTF file: it doesn't start with {\\rtf	RTF ファイルではありません: {\\rtf で始まっていません
-@msg	not an image VectorCraft reads (see document.formats)	VectorCraft で読み込める画像ではありません (document.formats を参照)
+@msg	not an image PAULGA Vector reads (see document.formats)	PAULGA Vector で読み込める画像ではありません (document.formats を参照)
 @msg	not area type (text in a frame) outside perspective	遠近グリッド外のエリア内文字 (フレーム内のテキスト) ではありません
 @msg	not editing an opacity mask	不透明マスクを編集中ではありません
 @msg	not type on a path outside perspective	遠近グリッド外のパス上文字ではありません
@@ -8806,8 +8798,8 @@ axis	Y Axis	Y 軸
 @msg	the Word document has too much text to place as type (at most {_1} MB)	Word 文書のテキストが多すぎて、文字として配置できません (最大 {_1} MB)
 @msg	the Word document is encrypted or protected with a password; save it without one to place it	Word 文書が暗号化されているか、パスワードで保護されています。配置するには、パスワードなしで保存してください
 @msg	the Word document is too large to place (its {name} stream holds more than {_1} MB)	Word 文書が大きすぎて配置できません ({name} ストリームが {_1} MB を超えています)
-@msg	the Word document was last saved with fast save, which VectorCraft doesn't read; save it again with fast save turned off	Word 文書は高速保存で保存されていますが、VectorCraft はこの形式を読み込めません。高速保存をオフにして保存し直してください
-@msg	the Word document was saved by Word 6.0 or Word 95, which VectorCraft doesn't read; save it as a Word 97-2003 document	Word 文書は Word 6.0 または Word 95 で保存されていますが、VectorCraft はこの形式を読み込めません。Word 97-2003 文書として保存してください
+@msg	the Word document was last saved with fast save, which PAULGA Vector doesn't read; save it again with fast save turned off	Word 文書は高速保存で保存されていますが、PAULGA Vector はこの形式を読み込めません。高速保存をオフにして保存し直してください
+@msg	the Word document was saved by Word 6.0 or Word 95, which PAULGA Vector doesn't read; save it as a Word 97-2003 document	Word 文書は Word 6.0 または Word 95 で保存されていますが、PAULGA Vector はこの形式を読み込めません。Word 97-2003 文書として保存してください
 @msg	the Word document's text is made of more than {MAX_PIECES} pieces, too many to place	Word 文書のテキストが {MAX_PIECES} 個を超えるピースに分かれており、多すぎて配置できません
 @msg	the action set ids are not a list	アクションセットの ID がリストではありません
 @msg	the active paint is not a gradient	アクティブなペイントがグラデーションではありません
@@ -10083,7 +10075,7 @@ breakText	Glyphs	字形
 	Assamese	アッサム語
 	Konkani	コンカニ語
 	Sindhi	シンド語
-	VectorCraft {release} and later (version {n})	VectorCraft {release} 以降 (バージョン {n})
+	PAULGA Vector {release} and later (version {n})	PAULGA Vector {release} 以降 (バージョン {n})
 # Document Tools add-on: Export All Open Documents (#4920).
 	Export All Open Documents as PDF	開いているすべてのドキュメントを PDF として書き出し
 	Export All Open Documents as SVG	開いているすべてのドキュメントを SVG として書き出し
@@ -10235,21 +10227,21 @@ breakText	Glyphs	字形
 # Copy Troubleshooting Info
 	Copy Troubleshooting Info	トラブルシューティング情報をコピー
 @msg	Copied the troubleshooting info	トラブルシューティング情報をコピーしました
-@msg	The last session of VectorCraft stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	前回の VectorCraft のセッションは、閉じる前に応答しなくなりました。ヘルプ › トラブルシューティング情報をコピー で、バグ報告用の詳細をコピーできます
+@msg	The last session of PAULGA Vector stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	前回の PAULGA Vector のセッションは、閉じる前に応答しなくなりました。ヘルプ › トラブルシューティング情報をコピー で、バグ報告用の詳細をコピーできます
 
 # Safe Mode
 	Safe Mode…	セーフモード…
 	Safe Mode	セーフモード
 	Help › Safe Mode…	ヘルプ › セーフモード…
 	Enable on Re-launch	次回起動時に有効にする
-	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	前回の VectorCraft の起動は、プラグイン {name} の読み込み中に停止しました。これが原因とは限りません。
+	The last launch of PAULGA Vector stopped while the plug-in {name} was loading. It may not be what stopped it.	前回の PAULGA Vector の起動は、プラグイン {name} の読み込み中に停止しました。これが原因とは限りません。
 	Disable and Continue	無効にして続行
 	Start Normally	通常どおり起動
 	Start in Safe Mode	セーフモードで起動
-	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	VectorCraft はセーフモードです: 通常どおり起動するまで、プラグインは読み込まれず実行もされません。
+	PAULGA Vector is in Safe Mode: no plug-ins load or run until it starts normally.	PAULGA Vector はセーフモードです: 通常どおり起動するまで、プラグインは読み込まれず実行もされません。
 	Disabled plug-ins	無効なプラグイン
 	No plug-ins are disabled.	無効なプラグインはありません。
-@msg	Safe Mode is on: plug-ins don't load or run until VectorCraft starts normally	セーフモードがオンです: VectorCraft が通常どおり起動するまで、プラグインは読み込まれず実行もされません
+@msg	Safe Mode is on: plug-ins don't load or run until PAULGA Vector starts normally	セーフモードがオンです: PAULGA Vector が通常どおり起動するまで、プラグインは読み込まれず実行もされません
 @msg	give `id` or `file` (see plugin.safeMode)	`id` または `file` を指定してください (plugin.safeMode を参照)
 @msg	that plug-in isn't disabled (see plugin.safeMode)	そのプラグインは無効になっていません (plugin.safeMode を参照)
 @msg	Couldn't save the disabled plug-ins for the next launch	無効なプラグインを次回の起動用に保存できませんでした
@@ -10406,7 +10398,7 @@ breakText	Glyphs	字形
 @msg	The 3D shadow is too complex; turn Shadows off or simplify the art	3D のシャドウが複雑すぎます。シャドウをオフにするか、アートを単純化してください
 @msg	The shape contains invalid coordinates	シェイプに無効な座標が含まれています
 @msg	Too many Revolve faces for visibility evaluation	可視判定を行うには回転体の面が多すぎます
-@msg	VectorCraft reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	VectorCraft がスウォッチ交換ファイルから読み込めるカラーとグループは {ASE_MAX_ENTRIES} 個までですが、このライブラリには {entries} 個あります
+@msg	PAULGA Vector reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	PAULGA Vector がスウォッチ交換ファイルから読み込めるカラーとグループは {ASE_MAX_ENTRIES} 個までですが、このライブラリには {entries} 個あります
 @msg	WebP encoding failed: {e}	WebP のエンコードに失敗しました: {e}
 @msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	WebP のエンコードに失敗しました: 画像が大きすぎて非可逆 WebP にできません: 解像度を下げるか、ロスレスを選択してください
 @msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}

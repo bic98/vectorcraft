@@ -55,7 +55,7 @@ mod imp {
     fn pjl(title: &str, pdf: &[u8]) -> Vec<u8> {
         let mut name: String = title.chars().map(|c| if (c.is_ascii_graphic() || c == ' ') && c != '"' { c } else { '_' }).take(80).collect();
         if name.is_empty() {
-            name.push_str("VectorCraft");
+            name.push_str("PAULGA Vector");
         }
         let mut out = Vec::with_capacity(pdf.len() + 96);
         out.extend_from_slice(b"\x1b%-12345X@PJL JOB NAME=\"");

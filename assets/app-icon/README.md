@@ -1,41 +1,33 @@
-# VectorCraft app icon
+# PAULGA Vector app icon
 
-**Creature:** a regal engraved dragon, VectorCraft's mascot.
+The PAULGA mark: a white "P" built from rounded bars on a black square. It replaces the engraved
+dragon of the original project (VectorCraft) in this fork.
 
-**Style:** an engraving-style portrait in the Crafting Apps owl template (the FilmCraft owl): a tight
-head-and-shoulders portrait on a full-bleed field, no frame or roundel, with the body running off the tile.
-
-**Palette** (exactly three colours):
-
-| Colour | Hex | Used for |
-|---|---|---|
-| Ink | `#0b0b0c` | line work and contour |
-| Paper | `#efe9dc` | the figure |
-| VectorCraft colour | `#e8573f` | the full-bleed field |
-
-**Tile:** `viewBox="0 0 512 512"`, a rounded square with `rx=112`, clipped. The macOS files add Apple's
-transparent margin (tile = 824/1024 of the canvas); Windows and Linux use the tile edge to edge.
-
-**Provenance:** the owner's original ArtCraft drawing, vectorised. `vectorcraft.svg` is the canonical
-artwork. Licence: see `LICENSE.txt`.
+**Provenance:** PAULGA's own artwork, supplied by the fork owner. `paulga-logo.svg` is the mark as
+PAULGA publishes it; the other files are the same mark at the sizes this repository needs, copied
+from the PAULGA CAD fork's rendered icon set. Licence: see `LICENSE.txt` (a PAULGA brand asset, not
+under the code's MIT OR Apache-2.0 licence).
 
 ## Files
 
 | File | What | Used by |
 |---|---|---|
-| `vectorcraft.svg` | master vector (traced at 2048 px, about 700 KB) | source for everything below |
-| `vectorcraft-small.svg` | lighter vector (traced at 1024 px, about 370 KB) | `hicolor/scalable` |
+| `paulga-logo.svg` | the mark, as supplied | source |
+| `vectorcraft.svg`, `vectorcraft-small.svg` | the mark, without the export tool's comment and layer id | `hicolor/scalable` |
 | `vectorcraft-1024.png` | full tile, 1024 px | docs, store listings |
-| `vectorcraft-macos-512.png` | tile with Apple margin, 512 px | runtime Dock icon (`apps/vectorcraft/src/main.rs`) |
-| `vectorcraft.icns` | macOS icon set, 16 to 1024 px | `cargo xtask bundle` (`CFBundleIconFile`) |
+| `vectorcraft-macos-512.png` | 512 px | runtime Dock icon (`apps/vectorcraft/src/main.rs`) |
+| `vectorcraft.icns` | macOS icon set | `packaging/macos/package.sh`, `cargo xtask bundle` |
 | `vectorcraft.ico` | Windows icon, 16 to 256 px | `apps/vectorcraft/build.rs` (embedded in the `.exe`) |
 | `hicolor/<size>/apps/ai.storyteller.vectorcraft.png` | Linux theme icons, 16 to 512 px; the 256 one is also the runtime icon on Windows and Linux, the 128 one the brand mark in the app bar and About box (`crates/ui-egui/src/brand.rs`) | `packaging/linux/ai.storyteller.vectorcraft.desktop` |
 | `hicolor/scalable/apps/ai.storyteller.vectorcraft.svg` | Linux scalable icon | as above |
 
+The file names keep the original project's names and application id, so the build and the
+packaging scripts find them unchanged.
+
 ## How it reaches each OS
 
 - **macOS:** the app sets the Dock / app-switcher icon at runtime (`ViewportBuilder::with_icon`); the
-  `.app` from `cargo xtask bundle` carries `vectorcraft.icns`.
+  `.app` carries `vectorcraft.icns`.
 - **Windows:** `build.rs` embeds `vectorcraft.ico` and VERSIONINFO with `winresource` (taskbar, Start
   menu, Explorer, Alt-Tab); the runtime icon covers the title bar.
 - **Linux:** install `packaging/linux/ai.storyteller.vectorcraft.desktop` to `share/applications/` and
@@ -44,6 +36,7 @@ artwork. Licence: see `LICENSE.txt`.
 
 ## Regenerate
 
-Edit or replace `vectorcraft.svg` (and `vectorcraft-small.svg`), then run `packaging/icons.sh`
-(needs `resvg`; `iconutil` on macOS for the `.icns`). It writes every PNG, the `.ico` (via
-`cargo xtask ico`) and the `.icns`.
+`packaging/icons.sh` was written for the original 512-unit artwork (it widens a `0 0 512 512`
+viewBox for the macOS margin) and stops with an error on this mark, whose viewBox is `0 0 160 160`.
+To change the icon, render the new mark to the PNG sizes above and rebuild the `.ico`
+(`cargo xtask ico`) and the `.icns` (`iconutil`, macOS).

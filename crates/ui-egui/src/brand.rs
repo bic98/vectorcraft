@@ -39,6 +39,7 @@ mod tests {
         assert!(w > 1 && h > 1, "{:?}", img.size);
         let centre = img.pixels[(h / 2) * w + w / 2].a();
         assert_eq!(centre, 255, "the centre is opaque");
-        assert!(img.pixels[0].a() < centre, "the rounded corner is more transparent than the centre");
+        // The PAULGA mark is a white figure on a black square that fills the tile.
+        assert_ne!(img.pixels[0], img.pixels[(h / 2) * w + w / 2], "the mark is drawn, not one flat colour");
     }
 }

@@ -98,7 +98,7 @@
 	A lower value follows the stroke closely; a higher one gives fewer points and smoother curves.	Менше значення точніше відтворює обведення; більше дає менше точок і плавніші криві.
 	A new preset starting from the selected one	Новий набір на основі вибраного
 	A saved copy of the selected preset	Збережена копія вибраного набору
-	About VectorCraft	Про програму VectorCraft
+	About PAULGA Vector	Про програму PAULGA Vector
 	above	зверху
 	Absolute Position	Абсолютна позиція
 	Accurate	Точний
@@ -219,7 +219,7 @@ font-technology	Variable	Варіативні
 	Appearance Panel	Панель «Оформлення»
 	Appearance panel	Панель «Оформлення»
 	Applies when the linked file is relinked or updated.	Використовується при повторній прив’язці або оновленні пов’язаного файлу.
-	Applies the next time VectorCraft starts.	Застосовується при наступному запуску VectorCraft.
+	Applies the next time PAULGA Vector starts.	Застосовується при наступному запуску PAULGA Vector.
 	Apply	Застосувати
 	Apply Brush	Застосувати пензель
 	Apply Character Style	Застосувати стиль символу
@@ -260,8 +260,6 @@ font-technology	Variable	Варіативні
 	Artboard {number}	Монтажна область {number}
 	Artboard:	Монтажна область:
 	Artboards	Монтажні області
-	ArtCraft Website	Веб-сайт ArtCraft
-	ArtCraft website	Веб-сайт ArtCraft
 	Artwork Colors	Кольори малюнка
 	As Multiple Assets	Як кілька ресурсів
 	As Single Asset	Як один ресурс
@@ -446,7 +444,7 @@ font-technology	Variable	Варіативні
 	Check Script	Перевірити сценарій
 	Check Script…	Перевірити сценарій…
 	Copy Report	Копіювати звіт
-	VectorCraft read this script without running it.	VectorCraft прочитав цей сценарій, не запускаючи його.
+	PAULGA Vector read this script without running it.	PAULGA Vector прочитав цей сценарій, не запускаючи його.
 	Needs nothing beyond plain JavaScript	Потрібен лише звичайний JavaScript
 	Needs the script language's own objects or directives	Потрібні власні об’єкти або директиви мови сценаріїв
 	Needs the document model	Потрібна модель документа
@@ -939,7 +937,6 @@ font-technology	Variable	Варіативні
 	Discard Empty Type	Видалити порожній текст
 	Discard Recovered Documents	Відкинути відновлені документи
 	Discard White Overprint in Output	Скасувати накладення білого під час виведення
-	Discord	Discord
 	Discretionary Hyphen	М’яке перенесення
 	Discretionary Ligatures	Дискреційні лігатури
 	Display All Blacks Accurately	Відображати всі чорні точно
@@ -2020,9 +2017,6 @@ file-filter	Templates	Шаблони
 	Italian	Італійська
 	Japanese	Японська
 	Join	З’єднати
-	Join Our Discord	Приєднуйтесь до нашого Discord
-	Join our Discord	Приєднуйтесь до нашого Discord
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	Приєднуйтесь до спільноти ArtCraft Discord (discord.gg/artcraft)
 	Join the lines of each paragraph	Поєднувати рядки кожного абзацу
 	Join Tool	Інструмент «З’єднання»
 	Justification…	Вирівнювання за шириною…
@@ -2050,7 +2044,7 @@ file-filter	Templates	Шаблони
 # Import Shortcut Set (Keyboard Shortcuts › Import…, File › Open of a .kys file) and its commands.
 	Import Shortcut Set	Імпорт набору сполучень клавіш
 	Import Shortcut Set…	Імпортувати набір сполучень клавіш…
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	Кожен запис файлу зіставляється з інструментом, командою або панеллю VectorCraft. Перевірте зіставлення й дайте відповідь на решту.
+	Each entry of the file is matched to a PAULGA Vector tool, command or panel. Check the matches and answer what is left.	Кожен запис файлу зіставляється з інструментом, командою або панеллю PAULGA Vector. Перевірте зіставлення й дайте відповідь на решту.
 	Keys	Клавіші
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	Файл записує клавіші та модифікатори як коди. Перевірте запропоновані значення й укажіть коди, які ще невідомі.
 	Click, then press the key this code stands for (Esc cancels)	Клацніть, потім натисніть клавішу, яку позначає цей код (Esc скасовує)
@@ -2061,7 +2055,7 @@ file-filter	Templates	Шаблони
 	Shortcuts	Сполучення клавіш
 	Shortcut	Сполучення клавіш
 	In the File	У файлі
-	In VectorCraft	У VectorCraft
+	In PAULGA Vector	У PAULGA Vector
 	Needs Attention Only	Лише ті, що потребують уваги
 	Ready	Готово
 	Needs a choice	Потрібен вибір
@@ -3070,7 +3064,7 @@ digits	Malayalam	Малаялам
 	Quarter Space	Четверта шпація
 	Quick Actions	Швидкі дії
 	Quickly start a new file	Швидко створити новий файл
-	Quit VectorCraft	Вийти з VectorCraft
+	Quit PAULGA Vector	Вийти з PAULGA Vector
 	Radar Graph Tool	Інструмент «Пелюсткова діаграма»
 	Radial	Радіальний
 	Radial Glows	Радіальні світіння
@@ -3216,7 +3210,7 @@ digits	Malayalam	Малаялам
 @plural	{n} folder or file couldn't be read|{n} folders or files couldn't be read	Не вдалося прочитати папок або файлів: {n}|Не вдалося прочитати папок або файлів: {n}|Не вдалося прочитати папок або файлів: {n}
 	The search stopped at its limit: search a smaller folder.	Пошук зупинився на межі: виберіть меншу папку.
 	Copy only fonts you own or are licensed to install.	Копіюйте лише шрифти, які належать вам або які ви маєте право встановлювати за ліцензією.
-	VectorCraft copies the fonts to {folder}.	VectorCraft копіює шрифти в {folder}.
+	PAULGA Vector copies the fonts to {folder}.	PAULGA Vector копіює шрифти в {folder}.
 	Registered Trademark Symbol	Символ зареєстрованого товарного знаку
 	Registration marks	Мітки поєднання
 	Registry name:	Ім’я у реєстрі:
@@ -3438,7 +3432,7 @@ digits	Malayalam	Малаялам
 	Snaps drawing, moving and scaling to the grid's subdivisions, even while the grid is hidden; while it is on, Snap to Pixel does not apply.	Прив’язує малювання, переміщення й масштабування до поділок сітки, навіть коли сітку приховано; поки параметр увімкнено, «Прив’язати до пікселя» не діє.
 	The color of guides that are not selected; an artboard with a Guide Label draws its own guides in the label's color instead.	Колір невиділених напрямних; монтажна область із «Міткою напрямних» малює свої напрямні кольором мітки.
 	Draws guides as solid lines or as dots, including the guides already in the document.	Малює напрямні суцільними лініями або крапками, включно з напрямними, які вже є в документі.
-	With this on, guides are locked when VectorCraft starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Якщо параметр увімкнено, напрямні заблоковані під час запуску VectorCraft; зміна параметра одразу блокує або розблоковує їх, а «Перегляд › Напрямні › Заблокувати напрямні» і далі змінює блокування.
+	With this on, guides are locked when PAULGA Vector starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Якщо параметр увімкнено, напрямні заблоковані під час запуску PAULGA Vector; зміна параметра одразу блокує або розблоковує їх, а «Перегляд › Напрямні › Заблокувати напрямні» і далі змінює блокування.
 	With this on, holding Cmd/Ctrl as you start dragging from a ruler makes a guide on the active artboard only, or a canvas guide with the Artboard tool.	Якщо параметр увімкнено, Cmd/Ctrl, утримувана на початку перетягування з лінійки, створює напрямну лише на активній монтажній області, а з інструментом «Монтажна область» напрямну на все полотно.
 	The color of the grid; the lines between major gridlines are drawn in a fainter shade of it.	Колір сітки; лінії між основними лініями сітки малюються блідішим відтінком цього кольору.
 	Draws the grid as lines, or as dots along the major gridlines at each subdivision.	Малює сітку лініями або крапками вздовж основних ліній сітки на кожній поділці.
@@ -3474,8 +3468,8 @@ digits	Malayalam	Малаялам
 	On the desktop, the .wasm plug-ins in this folder load at startup and when you click OK with a new folder here, except in Safe Mode; the web version does not load them.	У настільній версії модулі .wasm з цієї папки завантажуються під час запуску і коли ви натискаєте ОК з новою папкою тут, крім безпечного режиму; веб-версія їх не завантажує.
 	Normal keeps each plug-in's own limits; with Large, a plug-in filter or command may run at least 250 million instructions besides those for its input. The time limit stays the same.	«Звичайний» зберігає власні обмеження кожного модуля; з «Великий» фільтр або команда модуля може виконати щонайменше 250 мільйонів інструкцій понад ті, що потрібні для її вхідних даних. Обмеження часу не змінюється.
 	How many instructions each run of a plug-in object filter may use; Large allows more than Normal with the same 60-second limit. Heavy filters keep their own budget.	Скільки інструкцій може використати кожен запуск фільтра об’єктів із модуля; «Великий» дозволяє більше, ніж «Звичайний», з тим самим обмеженням у 60 секунд. Важкі фільтри зберігають власний бюджет.
-	The first scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	Перший вибір робочого диска: Startup, None або шлях до папки; VectorCraft зберігає його, але поки не використовує робочі диски.
-	The second scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	Другий вибір робочого диска: Startup, None або шлях до папки; VectorCraft зберігає його, але поки не використовує робочі диски.
+	The first scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	Перший вибір робочого диска: Startup, None або шлях до папки; PAULGA Vector зберігає його, але поки не використовує робочі диски.
+	The second scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	Другий вибір робочого диска: Startup, None або шлях до папки; PAULGA Vector зберігає його, але поки не використовує робочі диски.
 	How light or dark the interface is.	Наскільки світлим чи темним є інтерфейс.
 	The set of colors the interface is drawn in.	Набір кольорів, якими малюється інтерфейс.
 	The color of controls that are on, chosen or focused; the menu is dimmed while the Color Scheme has an accent of its own.	Колір елементів керування, які увімкнені, вибрані або у фокусі; меню неактивне, доки «Колірна схема» має власний колір акценту.
@@ -3484,10 +3478,10 @@ digits	Malayalam	Малаялам
 	Shows each tool group's name above its tools in the toolbar; off, the groups follow one another with nothing between them.	Показує назву кожної групи інструментів над її інструментами на панелі інструментів; якщо вимкнено, групи йдуть одна за одною без проміжків.
 	From now on, documents you open or create open as tabs; off, each opens in a floating window. Documents already open stay where they are.	Відтепер документи, які ви відкриваєте або створюєте, відкриваються у вкладках; якщо вимкнено, кожен відкривається в плаваючому вікні. Уже відкриті документи лишаються на місці.
 	Makes the document tabs taller and their names larger.	Робить вкладки документів вищими, а їхні назви більшими.
-	From the next start, the system draws the window's title bar where VectorCraft would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	З наступного запуску система малює рядок заголовка вікна там, де інакше VectorCraft малював би свій; у Linux і BSD пріоритет має змінна VECTORCRAFT_TITLEBAR.
-	From the next start, VectorCraft draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	З наступного запуску VectorCraft малює рядок заголовка вікна навіть там, де його намалювало б робоче середовище, якщо не ввімкнено «Системний рядок заголовка» і його не вибирає змінна VECTORCRAFT_TITLEBAR.
+	From the next start, the system draws the window's title bar where PAULGA Vector would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	З наступного запуску система малює рядок заголовка вікна там, де інакше PAULGA Vector малював би свій; у Linux і BSD пріоритет має змінна VECTORCRAFT_TITLEBAR.
+	From the next start, PAULGA Vector draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	З наступного запуску PAULGA Vector малює рядок заголовка вікна навіть там, де його намалювало б робоче середовище, якщо не ввімкнено «Системний рядок заголовка» і його не вибирає змінна VECTORCRAFT_TITLEBAR.
 	Makes the interface larger or smaller; art on the canvas keeps its size at the same zoom.	Збільшує або зменшує інтерфейс; графіка на полотні зберігає розмір за того самого масштабу.
-	The tool pointers VectorCraft draws grow and shrink with UI Scaling; off, they keep their size.	Вказівники інструментів, які малює VectorCraft, ростуть і зменшуються разом із «Масштабом інтерфейсу»; якщо вимкнено, зберігають свій розмір.
+	The tool pointers PAULGA Vector draws grow and shrink with UI Scaling; off, they keep their size.	Вказівники інструментів, які малює PAULGA Vector, ростуть і зменшуються разом із «Масштабом інтерфейсу»; якщо вимкнено, зберігають свій розмір.
 	The language of the interface; Auto uses the system's language. The dialog switches language as soon as you choose one.	Мова інтерфейсу; «Авто» використовує мову системи. Діалог перемикає мову, щойно ви її виберете.
 	Animated Zoom works only while this is on; off, Animated Zoom is dimmed and zooming does not animate.	Анімоване масштабування працює, лише поки це увімкнено; якщо вимкнено, Анімоване масштабування затінене і масштабування не анімується.
 	The wheel's zoom glides in, and the Zoom tool zooms as you drag sideways or hold it down; off, the Zoom tool zooms to the area you drag across.	Масштабування коліщатком іде плавно, а Інструмент «Масштаб» масштабує, поки ви тягнете вбік або утримуєте його; якщо вимкнено, він масштабує до області, яку ви протягнули.
@@ -3497,7 +3491,7 @@ digits	Malayalam	Малаялам
 	From the next start, the window shows frames without waiting for the display to refresh, at most 240 a second; off, the display paces them. A present mode set at launch overrides it.	З наступного запуску вікно показує кадри, не чекаючи оновлення дисплея, не більше 240 на секунду; якщо вимкнено, темп задає дисплей. Режим виведення, заданий під час запуску, має пріоритет.
 	The most undo steps each document keeps; lowering it drops the oldest steps when you click OK. Steps can also go sooner when they use too much memory.	Найбільша кількість кроків скасування, яку зберігає кожен документ; менше число видаляє найстаріші кроки, коли ви натискаєте ОК. Кроки можуть зникнути й раніше, якщо займають надто багато пам’яті.
 	Shows the artwork changing while you drag; off, outlines follow the drag and the artwork changes when you release. A ruler guide always moves as you drag.	Показує, як змінюється графіка, поки ви тягнете; якщо вимкнено, за перетягуванням стежать контури, а графіка змінюється, коли ви відпускаєте. Напрямна з лінійки завжди рухається під час перетягування.
-	How many worker threads draw the artwork; -1 uses one fewer than the cores VectorCraft may use, at most 8, and 0 uses none. The web version always uses none.	Скільки робочих потоків малюють графіку; -1 використовує на один менше, ніж ядер, доступних VectorCraft, не більше 8, а 0 жодного. Веб-версія не використовує їх ніколи.
+	How many worker threads draw the artwork; -1 uses one fewer than the cores PAULGA Vector may use, at most 8, and 0 uses none. The web version always uses none.	Скільки робочих потоків малюють графіку; -1 використовує на один менше, ніж ядер, доступних PAULGA Vector, не більше 8, а 0 жодного. Веб-версія не використовує їх ніколи.
 	From the next start on a Wayland desktop, X11 (XWayland) opens the window through XWayland; the other choices do so only when a pen is attached.	З наступного запуску на робочому столі Wayland «X11 (XWayland)» відкриває вікно через XWayland; інші варіанти роблять це, лише коли підключено перо.
 	From the next start, the desktop version shows frames without waiting for the display's refresh, at most 240 a second; off, the display paces them.	З наступного запуску настільна версія показує кадри, не чекаючи оновлення дисплея, щонайбільше 240 за секунду; якщо вимкнено, темп задає дисплей.
 	The larger budget raises each object filter run's base instructions fivefold and keeps the same allowance per input byte; heavy filters, live effects, exporters and importers keep their own limits.	Більший бюджет уп'ятеро збільшує базову кількість інструкцій кожного запуску фільтра об'єктів і зберігає ту саму надбавку на байт вхідних даних; важкі фільтри, живі ефекти, експортери та імпортери зберігають власні обмеження.
@@ -3506,9 +3500,9 @@ digits	Malayalam	Малаялам
 	On the desktop, exports to files and packages are written in the background while you keep editing, except 3D exports; off, you wait for them.	У настільній версії експорт у файли та пакування виконуються у фоні, поки ви далі редагуєте, крім експорту 3D; якщо вимкнено, ви на них чекаєте.
 	Every few minutes, keeps a recovery copy of each document with unsaved changes made since its last copy; off, no timed copies are made.	Раз на кілька хвилин зберігає копію для відновлення кожного документа з незбереженими змінами після його останньої копії; якщо вимкнено, періодичні копії не створюються.
 	How many minutes pass between recovery copies while Automatically Save Recovery Data is on.	Скільки хвилин минає між копіями для відновлення, поки ввімкнено «Автоматично зберігати дані відновлення».
-	On the desktop, the folder recovery copies are kept in; leave it blank for VectorCraft's own folder. The web version keeps them in the browser.	У настільній версії папка, де зберігаються копії для відновлення; залиште порожньою для власної папки VectorCraft. Веб-версія зберігає їх у браузері.
+	On the desktop, the folder recovery copies are kept in; leave it blank for PAULGA Vector's own folder. The web version keeps them in the browser.	У настільній версії папка, де зберігаються копії для відновлення; залиште порожньою для власної папки PAULGA Vector. Веб-версія зберігає їх у браузері.
 	No timed recovery copies are made of documents with more than 20,000 objects.	Для документів, у яких понад 20 000 об’єктів, періодичні копії для відновлення не створюються.
-	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and VectorCraft still remembers up to 30.	«Відкрити останні файли» та екран «Додому» показують не більше стількох останніх файлів; 0 не показує жодного, а VectorCraft однаково пам’ятає до 30.
+	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and PAULGA Vector still remembers up to 30.	«Відкрити останні файли» та екран «Додому» показують не більше стількох останніх файлів; 0 не показує жодного, а PAULGA Vector однаково пам’ятає до 30.
 	When a document opens, a linked EPS image that shows its saved preview keeps it instead of reading the EPS file again; changed files still follow Update Links.	Під час відкриття документа пов’язане зображення EPS, що показує свій збережений перегляд, залишає його замість повторного читання файлу EPS; змінені файли й далі підлягають «Оновити зв’язки».
 	In Pixel Preview, images are drawn smoothed; off, their pixels show with hard edges. Outside Pixel Preview, images are always smoothed.	У «Перегляді пікселів» зображення малюються згладженими; якщо вимкнено, їхні пікселі мають різкі краї. Поза «Переглядом пікселів» зображення завжди згладжуються.
 	PDF Text	Текст PDF
@@ -3517,13 +3511,13 @@ digits	Malayalam	Малаялам
 	When a linked file changes, Automatically reads it again, Ask When Modified asks you first, and Manually leaves it and shows a note in the status bar.	Коли пов’язаний файл змінюється, «Автоматично» перечитує його, «Запитувати при зміні» спершу питає вас, а «Вручну» залишає його як є і показує примітку в рядку стану.
 	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for VectorCraft Templates in your documents folder.	У настільній версії папка, з якої починають «Створити із шаблону…» і «Зберегти як шаблон…»; залиште порожньою для VectorCraft Templates у вашій папці документів.
 	Edit Original opens a linked file in the system's default app for its type; off, a linked raster image opens in PhotoCraft where it is installed.	«Редагувати оригінал» відкриває пов’язаний файл у стандартній програмі системи для його типу; якщо вимкнено, пов’язане растрове зображення відкривається в PhotoCraft, якщо його встановлено.
-	A file saved by an older VectorCraft version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	Файл, збережений старішою версією VectorCraft, відкривається з [Converted] після назви, а «Зберегти» питає, куди його зберегти; якщо вимкнено, «Зберегти» замінює файл.
+	A file saved by an older PAULGA Vector version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	Файл, збережений старішою версією PAULGA Vector, відкривається з [Converted] після назви, а «Зберегти» питає, куди його зберегти; якщо вимкнено, «Зберегти» замінює файл.
 	VectorCraft files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	Файли та шаблони VectorCraft зберігаються стиснутими, тож менші, якщо збереження не вказує інше; збереження для версій, які не відкривають стиснуті файли, лишаються нестиснутими.
 	Copy and Cut also give other apps SVG code of the art; on the desktop, the code is not copied as text when the art embeds more than 1 MiB of images.	Копіювати й Вирізати також передають іншим застосункам SVG-код графіки; на комп’ютері код не копіюється як текст, якщо графіка вбудовує понад 1 МіБ зображень.
 	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	У Windows Копіювати й Вирізати також передають іншим застосункам PDF графіки; інші платформи поки не копіюють PDF.
-	VectorCraft stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	VectorCraft зберігає цей вибір, але Копіювати й Вирізати поки не використовують формат застарілого векторного буфера обміну.
-	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; VectorCraft stores the choice but does not use it yet.	Зберігати контури або Зберігати оформлення та накладення для застарілого векторного буфера обміну; VectorCraft зберігає вибір, але поки не використовує його.
-	Keep Formatting keeps the styles of text copied from VectorCraft type when it is pasted into type; Keep Plain Text gives it the style where it lands.	Зберігати форматування зберігає стилі тексту, скопійованого з текстового об’єкта VectorCraft, під час вставлення в текстовий об’єкт; Зберігати простий текст дає йому стиль місця вставлення.
+	PAULGA Vector stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	PAULGA Vector зберігає цей вибір, але Копіювати й Вирізати поки не використовують формат застарілого векторного буфера обміну.
+	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; PAULGA Vector stores the choice but does not use it yet.	Зберігати контури або Зберігати оформлення та накладення для застарілого векторного буфера обміну; PAULGA Vector зберігає вибір, але поки не використовує його.
+	Keep Formatting keeps the styles of text copied from PAULGA Vector type when it is pasted into type; Keep Plain Text gives it the style where it lands.	Зберігати форматування зберігає стилі тексту, скопійованого з текстового об’єкта PAULGA Vector, під час вставлення в текстовий об’єкт; Зберігати простий текст дає йому стиль місця вставлення.
 	Display All Blacks as Rich Black shows pure CMYK black (black ink alone at 100%) as RGB black on the canvas; Display All Blacks Accurately converts it through the CMYK working space.	Відображати всі чорні як складові чорні показує чистий чорний CMYK (лише чорна фарба на 100%) на полотні як чорний RGB; Відображати всі чорні точно перетворює його через робочий простір CMYK.
 	Output All Blacks as Rich Black draws pure CMYK black as RGB black in RGB and grayscale raster exports and Print as Bitmap; it does not change vector exports, CMYK JPEG, TIFF and PSD, or other printing.	Виводити всі чорні як складовий чорний малює чистий чорний CMYK як чорний RGB у растрових експортах RGB і у відтінках сірого та з «Друк як растрове зображення»; він не змінює векторні експорти, JPEG, TIFF і PSD у CMYK та інший друк.
 	On a touch screen, switches to the Touch workspace; turning this off, or losing the touch screen, goes back to the workspace it switched from.	На сенсорному екрані переходить у сенсорне робоче середовище; вимкнення параметра або зникнення сенсорного екрана повертає робоче середовище, яке було до переходу.
@@ -3544,9 +3538,9 @@ digits	Malayalam	Малаялам
 	Revert	Повернути
 	Revert to the saved version of “{name}”?	Повернутися до збереженої версії «{name}»?
 	Replace “{name}”, the file this document was opened from?	Замінити «{name}» — файл, з якого відкрито цей документ?
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	При відкритті було пропущено те, що VectorCraft поки що не вміє читати ({what}), тому заміна файлу втратить це назавжди. Щоб зберегти це, збережіть документ під іншим ім’ям.
+	Opening it left out what PAULGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	При відкритті було пропущено те, що PAULGA Vector поки що не вміє читати ({what}), тому заміна файлу втратить це назавжди. Щоб зберегти це, збережіть документ під іншим ім’ям.
 	“{name}” already exists. Replace it?	«{name}» уже існує. Замінити?
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	Назва у вікні збереження була «{typed}», а VectorCraft додав розширення типу файлу. Заміна файлу перезапише його вміст.
+	The name in the save panel was “{typed}”; PAULGA Vector added the file type's extension. Replacing the file overwrites its contents.	Назва у вікні збереження була «{typed}», а PAULGA Vector додав розширення типу файлу. Заміна файлу перезапише його вміст.
 	Revolve…	Обертання…
 	RGB Color	Колір RGB
 	Right	Праворуч
@@ -4633,10 +4627,8 @@ effect	Points	Точки
 	Vector Halftone	Векторний напівтон
 	Vector Halftone…	Векторний напівтон…
 	Vector illustration — fast, open, scriptable.	Векторне малювання — швидке, відкрите, кероване сценаріями.
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	VectorCraft не завершився нормально минулого разу. У цих документах були незбережені зміни:
-	VectorCraft Help…	Довідка VectorCraft…
-	VectorCraft on getartcraft.com	VectorCraft на getartcraft.com
-	VectorCraft on GitHub	VectorCraft на GitHub
+	PAULGA Vector didn't quit normally last time. These documents had unsaved changes:	PAULGA Vector не завершився нормально минулого разу. У цих документах були незбережені зміни:
+	PAULGA Vector Help…	Довідка PAULGA Vector…
 	Vectors	Вектори
 	Version {version} — open-source vector illustration in pure Rust.	Версія {version} — векторне малювання з відкритим кодом, написане на Rust.
 	Version:	Версія:
@@ -4676,7 +4668,7 @@ effect	Points	Точки
 	Web Snap:	Прив’язка до web:
 	Weight	Товщина
 	Weight:	Товщина:
-	Welcome to VectorCraft	Ласкаво просимо до VectorCraft
+	Welcome to PAULGA Vector	Ласкаво просимо до PAULGA Vector
 	When pasting text	При вставці тексту
 	White	Білий
 	Widget Position:	Положення віджету:
@@ -5201,7 +5193,7 @@ liquify-list-end	{0}, {1}	{0} і {1}
 @msg	Split Into Grid: select paths large enough for the grid	Поділ на сітку: виділіть контури, досить великі для сітки
 @msg	Targa files are RGB: colorModel rgb	Файли Targa є RGB: colorModel rgb
 @msg	Text Wrap: select a wrap object	Обтікання текстом: виділіть об’єкт обтікання
-@msg	This shortcut file is in a form VectorCraft can't read.	Цей файл сполучень клавіш записано у форматі, який VectorCraft не може прочитати.
+@msg	This shortcut file is in a form PAULGA Vector can't read.	Цей файл сполучень клавіш записано у форматі, який PAULGA Vector не може прочитати.
 @msg	`antiAlias` must be "none", "sharp", "crisp" or "strong"	`antiAlias` має бути "none", "sharp", "crisp" або "strong"
 @msg	`aspect` must be a number (%)	`aspect` має бути числом (%)
 @msg	`at` must be [x, y]	`at` має бути [x, y]
@@ -5349,7 +5341,7 @@ liquify-list-end	{0}, {1}	{0} і {1}
 @msg	can't encode the document: {0}	не вдалося закодувати документ: {0}
 @msg	can't parse shortcut `{c}`	не вдалося розібрати поєднання `{c}`
 @msg	can't parse shortcut `{s}` for `{k}`	не вдалося розібрати поєднання `{s}` для `{k}`
-@msg	can't save version {0}: VectorCraft writes versions {MIN_VERSION} to {VERSION}	не вдалося зберегти версію {0}: VectorCraft записує версії від {MIN_VERSION} до {VERSION}
+@msg	can't save version {0}: PAULGA Vector writes versions {MIN_VERSION} to {VERSION}	не вдалося зберегти версію {0}: PAULGA Vector записує версії від {MIN_VERSION} до {VERSION}
 @msg	can't write .{ext} images	не вдалося записати зображення .{ext}
 @msg	cannot distort a zero-size bounding box	не можна спотворити обмежувальну рамку нульового розміру
 @msg	cannot read PDF: {0}	не вдалося прочитати PDF: {0}
@@ -5379,7 +5371,7 @@ liquify-list-end	{0}, {1}	{0} і {1}
 @msg	empty brush stroke	порожній мазок пензля
 @msg	empty cutter	порожній різак
 @msg	empty path	порожній контур
-@msg	file version {0} is newer than this VectorCraft supports ({VERSION})	версія файлу {0} новіша, ніж підтримує цей VectorCraft ({VERSION})
+@msg	file version {0} is newer than this PAULGA Vector supports ({VERSION})	версія файлу {0} новіша, ніж підтримує цей PAULGA Vector ({VERSION})
 @msg	freeform point {i} needs `at` [x, y] and a valid `color`	довільній точці {i} потрібні `at` [x, y] та допустимий `color`
 @msg	freeform line {i} must be an array of point indices	довільна лінія {i} має бути масивом індексів точок
 @msg	give both `start` and `end` [x, y] (or neither)	вкажіть `start`, `end` [x, y] (або жодного)
@@ -5407,9 +5399,9 @@ liquify-list-end	{0}, {1}	{0} і {1}
 @msg	{label} files hold real numbers up to {max}, and the page of artboard {n}, {side} pt long, needs larger ones: choose PDF 1.6 or later without a PDF/X standard, or a smaller artboard	файли {label} вміщують дійсні числа до {max}, а сторінці монтажної області {n} завдовжки {side} pt потрібні більші: виберіть PDF 1.6 або новіший без стандарту PDF/X чи меншу монтажну область
 @msg	invalid image data for `{0}`	неприпустимі дані зображення для `{0}`
 @msg	invalid parameters for `{cmd}`: {msg}	неприпустимі параметри для `{cmd}`: {msg}
-@msg	is not an image VectorCraft reads	не є зображенням, яке читає VectorCraft
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know	використовує `{at}`, яке не знає читач PostScript у VectorCraft
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know, in {procs}	використовує `{at}`, яке не знає читач PostScript у VectorCraft, у {procs}
+@msg	is not an image PAULGA Vector reads	не є зображенням, яке читає PAULGA Vector
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know	використовує `{at}`, яке не знає читач PostScript у PAULGA Vector
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know, in {procs}	використовує `{at}`, яке не знає читач PostScript у PAULGA Vector, у {procs}
 @msg	its Windows metafile preview was opened instead, which may simplify the art	натомість було відкрито його попереднє подання метафайлу Windows, що може спростити малюнок
 @msg	its preview was placed instead, at screen resolution	замість цього було вміщено його попереднє подання у роздільній здатності екрану
 @msg	join needs open paths	з’єднання вимагає відкритих контурів
@@ -5532,7 +5524,7 @@ liquify-list-end	{0}, {1}	{0} і {1}
 @msg	the action set file is larger than 8 MiB	файл набору дій більший за 8 MiB
 @msg	`{ID}`: the reference would be larger than {MAX_BYTES} bytes	`{ID}`: довідник був би більшим за {MAX_BYTES} байтів
 @msg	the action set file holds more than 1,000 actions	файл набору дій містить понад 1000 дій
-@msg	the action set file needs a later version of VectorCraft	для файлу набору дій потрібна новіша версія VectorCraft
+@msg	the action set file needs a later version of PAULGA Vector	для файлу набору дій потрібна новіша версія PAULGA Vector
 @msg	an action in the action set file has more than 10,000 steps	у файлі набору дій є дія з понад 10 000 кроків
 @msg	no such anchor	такої опорної точки немає
 @msg	no such artboard	такої монтажної області немає
@@ -5805,7 +5797,7 @@ liquify-list-end	{0}, {1}	{0} і {1}
 @msg	not a preferences file: no `format`	не є файлом налаштувань: немає `format`
 @msg	not a preferences file: no `version`	не є файлом налаштувань: немає `version`
 @msg	not a preferences file: no `prefs`	не є файлом налаштувань: немає `prefs`
-@msg	the file was saved by a newer version of VectorCraft (version {v})	файл збережено новішою версією VectorCraft (версія {v})
+@msg	the file was saved by a newer version of PAULGA Vector (version {v})	файл збережено новішою версією PAULGA Vector (версія {v})
 @msg	the file holds no preferences	файл не містить налаштувань
 @msg	`{key}` names a folder, which preferences files leave out	`{key}` вказує теку, а файли налаштувань не містять тек
 @msg	the file is larger than 1 MB	файл більший за 1 МБ
@@ -5923,11 +5915,11 @@ variable-list-end	{0}, {1}	{0} і {1}
 @msg	Sent to {_1}	Відправлено до {_1}
 @msg	{_1} files	{_1} файлів
 @msg	The graphics were lost and have been restarted	Графіка була втрачена та перезапущена
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}	Графічний процесор, обраний першим, не зміг показати вікно, тому VectorCraft запустився знову на {summary}
-@msg	The last start of VectorCraft ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Попередній запуск VectorCraft завершився на {name} до появи вікна, тому VectorCraft запустився на {summary}. Щоб знову спробувати цей графічний процесор, змініть Налаштування › Продуктивність › Графічний процесор або запустіть застосунок із заданою змінною WGPU_BACKEND
-@msg	The last start of VectorCraft ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Попередній запуск VectorCraft завершився під час переліку графічних процесорів, тому VectorCraft запустився на {summary} лише з OpenGL. Щоб знову спробувати інші графічні інтерфейси, змініть Налаштування › Продуктивність › Графічний процесор або запустіть застосунок із заданою змінною WGPU_BACKEND
-@msg	Loading VectorCraft…	Завантаження VectorCraft…
-@msg	VectorCraft failed to start: {e}	VectorCraft не вдалося запустити: {e}
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary}	Графічний процесор, обраний першим, не зміг показати вікно, тому PAULGA Vector запустився знову на {summary}
+@msg	The last start of PAULGA Vector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Попередній запуск PAULGA Vector завершився на {name} до появи вікна, тому PAULGA Vector запустився на {summary}. Щоб знову спробувати цей графічний процесор, змініть Налаштування › Продуктивність › Графічний процесор або запустіть застосунок із заданою змінною WGPU_BACKEND
+@msg	The last start of PAULGA Vector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	Попередній запуск PAULGA Vector завершився під час переліку графічних процесорів, тому PAULGA Vector запустився на {summary} лише з OpenGL. Щоб знову спробувати інші графічні інтерфейси, змініть Налаштування › Продуктивність › Графічний процесор або запустіть застосунок із заданою змінною WGPU_BACKEND
+@msg	Loading PAULGA Vector…	Завантаження PAULGA Vector…
+@msg	PAULGA Vector failed to start: {e}	PAULGA Vector не вдалося запустити: {e}
 @msg	A browser with WebGPU or WebGL2 is required.	Потрібен браузер із WebGPU або WebGL2.
 @msg	The graphics were lost and couldn't be restarted.	Графіку було втрачено, і її не вдалося перезапустити.
 @msg	Your unsaved changes are kept in this browser: reload the page to get them back.	Ваші незбережені зміни зберігаються у цьому браузері: перезавантажте сторінку, щоб повернути їх.
@@ -5961,21 +5953,21 @@ variable-list-end	{0}, {1}	{0} і {1}
 @msg	it has more than {MAX_NODES} objects	в них більше {MAX_NODES} об’єктів
 @msg	it has no layers	у них немає шарів
 @msg	it has too many values in a row	у них занадто багато значень поспіль
-@msg	it has {_1}, which VectorCraft doesn't read from it yet	у них є {_1}, які VectorCraft поки не читає
+@msg	it has {_1}, which PAULGA Vector doesn't read from it yet	у них є {_1}, які PAULGA Vector поки не читає
 @msg	its objects are nested too deeply	об’єкти в них вкладені надто глибоко
 @msg	its section ending with `%{end}` doesn't end	розділ, що закінчується на `%{end}`, не закінчується
-@msg	brushes VectorCraft can't read yet were left out of the Brushes panel ({_1})	пензлі, які VectorCraft поки не вміє читати, не додано до панелі «Пензлі» ({_1})
+@msg	brushes PAULGA Vector can't read yet were left out of the Brushes panel ({_1})	пензлі, які PAULGA Vector поки не вміє читати, не додано до панелі «Пензлі» ({_1})
 @msg	objects with several fills or strokes, variable-width strokes, effects or brushes came in as their drawn look ({_1}): their appearance isn't editable yet	об’єкти з кількома заливками або обведеннями, обведеннями змінної ширини, ефектами або пензлями імпортовані в намальованому вигляді ({_1}): їх оформлення поки що не можна редагувати
 @msg	the name `{name}` isn't UTF-8 and was read as {label}: if it looks wrong, open the file with another legacyNameEncoding	назва `{name}` не в UTF-8 і прочитана як {label}: якщо вона виглядає неправильно, відкрийте файл з іншим legacyNameEncoding
 @msg	the name `{name}` isn't UTF-8, and parts of it aren't valid {label} either: open the file with another legacyNameEncoding	назва `{name}` не в UTF-8, і її частини недійсні також у {label}: відкрийте файл з іншим legacyNameEncoding
 @msg	more names that aren't UTF-8 were read as {label} ({count})	інші назви не в UTF-8 прочитано як {label} ({count})
 @msg	gradient “{name}” isn't defined in the file: a plain colour stands in for it	градієнт «{name}» не визначено у файлі: замість нього використовується суцільний колір
-@msg	an image VectorCraft can't read was left out	зображення, яке VectorCraft не може прочитати, пропущено
+@msg	an image PAULGA Vector can't read was left out	зображення, яке PAULGA Vector не може прочитати, пропущено
 @msg	graphs come in as plain art, without their data or settings	діаграми імпортуються як звичайна графіка, без їхніх даних і налаштувань
 @msg	an image whose data is cut short was left out	зображення з обрізаними даними пропущено
 @msg	an embedded image of {_1} × {_2} pixels was reduced to {_3} × {_4} pixels to keep the layers	вбудоване зображення {_1} × {_2} пікселів зменшено до {_3} × {_4} пікселів, щоб зберегти шари
 @msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	пов’язані зображення показуються як збережений у файлі перегляд низької роздільності, доки їхні файли не знайдено: відновіть зв’язки на панелі «Зв’язки»
-@msg	linked type areas past VectorCraft's limits were left out	пов’язані текстові області понад обмеження VectorCraft пропущено
+@msg	linked type areas past PAULGA Vector's limits were left out	пов’язані текстові області понад обмеження PAULGA Vector пропущено
 @msg	the Line Breaking setting of legacy type was left out	налаштування розриву рядків тексту старого формату пропущено
 @msg	the Japanese layout rules of legacy type were left out	японські правила верстки тексту старого формату пропущено
 @msg	type that changes writing direction inside a text object opens in the direction of its first character	текст, що змінює напрямок письма всередині текстового об’єкта, відкривається в напрямку свого першого символу
@@ -5986,13 +5978,13 @@ variable-list-end	{0}, {1}	{0} і {1}
 @msg	this file was saved without PDF compatibility, and its editing data can't be read ({why})	цей файл збережений без сумісності з PDF, і його дані редагування не вдається прочитати ({why})
 @msg	the PDF part couldn't be read ({_1}): the file opened from its editing data	не вдалося прочитати PDF-частину ({_1}): файл відкрито з його даних для редагування
 @msg	No fonts are missing in this document	У цьому документі немає відсутніх шрифтів
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	VectorCraft не шукає в папках інших програм і системи: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	VectorCraft не шукає в папках Shared і Public у Users: {path}
+@msg	PAULGA Vector doesn't search other apps' or the system's folders: {path}	PAULGA Vector не шукає в папках інших програм і системи: {path}
+@msg	PAULGA Vector doesn't search the Shared or Public folder in Users: {path}	PAULGA Vector не шукає в папках Shared і Public у Users: {path}
 @msg	{path} is not a folder	{path} не є папкою
 @msg	the search couldn't start: try again in a moment	не вдалося почати пошук: спробуйте ще раз за мить
 @msg	searching a folder isn't available on the web	пошук у папці недоступний у веб-версії
 @msg	every search thread stopped on an internal error (please report this bug)	усі потоки пошуку зупинилися через внутрішню помилку (повідомте про цю помилку)
-@msg	VectorCraft's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Папку Fonts VectorCraft тут не задано: її задають настільна програма та vectorcraft-cli
+@msg	PAULGA Vector's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	Папку Fonts PAULGA Vector тут не задано: її задають настільна програма та vectorcraft-cli
 @msg	choose the font files to add	виберіть файли шрифтів для додавання
 @msg	not a file	не файл
 @msg	not a font file	не файл шрифту
@@ -6006,7 +5998,7 @@ variable-list-end	{0}, {1}	{0} і {1}
 @msg	The link is inside a symbol, graph design, pattern or opacity mask and has no place on the canvas	Зв’язок міститься в символі, дизайні діаграми, візерунку або масці непрозорості й не має місця на полотні
 @msg	the art of a graph design in a graph series is drawn again from the design: edit the design to change it	графіка дизайну діаграми в ряді даних діаграми перемальовується за дизайном: щоб змінити її, відредагуйте дизайн
 	Services	Служби
-	Hide VectorCraft	Приховати VectorCraft
+	Hide PAULGA Vector	Приховати PAULGA Vector
 	Zoom	Масштаб
 	Bring All to Front	Усі вікна на передній план
 	Settings	Налаштування
@@ -6076,11 +6068,11 @@ variable-list-end	{0}, {1}	{0} і {1}
 @msg	the HEIC or HEIF file can't be read	не вдається прочитати файл HEIC або HEIF
 @msg	the HEIC or HEIF file holds a kind of image that can't be read	файл HEIC або HEIF містить зображення такого типу, яке не вдається прочитати
 @msg	HEIC and HEIF images can't be opened in this build	зображення HEIC і HEIF не можна відкрити в цій збірці
-@msg	CDR {version} drawings can't be opened: VectorCraft reads versions 1 to 27	не вдається відкрити малюнки CDR {version}: VectorCraft читає версії з 1 по 27
+@msg	CDR {version} drawings can't be opened: PAULGA Vector reads versions 1 to 27	не вдається відкрити малюнки CDR {version}: PAULGA Vector читає версії з 1 по 27
 @msg	this CDR drawing can't be read ({why})	не вдається прочитати цей малюнок CDR ({why})
-@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects VectorCraft doesn't read yet were left out	текст, растрові зображення, перетікання, контури, мазки пензля та інші об’єкти CDR, які VectorCraft поки не читає, було пропущено
+@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects PAULGA Vector doesn't read yet were left out	текст, растрові зображення, перетікання, контури, мазки пензля та інші об’єкти CDR, які PAULGA Vector поки не читає, було пропущено
 @msg	CDR fountain, pattern, texture and PostScript fills were left out	градієнтні, візерункові, текстурні та PostScript-заливки CDR було пропущено
-@msg	colors in CDR color models VectorCraft doesn't read were opened as black	кольори в колірних моделях CDR, які VectorCraft не читає, відкрито як чорні
+@msg	colors in CDR color models PAULGA Vector doesn't read were opened as black	кольори в колірних моделях CDR, які PAULGA Vector не читає, відкрито як чорні
 @msg	CDR library colors that the drawing stores only by number were opened as black spot colors	бібліотечні кольори CDR, які малюнок зберігає лише за номером, відкрито як чорні плашкові кольори
 @msg	CDR outline arrowheads were left out	наконечники стрілок абрисів CDR було пропущено
 @msg	CDR envelopes were not applied, and the shapes under them keep their outlines	оболонки CDR не було застосовано, і фігури під ними зберігають свої контури
@@ -6089,9 +6081,9 @@ variable-list-end	{0}, {1}	{0} і {1}
 @msg	damaged parts of the drawing were left out	пошкоджені частини малюнка було пропущено
 @msg	CDR pages longer than 163,830 pt were opened at that length, and art near their edges lies outside the artboard	сторінки CDR, довші за 163 830 pt, відкрито з цією довжиною, і графіка біля їхніх країв лежить поза монтажною областю
 @msg	this CMX file can't be read ({why})	не вдається прочитати цей файл CMX ({why})
-@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects VectorCraft doesn't read yet were left out	текст, зображення, прямокутники, еліпси, обтравлювальні контури та інші об’єкти CMX, які VectorCraft поки не читає, було пропущено
+@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects PAULGA Vector doesn't read yet were left out	текст, зображення, прямокутники, еліпси, обтравлювальні контури та інші об’єкти CMX, які PAULGA Vector поки не читає, було пропущено
 @msg	CMX fills other than uniform colors were left out	заливки CMX, крім однорідних кольорів, було пропущено
-@msg	colors in CMX color models VectorCraft doesn't read were opened as black	кольори в колірних моделях CMX, які VectorCraft не читає, відкрито як чорні
+@msg	colors in CMX color models PAULGA Vector doesn't read were opened as black	кольори в колірних моделях CMX, які PAULGA Vector не читає, відкрито як чорні
 @msg	CMX library colors that the file stores only by number were opened as black spot colors	бібліотечні кольори CMX, які файл зберігає лише за номером, відкрито як чорні плашкові кольори
 @msg	CMX outline arrowheads were left out	наконечники стрілок абрисів CMX було пропущено
 @msg	CMX lenses were not applied	лінзи CMX не було застосовано
@@ -6121,9 +6113,9 @@ variable-list-end	{0}, {1}	{0} і {1}
 @msg	{n} layers were left out (hidden layers and the layers clipped to them)	пропущено шарів: {n} (приховані шари й обрізані за ними шари)
 @msg	1 layer clipped to a fill layer that wasn't drawn was left out	1 шар, обрізаний за ненамальованим шаром заливки, пропущено
 @msg	{n} layers clipped to fill layers that weren't drawn were left out	пропущено шарів, обрізаних за ненамальованими шарами заливки: {n}
-@msg	layers in blend modes VectorCraft doesn't have ({modes}) were merged with the layers below them	шари в режимах накладання, яких немає у VectorCraft ({modes}), зведено з шарами під ними
-@msg	1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	1 шар у режимі накладання, якого немає у VectorCraft, імпортовано як Звичайний: для зведення потрібно більше пам’яті, ніж дозволено
-@msg	{n} layers in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	шарів у режимах накладання, яких немає у VectorCraft, імпортовано як Звичайний: {n}; для зведення потрібно більше пам’яті, ніж дозволено
+@msg	layers in blend modes PAULGA Vector doesn't have ({modes}) were merged with the layers below them	шари в режимах накладання, яких немає у PAULGA Vector ({modes}), зведено з шарами під ними
+@msg	1 layer in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	1 шар у режимі накладання, якого немає у PAULGA Vector, імпортовано як Звичайний: для зведення потрібно більше пам’яті, ніж дозволено
+@msg	{n} layers in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	шарів у режимах накладання, яких немає у PAULGA Vector, імпортовано як Звичайний: {n}; для зведення потрібно більше пам’яті, ніж дозволено
 @msg	1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed	1 шар, обрізаний за нижнім шаром, імпортовано без обрізання: для зведення потрібно більше пам’яті, ніж дозволено
 @msg	{n} layers clipped to the layer below came in unclipped: the merge needs more memory than allowed	шарів, обрізаних за нижнім шаром та імпортованих без обрізання: {n}; для зведення потрібно більше пам’яті, ніж дозволено
 @msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers стосується PSD-файлу, який поміщається з layers: true
@@ -6234,10 +6226,10 @@ variable-list-end	{0}, {1}	{0} і {1}
 	Bottom Right	Знизу праворуч
 	Edge	Край
 	System Title Bar	Системний рядок заголовка
-	VectorCraft Title Bar on Every Desktop	Рядок заголовка VectorCraft на будь-якій стільниці
+	PAULGA Vector Title Bar on Every Desktop	Рядок заголовка PAULGA Vector на будь-якій стільниці
 	The VECTORCRAFT_TITLEBAR environment variable chooses the title bar while it is set.	Поки змінну середовища VECTORCRAFT_TITLEBAR задано, рядок заголовка вибирає вона.
 	System Title Bar takes precedence over this option while it is on.	Поки ввімкнено «Системний рядок заголовка», він має пріоритет над цим параметром.
-	This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off.	Поки «Рядок заголовка VectorCraft на будь-якій стільниці» вимкнено, ця стільниця малює рядок заголовка вікна незалежно від того, чи ввімкнено цей параметр.
+	This desktop draws the window's title bar with this option on or off while PAULGA Vector Title Bar on Every Desktop is off.	Поки «Рядок заголовка PAULGA Vector на будь-якій стільниці» вимкнено, ця стільниця малює рядок заголовка вікна незалежно від того, чи ввімкнено цей параметр.
 	Value Axis	Вісь значень
 	On Left Side	Ліворуч
 	On Right Side	Праворуч
@@ -6396,7 +6388,7 @@ lighting	Light	Світло
 	Edge Intensity	Інтенсивність країв
 	Posterization	Постеризація
 	Highlight Area	Область світлих тонів
-@msg	the compressed file unpacks to more than VectorCraft reads ({_1} MB of document, {_2} MB per image)	стислий файл розпаковується в обсяг більший, ніж читає VectorCraft ({_1} МБ документа, {_2} МБ на зображення)
+@msg	the compressed file unpacks to more than PAULGA Vector reads ({_1} MB of document, {_2} MB per image)	стислий файл розпаковується в обсяг більший, ніж читає PAULGA Vector ({_1} МБ документа, {_2} МБ на зображення)
 @msg	the document is too large to save compressed ({0}): save it with Use Compression off	документ завеликий для збереження зі стиском ({0}): збережіть його з вимкненим параметром «Використовувати стиск»
 @msg	the file stopped being read (please report this bug)	читання файлу перервалося (будь ласка, повідомте про цю помилку)
 	Concentric Dividers:	Концентричні розділювачі:
@@ -6546,7 +6538,7 @@ lighting	Light	Світло
 @msg	EPS doesn't take it (see document.formats)	EPS його не приймає (див. document.formats)
 @msg	DXF doesn't take it (see document.formats)	DXF його не приймає (див. document.formats)
 @msg	{name} must be {range} (got {v})	{name} має бути {range} (отримано {v})
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	Графічний процесор, обраний першим, не зміг показати вікно, тому VectorCraft запустився знову на {summary} (Налаштування › Продуктивність › Графічний процесор › Автоматично використовує той, до якого під’єднано дисплей)
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	Графічний процесор, обраний першим, не зміг показати вікно, тому PAULGA Vector запустився знову на {summary} (Налаштування › Продуктивність › Графічний процесор › Автоматично використовує той, до якого під’єднано дисплей)
 @msg	Sent “{title}” to {to}	“{title}” відправлено: {to}
 @msg	Sent “{title}” to {to}. The spooler replied: {note}	“{title}” відправлено: {to}. Відповідь черги друку: {note}
 @msg	the default printer	принтер за замовчуванням
@@ -8174,7 +8166,7 @@ breakText	Glyphs	Гліфи
 	Assamese	Ассамська
 	Konkani	Конкані
 	Sindhi	Синдхі
-	VectorCraft {release} and later (version {n})	VectorCraft {release} і новіші (версія {n})
+	PAULGA Vector {release} and later (version {n})	PAULGA Vector {release} і новіші (версія {n})
 # Document Tools add-on: Export All Open Documents (#4920).
 	Export All Open Documents as PDF	Експортувати всі відкриті документи як PDF
 	Export All Open Documents as SVG	Експортувати всі відкриті документи як SVG
@@ -8365,7 +8357,7 @@ breakText	Glyphs	Гліфи
 @msg	The 3D shadow is too complex; turn Shadows off or simplify the art	3D-тінь надто складна; вимкніть «Тіні» або спростіть ілюстрацію
 @msg	The shape contains invalid coordinates	Фігура містить неприпустимі координати
 @msg	Too many Revolve faces for visibility evaluation	Забагато граней обертання для обчислення видимості
-@msg	VectorCraft reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	VectorCraft читає з файлу обміну зразками не більше {ASE_MAX_ENTRIES} кольорів і груп, а в цій бібліотеці їх {entries}
+@msg	PAULGA Vector reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	PAULGA Vector читає з файлу обміну зразками не більше {ASE_MAX_ENTRIES} кольорів і груп, а в цій бібліотеці їх {entries}
 @msg	WebP encoding failed: {e}	Не вдалося закодувати WebP: {e}
 @msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	Не вдалося закодувати WebP: зображення завелике для WebP із втратами: зменште роздільність або виберіть «Без втрат»
 @msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}
@@ -8443,21 +8435,21 @@ breakText	Glyphs	Гліфи
 # Copy Troubleshooting Info
 	Copy Troubleshooting Info	Копіювати відомості для усунення несправностей
 @msg	Copied the troubleshooting info	Відомості для усунення несправностей скопійовано
-@msg	The last session of VectorCraft stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	Останній сеанс VectorCraft перестав відповідати перед закриттям. Довідка › Копіювати відомості для усунення несправностей копіює подробиці для звіту про помилку
+@msg	The last session of PAULGA Vector stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	Останній сеанс PAULGA Vector перестав відповідати перед закриттям. Довідка › Копіювати відомості для усунення несправностей копіює подробиці для звіту про помилку
 
 # Safe Mode
 	Safe Mode…	Безпечний режим…
 	Safe Mode	Безпечний режим
 	Help › Safe Mode…	Довідка › Безпечний режим…
 	Enable on Re-launch	Увімкнути під час наступного запуску
-	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	Останній запуск VectorCraft зупинився під час завантаження модуля {name}. Можливо, причина не в ньому.
+	The last launch of PAULGA Vector stopped while the plug-in {name} was loading. It may not be what stopped it.	Останній запуск PAULGA Vector зупинився під час завантаження модуля {name}. Можливо, причина не в ньому.
 	Disable and Continue	Вимкнути й продовжити
 	Start Normally	Запустити у звичайному режимі
 	Start in Safe Mode	Запустити в безпечному режимі
-	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	VectorCraft працює в безпечному режимі: модулі не завантажуються й не виконуються, доки програму не буде запущено у звичайному режимі.
+	PAULGA Vector is in Safe Mode: no plug-ins load or run until it starts normally.	PAULGA Vector працює в безпечному режимі: модулі не завантажуються й не виконуються, доки програму не буде запущено у звичайному режимі.
 	Disabled plug-ins	Вимкнені модулі
 	No plug-ins are disabled.	Немає вимкнених модулів.
-@msg	Safe Mode is on: plug-ins don't load or run until VectorCraft starts normally	Безпечний режим увімкнено: модулі не завантажуються й не виконуються, доки VectorCraft не буде запущено у звичайному режимі
+@msg	Safe Mode is on: plug-ins don't load or run until PAULGA Vector starts normally	Безпечний режим увімкнено: модулі не завантажуються й не виконуються, доки PAULGA Vector не буде запущено у звичайному режимі
 @msg	give `id` or `file` (see plugin.safeMode)	укажіть `id` або `file` (див. plugin.safeMode)
 @msg	that plug-in isn't disabled (see plugin.safeMode)	цей модуль не вимкнено (див. plugin.safeMode)
 @msg	Couldn't save the disabled plug-ins for the next launch	Не вдалося зберегти вимкнені модулі для наступного запуску
@@ -8616,7 +8608,7 @@ breakText	Glyphs	Гліфи
 @msg	JSON.parse: {why} (at offset {at})	JSON.parse: {why} (зі зміщенням {at})
 @msg	JSON.stringify cannot write a structure that contains itself	JSON.stringify не може записати структуру, яка містить саму себе
 @msg	Join: a subpath went missing	З’єднання: вкладений контур зник
-@msg	Lock Workspace is not available in VectorCraft	Блокування робочого середовища недоступне у VectorCraft
+@msg	Lock Workspace is not available in PAULGA Vector	Блокування робочого середовища недоступне у PAULGA Vector
 @msg	Move Panel to New Window is not available: floating panels stay in the main window	Переміщення панелі в нове вікно недоступне: плаваючі панелі залишаються в головному вікні
 @msg	Namespace.prototype.toString needs a Namespace	Для Namespace.prototype.toString потрібен Namespace
 @msg	New Document profiles need the preferences folder, which this run doesn't have	Профілям нових документів потрібна папка налаштувань, якої в цьому запуску немає
@@ -8890,7 +8882,7 @@ breakText	Glyphs	Гліфи
 @msg	`{base}` is not in the DCS file's folder	`{base}` немає в папці файлу DCS
 @msg	`{file}` has no art to place	`{file}` не містить графіки для розміщення
 @msg	`{file}` is over {_1} MB	`{file}` перевищує {_1} МБ
-@msg	`{f}` belongs to a VectorCraft that is running	`{f}` належить запущеному екземпляру VectorCraft
+@msg	`{f}` belongs to a PAULGA Vector that is running	`{f}` належить запущеному екземпляру PAULGA Vector
 @msg	`{f}` is the copy of a document open now	`{f}` — це копія документа, відкритого зараз
 @msg	`{id}` is no writable format (see document.formats)	`{id}` не є форматом, доступним для запису (див. document.formats)
 @msg	`{id}` isn't a loaded library	`{id}` не є завантаженою бібліотекою
@@ -9156,8 +9148,8 @@ breakText	Glyphs	Гліфи
 @msg	can't linearise the PDF: {why}	не вдалося лінеаризувати PDF: {why}
 @msg	can't open `{_1}`: {_2}	не вдалося відкрити `{_1}`: {_2}
 @msg	can't open `{_1}`: {e}	не вдалося відкрити `{_1}`: {e}
-@msg	can't open `{name}`: not a format VectorCraft reads (see document.formats)	не вдалося відкрити `{name}`: VectorCraft не читає цей формат (див. document.formats)
-@msg	can't place `{name}`: not a format VectorCraft reads (see document.formats)	не вдалося помістити `{name}`: VectorCraft не читає цей формат (див. document.formats)
+@msg	can't open `{name}`: not a format PAULGA Vector reads (see document.formats)	не вдалося відкрити `{name}`: PAULGA Vector не читає цей формат (див. document.formats)
+@msg	can't place `{name}`: not a format PAULGA Vector reads (see document.formats)	не вдалося помістити `{name}`: PAULGA Vector не читає цей формат (див. document.formats)
 @msg	can't read back the written PDF: {e}	не вдалося прочитати записаний PDF: {e}
 @msg	can't read this Word document: {why}	не вдалося прочитати цей документ Word: {why}
 @msg	can't write .{e} images: use .png, .jpg, .gif, .webp, .tif or .bmp	не можна записувати зображення .{e}: скористайтеся .png, .jpg, .gif, .webp, .tif або .bmp
@@ -9701,7 +9693,7 @@ breakText	Glyphs	Гліфи
 @msg	not a valid SVGZ file: {e}	це не припустимий файл SVGZ: {e}
 @msg	not an RTF file: it doesn't start with {\\rtf	це не файл RTF: він не починається з {\\rtf
 @msg	not an action set: the text doesn't start with /version and a number	це не набір дій: текст не починається з /version і числа
-@msg	not an image VectorCraft reads (see document.formats)	це не зображення, яке читає VectorCraft (див. document.formats)
+@msg	not an image PAULGA Vector reads (see document.formats)	це не зображення, яке читає PAULGA Vector (див. document.formats)
 @msg	not area type (text in a frame) outside perspective	це не текст в області (текст у рамці) поза перспективою
 @msg	not editing an opacity mask	маска непрозорості не редагується
 @msg	not type on a path outside perspective	це не текст за контуром поза перспективою
@@ -9978,8 +9970,8 @@ breakText	Glyphs	Гліфи
 @msg	the Word document has too much text to place as type (at most {_1} MB)	документ Word містить забагато тексту, щоб помістити його як текст (не більше {_1} МБ)
 @msg	the Word document is encrypted or protected with a password; save it without one to place it	документ Word зашифровано або захищено паролем; збережіть його без пароля, щоб помістити
 @msg	the Word document is too large to place (its {name} stream holds more than {_1} MB)	документ Word завеликий для розміщення (його потік {name} містить понад {_1} МБ)
-@msg	the Word document was last saved with fast save, which VectorCraft doesn't read; save it again with fast save turned off	документ Word востаннє збережено зі швидким збереженням, яке VectorCraft не читає; збережіть його ще раз, вимкнувши швидке збереження
-@msg	the Word document was saved by Word 6.0 or Word 95, which VectorCraft doesn't read; save it as a Word 97-2003 document	документ Word збережено у Word 6.0 або Word 95, а такі файли VectorCraft не читає; збережіть його як документ Word 97-2003
+@msg	the Word document was last saved with fast save, which PAULGA Vector doesn't read; save it again with fast save turned off	документ Word востаннє збережено зі швидким збереженням, яке PAULGA Vector не читає; збережіть його ще раз, вимкнувши швидке збереження
+@msg	the Word document was saved by Word 6.0 or Word 95, which PAULGA Vector doesn't read; save it as a Word 97-2003 document	документ Word збережено у Word 6.0 або Word 95, а такі файли PAULGA Vector не читає; збережіть його як документ Word 97-2003
 @msg	the Word document's text is made of more than {MAX_PIECES} pieces, too many to place	текст документа Word складається з понад {MAX_PIECES} частин, це забагато для розміщення
 @msg	the XML operation needs an XML or XMLList value	для операції XML потрібне значення XML або XMLList
 @msg	the XPath expression does not evaluate to a node-set	результат виразу XPath не є набором вузлів

@@ -104,7 +104,7 @@
 	A saved copy of the selected preset	પસંદ કરેલા પ્રીસેટની સાચવેલી નકલ
 	A script can change the open documents and can write files through the commands it runs. Run only scripts you trust.	સ્ક્રિપ્ટ ખુલ્લા દસ્તાવેજો બદલી શકે છે અને તે ચલાવે છે તે આદેશો દ્વારા ફાઇલો લખી શકે છે. ફક્ત વિશ્વસનીય સ્ક્રિપ્ટ ચલાવો.
 	About	વિશે
-	About VectorCraft	VectorCraft વિશે
+	About PAULGA Vector	PAULGA Vector વિશે
 	Absolute	સંપૂર્ણ
 	Absolute Position	સંપૂર્ણ સ્થાન
 	Accelerated	પ્રવેગિત
@@ -252,7 +252,7 @@
 	Appearance Panel	દેખાવ પેનલ
 	Appearance of Black	કાળાનો દેખાવ
 	Appearance panel	દેખાવ પેનલ
-	Applies the next time VectorCraft starts.	VectorCraft આગલી વખતે શરૂ થશે ત્યારે લાગુ થશે.
+	Applies the next time PAULGA Vector starts.	PAULGA Vector આગલી વખતે શરૂ થશે ત્યારે લાગુ થશે.
 	Applies when the linked file is relinked or updated.	લિંક કરેલી ફાઇલ ફરી લિંક અથવા અપડેટ થાય ત્યારે લાગુ થાય છે.
 	Apply	લાગુ કરો
 	Apply Brush	બ્રશ લાગુ કરો
@@ -312,8 +312,6 @@
 	Art Brush Options	આર્ટ બ્રશ વિકલ્પો
 	Art Ribbons	આર્ટ રિબન
 	Art using a deleted global swatch keeps its colour.	કાઢી નાખેલો ગ્લોબલ સ્વેચ વાપરતી આર્ટ પોતાનો રંગ જાળવે છે.
-	ArtCraft Website	ArtCraft વેબસાઇટ
-	ArtCraft website	ArtCraft વેબસાઇટ
 	Artboard	આર્ટબોર્ડ
 	Artboard Guides with Cmd/Ctrl + Ruler Drag	Cmd/Ctrl + રૂલર ખેંચીને આર્ટબોર્ડ ગાઇડ
 	Artboard Options	આર્ટબોર્ડ વિકલ્પો
@@ -1812,7 +1810,7 @@
 	Hide Thumbnail	થંબનેલ છુપાવો
 	Hide Thumbnails	થંબનેલ્સ છુપાવો
 	Hide Transparency Grid	પારદર્શિતા ગ્રિડ છુપાવો
-	Hide VectorCraft	VectorCraft છુપાવો
+	Hide PAULGA Vector	PAULGA Vector છુપાવો
 	Hide Video Rulers	વિડિઓ રૂલર છુપાવો
 	High Performance (discrete)	ઉચ્ચ પર્ફોર્મન્સ (અલગ)
 	Highlight	હાઇલાઇટ
@@ -1921,7 +1919,7 @@
 	Import…	આયાત કરો…
 	In Merge Mode, Clicking Stroke Splits the Path	મર્જ મોડમાં, સ્ટ્રોક પર ક્લિક કરવાથી પાથ વિભાજિત થાય છે
 	In Tangent Handles	ટેન્જન્ટ હેન્ડલમાં
-	In VectorCraft	VectorCraft માં
+	In PAULGA Vector	PAULGA Vector માં
 	In the File	ફાઇલમાં
 	In the selected objects	પસંદ કરેલી ઑબ્જેક્ટ્સમાં
 	Inches	ઇંચ
@@ -2003,11 +2001,8 @@
 	JavaScript Files	JavaScript ફાઇલો
 	JavaScript:	JavaScript:
 	Join	જોડો
-	Join Our Discord	અમારા Discord માં જોડાઓ
 	Join Point Text	જોઇન્ટ પોઇન્ટ ટેક્સ્ટ
 	Join Tool	જોઇન ટૂલ
-	Join our Discord	અમારા Discord માં જોડાઓ
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	Discord (discord.gg/artcraft) પર ArtCraft સમુદાયમાં જોડાઓ
 	Join the lines of each paragraph	દરેક ફકરાની લાઇનો જોડો
 	Justification	જસ્ટિફિકેશન
 	Justification…	જસ્ટિફિકેશન…
@@ -2688,7 +2683,7 @@
 	Open this setting's help page	આ સેટિંગનું મદદ પેજ ખોલો
 	OpenType	OpenType
 	OpenType Features	OpenType ફીચર્સ
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	ખોલતી વખતે VectorCraft હજી વાંચી ન શકે તે ({what}) છોડી દેવાયું, તેથી તેને બદલવાથી તે કાયમ માટે ખોવાઈ જશે. તેને રાખવા માટે બીજા નામથી સાચવો.
+	Opening it left out what PAULGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	ખોલતી વખતે PAULGA Vector હજી વાંચી ન શકે તે ({what}) છોડી દેવાયું, તેથી તેને બદલવાથી તે કાયમ માટે ખોવાઈ જશે. તેને રાખવા માટે બીજા નામથી સાચવો.
 	Opens files in other apps	અન્ય ઍપમાં ફાઇલો ખોલે છે
 	Opens network connections	નેટવર્ક કનેક્શન ખોલે છે
 	Open…	ખોલો…
@@ -3034,7 +3029,7 @@
 	Quarter Space	ચોથા ભાગની જગ્યા
 	Quick Actions	ઝડપી ક્રિયાઓ
 	Quickly start a new file	નવી ફાઇલ ઝડપથી શરૂ કરો
-	Quit VectorCraft	VectorCraft બંધ કરો
+	Quit PAULGA Vector	PAULGA Vector બંધ કરો
 	RECENT	તાજેતરનાં
 	RGB Color	RGB રંગ
 	RGB Images	RGB છબીઓ
@@ -3446,7 +3441,7 @@ arrowhead	Feather	પીંછું
 	Snaps drawing, moving and scaling to the grid's subdivisions, even while the grid is hidden; while it is on, Snap to Pixel does not apply.	ગ્રિડ છુપાયેલી હોય ત્યારે પણ દોરવું, ખસેડવું અને સ્કેલ કરવું ગ્રિડના ઉપવિભાગો પર સ્નેપ કરે છે; આ ચાલુ હોય ત્યાં સુધી પિક્સેલ પર સ્નેપ લાગુ પડતું નથી.
 	The color of guides that are not selected; an artboard with a Guide Label draws its own guides in the label's color instead.	પસંદ ન કરેલી ગાઇડ્સનો રંગ; ગાઇડ લેબલવાળું આર્ટબોર્ડ પોતાની ગાઇડ્સ લેબલના રંગમાં દોરે છે.
 	Draws guides as solid lines or as dots, including the guides already in the document.	દસ્તાવેજમાં પહેલેથી રહેલી ગાઇડ્સ સહિત, ગાઇડ્સને ઘન રેખાઓ અથવા બિંદુઓ તરીકે દોરે છે.
-	With this on, guides are locked when VectorCraft starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	આ ચાલુ હોય ત્યારે VectorCraft શરૂ થાય ત્યારે ગાઇડ્સ લૉક હોય છે; આ વિકલ્પ બદલવાથી તે તરત લૉક કે અનલૉક થાય છે, અને વ્યૂ › ગાઇડ્સ › ગાઇડ લૉક કરો હજી પણ લૉક બદલે છે.
+	With this on, guides are locked when PAULGA Vector starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	આ ચાલુ હોય ત્યારે PAULGA Vector શરૂ થાય ત્યારે ગાઇડ્સ લૉક હોય છે; આ વિકલ્પ બદલવાથી તે તરત લૉક કે અનલૉક થાય છે, અને વ્યૂ › ગાઇડ્સ › ગાઇડ લૉક કરો હજી પણ લૉક બદલે છે.
 	With this on, holding Cmd/Ctrl as you start dragging from a ruler makes a guide on the active artboard only, or a canvas guide with the Artboard tool.	આ ચાલુ હોય ત્યારે રૂલરમાંથી ખેંચવાનું શરૂ કરતી વખતે Cmd/Ctrl દબાવી રાખવાથી ફક્ત સક્રિય આર્ટબોર્ડ પર ગાઇડ બને છે, અથવા આર્ટબોર્ડ ટૂલ સાથે આખા કૅનવાસની ગાઇડ બને છે.
 	The color of the grid; the lines between major gridlines are drawn in a fainter shade of it.	ગ્રિડનો રંગ; મુખ્ય ગ્રિડલાઇન્સ વચ્ચેની રેખાઓ તેના વધુ ઝાંખા શેડમાં દોરાય છે.
 	Draws the grid as lines, or as dots along the major gridlines at each subdivision.	ગ્રિડને રેખાઓ તરીકે, અથવા દરેક ઉપવિભાગ પર મુખ્ય ગ્રિડલાઇન્સ સાથે બિંદુઓ તરીકે દોરે છે.
@@ -3480,8 +3475,8 @@ arrowhead	Feather	પીંછું
 	On the desktop, the .wasm plug-ins in this folder load at startup and when you click OK with a new folder here, except in Safe Mode; the web version does not load them.	ડેસ્કટોપ સંસ્કરણમાં, આ ફોલ્ડરના .wasm પ્લગ-ઇન્સ શરૂઆતમાં અને અહીં નવા ફોલ્ડર સાથે ઠીક પર ક્લિક કરો ત્યારે લોડ થાય છે, સેફ મોડ સિવાય; વેબ સંસ્કરણ તેમને લોડ કરતું નથી.
 	Normal keeps each plug-in's own limits; with Large, a plug-in filter or command may run at least 250 million instructions besides those for its input. The time limit stays the same.	સામાન્ય દરેક પ્લગ-ઇનની પોતાની મર્યાદાઓ રાખે છે; મોટું સાથે, પ્લગ-ઇન ફિલ્ટર અથવા આદેશ તેના ઇનપુટ માટેની સૂચનાઓ ઉપરાંત ઓછામાં ઓછી 250 મિલિયન સૂચનાઓ ચલાવી શકે છે. સમય મર્યાદા એ જ રહે છે.
 	How many instructions each run of a plug-in object filter may use; Large allows more than Normal with the same 60-second limit. Heavy filters keep their own budget.	પ્લગ-ઇનના ઑબ્જેક્ટ ફિલ્ટરનું દરેક રન કેટલી સૂચનાઓ વાપરી શકે; મોટું સામાન્ય કરતાં વધુ મંજૂરી આપે છે, 60 સેકન્ડની એ જ મર્યાદા સાથે. ભારે ફિલ્ટર પોતાનું બજેટ રાખે છે.
-	The first scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	પ્રથમ સ્ક્રેચ ડિસ્ક પસંદગી: Startup, None અથવા ફોલ્ડરનો પાથ; VectorCraft તેને સાચવે છે, પરંતુ હજી સ્ક્રેચ ડિસ્કનો ઉપયોગ કરતું નથી.
-	The second scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	બીજી સ્ક્રેચ ડિસ્ક પસંદગી: Startup, None અથવા ફોલ્ડરનો પાથ; VectorCraft તેને સાચવે છે, પરંતુ હજી સ્ક્રેચ ડિસ્કનો ઉપયોગ કરતું નથી.
+	The first scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	પ્રથમ સ્ક્રેચ ડિસ્ક પસંદગી: Startup, None અથવા ફોલ્ડરનો પાથ; PAULGA Vector તેને સાચવે છે, પરંતુ હજી સ્ક્રેચ ડિસ્કનો ઉપયોગ કરતું નથી.
+	The second scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	બીજી સ્ક્રેચ ડિસ્ક પસંદગી: Startup, None અથવા ફોલ્ડરનો પાથ; PAULGA Vector તેને સાચવે છે, પરંતુ હજી સ્ક્રેચ ડિસ્કનો ઉપયોગ કરતું નથી.
 	How light or dark the interface is.	ઇન્ટરફેસ કેટલું આછું કે ઘેરું છે.
 	The set of colors the interface is drawn in.	ઇન્ટરફેસ જે રંગોના સમૂહમાં દોરાય છે તે.
 	The color of controls that are on, chosen or focused; the menu is dimmed while the Color Scheme has an accent of its own.	ચાલુ, પસંદ કરેલા અથવા ફોકસવાળા નિયંત્રણોનો રંગ; રંગ યોજનામાં પોતાનો ઍક્સેન્ટ રંગ હોય ત્યાં સુધી મેનૂ ઝાંખું રહે છે.
@@ -3490,10 +3485,10 @@ arrowhead	Feather	પીંછું
 	Shows each tool group's name above its tools in the toolbar; off, the groups follow one another with nothing between them.	ટૂલબારમાં દરેક ટૂલ ગ્રૂપનું નામ તેના ટૂલ્સની ઉપર બતાવે છે; બંધ હોય ત્યારે, ગ્રૂપ વચ્ચે કંઈ રાખ્યા વિના એક પછી એક આવે છે.
 	From now on, documents you open or create open as tabs; off, each opens in a floating window. Documents already open stay where they are.	હવેથી તમે ખોલો કે બનાવો તે દસ્તાવેજો ટેબ તરીકે ખૂલે છે; બંધ હોય ત્યારે, દરેક એક ફ્લોટિંગ વિન્ડોમાં ખૂલે છે. પહેલેથી ખુલ્લા દસ્તાવેજો જ્યાં છે ત્યાં જ રહે છે.
 	Makes the document tabs taller and their names larger.	દસ્તાવેજના ટૅબને ઊંચા અને તેમનાં નામ મોટાં બનાવે છે.
-	From the next start, the system draws the window's title bar where VectorCraft would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	આગલી શરૂઆતથી, જ્યાં VectorCraft અન્યથા પોતાનો ટાઇટલ બાર દોરે ત્યાં સિસ્ટમ વિન્ડોનો ટાઇટલ બાર દોરે છે; Linux અને BSD પર VECTORCRAFT_TITLEBAR ચલને અગ્રતા મળે છે.
-	From the next start, VectorCraft draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	આગલી શરૂઆતથી, ડેસ્કટોપ વિન્ડોનો ટાઇટલ બાર દોરે ત્યાં પણ VectorCraft તેને દોરે છે, સિવાય કે સિસ્ટમ ટાઇટલ બાર ચાલુ હોય અથવા VECTORCRAFT_TITLEBAR ચલ તેને પસંદ કરે.
+	From the next start, the system draws the window's title bar where PAULGA Vector would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	આગલી શરૂઆતથી, જ્યાં PAULGA Vector અન્યથા પોતાનો ટાઇટલ બાર દોરે ત્યાં સિસ્ટમ વિન્ડોનો ટાઇટલ બાર દોરે છે; Linux અને BSD પર VECTORCRAFT_TITLEBAR ચલને અગ્રતા મળે છે.
+	From the next start, PAULGA Vector draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	આગલી શરૂઆતથી, ડેસ્કટોપ વિન્ડોનો ટાઇટલ બાર દોરે ત્યાં પણ PAULGA Vector તેને દોરે છે, સિવાય કે સિસ્ટમ ટાઇટલ બાર ચાલુ હોય અથવા VECTORCRAFT_TITLEBAR ચલ તેને પસંદ કરે.
 	Makes the interface larger or smaller; art on the canvas keeps its size at the same zoom.	ઇન્ટરફેસને મોટું કે નાનું બનાવે છે; સમાન ઝૂમ પર કેનવાસ પરની આર્ટ પોતાનું કદ જાળવે છે.
-	The tool pointers VectorCraft draws grow and shrink with UI Scaling; off, they keep their size.	VectorCraft જે ટૂલ પોઇન્ટર દોરે છે તે UI સ્કેલિંગ સાથે મોટા અને નાના થાય છે; બંધ હોય ત્યારે, તે પોતાનું કદ જાળવે છે.
+	The tool pointers PAULGA Vector draws grow and shrink with UI Scaling; off, they keep their size.	PAULGA Vector જે ટૂલ પોઇન્ટર દોરે છે તે UI સ્કેલિંગ સાથે મોટા અને નાના થાય છે; બંધ હોય ત્યારે, તે પોતાનું કદ જાળવે છે.
 	The language of the interface; Auto uses the system's language. The dialog switches language as soon as you choose one.	ઇન્ટરફેસની ભાષા; ઑટો સિસ્ટમની ભાષા વાપરે છે. તમે ભાષા પસંદ કરો કે તરત જ ડાયલોગ તે ભાષામાં બદલાય છે.
 	Animated Zoom works only while this is on; off, Animated Zoom is dimmed and zooming does not animate.	ઍનિમેટેડ ઝૂમ ફક્ત આ ચાલુ હોય ત્યારે જ કામ કરે છે; બંધ હોય ત્યારે, ઍનિમેટેડ ઝૂમ ઝાંખું થાય છે અને ઝૂમ ઍનિમેટ થતું નથી.
 	The wheel's zoom glides in, and the Zoom tool zooms as you drag sideways or hold it down; off, the Zoom tool zooms to the area you drag across.	વ્હીલથી ઝૂમ સરળતાથી સરકે છે, અને ઝૂમ ટૂલ તમે બાજુમાં ખેંચો અથવા દબાવી રાખો ત્યારે ઝૂમ કરે છે; બંધ હોય ત્યારે, ઝૂમ ટૂલ તમે ખેંચો તે વિસ્તાર પર ઝૂમ કરે છે.
@@ -3503,7 +3498,7 @@ arrowhead	Feather	પીંછું
 	From the next start, the window shows frames without waiting for the display to refresh, at most 240 a second; off, the display paces them. A present mode set at launch overrides it.	આગલી શરૂઆતથી, વિન્ડો ડિસ્પ્લે રિફ્રેશની રાહ જોયા વિના ફ્રેમ બતાવે છે, સેકન્ડમાં વધુમાં વધુ 240; બંધ હોય ત્યારે ગતિ ડિસ્પ્લે નક્કી કરે છે. શરૂઆતમાં સેટ કરેલો પ્રેઝન્ટ મોડ પ્રાથમિકતા ધરાવે છે.
 	The most undo steps each document keeps; lowering it drops the oldest steps when you click OK. Steps can also go sooner when they use too much memory.	દરેક દસ્તાવેજ રાખે તે પૂર્વવત્ પગલાંની મહત્તમ સંખ્યા; ઓછી સંખ્યા ઠીક પર ક્લિક કરો ત્યારે સૌથી જૂનાં પગલાં દૂર કરે છે. પગલાં વધુ મેમરી લે ત્યારે વહેલાં પણ દૂર થઈ શકે છે.
 	Shows the artwork changing while you drag; off, outlines follow the drag and the artwork changes when you release. A ruler guide always moves as you drag.	તમે ખેંચો ત્યારે આર્ટ બદલાતી બતાવે છે; બંધ હોય ત્યારે, રૂપરેખાઓ ખેંચાણને અનુસરે છે અને તમે છોડો ત્યારે આર્ટ બદલાય છે. રૂલરની માર્ગદર્શિકા ખેંચતી વખતે હંમેશા ખસે છે.
-	How many worker threads draw the artwork; -1 uses one fewer than the cores VectorCraft may use, at most 8, and 0 uses none. The web version always uses none.	કેટલા વર્કર થ્રેડ આર્ટ દોરે છે; -1 VectorCraft વાપરી શકે તે કોરથી એક ઓછો વાપરે છે, વધુમાં વધુ 8, અને 0 એક પણ નહીં. વેબ સંસ્કરણ ક્યારેય કોઈ વાપરતું નથી.
+	How many worker threads draw the artwork; -1 uses one fewer than the cores PAULGA Vector may use, at most 8, and 0 uses none. The web version always uses none.	કેટલા વર્કર થ્રેડ આર્ટ દોરે છે; -1 PAULGA Vector વાપરી શકે તે કોરથી એક ઓછો વાપરે છે, વધુમાં વધુ 8, અને 0 એક પણ નહીં. વેબ સંસ્કરણ ક્યારેય કોઈ વાપરતું નથી.
 	From the next start on a Wayland desktop, X11 (XWayland) opens the window through XWayland; the other choices do so only when a pen is attached.	આગલી શરૂઆતથી Wayland ડેસ્કટોપ પર, X11 (XWayland) વિન્ડોને XWayland દ્વારા ખોલે છે; અન્ય પસંદગીઓ ફક્ત પેન જોડાયેલી હોય ત્યારે જ આમ કરે છે.
 	From the next start, the desktop version shows frames without waiting for the display's refresh, at most 240 a second; off, the display paces them.	આગલી શરૂઆતથી, ડેસ્કટોપ સંસ્કરણ ડિસ્પ્લેના રિફ્રેશની રાહ જોયા વિના ફ્રેમ બતાવે છે, સેકન્ડમાં વધુમાં વધુ 240; બંધ હોય ત્યારે, ડિસ્પ્લે તેમની ગતિ નક્કી કરે છે.
 	The larger budget raises each object filter run's base instructions fivefold and keeps the same allowance per input byte; heavy filters, live effects, exporters and importers keep their own limits.	મોટું બજેટ ઓબ્જેક્ટ ફિલ્ટરના દરેક રનની મૂળ સૂચનાઓ પાંચ ગણી કરે છે અને ઇનપુટના દરેક બાઇટ માટે એ જ વધારો રાખે છે; ભારે ફિલ્ટર, લાઇવ ઇફેક્ટ, એક્સપોર્ટર અને ઇમ્પોર્ટર પોતાની મર્યાદા રાખે છે.
@@ -3512,9 +3507,9 @@ arrowhead	Feather	પીંછું
 	On the desktop, exports to files and packages are written in the background while you keep editing, except 3D exports; off, you wait for them.	ડેસ્કટોપ સંસ્કરણમાં, 3D એક્સપોર્ટ સિવાય, ફાઇલોમાં એક્સપોર્ટ અને પૅકેજ તમે સંપાદન ચાલુ રાખો ત્યારે પૃષ્ઠભૂમિમાં લખાય છે; બંધ હોય ત્યારે, તમે તેમની રાહ જુઓ છો.
 	Every few minutes, keeps a recovery copy of each document with unsaved changes made since its last copy; off, no timed copies are made.	દર થોડી મિનિટે, છેલ્લી નકલ પછી ન સાચવેલા ફેરફારોવાળા દરેક દસ્તાવેજની પુનઃપ્રાપ્તિ નકલ રાખે છે; બંધ હોય ત્યારે, સમયાંતરે નકલો બનતી નથી.
 	How many minutes pass between recovery copies while Automatically Save Recovery Data is on.	પુનઃપ્રાપ્તિ ડેટા આપમેળે સાચવો ચાલુ હોય ત્યાં સુધી પુનઃપ્રાપ્તિ નકલો વચ્ચે કેટલી મિનિટ પસાર થાય છે.
-	On the desktop, the folder recovery copies are kept in; leave it blank for VectorCraft's own folder. The web version keeps them in the browser.	ડેસ્કટોપ સંસ્કરણમાં, જે ફોલ્ડરમાં પુનઃપ્રાપ્તિ નકલો રાખવામાં આવે છે; VectorCraft ના પોતાના ફોલ્ડર માટે તેને ખાલી છોડો. વેબ સંસ્કરણ તેમને બ્રાઉઝરમાં રાખે છે.
+	On the desktop, the folder recovery copies are kept in; leave it blank for PAULGA Vector's own folder. The web version keeps them in the browser.	ડેસ્કટોપ સંસ્કરણમાં, જે ફોલ્ડરમાં પુનઃપ્રાપ્તિ નકલો રાખવામાં આવે છે; PAULGA Vector ના પોતાના ફોલ્ડર માટે તેને ખાલી છોડો. વેબ સંસ્કરણ તેમને બ્રાઉઝરમાં રાખે છે.
 	No timed recovery copies are made of documents with more than 20,000 objects.	20,000 થી વધુ ઑબ્જેક્ટ ધરાવતા દસ્તાવેજોની સમયાંતરે પુનઃપ્રાપ્તિ નકલો બનતી નથી.
-	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and VectorCraft still remembers up to 30.	તાજેતરની ફાઇલો ખોલો અને હોમ સ્ક્રીન વધુમાં વધુ આટલી તાજેતરની ફાઇલો બતાવે છે; 0 એક પણ બતાવતું નથી, અને VectorCraft તો પણ 30 સુધી યાદ રાખે છે.
+	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and PAULGA Vector still remembers up to 30.	તાજેતરની ફાઇલો ખોલો અને હોમ સ્ક્રીન વધુમાં વધુ આટલી તાજેતરની ફાઇલો બતાવે છે; 0 એક પણ બતાવતું નથી, અને PAULGA Vector તો પણ 30 સુધી યાદ રાખે છે.
 	When a document opens, a linked EPS image that shows its saved preview keeps it instead of reading the EPS file again; changed files still follow Update Links.	દસ્તાવેજ ખૂલે ત્યારે, પોતાનું સાચવેલું પૂર્વાવલોકન બતાવતી લિંક કરેલી EPS છબી EPS ફાઇલ ફરીથી વાંચવાને બદલે તે પૂર્વાવલોકન રાખે છે; બદલાયેલી ફાઇલો હજુ પણ લિંક અપડેટ કરો ને અનુસરે છે.
 	In Pixel Preview, images are drawn smoothed; off, their pixels show with hard edges. Outside Pixel Preview, images are always smoothed.	પિક્સેલ પૂર્વાવલોકનમાં, છબીઓ સુંવાળી દોરાય છે; બંધ હોય ત્યારે, તેમના પિક્સેલ તીક્ષ્ણ કિનારીઓ સાથે દેખાય છે. પિક્સેલ પૂર્વાવલોકનની બહાર, છબીઓ હંમેશા સુંવાળી હોય છે.
 	PDF Text	PDF ટેક્સ્ટ
@@ -3523,13 +3518,13 @@ arrowhead	Feather	પીંછું
 	When a linked file changes, Automatically reads it again, Ask When Modified asks you first, and Manually leaves it and shows a note in the status bar.	લિંક કરેલી ફાઇલ બદલાય ત્યારે, આપમેળે તેને ફરીથી વાંચે છે, ફેરફાર થાય ત્યારે પૂછો પહેલાં તમને પૂછે છે, અને જાતે તેને એમ જ રહેવા દે છે અને સ્ટેટસ બારમાં નોંધ બતાવે છે.
 	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for VectorCraft Templates in your documents folder.	ડેસ્કટોપ સંસ્કરણમાં, જે ફોલ્ડરમાં ટેમ્પ્લેટમાંથી નવું… અને ટેમ્પ્લેટ તરીકે સાચવો… શરૂ થાય છે; તમારા દસ્તાવેજ ફોલ્ડરમાંના VectorCraft Templates માટે તેને ખાલી છોડો.
 	Edit Original opens a linked file in the system's default app for its type; off, a linked raster image opens in PhotoCraft where it is installed.	મૂળ સંપાદિત કરો લિંક કરેલી ફાઇલને તેના પ્રકાર માટેની સિસ્ટમની ડિફૉલ્ટ ઍપમાં ખોલે છે; બંધ હોય ત્યારે, લિંક કરેલી રાસ્ટર છબી PhotoCraft ઇન્સ્ટોલ હોય તો તેમાં ખૂલે છે.
-	A file saved by an older VectorCraft version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	VectorCraft ના જૂના સંસ્કરણથી સાચવેલી ફાઇલ તેના નામ પછી [Converted] સાથે ખૂલે છે, અને સાચવો પૂછે છે કે તેને ક્યાં સાચવવી; બંધ હોય ત્યારે, સાચવો ફાઇલને બદલી નાખે છે.
+	A file saved by an older PAULGA Vector version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	PAULGA Vector ના જૂના સંસ્કરણથી સાચવેલી ફાઇલ તેના નામ પછી [Converted] સાથે ખૂલે છે, અને સાચવો પૂછે છે કે તેને ક્યાં સાચવવી; બંધ હોય ત્યારે, સાચવો ફાઇલને બદલી નાખે છે.
 	VectorCraft files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	સાચવતી વખતે બીજું કંઈ જણાવ્યું ન હોય તો, VectorCraft ફાઇલો અને ટેમ્પ્લેટ સંકુચિત રીતે સચવાય છે, તેથી નાની હોય છે; સંકુચિત ફાઇલો ન ખોલી શકતાં સંસ્કરણો માટેના સેવ સંકુચિત થતા નથી.
 	Copy and Cut also give other apps SVG code of the art; on the desktop, the code is not copied as text when the art embeds more than 1 MiB of images.	નકલ અને કાપો બીજી એપ્સને આર્ટનો SVG કોડ પણ આપે છે; ડેસ્કટોપ પર, આર્ટમાં 1 MiB કરતાં વધુ છબીઓ જડેલી હોય ત્યારે કોડ ટેક્સ્ટ તરીકે નકલ થતો નથી.
 	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	Windows પર નકલ અને કાપો બીજી એપ્સને આર્ટની PDF પણ આપે છે; બીજાં પ્લેટફોર્મ હજી PDF નકલ કરતાં નથી.
-	VectorCraft stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	VectorCraft આ પસંદગી સાચવે છે, પણ નકલ અને કાપો હજી લેગસી વેક્ટર ક્લિપબોર્ડ ફોર્મેટ વાપરતા નથી.
-	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; VectorCraft stores the choice but does not use it yet.	લેગસી વેક્ટર ક્લિપબોર્ડ માટે પાથ જાળવો અથવા દેખાવ અને ઓવરપ્રિન્ટ જાળવો; VectorCraft પસંદગી સાચવે છે પણ હજી તેને વાપરતું નથી.
-	Keep Formatting keeps the styles of text copied from VectorCraft type when it is pasted into type; Keep Plain Text gives it the style where it lands.	ફોર્મેટિંગ રાખો VectorCraftના ટેક્સ્ટ ઑબ્જેક્ટમાંથી નકલ કરેલા ટેક્સ્ટને ટેક્સ્ટ ઑબ્જેક્ટમાં ચોંટાડતાં તેની શૈલીઓ રાખે છે; સાદો ટેક્સ્ટ રાખો તેને જ્યાં પડે ત્યાંની શૈલી આપે છે.
+	PAULGA Vector stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	PAULGA Vector આ પસંદગી સાચવે છે, પણ નકલ અને કાપો હજી લેગસી વેક્ટર ક્લિપબોર્ડ ફોર્મેટ વાપરતા નથી.
+	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; PAULGA Vector stores the choice but does not use it yet.	લેગસી વેક્ટર ક્લિપબોર્ડ માટે પાથ જાળવો અથવા દેખાવ અને ઓવરપ્રિન્ટ જાળવો; PAULGA Vector પસંદગી સાચવે છે પણ હજી તેને વાપરતું નથી.
+	Keep Formatting keeps the styles of text copied from PAULGA Vector type when it is pasted into type; Keep Plain Text gives it the style where it lands.	ફોર્મેટિંગ રાખો PAULGA Vectorના ટેક્સ્ટ ઑબ્જેક્ટમાંથી નકલ કરેલા ટેક્સ્ટને ટેક્સ્ટ ઑબ્જેક્ટમાં ચોંટાડતાં તેની શૈલીઓ રાખે છે; સાદો ટેક્સ્ટ રાખો તેને જ્યાં પડે ત્યાંની શૈલી આપે છે.
 	Display All Blacks as Rich Black shows pure CMYK black (black ink alone at 100%) as RGB black on the canvas; Display All Blacks Accurately converts it through the CMYK working space.	બધા બ્લેક્સ રિચ બ્લેક તરીકે બતાવો કેનવાસ પર શુદ્ધ CMYK બ્લેક (માત્ર 100% બ્લેક શાહી)ને RGB બ્લેક તરીકે બતાવે છે; બધા બ્લેક્સ ચોક્કસ રીતે બતાવો તેને કાર્યકારી CMYK સ્પેસ દ્વારા રૂપાંતરિત કરે છે.
 	Output All Blacks as Rich Black draws pure CMYK black as RGB black in RGB and grayscale raster exports and Print as Bitmap; it does not change vector exports, CMYK JPEG, TIFF and PSD, or other printing.	બધા બ્લેકને રિચ બ્લેક તરીકે આઉટપુટ કરો RGB અને ગ્રેસ્કેલ રાસ્ટર એક્સપોર્ટમાં અને બિટમેપ તરીકે પ્રિન્ટ કરો સાથે શુદ્ધ CMYK બ્લેકને RGB બ્લેક તરીકે દોરે છે; તે વેક્ટર એક્સપોર્ટ, CMYK JPEG, TIFF અને PSD કે અન્ય પ્રિન્ટિંગ બદલતું નથી.
 	On a touch screen, switches to the Touch workspace; turning this off, or losing the touch screen, goes back to the workspace it switched from.	ટચ સ્ક્રીન પર ટચ વર્કસ્પેસમાં બદલે છે; આ વિકલ્પ બંધ કરવાથી અથવા ટચ સ્ક્રીન ન મળે ત્યારે તે પહેલાંના વર્કસ્પેસમાં પાછું જાય છે.
@@ -4391,8 +4386,8 @@ arrowhead	Feather	પીંછું
 	The edge of the paper the printer can't reach: the art goes inside it, and the preview shows it dashed.	પ્રિન્ટર પહોંચી ન શકે તે કાગળની કિનારી: આર્ટ તેની અંદર જાય છે, અને પૂર્વાવલોકનમાં તે ડૅશ સાથે દેખાય છે.
 	The file is too large to read in full, so only its first part is listed.	ફાઇલ પૂરી વાંચવા માટે ખૂબ મોટી છે, તેથી તેનો માત્ર પહેલો ભાગ દર્શાવ્યો છે.
 	The key color becomes the stroke color. The other colors shift their hue by the same amount and keep their saturation and brightness.	મુખ્ય રંગ સ્ટ્રોક રંગ બને છે. બીજા રંગોનો હ્યુ એટલો જ બદલાય છે અને તેમની સંતૃપ્તિ તથા તેજ જળવાય છે.
-	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	છેલ્લી વખત VectorCraft શરૂ થતાં પ્લગ-ઇન {name} લોડ થતું હતું ત્યારે બંધ પડ્યું. તે કારણ ન પણ હોય.
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	સાચવો પેનલમાં નામ “{typed}” હતું; VectorCraft એ ફાઇલ પ્રકારનું એક્સ્ટેન્શન ઉમેર્યું. ફાઇલ બદલવાથી તેની સામગ્રી ઓવરરાઇટ થશે.
+	The last launch of PAULGA Vector stopped while the plug-in {name} was loading. It may not be what stopped it.	છેલ્લી વખત PAULGA Vector શરૂ થતાં પ્લગ-ઇન {name} લોડ થતું હતું ત્યારે બંધ પડ્યું. તે કારણ ન પણ હોય.
+	The name in the save panel was “{typed}”; PAULGA Vector added the file type's extension. Replacing the file overwrites its contents.	સાચવો પેનલમાં નામ “{typed}” હતું; PAULGA Vector એ ફાઇલ પ્રકારનું એક્સ્ટેન્શન ઉમેર્યું. ફાઇલ બદલવાથી તેની સામગ્રી ઓવરરાઇટ થશે.
 	The page as it prints	છાપતી વખતે પૃષ્ઠ જેવું દેખાય છે
 	The plug-in is computing…	પ્લગ-ઇન ગણતરી કરી રહ્યું છે…
 	The plug-in writes the whole document.	પ્લગ-ઇન આખો દસ્તાવેજ લખે છે.
@@ -4681,18 +4676,16 @@ arrowhead	Feather	પીંછું
 	Vector Halftone	વેક્ટર હાફટોન
 	Vector Halftone…	વેક્ટર હાફટોન…
 	Vector illustration — fast, open, scriptable.	વેક્ટર ઇલસ્ટ્રેશન — ઝડપી, ખુલ્લું, સ્ક્રિપ્ટેબલ.
-	VectorCraft	VectorCraft
-	VectorCraft Help…	VectorCraft મદદ…
-	VectorCraft Title Bar on Every Desktop	દરેક ડેસ્કટૉપ પર VectorCraft ટાઇટલ બાર
-	VectorCraft Updates	VectorCraft અપડેટ્સ
-	VectorCraft copies the fonts to {folder}.	VectorCraft ફૉન્ટ્સ {folder} માં કૉપિ કરે છે.
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	છેલ્લી વખત VectorCraft સામાન્ય રીતે બંધ થયું નહોતું. આ દસ્તાવેજોમાં સાચવ્યા વગરના ફેરફારો હતા:
+	PAULGA Vector	PAULGA Vector
+	PAULGA Vector Help…	PAULGA Vector મદદ…
+	PAULGA Vector Title Bar on Every Desktop	દરેક ડેસ્કટૉપ પર PAULGA Vector ટાઇટલ બાર
+	PAULGA Vector Updates	PAULGA Vector અપડેટ્સ
+	PAULGA Vector copies the fonts to {folder}.	PAULGA Vector ફૉન્ટ્સ {folder} માં કૉપિ કરે છે.
+	PAULGA Vector didn't quit normally last time. These documents had unsaved changes:	છેલ્લી વખત PAULGA Vector સામાન્ય રીતે બંધ થયું નહોતું. આ દસ્તાવેજોમાં સાચવ્યા વગરના ફેરફારો હતા:
 	VectorCraft documents: one locked object, updated when the file changes.	VectorCraft દસ્તાવેજો: એક લૉક ઑબ્જેક્ટ, ફાઇલ બદલાય ત્યારે અપડેટ થાય છે.
-	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	VectorCraft સેફ મોડમાં છે: સામાન્ય રીતે શરૂ ન થાય ત્યાં સુધી કોઈ પ્લગ-ઇન લોડ કે ચાલતા નથી.
-	VectorCraft on GitHub	GitHub પર VectorCraft
-	VectorCraft on getartcraft.com	getartcraft.com પર VectorCraft
-	VectorCraft read this script without running it.	VectorCraft એ સ્ક્રિપ્ટ ચલાવ્યા વગર વાંચી.
-	VectorCraft {release} and later (version {n})	VectorCraft {release} અને પછીનાં (સંસ્કરણ {n})
+	PAULGA Vector is in Safe Mode: no plug-ins load or run until it starts normally.	PAULGA Vector સેફ મોડમાં છે: સામાન્ય રીતે શરૂ ન થાય ત્યાં સુધી કોઈ પ્લગ-ઇન લોડ કે ચાલતા નથી.
+	PAULGA Vector read this script without running it.	PAULGA Vector એ સ્ક્રિપ્ટ ચલાવ્યા વગર વાંચી.
+	PAULGA Vector {release} and later (version {n})	PAULGA Vector {release} અને પછીનાં (સંસ્કરણ {n})
 	Vectors	વેક્ટર્સ
 	Version	સંસ્કરણ
 	Version {version} — open-source vector illustration in pure Rust.	સંસ્કરણ {version} — શુદ્ધ Rust માં ઓપન-સોર્સ વેક્ટર ઇલસ્ટ્રેશન.
@@ -4740,7 +4733,7 @@ arrowhead	Feather	પીંછું
 	Web Snap:	વેબ સ્નૅપ:
 	Weight	જાડાઈ
 	Weight:	જાડાઈ:
-	Welcome to VectorCraft	VectorCraft માં સ્વાગત છે
+	Welcome to PAULGA Vector	PAULGA Vector માં સ્વાગત છે
 	When pasting text	ટેક્સ્ટ ચોંટાડતી વખતે
 	White	સફેદ
 	Wide Blurry	પહોળું ઝાંખું

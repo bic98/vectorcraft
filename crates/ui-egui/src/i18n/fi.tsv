@@ -31,17 +31,16 @@
 	Chop Design	Leikkaa malli
 	Scale Design	Skaalaa malli
 	Glowing Edges…	Hehkuvat reunat…
-	About VectorCraft	Tietoja VectorCraftista
+	About PAULGA Vector	Tietoja PAULGA Vectorista
 	Align to Path	Tasaa polkuun
 	Cut Path at Selected Anchor Points	Leikkaa polku valituista ankkuripisteistä
-	Join Our Discord	Liity Discordiimme
 	Language	Kieli
 	UI Brightness	Käyttöliittymän kirkkaus
 	Dark	Tumma
 	Medium Dark	Keskitumma
 	Medium Light	Keskivaalea
 	Light	Vaalea
-	Quit VectorCraft	Lopeta VectorCraft
+	Quit PAULGA Vector	Lopeta PAULGA Vector
 # Artwork drag between document tabs.
 	Drop Artwork	Pudota kuvitus
 @id	language.name	Suomi
@@ -147,7 +146,7 @@
 	Keyboard Shortcuts…	Pikanäppäimet…
 	Import Shortcut Set	Tuo pikanäppäinjoukko
 	Import Shortcut Set…	Tuo pikanäppäinjoukko…
-	Each entry of the file is matched to a VectorCraft tool, command or panel. Check the matches and answer what is left.	Tiedoston jokainen merkintä vastaa VectorCraftin työkalua, komentoa tai paneelia. Tarkista vastaavuudet ja vastaa jäljelle jääviin.
+	Each entry of the file is matched to a PAULGA Vector tool, command or panel. Check the matches and answer what is left.	Tiedoston jokainen merkintä vastaa PAULGA Vectorin työkalua, komentoa tai paneelia. Tarkista vastaavuudet ja vastaa jäljelle jääviin.
 	Keys	Näppäimet
 	The file writes keys and modifiers as codes. Check the proposed meanings and answer the codes that are not known yet.	Tiedosto tallentaa näppäimet ja muuntonäppäimet koodeina. Tarkista ehdotetut merkitykset ja vastaa koodeihin, joita ei vielä tunneta.
 	Click, then press the key this code stands for (Esc cancels)	Napsauta ja paina näppäintä, jota tämä koodi tarkoittaa (Esc peruuttaa)
@@ -157,7 +156,7 @@
 	not known yet	ei vielä tiedossa
 	Shortcuts	Pikanäppäimet
 	In the File	Tiedostossa
-	In VectorCraft	VectorCraftissa
+	In PAULGA Vector	PAULGA Vectorissa
 	Needs Attention Only	Vain huomiota vaativat
 	Ready	Valmis
 	Needs a choice	Vaatii valinnan
@@ -181,7 +180,7 @@
 	Forget Import Matches	Unohda tuonnin vastaavuudet
 @plural	agrees with {n} default shortcut|agrees with {n} default shortcuts	vastaa {n} oletuspikanäppäintä|vastaa {n} oletuspikanäppäintä
 @plural	{n} part of the file wasn't read|{n} parts of the file weren't read	{n} tiedoston osa jäi lukematta|{n} tiedoston osaa jäi lukematta
-@msg	This shortcut file is in a form VectorCraft can't read.	Tämä pikanäppäintiedosto on muodossa, jota VectorCraft ei pysty lukemaan.
+@msg	This shortcut file is in a form PAULGA Vector can't read.	Tämä pikanäppäintiedosto on muodossa, jota PAULGA Vector ei pysty lukemaan.
 @msg	not a shortcut set: the text doesn't start with a slash name and an opening brace	ei pikanäppäinjoukko: teksti ei ala vinoviivalla alkavalla nimellä ja avaavalla aaltosulkeella
 	Preferences…	Asetukset…
 	Object	Objekti
@@ -959,11 +958,8 @@
 	Save Swatch Library…	Tallenna värimallikirjasto…
 	Symbol Libraries	Symbolikirjastot
 	Help	Ohje
-	ArtCraft Website	ArtCraft-verkkosivusto
-	VectorCraft on getartcraft.com	VectorCraft getartcraft.comissa
-	VectorCraft on GitHub	VectorCraft GitHubissa
 	Search Commands…	Hae komentoja…
-	VectorCraft Help…	VectorCraft-ohje…
+	PAULGA Vector Help…	PAULGA Vector-ohje…
 	Auto Color	Automaattinen väri
 	Automatic	Automaattinen
 	Isolate Selected Group	Eristä valittu ryhmä
@@ -1027,7 +1023,7 @@
 	Dock Control Bar	Telakoi ohjauspalkki
 	Float Tool Group	Kelluta työkaluryhmä
 	Services	Palvelut
-	Hide VectorCraft	Piilota VectorCraft
+	Hide PAULGA Vector	Piilota PAULGA Vector
 	Hide Others	Piilota muut
 	Minimize	Pienennä
 	Zoom	Zoomaa
@@ -1107,10 +1103,10 @@
 	Stained Glass…	Lasimaalaus…
 	Texturizer…	Teksturoija…
 	System Title Bar	Järjestelmän otsikkorivi
-	VectorCraft Title Bar on Every Desktop	VectorCraftin otsikkorivi kaikissa työpöytäympäristöissä
+	PAULGA Vector Title Bar on Every Desktop	PAULGA Vectorin otsikkorivi kaikissa työpöytäympäristöissä
 	The VECTORCRAFT_TITLEBAR environment variable chooses the title bar while it is set.	Ympäristömuuttuja VECTORCRAFT_TITLEBAR valitsee otsikkorivin niin kauan kuin se on asetettu.
 	System Title Bar takes precedence over this option while it is on.	Järjestelmän otsikkorivi ohittaa tämän asetuksen niin kauan kuin se on käytössä.
-	This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off.	Niin kauan kuin VectorCraftin otsikkorivi kaikissa työpöytäympäristöissä ei ole käytössä, tämä työpöytäympäristö piirtää ikkunan otsikkorivin, oli tämä asetus käytössä tai ei.
+	This desktop draws the window's title bar with this option on or off while PAULGA Vector Title Bar on Every Desktop is off.	Niin kauan kuin PAULGA Vectorin otsikkorivi kaikissa työpöytäympäristöissä ei ole käytössä, tämä työpöytäympäristö piirtää ikkunan otsikkorivin, oli tämä asetus käytössä tai ei.
 	Exit	Lopeta
 	Distort	Vääristä
 	Diffuse Glow…	Hajautettu hehku…
@@ -2909,7 +2905,7 @@ digits	Malayalam	Malajalam
 @plural	{n} folder or file couldn't be read|{n} folders or files couldn't be read	{n} kansiota tai tiedostoa ei voitu lukea|{n} kansiota tai tiedostoa ei voitu lukea
 	The search stopped at its limit: search a smaller folder.	Haku pysähtyi rajaansa: hae pienemmästä kansiosta.
 	Copy only fonts you own or are licensed to install.	Kopioi vain fontteja, jotka omistat tai joiden asentamiseen sinulla on lisenssi.
-	VectorCraft copies the fonts to {folder}.	VectorCraft kopioi fontit kansioon {folder}.
+	PAULGA Vector copies the fonts to {folder}.	PAULGA Vector kopioi fontit kansioon {folder}.
 @plural	Apply to All ({n} more missing)|Apply to All ({n} more missing)	Käytä kaikkiin ({n} muu puuttuu)|Käytä kaikkiin ({n} muuta puuttuu)
 	Ignore	Ohita
 	Linked File Not Found	Linkitettyä tiedostoa ei löydy
@@ -3184,7 +3180,7 @@ digits	Malayalam	Malajalam
 	3 Color Job	3 värin työ
 	Recover Documents	Palauta asiakirjat
 	Restored documents open unsaved: save them to keep them.	Palautetut asiakirjat avautuvat tallentamattomina: tallenna ne, jos haluat säilyttää ne.
-	VectorCraft didn't quit normally last time. These documents had unsaved changes:	VectorCraft ei sulkeutunut normaalisti viime kerralla. Näissä asiakirjoissa oli tallentamattomia muutoksia:
+	PAULGA Vector didn't quit normally last time. These documents had unsaved changes:	PAULGA Vector ei sulkeutunut normaalisti viime kerralla. Näissä asiakirjoissa oli tallentamattomia muutoksia:
 	Do you want to save the changes you made to “{name}”?	Haluatko tallentaa asiakirjaan ”{name}” tekemäsi muutokset?
 	Don't Save	Älä tallenna
 	Your changes will be lost if you don't save them.	Muutokset menetetään, jos niitä ei tallenneta.
@@ -3267,7 +3263,7 @@ antiAlias	Sharp	Terävä
 	[PDF/X-3:2002]	[PDF/X-3:2002]
 	PDF/X-4:2010	PDF/X-4:2010
 	[PDF/X-4:2010]	[PDF/X-4:2010]
-	Keeps the document editable: VectorCraft reopens the PDF with nothing lost. For files you'll edit again.	Pitää asiakirjan muokattavana: VectorCraft avaa PDF:n uudelleen ilman menetyksiä. Tiedostoille, joita muokataan uudelleen.
+	Keeps the document editable: PAULGA Vector reopens the PDF with nothing lost. For files you'll edit again.	Pitää asiakirjan muokattavana: PAULGA Vector avaa PDF:n uudelleen ilman menetyksiä. Tiedostoille, joita muokataan uudelleen.
 	Compress text and line art	Pakkaa teksti ja viivapiirrokset
 	Compression	Pakkaus
 	Compression › Color › Above Ppi	Pakkaus › Väri › Yli ppi
@@ -3355,7 +3351,7 @@ antiAlias	Sharp	Terävä
 	Selected Swatches Only (0)	Vain valitut värimallit (0)
 	User Defined Libraries	Käyttäjän määrittämät kirjastot
 	Copy Report	Kopioi raportti
-	VectorCraft read this script without running it.	VectorCraft luki tämän komentosarjan suorittamatta sitä.
+	PAULGA Vector read this script without running it.	PAULGA Vector luki tämän komentosarjan suorittamatta sitä.
 	Needs nothing beyond plain JavaScript	Tarvitsee vain tavallista JavaScriptiä
 	Needs the script language's own objects or directives	Tarvitsee komentosarjakielen omia objekteja tai direktiivejä
 	Needs the document model	Tarvitsee asiakirjamallin
@@ -4634,11 +4630,7 @@ effect	Regular	Normaali
 	Quickly start a new file	Aloita uusi tiedosto nopeasti
 	Recent Files	Viimeisimmät tiedostot
 	Vector illustration — fast, open, scriptable.	Vektorikuvitusta – nopea, avoin, skriptattava.
-	Welcome to VectorCraft	Tervetuloa VectorCraftiin
-	ArtCraft website	ArtCraftin verkkosivusto
-	Discord	Discord
-	Join our Discord	Liity Discordiimme
-	Join the ArtCraft community on Discord (discord.gg/artcraft)	Liity ArtCraft-yhteisöön Discordissa (discord.gg/artcraft)
+	Welcome to PAULGA Vector	Tervetuloa PAULGA Vectoriin
 	Source code on GitHub	Lähdekoodi GitHubissa
 	All Tools	Kaikki työkalut
 	Draw	Piirrä
@@ -4683,9 +4675,9 @@ font-technology	Variable	Muuttuvat
 	Installed plug-in {}	Asennettu laajennus {}
 	Revert to the saved version of “{name}”?	Palautetaanko tiedoston ”{name}” tallennettu versio?
 	Replace “{name}”, the file this document was opened from?	Korvataanko ”{name}”, tiedosto, josta tämä asiakirja avattiin?
-	Opening it left out what VectorCraft can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Avattaessa jätettiin pois se, mitä VectorCraft ei vielä osaa lukea ({what}), joten korvaaminen hävittää sen pysyvästi. Säilytä se tallentamalla toisella nimellä.
+	Opening it left out what PAULGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it.	Avattaessa jätettiin pois se, mitä PAULGA Vector ei vielä osaa lukea ({what}), joten korvaaminen hävittää sen pysyvästi. Säilytä se tallentamalla toisella nimellä.
 	“{name}” already exists. Replace it?	”{name}” on jo olemassa. Korvataanko se?
-	The name in the save panel was “{typed}”; VectorCraft added the file type's extension. Replacing the file overwrites its contents.	Tallennusikkunan nimi oli ”{typed}”, ja VectorCraft lisäsi tiedostotyypin tunnisteen. Tiedoston korvaaminen kirjoittaa sen sisällön yli.
+	The name in the save panel was “{typed}”; PAULGA Vector added the file type's extension. Replacing the file overwrites its contents.	Tallennusikkunan nimi oli ”{typed}”, ja PAULGA Vector lisäsi tiedostotyypin tunnisteen. Tiedoston korvaaminen kirjoittaa sen sisällön yli.
 	Saved {path}	Tallennettu {path}
 	Saving	Tallennetaan
 	Saving {}	Tallennetaan {}
@@ -4707,7 +4699,7 @@ font-technology	Variable	Muuttuvat
 	Dashed Line	Katkoviiva
 	Panel menu	Paneelivalikko
 	Unembed…	Poista upotus…
-	Applies the next time VectorCraft starts.	Tulee voimaan, kun VectorCraft käynnistetään seuraavan kerran.
+	Applies the next time PAULGA Vector starts.	Tulee voimaan, kun PAULGA Vector käynnistetään seuraavan kerran.
 	Enable Contextual Task Bar	Ota kontekstuaalinen tehtäväpalkki käyttöön
 	Next	Seuraava
 	OK	OK
@@ -4797,7 +4789,7 @@ font-technology	Variable	Muuttuvat
 	Snaps drawing, moving and scaling to the grid's subdivisions, even while the grid is hidden; while it is on, Snap to Pixel does not apply.	Kohdistaa piirtämisen, siirtämisen ja skaalaamisen ruudukon jakoihin myös silloin, kun ruudukko on piilossa; kun asetus on päällä, Kohdista pikseliin ei ole käytössä.
 	The color of guides that are not selected; an artboard with a Guide Label draws its own guides in the label's color instead.	Valitsemattomien apuviivojen väri; piirtoalusta, jolla on apuviivojen tunniste, piirtää omat apuviivansa tunnisteen värillä.
 	Draws guides as solid lines or as dots, including the guides already in the document.	Piirtää apuviivat yhtenäisinä viivoina tai pisteinä, myös asiakirjassa jo olevat apuviivat.
-	With this on, guides are locked when VectorCraft starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Kun asetus on päällä, apuviivat ovat lukittuina VectorCraftin käynnistyessä; asetuksen muuttaminen lukitsee tai avaa ne heti, ja Näytä › Apuviivat › Lukitse apuviivat muuttaa lukitusta edelleen.
+	With this on, guides are locked when PAULGA Vector starts; changing this option locks or unlocks them at once, and View › Guides › Lock Guides still changes the lock.	Kun asetus on päällä, apuviivat ovat lukittuina PAULGA Vectorin käynnistyessä; asetuksen muuttaminen lukitsee tai avaa ne heti, ja Näytä › Apuviivat › Lukitse apuviivat muuttaa lukitusta edelleen.
 	With this on, holding Cmd/Ctrl as you start dragging from a ruler makes a guide on the active artboard only, or a canvas guide with the Artboard tool.	Kun asetus on päällä, Cmd/Ctrl pohjassa viivaimesta vetämisen alussa tekee apuviivan vain aktiiviselle piirtoalustalle, tai piirtoalustatyökalulla koko piirtopohjan apuviivan.
 	The color of the grid; the lines between major gridlines are drawn in a fainter shade of it.	Ruudukon väri; pääruudukkoviivojen väliset viivat piirretään sen vaaleammalla sävyllä.
 	Draws the grid as lines, or as dots along the major gridlines at each subdivision.	Piirtää ruudukon viivoina tai pisteinä pääruudukkoviivoja pitkin jokaisen jaon kohdalla.
@@ -4833,8 +4825,8 @@ font-technology	Variable	Muuttuvat
 	On the desktop, the .wasm plug-ins in this folder load at startup and when you click OK with a new folder here, except in Safe Mode; the web version does not load them.	Työpöytäversiossa tämän kansion .wasm-laajennukset ladataan käynnistettäessä ja kun napsautat OK uuden kansion kanssa tässä, paitsi vikasietotilassa; verkkoversio ei lataa niitä.
 	Normal keeps each plug-in's own limits; with Large, a plug-in filter or command may run at least 250 million instructions besides those for its input. The time limit stays the same.	Normaali säilyttää kunkin laajennuksen omat rajat; Suuri-asetuksella laajennuksen suodin tai komento voi suorittaa vähintään 250 miljoonaa käskyä syötteensä käskyjen lisäksi. Aikaraja pysyy samana.
 	How many instructions each run of a plug-in object filter may use; Large allows more than Normal with the same 60-second limit. Heavy filters keep their own budget.	Kuinka monta käskyä laajennuksen objektisuotimen kukin suorituskerta saa käyttää; Suuri sallii enemmän kuin Normaali samalla 60 sekunnin rajalla. Raskaat suotimet säilyttävät oman budjettinsa.
-	The first scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	Ensimmäinen työlevyvalinta: Startup, None tai kansiopolku; VectorCraft tallentaa sen, mutta ei vielä käytä työlevyjä.
-	The second scratch disk choice: Startup, None or a folder path; VectorCraft stores it but does not use scratch disks yet.	Toinen työlevyvalinta: Startup, None tai kansiopolku; VectorCraft tallentaa sen, mutta ei vielä käytä työlevyjä.
+	The first scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	Ensimmäinen työlevyvalinta: Startup, None tai kansiopolku; PAULGA Vector tallentaa sen, mutta ei vielä käytä työlevyjä.
+	The second scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.	Toinen työlevyvalinta: Startup, None tai kansiopolku; PAULGA Vector tallentaa sen, mutta ei vielä käytä työlevyjä.
 	How light or dark the interface is.	Kuinka vaalea tai tumma käyttöliittymä on.
 	The set of colors the interface is drawn in.	Värit, joilla käyttöliittymä piirretään.
 	The color of controls that are on, chosen or focused; the menu is dimmed while the Color Scheme has an accent of its own.	Päällä olevien, valittujen tai kohdistettujen säätimien väri; valikko on himmennetty, kun Väriteemalla on oma korostusvärinsä.
@@ -4843,10 +4835,10 @@ font-technology	Variable	Muuttuvat
 	Shows each tool group's name above its tools in the toolbar; off, the groups follow one another with nothing between them.	Näyttää kunkin työkaluryhmän nimen sen työkalujen yläpuolella työkalurivissä; pois päältä ryhmät seuraavat toisiaan ilman mitään välissä.
 	From now on, documents you open or create open as tabs; off, each opens in a floating window. Documents already open stay where they are.	Tästä lähtien avaamasi tai luomasi asiakirjat avautuvat välilehtinä; pois päältä kukin avautuu kelluvaan ikkunaan. Jo avoinna olevat asiakirjat pysyvät paikoillaan.
 	Makes the document tabs taller and their names larger.	Tekee asiakirjojen välilehdistä korkeampia ja niiden nimistä suurempia.
-	From the next start, the system draws the window's title bar where VectorCraft would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	Seuraavasta käynnistyksestä alkaen järjestelmä piirtää ikkunan otsikkorivin siellä, missä VectorCraft muuten piirtäisi omansa; Linuxissa ja BSD-järjestelmissä VECTORCRAFT_TITLEBAR-muuttuja menee edelle.
-	From the next start, VectorCraft draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	Seuraavasta käynnistyksestä alkaen VectorCraft piirtää ikkunan otsikkorivin silloinkin, kun työpöytä piirtäisi sen, ellei Järjestelmän otsikkorivi ole päällä tai VECTORCRAFT_TITLEBAR-muuttuja valitse sitä.
+	From the next start, the system draws the window's title bar where PAULGA Vector would otherwise draw its own; on Linux and the BSDs, the VECTORCRAFT_TITLEBAR variable takes precedence.	Seuraavasta käynnistyksestä alkaen järjestelmä piirtää ikkunan otsikkorivin siellä, missä PAULGA Vector muuten piirtäisi omansa; Linuxissa ja BSD-järjestelmissä VECTORCRAFT_TITLEBAR-muuttuja menee edelle.
+	From the next start, PAULGA Vector draws the window's title bar even where the desktop would draw it, unless System Title Bar is on or the VECTORCRAFT_TITLEBAR variable chooses it.	Seuraavasta käynnistyksestä alkaen PAULGA Vector piirtää ikkunan otsikkorivin silloinkin, kun työpöytä piirtäisi sen, ellei Järjestelmän otsikkorivi ole päällä tai VECTORCRAFT_TITLEBAR-muuttuja valitse sitä.
 	Makes the interface larger or smaller; art on the canvas keeps its size at the same zoom.	Suurentaa tai pienentää käyttöliittymää; kankaalla oleva kuvitus säilyttää kokonsa samalla zoomauksella.
-	The tool pointers VectorCraft draws grow and shrink with UI Scaling; off, they keep their size.	VectorCraftin piirtämät työkaluosoittimet kasvavat ja pienenevät Käyttöliittymän skaalauksen mukana; pois päältä ne säilyttävät kokonsa.
+	The tool pointers PAULGA Vector draws grow and shrink with UI Scaling; off, they keep their size.	PAULGA Vectorin piirtämät työkaluosoittimet kasvavat ja pienenevät Käyttöliittymän skaalauksen mukana; pois päältä ne säilyttävät kokonsa.
 	The language of the interface; Auto uses the system's language. The dialog switches language as soon as you choose one.	Käyttöliittymän kieli; Automaattinen käyttää järjestelmän kieltä. Valintaikkuna vaihtaa kielen heti, kun valitset sellaisen.
 	Animated Zoom works only while this is on; off, Animated Zoom is dimmed and zooming does not animate.	Animoitu zoomaus toimii vain, kun tämä on päällä; pois päältä Animoitu zoomaus on himmennetty eikä zoomausta animoida.
 	The wheel's zoom glides in, and the Zoom tool zooms as you drag sideways or hold it down; off, the Zoom tool zooms to the area you drag across.	Rullalla zoomaus liukuu pehmeästi, ja Zoomaustyökalu zoomaa, kun vedät sivulle tai pidät sitä painettuna; pois päältä Zoomaustyökalu zoomaa alueeseen, jonka yli vedät.
@@ -4856,7 +4848,7 @@ font-technology	Variable	Muuttuvat
 	From the next start, the window shows frames without waiting for the display to refresh, at most 240 a second; off, the display paces them. A present mode set at launch overrides it.	Seuraavasta käynnistyksestä alkaen ikkuna näyttää kuvat odottamatta näytön virkistystä, enintään 240 sekunnissa; pois päältä näyttö tahdittaa ne. Käynnistettäessä asetettu esitystila ohittaa sen.
 	The most undo steps each document keeps; lowering it drops the oldest steps when you click OK. Steps can also go sooner when they use too much memory.	Kumoamisvaiheiden enimmäismäärä, jonka kukin asiakirja säilyttää; pienempi luku poistaa vanhimmat vaiheet, kun napsautat OK. Vaiheita voi poistua aiemmin, jos ne vievät liikaa muistia.
 	Shows the artwork changing while you drag; off, outlines follow the drag and the artwork changes when you release. A ruler guide always moves as you drag.	Näyttää kuvituksen muuttuvan vetäessäsi; pois päältä ääriviivat seuraavat vetoa ja kuvitus muuttuu, kun vapautat. Viivaimen apuviiva liikkuu aina vetäessäsi.
-	How many worker threads draw the artwork; -1 uses one fewer than the cores VectorCraft may use, at most 8, and 0 uses none. The web version always uses none.	Montako työsäiettä piirtää kuvituksen; -1 käyttää yhden vähemmän kuin VectorCraftin käytettävissä olevia ytimiä, enintään 8, ja 0 ei yhtään. Verkkoversio ei käytä koskaan yhtään.
+	How many worker threads draw the artwork; -1 uses one fewer than the cores PAULGA Vector may use, at most 8, and 0 uses none. The web version always uses none.	Montako työsäiettä piirtää kuvituksen; -1 käyttää yhden vähemmän kuin PAULGA Vectorin käytettävissä olevia ytimiä, enintään 8, ja 0 ei yhtään. Verkkoversio ei käytä koskaan yhtään.
 	From the next start on a Wayland desktop, X11 (XWayland) opens the window through XWayland; the other choices do so only when a pen is attached.	Seuraavasta käynnistyksestä alkaen Wayland-työpöydällä X11 (XWayland) avaa ikkunan XWaylandin kautta; muut valinnat tekevät niin vain, kun kynä on liitettynä.
 	From the next start, the desktop version shows frames without waiting for the display's refresh, at most 240 a second; off, the display paces them.	Seuraavasta käynnistyksestä alkaen työpöytäversio näyttää ruudut odottamatta näytön virkistystä, enintään 240 sekunnissa; pois päältä näyttö tahdittaa ne.
 	The larger budget raises each object filter run's base instructions fivefold and keeps the same allowance per input byte; heavy filters, live effects, exporters and importers keep their own limits.	Suurempi budjetti viisinkertaistaa jokaisen objektisuodattimen ajon peruskäskyt ja pitää saman lisän syötetavua kohden; raskaat suodattimet, live-tehosteet, viejät ja tuojat pitävät omat rajansa.
@@ -4865,9 +4857,9 @@ font-technology	Variable	Muuttuvat
 	On the desktop, exports to files and packages are written in the background while you keep editing, except 3D exports; off, you wait for them.	Työpöytäversiossa viennit tiedostoihin ja paketit kirjoitetaan taustalla, kun jatkat muokkausta, 3D-vientejä lukuun ottamatta; pois päältä odotat niitä.
 	Every few minutes, keeps a recovery copy of each document with unsaved changes made since its last copy; off, no timed copies are made.	Tekee muutaman minuutin välein palautuskopion jokaisesta asiakirjasta, jossa on tallentamattomia muutoksia sen edellisen kopion jälkeen; pois päältä ajastettuja kopioita ei tehdä.
 	How many minutes pass between recovery copies while Automatically Save Recovery Data is on.	Kuinka monta minuuttia palautuskopioiden välillä kuluu, kun Tallenna palautustiedot automaattisesti on päällä.
-	On the desktop, the folder recovery copies are kept in; leave it blank for VectorCraft's own folder. The web version keeps them in the browser.	Työpöytäversiossa kansio, jossa palautuskopioita säilytetään; jätä tyhjäksi, niin käytetään VectorCraftin omaa kansiota. Verkkoversio säilyttää ne selaimessa.
+	On the desktop, the folder recovery copies are kept in; leave it blank for PAULGA Vector's own folder. The web version keeps them in the browser.	Työpöytäversiossa kansio, jossa palautuskopioita säilytetään; jätä tyhjäksi, niin käytetään PAULGA Vectorin omaa kansiota. Verkkoversio säilyttää ne selaimessa.
 	No timed recovery copies are made of documents with more than 20,000 objects.	Asiakirjoista, joissa on yli 20 000 objektia, ei tehdä ajastettuja palautuskopioita.
-	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and VectorCraft still remembers up to 30.	Avaa viimeisimmät tiedostot ja Aloitus-näkymä luettelevat enintään näin monta viimeisintä tiedostoa; 0 ei luettele yhtään, ja VectorCraft muistaa silti enintään 30.
+	Open Recent Files and the Home screen list at most this many recent files; 0 lists none, and PAULGA Vector still remembers up to 30.	Avaa viimeisimmät tiedostot ja Aloitus-näkymä luettelevat enintään näin monta viimeisintä tiedostoa; 0 ei luettele yhtään, ja PAULGA Vector muistaa silti enintään 30.
 	When a document opens, a linked EPS image that shows its saved preview keeps it instead of reading the EPS file again; changed files still follow Update Links.	Kun asiakirja avataan, linkitetty EPS-kuva, joka näyttää tallennetun esikatselunsa, säilyttää sen eikä lue EPS-tiedostoa uudelleen; muuttuneet tiedostot noudattavat silti Päivitä linkit -asetusta.
 	In Pixel Preview, images are drawn smoothed; off, their pixels show with hard edges. Outside Pixel Preview, images are always smoothed.	Pikseliesikatselussa kuvat piirretään pehmennettyinä; pois päältä niiden pikseleillä on terävät reunat. Pikseliesikatselun ulkopuolella kuvat pehmennetään aina.
 	PDF Text	PDF-teksti
@@ -4876,13 +4868,13 @@ font-technology	Variable	Muuttuvat
 	When a linked file changes, Automatically reads it again, Ask When Modified asks you first, and Manually leaves it and shows a note in the status bar.	Kun linkitetty tiedosto muuttuu, Automaattisesti lukee sen uudelleen, Kysy, kun muokattu kysyy ensin, ja Manuaalisesti jättää sen ennalleen ja näyttää ilmoituksen tilarivillä.
 	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for VectorCraft Templates in your documents folder.	Työpöytäversiossa kansio, josta Uusi mallipohjasta… ja Tallenna mallipohjana… alkavat; jätä tyhjäksi, niin käytetään asiakirjakansiosi VectorCraft Templates -kansiota.
 	Edit Original opens a linked file in the system's default app for its type; off, a linked raster image opens in PhotoCraft where it is installed.	Muokkaa alkuperäistä avaa linkitetyn tiedoston järjestelmän oletussovelluksessa sen tyypin mukaan; pois päältä linkitetty rasterikuva avautuu PhotoCraftissa, jos se on asennettu.
-	A file saved by an older VectorCraft version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	VectorCraftin vanhemmalla versiolla tallennettu tiedosto avautuu nimensä perässä [Converted], ja Tallenna kysyy tallennuspaikan; pois päältä Tallenna korvaa tiedoston.
+	A file saved by an older PAULGA Vector version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	PAULGA Vectorin vanhemmalla versiolla tallennettu tiedosto avautuu nimensä perässä [Converted], ja Tallenna kysyy tallennuspaikan; pois päältä Tallenna korvaa tiedoston.
 	VectorCraft files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	VectorCraft-tiedostot ja -mallipohjat tallennetaan pakattuina, jolloin ne ovat pienempiä, ellei tallennus määrää toisin; tallennukset versioille, jotka eivät avaa pakattuja tiedostoja, jäävät pakkaamattomiksi.
 	Copy and Cut also give other apps SVG code of the art; on the desktop, the code is not copied as text when the art embeds more than 1 MiB of images.	Kopioi ja Leikkaa antavat muille sovelluksille myös piirroksen SVG-koodin; työpöydällä koodia ei kopioida tekstinä, kun piirros upottaa yli 1 MiB kuvia.
 	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	Windowsissa Kopioi ja Leikkaa antavat muille sovelluksille myös piirroksen PDF:n; muut alustat eivät vielä kopioi PDF:ää.
-	VectorCraft stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	VectorCraft tallentaa tämän valinnan, mutta Kopioi ja Leikkaa eivät vielä käytä vanhan vektorileikepöydän muotoa.
-	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; VectorCraft stores the choice but does not use it yet.	Säilytä polut tai Säilytä ulkoasu ja päällepainatukset vanhalle vektorileikepöydälle; VectorCraft tallentaa valinnan, mutta ei vielä käytä sitä.
-	Keep Formatting keeps the styles of text copied from VectorCraft type when it is pasted into type; Keep Plain Text gives it the style where it lands.	Säilytä muotoilu säilyttää VectorCraftin tekstiobjektista kopioidun tekstin tyylit, kun se liitetään tekstiobjektiin; Säilytä pelkkä teksti antaa sille liittämiskohdan tyylin.
+	PAULGA Vector stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	PAULGA Vector tallentaa tämän valinnan, mutta Kopioi ja Leikkaa eivät vielä käytä vanhan vektorileikepöydän muotoa.
+	Preserve Paths or Preserve Appearance and Overprints for the legacy vector clipboard; PAULGA Vector stores the choice but does not use it yet.	Säilytä polut tai Säilytä ulkoasu ja päällepainatukset vanhalle vektorileikepöydälle; PAULGA Vector tallentaa valinnan, mutta ei vielä käytä sitä.
+	Keep Formatting keeps the styles of text copied from PAULGA Vector type when it is pasted into type; Keep Plain Text gives it the style where it lands.	Säilytä muotoilu säilyttää PAULGA Vectorin tekstiobjektista kopioidun tekstin tyylit, kun se liitetään tekstiobjektiin; Säilytä pelkkä teksti antaa sille liittämiskohdan tyylin.
 	Display All Blacks as Rich Black shows pure CMYK black (black ink alone at 100%) as RGB black on the canvas; Display All Blacks Accurately converts it through the CMYK working space.	Näytä kaikki mustat syvämustina näyttää puhtaan CMYK-mustan (pelkkä musta muste 100 %:na) RGB-mustana piirtopinnalla; Näytä kaikki mustat tarkasti muuntaa sen työ-CMYK-väriavaruuden kautta.
 	Output All Blacks as Rich Black draws pure CMYK black as RGB black in RGB and grayscale raster exports and Print as Bitmap; it does not change vector exports, CMYK JPEG, TIFF and PSD, or other printing.	Tulosta kaikki mustat syvämustina piirtää puhtaan CMYK-mustan RGB-mustana RGB- ja harmaasävyrasterivienneissä ja Tulosta bittikarttana -asetuksella; se ei muuta vektorivientejä, CMYK-JPEG-, -TIFF- ja -PSD-tiedostoja eikä muuta tulostusta.
 	On a touch screen, switches to the Touch workspace; turning this off, or losing the touch screen, goes back to the workspace it switched from.	Kosketusnäytöllä vaihtaa kosketustyötilaan; asetuksen poistaminen käytöstä tai kosketusnäytön katoaminen palauttaa työtilan, josta vaihdettiin.
@@ -5568,7 +5560,7 @@ liquify-list-end	{0}, {1}	{0} ja {1}
 @msg	can't encode the document: {0}	asiakirjaa ei voi koodata: {0}
 @msg	can't parse shortcut `{c}`	pikanäppäintä `{c}` ei voi jäsentää
 @msg	can't parse shortcut `{s}` for `{k}`	pikanäppäintä `{s}` kohteelle `{k}` ei voi jäsentää
-@msg	can't save version {0}: VectorCraft writes versions {MIN_VERSION} to {VERSION}	versiota {0} ei voi tallentaa: VectorCraft kirjoittaa versioita {MIN_VERSION}–{VERSION}
+@msg	can't save version {0}: PAULGA Vector writes versions {MIN_VERSION} to {VERSION}	versiota {0} ei voi tallentaa: PAULGA Vector kirjoittaa versioita {MIN_VERSION}–{VERSION}
 @msg	can't write .{ext} images	.{ext}-kuvia ei voi kirjoittaa
 @msg	cannot distort a zero-size bounding box	nollakokoista rajausruutua ei voi vääristää
 @msg	cannot read PDF: {0}	ei voi lukea PDF-tiedostoa: {0}
@@ -5598,7 +5590,7 @@ liquify-list-end	{0}, {1}	{0} ja {1}
 @msg	empty brush stroke	tyhjä sivellinviiva
 @msg	empty cutter	tyhjä leikkaaja
 @msg	empty path	tyhjä polku
-@msg	file version {0} is newer than this VectorCraft supports ({VERSION})	tiedostoversio {0} on uudempi kuin tämä VectorCraft tukee ({VERSION})
+@msg	file version {0} is newer than this PAULGA Vector supports ({VERSION})	tiedostoversio {0} on uudempi kuin tämä PAULGA Vector tukee ({VERSION})
 @msg	freeform point {i} needs `at` [x, y] and a valid `color`	vapaamuotoinen piste {i} tarvitsee arvon `at` [x, y] ja kelvollisen arvon `color`
 @msg	freeform line {i} must be an array of point indices	vapaamuotoisen viivan {i} on oltava pisteindeksien taulukko
 @msg	give both `start` and `end` [x, y] (or neither)	anna sekä `start` että `end` [x, y] (tai ei kumpaakaan)
@@ -5626,9 +5618,9 @@ liquify-list-end	{0}, {1}	{0} ja {1}
 @msg	{label} files hold real numbers up to {max}, and the page of artboard {n}, {side} pt long, needs larger ones: choose PDF 1.6 or later without a PDF/X standard, or a smaller artboard	{label}-tiedostot sallivat reaaliluvut enintään {max}, ja piirtoalustan {n} sivu, {side} pt pitkä, tarvitsee suurempia: valitse PDF 1.6 tai uudempi ilman PDF/X-standardia tai pienempi piirtoalusta
 @msg	invalid image data for `{0}`	virheellinen kuvadata kohteelle `{0}`
 @msg	invalid parameters for `{cmd}`: {msg}	virheelliset parametrit kohteelle `{cmd}`: {msg}
-@msg	is not an image VectorCraft reads	ei ole kuva, jota VectorCraft lukee
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know	se käyttää kohdetta `{at}`, jota VectorCraftin PostScript-lukija ei tunne
-@msg	it uses `{at}`, which VectorCraft's PostScript reader doesn't know, in {procs}	se käyttää kohdetta `{at}`, jota VectorCraftin PostScript-lukija ei tunne, proseduurissa {procs}
+@msg	is not an image PAULGA Vector reads	ei ole kuva, jota PAULGA Vector lukee
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know	se käyttää kohdetta `{at}`, jota PAULGA Vectorin PostScript-lukija ei tunne
+@msg	it uses `{at}`, which PAULGA Vector's PostScript reader doesn't know, in {procs}	se käyttää kohdetta `{at}`, jota PAULGA Vectorin PostScript-lukija ei tunne, proseduurissa {procs}
 @msg	its Windows metafile preview was opened instead, which may simplify the art	sen sijaan avattiin sen Windows-metatiedoston esikatselu, mikä voi yksinkertaistaa kuvitusta
 @msg	its preview was placed instead, at screen resolution	sen sijaan sijoitettiin sen esikatselu näytön tarkkuudella
 @msg	join needs open paths	liittäminen vaatii avoimia polkuja
@@ -5752,7 +5744,7 @@ liquify-list-end	{0}, {1}	{0} ja {1}
 @msg	the action set file is larger than 8 MiB	toimintosarjatiedosto on suurempi kuin 8 MiB
 @msg	`{ID}`: the reference would be larger than {MAX_BYTES} bytes	`{ID}`: viite olisi suurempi kuin {MAX_BYTES} tavua
 @msg	the action set file holds more than 1,000 actions	toimintosarjatiedostossa on yli 1 000 toimintoa
-@msg	the action set file needs a later version of VectorCraft	toimintosarjatiedosto vaatii uudemman VectorCraft-version
+@msg	the action set file needs a later version of PAULGA Vector	toimintosarjatiedosto vaatii uudemman PAULGA Vector-version
 @msg	an action in the action set file has more than 10,000 steps	toimintosarjatiedoston toiminnossa on yli 10 000 vaihetta
 @msg	no such anchor	ankkuria ei ole
 @msg	no such artboard	piirtoalustaa ei ole
@@ -6021,7 +6013,7 @@ liquify-list-end	{0}, {1}	{0} ja {1}
 @msg	not a preferences file: no `format`	ei ole asetustiedosto: `format` puuttuu
 @msg	not a preferences file: no `version`	ei ole asetustiedosto: `version` puuttuu
 @msg	not a preferences file: no `prefs`	ei ole asetustiedosto: `prefs` puuttuu
-@msg	the file was saved by a newer version of VectorCraft (version {v})	tiedosto on tallennettu VectorCraftin uudemmalla versiolla (versio {v})
+@msg	the file was saved by a newer version of PAULGA Vector (version {v})	tiedosto on tallennettu PAULGA Vectorin uudemmalla versiolla (versio {v})
 @msg	the file holds no preferences	tiedostossa ei ole asetuksia
 @msg	`{key}` names a folder, which preferences files leave out	`{key}` nimeää kansion, eikä asetustiedostoissa ole kansioita
 @msg	the file is larger than 1 MB	tiedosto on suurempi kuin 1 Mt
@@ -6139,11 +6131,11 @@ variable-list-end	{0}, {1}	{0} ja {1}
 @msg	Sent to {_1}	Lähetettiin kohteeseen {_1}
 @msg	{_1} files	{_1}-tiedostot
 @msg	The graphics were lost and have been restarted	Grafiikka menetettiin ja se käynnistettiin uudelleen
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary}	Ensin kokeiltu grafiikkasuoritin ei pystynyt näyttämään ikkunaa, joten VectorCraft käynnistyi uudelleen: {summary}
-@msg	The last start of VectorCraft ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	VectorCraftin edellinen käynnistys päättyi grafiikkasuorittimella {name} ennen kuin sen ikkuna tuli näkyviin, joten se käynnistyi: {summary}. Jos haluat kokeilla tätä grafiikkasuoritinta uudelleen, muuta kohtaa Asetukset › Suorituskyky › Grafiikkasuoritin tai käynnistä WGPU_BACKEND-muuttuja asetettuna
-@msg	The last start of VectorCraft ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	VectorCraftin edellinen käynnistys päättyi grafiikkasuorittimien luetteloinnin aikana, joten se käynnistyi pelkällä OpenGL:llä: {summary}. Jos haluat kokeilla muita grafiikkataustoja uudelleen, muuta kohtaa Asetukset › Suorituskyky › Grafiikkasuoritin tai käynnistä WGPU_BACKEND-muuttuja asetettuna
-@msg	Loading VectorCraft…	Ladataan VectorCraftia…
-@msg	VectorCraft failed to start: {e}	VectorCraftin käynnistys epäonnistui: {e}
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary}	Ensin kokeiltu grafiikkasuoritin ei pystynyt näyttämään ikkunaa, joten PAULGA Vector käynnistyi uudelleen: {summary}
+@msg	The last start of PAULGA Vector ended on {name} before its window appeared, so it started on {summary}. To try that graphics processor again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	PAULGA Vectorin edellinen käynnistys päättyi grafiikkasuorittimella {name} ennen kuin sen ikkuna tuli näkyviin, joten se käynnistyi: {summary}. Jos haluat kokeilla tätä grafiikkasuoritinta uudelleen, muuta kohtaa Asetukset › Suorituskyky › Grafiikkasuoritin tai käynnistä WGPU_BACKEND-muuttuja asetettuna
+@msg	The last start of PAULGA Vector ended while it listed the graphics processors, so it started on {summary} with OpenGL alone. To try the other graphics backends again, change Preferences › Performance › Graphics Processor or start with WGPU_BACKEND set	PAULGA Vectorin edellinen käynnistys päättyi grafiikkasuorittimien luetteloinnin aikana, joten se käynnistyi pelkällä OpenGL:llä: {summary}. Jos haluat kokeilla muita grafiikkataustoja uudelleen, muuta kohtaa Asetukset › Suorituskyky › Grafiikkasuoritin tai käynnistä WGPU_BACKEND-muuttuja asetettuna
+@msg	Loading PAULGA Vector…	Ladataan PAULGA Vectoria…
+@msg	PAULGA Vector failed to start: {e}	PAULGA Vectorin käynnistys epäonnistui: {e}
 @msg	A browser with WebGPU or WebGL2 is required.	Vaaditaan selain, joka tukee WebGPU:ta tai WebGL2:ta.
 @msg	The graphics were lost and couldn't be restarted.	Grafiikka menetettiin, eikä sitä voitu käynnistää uudelleen.
 @msg	Your unsaved changes are kept in this browser: reload the page to get them back.	Tallentamattomat muutokset säilytetään tässä selaimessa: lataa sivu uudelleen saadaksesi ne takaisin.
@@ -6177,21 +6169,21 @@ variable-list-end	{0}, {1}	{0} ja {1}
 @msg	it has more than {MAX_NODES} objects	siinä on yli {MAX_NODES} objektia
 @msg	it has no layers	siinä ei ole tasoja
 @msg	it has too many values in a row	siinä on liian monta arvoa rivissä
-@msg	it has {_1}, which VectorCraft doesn't read from it yet	siinä on {_1}, jota VectorCraft ei vielä lue siitä
+@msg	it has {_1}, which PAULGA Vector doesn't read from it yet	siinä on {_1}, jota PAULGA Vector ei vielä lue siitä
 @msg	its objects are nested too deeply	sen objektit ovat liian syvällä sisäkkäin
 @msg	its section ending with `%{end}` doesn't end	sen `%{end}`-merkintään päättyvä osio ei pääty
-@msg	brushes VectorCraft can't read yet were left out of the Brushes panel ({_1})	siveltimet, joita VectorCraft ei vielä osaa lukea, jätettiin pois Siveltimet-paneelista ({_1})
+@msg	brushes PAULGA Vector can't read yet were left out of the Brushes panel ({_1})	siveltimet, joita PAULGA Vector ei vielä osaa lukea, jätettiin pois Siveltimet-paneelista ({_1})
 @msg	objects with several fills or strokes, variable-width strokes, effects or brushes came in as their drawn look ({_1}): their appearance isn't editable yet	objektit, joilla on useita täyttöjä tai viivoja, vaihtelevan levyisiä viivoja, tehosteita tai siveltimiä, tuotiin piirretyn näköisinä ({_1}): niiden ulkoasua ei voi vielä muokata
 @msg	the name `{name}` isn't UTF-8 and was read as {label}: if it looks wrong, open the file with another legacyNameEncoding	nimi `{name}` ei ole UTF-8:aa, ja se luettiin koodauksella {label}: jos se näyttää väärältä, avaa tiedosto toisella legacyNameEncoding-arvolla
 @msg	the name `{name}` isn't UTF-8, and parts of it aren't valid {label} either: open the file with another legacyNameEncoding	nimi `{name}` ei ole UTF-8:aa, eivätkä kaikki sen osat ole kelvollista {label}-koodausta: avaa tiedosto toisella legacyNameEncoding-arvolla
 @msg	more names that aren't UTF-8 were read as {label} ({count})	muita nimiä, jotka eivät ole UTF-8:aa, luettiin koodauksella {label} ({count})
 @msg	gradient “{name}” isn't defined in the file: a plain colour stands in for it	liukuväriä “{name}” ei ole määritetty tiedostossa: sen tilalla on tasaväri
-@msg	an image VectorCraft can't read was left out	kuva, jota VectorCraft ei voi lukea, jätettiin pois
+@msg	an image PAULGA Vector can't read was left out	kuva, jota PAULGA Vector ei voi lukea, jätettiin pois
 @msg	graphs come in as plain art, without their data or settings	kaaviot tuodaan tavallisena grafiikkana ilman niiden tietoja ja asetuksia
 @msg	an image whose data is cut short was left out	kuva, jonka data on katkennut, jätettiin pois
 @msg	an embedded image of {_1} × {_2} pixels was reduced to {_3} × {_4} pixels to keep the layers	upotettu {_1} × {_2} kuvapisteen kuva pienennettiin kokoon {_3} × {_4} kuvapistettä, jotta tasot säilyvät
 @msg	linked pictures show the low-resolution preview saved in the file until their files are found: relink them in the Links panel	linkitetyt kuvat näyttävät tiedostoon tallennetun matalan tarkkuuden esikatselun, kunnes niiden tiedostot löytyvät: linkitä ne uudelleen Linkit-paneelissa
-@msg	linked type areas past VectorCraft's limits were left out	VectorCraftin rajat ylittävät linkitetyt tekstialueet jätettiin pois
+@msg	linked type areas past PAULGA Vector's limits were left out	PAULGA Vectorin rajat ylittävät linkitetyt tekstialueet jätettiin pois
 @msg	the Line Breaking setting of legacy type was left out	vanhan muodon tekstin rivinvaihtoasetus jätettiin pois
 @msg	the Japanese layout rules of legacy type were left out	vanhan muodon tekstin japanilaiset asettelusäännöt jätettiin pois
 @msg	type that changes writing direction inside a text object opens in the direction of its first character	tekstiobjektin sisällä kirjoitussuuntaa vaihtava teksti avautuu ensimmäisen merkkinsä suuntaan
@@ -6202,13 +6194,13 @@ variable-list-end	{0}, {1}	{0} ja {1}
 @msg	this file was saved without PDF compatibility, and its editing data can't be read ({why})	tämä tiedosto tallennettiin ilman PDF-yhteensopivuutta, eikä sen muokkaustietoja voi lukea ({why})
 @msg	the PDF part couldn't be read ({_1}): the file opened from its editing data	PDF-osaa ei voitu lukea ({_1}): tiedosto avattiin sen muokkaustiedoista
 @msg	No fonts are missing in this document	Tästä asiakirjasta ei puutu fontteja
-@msg	VectorCraft doesn't search other apps' or the system's folders: {path}	VectorCraft ei hae muiden sovellusten tai järjestelmän kansioista: {path}
-@msg	VectorCraft doesn't search the Shared or Public folder in Users: {path}	VectorCraft ei hae Users-kansion Shared- tai Public-kansiosta: {path}
+@msg	PAULGA Vector doesn't search other apps' or the system's folders: {path}	PAULGA Vector ei hae muiden sovellusten tai järjestelmän kansioista: {path}
+@msg	PAULGA Vector doesn't search the Shared or Public folder in Users: {path}	PAULGA Vector ei hae Users-kansion Shared- tai Public-kansiosta: {path}
 @msg	{path} is not a folder	{path} ei ole kansio
 @msg	the search couldn't start: try again in a moment	hakua ei voitu aloittaa: yritä hetken kuluttua uudelleen
 @msg	searching a folder isn't available on the web	kansion haku ei ole käytettävissä verkossa
 @msg	every search thread stopped on an internal error (please report this bug)	jokainen hakusäie pysähtyi sisäiseen virheeseen (ilmoita tästä virheestä)
-@msg	VectorCraft's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	VectorCraftin Fonts-kansiota ei ole määritetty täällä: työpöytäsovellus ja vectorcraft-cli määrittävät sen
+@msg	PAULGA Vector's Fonts folder isn't set here: the desktop app and vectorcraft-cli set it	PAULGA Vectorin Fonts-kansiota ei ole määritetty täällä: työpöytäsovellus ja vectorcraft-cli määrittävät sen
 @msg	choose the font files to add	valitse lisättävät fonttitiedostot
 @msg	not a file	ei tiedosto
 @msg	not a font file	ei fonttitiedosto
@@ -6268,11 +6260,11 @@ variable-list-end	{0}, {1}	{0} ja {1}
 @msg	the HEIC or HEIF file can't be read	tätä HEIC- tai HEIF-tiedostoa ei voi lukea
 @msg	the HEIC or HEIF file holds a kind of image that can't be read	tässä HEIC- tai HEIF-tiedostossa on kuvatyyppi, jota ei voi lukea
 @msg	HEIC and HEIF images can't be opened in this build	HEIC- ja HEIF-kuvia ei voi avata tässä versiossa
-@msg	CDR {version} drawings can't be opened: VectorCraft reads versions 1 to 27	CDR {version} -piirroksia ei voi avata: VectorCraft lukee versioita 1–27
+@msg	CDR {version} drawings can't be opened: PAULGA Vector reads versions 1 to 27	CDR {version} -piirroksia ei voi avata: PAULGA Vector lukee versioita 1–27
 @msg	this CDR drawing can't be read ({why})	tätä CDR-piirrosta ei voi lukea ({why})
-@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects VectorCraft doesn't read yet were left out	CDR-tekstit, bittikartat, sulautukset, kontuurit, siveltimenvedot ja muut objektit, joita VectorCraft ei vielä lue, jätettiin pois
+@msg	CDR text, bitmaps, blends, contours, brush strokes and other objects PAULGA Vector doesn't read yet were left out	CDR-tekstit, bittikartat, sulautukset, kontuurit, siveltimenvedot ja muut objektit, joita PAULGA Vector ei vielä lue, jätettiin pois
 @msg	CDR fountain, pattern, texture and PostScript fills were left out	CDR-liukuväri-, kuvio-, pintakuvio- ja PostScript-täytöt jätettiin pois
-@msg	colors in CDR color models VectorCraft doesn't read were opened as black	värit CDR-värimalleissa, joita VectorCraft ei lue, avattiin mustina
+@msg	colors in CDR color models PAULGA Vector doesn't read were opened as black	värit CDR-värimalleissa, joita PAULGA Vector ei lue, avattiin mustina
 @msg	CDR library colors that the drawing stores only by number were opened as black spot colors	CDR-kirjastovärit, jotka piirros tallentaa vain numerona, avattiin mustina spottiväreinä
 @msg	CDR outline arrowheads were left out	CDR-ääriviivojen nuolenkärjet jätettiin pois
 @msg	CDR envelopes were not applied, and the shapes under them keep their outlines	CDR-verhokäyriä ei käytetty, ja niiden alla olevat muodot säilyttävät ääriviivansa
@@ -6281,9 +6273,9 @@ variable-list-end	{0}, {1}	{0} ja {1}
 @msg	damaged parts of the drawing were left out	piirroksen vahingoittuneet osat jätettiin pois
 @msg	CDR pages longer than 163,830 pt were opened at that length, and art near their edges lies outside the artboard	yli 163 830 pt pitkät CDR-sivut avattiin tämän pituisina, ja niiden reunojen lähellä oleva grafiikka on piirtoalustan ulkopuolella
 @msg	this CMX file can't be read ({why})	tätä CMX-tiedostoa ei voi lukea ({why})
-@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects VectorCraft doesn't read yet were left out	CMX-tekstit, kuvat, suorakulmiot, ellipsit, rajauspolut ja muut objektit, joita VectorCraft ei vielä lue, jätettiin pois
+@msg	CMX text, images, rectangles, ellipses, clipping paths and other objects PAULGA Vector doesn't read yet were left out	CMX-tekstit, kuvat, suorakulmiot, ellipsit, rajauspolut ja muut objektit, joita PAULGA Vector ei vielä lue, jätettiin pois
 @msg	CMX fills other than uniform colors were left out	CMX-täytöt, jotka eivät ole tasaisia värejä, jätettiin pois
-@msg	colors in CMX color models VectorCraft doesn't read were opened as black	värit CMX-värimalleissa, joita VectorCraft ei lue, avattiin mustina
+@msg	colors in CMX color models PAULGA Vector doesn't read were opened as black	värit CMX-värimalleissa, joita PAULGA Vector ei lue, avattiin mustina
 @msg	CMX library colors that the file stores only by number were opened as black spot colors	CMX-kirjastovärit, jotka tiedosto tallentaa vain numerona, avattiin mustina spottiväreinä
 @msg	CMX outline arrowheads were left out	CMX-ääriviivojen nuolenkärjet jätettiin pois
 @msg	CMX lenses were not applied	CMX-linssejä ei käytetty
@@ -6313,9 +6305,9 @@ variable-list-end	{0}, {1}	{0} ja {1}
 @msg	{n} layers were left out (hidden layers and the layers clipped to them)	{n} tasoa jätettiin pois (piilotetut tasot ja niihin leikatut tasot)
 @msg	1 layer clipped to a fill layer that wasn't drawn was left out	1 taso, joka on leikattu piirtämättä jääneeseen täyttötasoon, jätettiin pois
 @msg	{n} layers clipped to fill layers that weren't drawn were left out	{n} tasoa, jotka on leikattu piirtämättä jääneisiin täyttötasoihin, jätettiin pois
-@msg	layers in blend modes VectorCraft doesn't have ({modes}) were merged with the layers below them	tasot sekoitustiloissa, joita VectorCraftissa ei ole ({modes}), yhdistettiin alla oleviin tasoihin
-@msg	1 layer in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	1 taso sekoitustilassa, jota VectorCraftissa ei ole, tuotiin Normaali-tilassa: yhdistäminen vaatii sallittua enemmän muistia
-@msg	{n} layers in blend modes VectorCraft doesn't have came in as Normal: the merge needs more memory than allowed	{n} tasoa sekoitustiloissa, joita VectorCraftissa ei ole, tuotiin Normaali-tilassa: yhdistäminen vaatii sallittua enemmän muistia
+@msg	layers in blend modes PAULGA Vector doesn't have ({modes}) were merged with the layers below them	tasot sekoitustiloissa, joita PAULGA Vectorissa ei ole ({modes}), yhdistettiin alla oleviin tasoihin
+@msg	1 layer in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	1 taso sekoitustilassa, jota PAULGA Vectorissa ei ole, tuotiin Normaali-tilassa: yhdistäminen vaatii sallittua enemmän muistia
+@msg	{n} layers in blend modes PAULGA Vector doesn't have came in as Normal: the merge needs more memory than allowed	{n} tasoa sekoitustiloissa, joita PAULGA Vectorissa ei ole, tuotiin Normaali-tilassa: yhdistäminen vaatii sallittua enemmän muistia
 @msg	1 layer clipped to the layer below came in unclipped: the merge needs more memory than allowed	1 alla olevaan tasoon leikattu taso tuotiin leikkaamattomana: yhdistäminen vaatii sallittua enemmän muistia
 @msg	{n} layers clipped to the layer below came in unclipped: the merge needs more memory than allowed	{n} alla olevaan tasoon leikattua tasoa tuotiin leikkaamattomina: yhdistäminen vaatii sallittua enemmän muistia
 @msg	hiddenLayers applies to a PSD file placed with layers: true	hiddenLayers koskee PSD-tiedostoa, joka sijoitetaan asetuksella layers: true
@@ -6704,7 +6696,7 @@ diagnostics	ui	käyttöliittymä
 @plural	{n} commit|{n} commits	{n} commit|{n} commitia
 gradient-kind	Radial	Säteittäinen
 mark-style	Japanese	Japanilainen
-@msg	the compressed file unpacks to more than VectorCraft reads ({_1} MB of document, {_2} MB per image)	pakattu tiedosto purkautuu suuremmaksi kuin VectorCraft lukee ({_1} MB asiakirjaa, {_2} MB kuvaa kohden)
+@msg	the compressed file unpacks to more than PAULGA Vector reads ({_1} MB of document, {_2} MB per image)	pakattu tiedosto purkautuu suuremmaksi kuin PAULGA Vector lukee ({_1} MB asiakirjaa, {_2} MB kuvaa kohden)
 @msg	the document is too large to save compressed ({0}): save it with Use Compression off	asiakirja on liian suuri pakattuna tallennettavaksi ({0}): tallenna se Käytä pakkausta -asetus pois päältä
 @msg	the file stopped being read (please report this bug)	tiedoston lukeminen keskeytyi (ilmoita tästä virheestä)
 	Concentric Dividers:	Samankeskiset jakajat:
@@ -6853,7 +6845,7 @@ mark-style	Japanese	Japanilainen
 @msg	EPS doesn't take it (see document.formats)	EPS ei käytä sitä (katso document.formats)
 @msg	DXF doesn't take it (see document.formats)	DXF ei käytä sitä (katso document.formats)
 @msg	{name} must be {range} (got {v})	arvon {name} on oltava {range} (saatiin {v})
-@msg	The graphics processor tried first couldn't show the window, so VectorCraft started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	Ensin kokeiltu grafiikkasuoritin ei pystynyt näyttämään ikkunaa, joten VectorCraft käynnistyi uudelleen: {summary} (Asetukset › Suorituskyky › Grafiikkasuoritin › Automaattinen käyttää näyttöäsi ohjaavaa suoritinta)
+@msg	The graphics processor tried first couldn't show the window, so PAULGA Vector started again on {summary} (Settings › Performance › Graphics Processor › Automatic uses the one that drives your display)	Ensin kokeiltu grafiikkasuoritin ei pystynyt näyttämään ikkunaa, joten PAULGA Vector käynnistyi uudelleen: {summary} (Asetukset › Suorituskyky › Grafiikkasuoritin › Automaattinen käyttää näyttöäsi ohjaavaa suoritinta)
 @msg	Sent “{title}” to {to}	“{title}” lähetettiin kohteeseen {to}
 @msg	Sent “{title}” to {to}. The spooler replied: {note}	“{title}” lähetettiin kohteeseen {to}. Tulostusjonon vastaus: {note}
 @msg	the default printer	oletustulostin
@@ -8596,7 +8588,7 @@ breakText	Glyphs	Merkit
 	Assamese	Assami
 	Konkani	Konkani
 	Sindhi	Sindhi
-	VectorCraft {release} and later (version {n})	VectorCraft {release} ja uudemmat (versio {n})
+	PAULGA Vector {release} and later (version {n})	PAULGA Vector {release} ja uudemmat (versio {n})
 # Document Tools add-on: Export All Open Documents (#4920).
 	Export All Open Documents as PDF	Vie kaikki avoimet asiakirjat PDF-muodossa
 	Export All Open Documents as SVG	Vie kaikki avoimet asiakirjat SVG-muodossa
@@ -8675,7 +8667,7 @@ breakText	Glyphs	Merkit
 	Path Only	Vain polku
 @msg	The art is too large to copy as a picture: other apps get no PNG of it	Grafiikka on liian suuri kopioitavaksi kuvana: muut sovellukset eivät saa siitä PNG-kuvaa
 	Check for Updates…	Tarkista päivitykset…
-	VectorCraft Updates	VectorCraft-päivitykset
+	PAULGA Vector Updates	PAULGA Vector-päivitykset
 	Invalid panel layout; restored the default dock	Virheellinen paneeliasettelu; oletustelakka palautettiin
 	Preparing the image…	Valmistellaan kuvaa…
 	Tracing the colors…	Jäljitetään värejä…
@@ -8753,21 +8745,21 @@ breakText	Glyphs	Merkit
 # Copy Troubleshooting Info
 	Copy Troubleshooting Info	Kopioi vianmääritystiedot
 @msg	Copied the troubleshooting info	Vianmääritystiedot kopioitiin
-@msg	The last session of VectorCraft stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	VectorCraftin edellinen istunto lakkasi vastaamasta ennen kuin se suljettiin. Ohje › Kopioi vianmääritystiedot kopioi tiedot virheraporttia varten
+@msg	The last session of PAULGA Vector stopped responding before it closed. Help › Copy Troubleshooting Info copies the details for a bug report	PAULGA Vectorin edellinen istunto lakkasi vastaamasta ennen kuin se suljettiin. Ohje › Kopioi vianmääritystiedot kopioi tiedot virheraporttia varten
 
 # Safe Mode
 	Safe Mode…	Vikasietotila…
 	Safe Mode	Vikasietotila
 	Help › Safe Mode…	Ohje › Vikasietotila…
 	Enable on Re-launch	Ota käyttöön seuraavassa käynnistyksessä
-	The last launch of VectorCraft stopped while the plug-in {name} was loading. It may not be what stopped it.	VectorCraftin edellinen käynnistys pysähtyi, kun laajennusta {name} ladattiin. Se ei välttämättä ole syy.
+	The last launch of PAULGA Vector stopped while the plug-in {name} was loading. It may not be what stopped it.	PAULGA Vectorin edellinen käynnistys pysähtyi, kun laajennusta {name} ladattiin. Se ei välttämättä ole syy.
 	Disable and Continue	Poista käytöstä ja jatka
 	Start Normally	Käynnistä normaalisti
 	Start in Safe Mode	Käynnistä vikasietotilassa
-	VectorCraft is in Safe Mode: no plug-ins load or run until it starts normally.	VectorCraft on vikasietotilassa: laajennuksia ei ladata eikä suoriteta ennen kuin se käynnistetään normaalisti.
+	PAULGA Vector is in Safe Mode: no plug-ins load or run until it starts normally.	PAULGA Vector on vikasietotilassa: laajennuksia ei ladata eikä suoriteta ennen kuin se käynnistetään normaalisti.
 	Disabled plug-ins	Käytöstä poistetut laajennukset
 	No plug-ins are disabled.	Yhtään laajennusta ei ole poistettu käytöstä.
-@msg	Safe Mode is on: plug-ins don't load or run until VectorCraft starts normally	Vikasietotila on käytössä: laajennuksia ei ladata eikä suoriteta ennen kuin VectorCraft käynnistetään normaalisti
+@msg	Safe Mode is on: plug-ins don't load or run until PAULGA Vector starts normally	Vikasietotila on käytössä: laajennuksia ei ladata eikä suoriteta ennen kuin PAULGA Vector käynnistetään normaalisti
 @msg	give `id` or `file` (see plugin.safeMode)	anna `id` tai `file` (ks. plugin.safeMode)
 @msg	that plug-in isn't disabled (see plugin.safeMode)	laajennusta ei ole poistettu käytöstä (ks. plugin.safeMode)
 @msg	Couldn't save the disabled plug-ins for the next launch	Käytöstä poistettuja laajennuksia ei voitu tallentaa seuraavaa käynnistystä varten
@@ -8938,7 +8930,7 @@ breakText	Glyphs	Merkit
 @msg	The 3D shadow is too complex; turn Shadows off or simplify the art	3D-varjo on liian monimutkainen; poista Varjot käytöstä tai yksinkertaista kuvitusta
 @msg	The shape contains invalid coordinates	Muodossa on virheellisiä koordinaatteja
 @msg	Too many Revolve faces for visibility evaluation	Pyöräytä-tehosteessa on liian monta tahkoa näkyvyyden arviointiin
-@msg	VectorCraft reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	VectorCraft lukee värimallien vaihtotiedostosta enintään {ASE_MAX_ENTRIES} väriä ja ryhmää, ja tässä kirjastossa niitä on {entries}
+@msg	PAULGA Vector reads at most {ASE_MAX_ENTRIES} colors and groups from a swatch exchange file, and this library has {entries}	PAULGA Vector lukee värimallien vaihtotiedostosta enintään {ASE_MAX_ENTRIES} väriä ja ryhmää, ja tässä kirjastossa niitä on {entries}
 @msg	WebP encoding failed: {e}	WebP-koodaus epäonnistui: {e}
 @msg	WebP encoding failed: the image is too large for lossy WebP: lower the resolution or choose Lossless	WebP-koodaus epäonnistui: kuva on liian suuri häviölliseen WebP-muotoon: pienennä tarkkuutta tai valitse Häviötön
 @msg	[{j}] `{_1}`: {why}	[{j}] `{_1}`: {why}

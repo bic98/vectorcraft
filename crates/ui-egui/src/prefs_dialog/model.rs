@@ -60,7 +60,7 @@ fn counted(unit: &str) -> Option<UnitKind> {
 
 /// The note under a setting the desktop app reads once, when it starts.
 fn applies_at_start() -> String {
-    tl!("Applies the next time VectorCraft starts.").to_string()
+    tl!("Applies the next time PAULGA Vector starts.").to_string()
 }
 
 /// The groups of a page, one per run of equal sections.
@@ -150,7 +150,7 @@ impl Live<'_> {
                 if APP_TITLE_BAR_SHOWN && self.app.desktop_keeps_frame && !from_env && !self.bool_of("appTitleBar") {
                     notes.push(
                         tl!(
-                            "This desktop draws the window's title bar with this option on or off while VectorCraft Title Bar on Every Desktop is off."
+                            "This desktop draws the window's title bar with this option on or off while PAULGA Vector Title Bar on Every Desktop is off."
                         )
                         .to_string(),
                     );

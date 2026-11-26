@@ -12,7 +12,7 @@ pub(crate) fn write(ops: Vec<scene::Op>, region: Rect, kind: Kind, title: &str, 
     let ops: Vec<_> = ops.into_iter().map(|op| convert(op, kind)).collect();
     let invalid = || "the export region is empty".to_string();
     match kind {
-        Kind::Emf => write::emf(&ops, region, "VectorCraft", title).ok_or_else(invalid),
+        Kind::Emf => write::emf(&ops, region, "PAULGA Vector", title).ok_or_else(invalid),
         Kind::Wmf => {
             let out = write::wmf(&ops, region).ok_or_else(invalid)?;
             for (lost, warning) in [
