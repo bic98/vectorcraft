@@ -71,7 +71,7 @@ mod cells;
 mod controls;
 mod model;
 mod rows;
-mod thumbs;
+pub(crate) mod thumbs;
 
 pub use controls::{delete, expand, set_filter};
 // PLAN: the sheet's `pub use` of these cannot work: document-panels-w8 declares them `pub(crate)`, which `pub use` cannot re-export.

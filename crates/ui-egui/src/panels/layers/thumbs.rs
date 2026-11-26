@@ -308,6 +308,26 @@ fn light_row(n: &Node, quick: Option<bool>, doc: &Document) -> bool {
     }
 }
 
+/// The most objects a layer may hold for PAULGA Studio's layer list to draw its picture.
+const STUDIO_THUMB_NODES: usize = 5_000;
+
+/// The most anchors (type, mesh points and image pixels counted as anchors) a layer may hold for
+/// PAULGA Studio's layer list to draw its picture.
+const STUDIO_THUMB_ANCHORS: usize = 100_000;
+
+/// Layer `n`'s picture (of `doc`, `px` pixels square) for PAULGA Studio's layer list, as a PNG,
+/// drawn here and now as the Layers panel draws it; none for a layer that draws nothing, or one
+/// too heavy to draw on the UI thread while Studio waits for the list.
+pub(crate) fn studio_layer_thumbnail(doc: &Document, n: &Node, px: u32) -> Option<Vec<u8>> {
+    if !small_node(n, STUDIO_THUMB_NODES, STUDIO_THUMB_ANCHORS, true, Some(doc)) {
+        return None;
+    }
+    thread_local! {
+        static RENDERER: std::cell::RefCell<vectorcraft_render::Renderer> = std::cell::RefCell::new(vectorcraft_render::Renderer::new());
+    }
+    RENDERER.with(|r| render_thumb(&mut r.borrow_mut(), doc, n, px))?.to_png().ok()
+}
+
 /// The thumbnail of `n` (`px` pixels square) as `r` renders it, on the UI thread or a lane.
 fn render_thumb(r: &mut vectorcraft_render::Renderer, doc: &Document, n: &Node, px: u32) -> Option<vectorcraft_render::Rendered> {
     r.render_node_thumbnail_with(doc, n, px, None, &thumb_options())

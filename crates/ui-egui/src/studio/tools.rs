@@ -348,7 +348,9 @@ fn layer_visibility(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String
 fn buckets(app: &mut VectorcraftApp) -> Value {
     let Some(document) = inspect(app, json!({})) else { return json!({ "kinds": ["layer"], "count": 0, "buckets": [] }) };
     let current = document.get("currentLayer").cloned().unwrap_or(Value::Null);
+    let doc = app.session.active().map(|d| d.doc.clone());
     let mut out = Vec::new();
+    let mut listed = Vec::new();
     for layer in document.get("layers").and_then(Value::as_array).into_iter().flatten() {
         let Some(id) = layer.get("id").and_then(Value::as_u64) else { continue };
         let (color, options) = layer_options(app, id).unzip();
@@ -360,11 +362,44 @@ fn buckets(app: &mut VectorcraftApp) -> Value {
         if let Some(children) = layer.get("childCount") {
             meta["children"] = children.clone();
         }
+        // The layer's picture, as the Layers panel draws it.
+        meta["thumbnail"] = json!(doc.as_deref().and_then(|doc| layer_thumbnail(doc, id)));
+        listed.push(id);
         out.push(
             json!({ "id": format!("layer:{id}"), "name": layer["name"], "kind": "layer", "visible": layer["visible"], "color": color, "meta": meta }),
         );
     }
+    LAYER_PICTURES.with(|pictures| pictures.borrow_mut().retain(|id, _| listed.contains(id)));
     json!({ "kinds": ["layer"], "count": out.len(), "buckets": out })
+}
+
+/// A layer picture's side in pixels: a 16-point cell at twice the pixels.
+const THUMBNAIL_PX: u32 = 32;
+
+thread_local! {
+    /// The pictures already made for Studio's layer list, by layer id, with the layer each was
+    /// made of: an unchanged layer keeps its `Arc`, so its picture is not drawn again.
+    static LAYER_PICTURES: std::cell::RefCell<std::collections::HashMap<u64, (std::sync::Arc<vectorcraft_doc::Node>, Option<String>)>> =
+        std::cell::RefCell::default();
+}
+
+/// Layer `id`'s picture for Studio's layer list, as a PNG data URL; none for a layer that draws
+/// nothing or is too heavy to draw while Studio waits.
+fn layer_thumbnail(doc: &vectorcraft_doc::Document, id: u64) -> Option<String> {
+    use crate::panels::layers::thumbs;
+    let node = thumbs::node_arc(doc, vectorcraft_doc::NodeId(id))?;
+    LAYER_PICTURES.with(|pictures| {
+        let mut pictures = pictures.borrow_mut();
+        if let Some((made_of, picture)) = pictures.get(&id)
+            && std::sync::Arc::ptr_eq(made_of, &node)
+        {
+            return picture.clone();
+        }
+        let picture = thumbs::studio_layer_thumbnail(doc, &node, THUMBNAIL_PX)
+            .map(|png| format!("data:image/png;base64,{}", vectorcraft_format::base64_encode(&png)));
+        pictures.insert(id, (node, picture.clone()));
+        picture
+    })
 }
 
 /// Does `run-command` refuse the command `id`?
@@ -638,6 +673,22 @@ mod tests {
         let after = tool(&mut app, "query-buckets", json!({})).unwrap();
         let changed = after["buckets"].as_array().unwrap().iter().find(|b| b["meta"]["layerId"] == id).unwrap();
         assert_eq!(changed["visible"], false);
+    }
+
+    #[test]
+    fn a_layer_comes_with_its_picture_drawn_again_only_when_it_changes() {
+        let mut app = app();
+        tool(&mut app, "run-command", rectangle()).unwrap();
+        let picture = |app: &mut VectorcraftApp| {
+            let listed = tool(app, "query-buckets", json!({})).unwrap();
+            let drawn = listed["buckets"].as_array().unwrap().iter().find(|b| b["meta"]["children"].as_u64().unwrap_or(0) > 0).unwrap().clone();
+            drawn["meta"]["thumbnail"].as_str().unwrap().to_string()
+        };
+        let first = picture(&mut app);
+        assert!(first.starts_with("data:image/png;base64,iVBOR"), "{first}");
+        assert_eq!(picture(&mut app), first, "an unchanged layer keeps its picture");
+        tool(&mut app, "run-command", json!({ "command": "shape.ellipse", "params": { "x": 120, "y": 120, "width": 300, "height": 200 } })).unwrap();
+        assert_ne!(picture(&mut app), first, "a changed layer is drawn again");
     }
 
     #[test]
