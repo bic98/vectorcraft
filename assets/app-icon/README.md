@@ -20,6 +20,10 @@ under the code's MIT OR Apache-2.0 licence).
 | `vectorcraft.ico` | Windows icon, 16 to 256 px | `apps/vectorcraft/build.rs` (embedded in the `.exe`) |
 | `hicolor/<size>/apps/ai.storyteller.vectorcraft.png` | Linux theme icons, 16 to 512 px; the 256 one is also the runtime icon on Windows and Linux, the 128 one the brand mark in the app bar and About box (`crates/ui-egui/src/brand.rs`) | `packaging/linux/ai.storyteller.vectorcraft.desktop` |
 | `hicolor/scalable/apps/ai.storyteller.vectorcraft.svg` | Linux scalable icon | as above |
+| `vectorcraft-nightly.png` | the full tile with a deeper field, 1024 px | the Nightly feed's art (`packaging/nightly-icons.py`) |
+| `vectorcraft-nightly-1024.png` | the same tile with Apple's margin, 1024 px | the Nightly `.app` master |
+| `vectorcraft-nightly.ico` | Windows icons for the Nightly executable, 16 to 256 px | `apps/vectorcraft/build.rs` when built for `nightly-v1` |
+| `vectorcraft-nightly.icns` | macOS icon set for the Nightly `.app`, 16 to 1024 px | `packaging/macos/nightly.sh` |
 
 The file names keep the original project's names and application id, so the build and the
 packaging scripts find them unchanged.
@@ -40,3 +44,5 @@ packaging scripts find them unchanged.
 viewBox for the macOS margin) and stops with an error on this mark, whose viewBox is `0 0 160 160`.
 To change the icon, render the new mark to the PNG sizes above and rebuild the `.ico`
 (`cargo xtask ico`) and the `.icns` (`iconutil`, macOS).
+
+The Nightly art (`vectorcraft-nightly*`) comes unchanged from upstream.
