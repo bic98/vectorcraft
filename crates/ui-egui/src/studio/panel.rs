@@ -43,16 +43,27 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
         app.status(error);
     }
     Divider::horizontal().show(ui);
-    row(ui, tl!("Document"), s.document.name.clone().unwrap_or_else(|| tl!("None").to_string()));
+    // A click on a value copies it, as in Document Info (upstream's `row` now reports the click).
+    let mut copied = None;
+    let mut line = |ui: &mut Ui, label: &str, value: String| {
+        if row(ui, label, &value) {
+            copied = Some(value);
+        }
+    };
+    line(ui, tl!("Document"), s.document.name.clone().unwrap_or_else(|| tl!("None").to_string()));
     if let Some(version) = &s.studio_version {
-        row(ui, tl!("Studio version"), version.clone());
+        line(ui, tl!("Studio version"), version.clone());
     }
     if let Some(port) = s.port {
-        row(ui, tl!("Port"), port.to_string());
+        line(ui, tl!("Port"), port.to_string());
     }
-    row(ui, tl!("Tools run"), s.tools_run.to_string());
+    line(ui, tl!("Tools run"), s.tools_run.to_string());
     if let Some(tool) = &s.last_tool {
-        row(ui, tl!("Last tool"), tool.clone());
+        line(ui, tl!("Last tool"), tool.clone());
+    }
+    if let Some(text) = copied {
+        app.clipboard_out = Some(text);
+        app.status("Copied the value");
     }
     Divider::horizontal().show(ui);
     Text::new(
