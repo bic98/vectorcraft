@@ -261,6 +261,7 @@ impl VectorcraftApp {
             automation_roots: None,
             studio: None,
             studio_requests: None,
+            studio_open: None,
             pending_plugin_install: None,
             pending_profile_open: None,
             queued_profile_opens: Default::default(),
@@ -283,6 +284,12 @@ impl VectorcraftApp {
     /// Attach the host's PAULGA Studio connection, so the panel and the `studio.*` commands reach it.
     pub fn with_studio(mut self, link: Arc<crate::studio::Link>) -> Self {
         self.studio = Some(link);
+        self
+    }
+
+    /// What the PAULGA Studio button does on this host: bring Studio forward or start it.
+    pub fn with_studio_opener(mut self, open: crate::studio::Opener) -> Self {
+        self.studio_open = Some(open);
         self
     }
 

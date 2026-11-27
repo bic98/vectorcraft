@@ -10570,7 +10570,8 @@ file-filter	Applications	응용 프로그램
 # PAULGA links
 	PAULGA Studio Website	PAULGA Studio 웹사이트
 	PAULGA Studio	PAULGA Studio
-	Open the PAULGA Studio website (studio.paulga.com)	PAULGA Studio 웹사이트 열기 (studio.paulga.com)
+	Show PAULGA Studio, or start it	PAULGA Studio 창을 앞으로 가져오거나 실행합니다
+	PAULGA Studio could not be started	PAULGA Studio를 실행하지 못했습니다
 	PAULGA Website	PAULGA 웹사이트
 	PAULGA website	PAULGA 웹사이트
 	VectorCraft, the Original Project	원본 프로젝트 VectorCraft

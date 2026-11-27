@@ -345,6 +345,23 @@ pub fn status(app: &VectorcraftApp) -> Value {
 }
 
 /// What a build without the connection says (the web build, and desktops Studio does not run on).
+/// What the PAULGA Studio button does on the host: `Ok(true)` when Studio's window came forward or
+/// Studio was started, `Ok(false)` when Studio is not installed on this computer.
+pub type Opener = Box<dyn Fn() -> Result<bool, String>>;
+
+/// The PAULGA Studio button: Studio's window comes forward, or Studio starts. Where Studio is not
+/// installed, and on a host without that action, its website opens instead.
+pub fn open(app: &mut VectorcraftApp) {
+    match app.studio_open.as_ref().map(|open| open()) {
+        Some(Ok(true)) => {}
+        Some(Err(error)) => {
+            log::warn!("{error}");
+            app.status("PAULGA Studio could not be started");
+        }
+        Some(Ok(false)) | None => app.open_link("help.discord"),
+    }
+}
+
 pub const UNAVAILABLE: &str = "The PAULGA Studio connection is part of the Windows desktop app.";
 
 /// The `studio.*` and panel commands; `None` for any other id.
@@ -380,6 +397,24 @@ mod tests {
 
     fn new_document(app: &mut VectorcraftApp) {
         app.run("file.new", json!({ "width": 200, "height": 100 })).unwrap();
+    }
+
+    #[test]
+    fn the_studio_button_opens_studio_and_its_website_only_where_studio_is_not_installed() {
+        let mut app = app();
+        open(&mut app);
+        assert_eq!(app.pending_url.take().as_deref(), Some("https://studio.paulga.com"), "a host without the action");
+        app = app.with_studio_opener(Box::new(|| Ok(false)));
+        open(&mut app);
+        assert_eq!(app.pending_url.take().as_deref(), Some("https://studio.paulga.com"), "Studio is not installed");
+        app = app.with_studio_opener(Box::new(|| Ok(true)));
+        app.status("");
+        open(&mut app);
+        assert!(app.pending_url.is_none() && app.ui.status.is_empty(), "Studio came forward: nothing else happens");
+        app = app.with_studio_opener(Box::new(|| Err("access denied".into())));
+        open(&mut app);
+        assert!(app.pending_url.is_none());
+        assert_eq!(app.ui.status, "PAULGA Studio could not be started");
     }
 
     #[test]

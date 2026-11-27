@@ -967,6 +967,8 @@ fn main() -> std::process::ExitCode {
                     // The PAULGA Studio connection: on unless the person switched it off in its panel.
                     let link = vectorcraft_ui_egui::studio::Link::new(app.ui.studio_connect);
                     app = app.with_studio_requests(paulga_studio::start(cc.egui_ctx.clone(), link.clone())).with_studio(link);
+                    // The PAULGA Studio button, which needs no connection.
+                    app = app.with_studio_opener(Box::new(paulga_studio::open_studio));
                 }
                 #[cfg(target_os = "macos")]
                 {

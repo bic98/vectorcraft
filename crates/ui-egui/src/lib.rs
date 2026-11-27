@@ -178,6 +178,9 @@ pub struct VectorcraftApp {
     pub studio: Option<Arc<studio::Link>>,
     /// The tools that connection asks for, which [`studio::serve`] runs.
     pub(crate) studio_requests: Option<Receiver<studio::ToolRequest>>,
+    /// What the PAULGA Studio button does on this host ([`studio::open`]); `None` where the button
+    /// opens Studio's website.
+    pub(crate) studio_open: Option<studio::Opener>,
     /// A `ui.pointer` or `ui.tool.select` held until the synthetic input sent before it reached the tool.
     deferred_control: Option<ControlRequest>,
     /// Where a control-channel Rotate View drag began, kept between its requests.

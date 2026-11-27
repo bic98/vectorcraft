@@ -9,12 +9,13 @@ use egui::Ui;
 
 use crate::VectorcraftApp;
 
-/// The PAULGA Studio button: the app's filled push button with no edge. It opens PAULGA Studio's website.
+/// The PAULGA Studio button: the app's filled push button with no edge. It brings PAULGA Studio's
+/// window forward, or starts Studio ([`crate::studio::open`]).
 pub fn discord_button(app: &mut VectorcraftApp, ui: &mut Ui) {
     let icon = IconSpec::svg(IconId::new("external-link"));
-    let shown = Button::new(tl!("PAULGA Studio")).icon(icon).tooltip(tl!("Open the PAULGA Studio website (studio.paulga.com)")).show(ui);
+    let shown = Button::new(tl!("PAULGA Studio")).icon(icon).tooltip(tl!("Show PAULGA Studio, or start it")).show(ui);
     if shown.clicks > 0 {
-        app.open_link("help.discord");
+        crate::studio::open(app);
     }
 }
 

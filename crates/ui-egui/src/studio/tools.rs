@@ -69,12 +69,12 @@ pub const TOOLS: &[Tool] = &[
     read(
         "capture-view",
         "view",
-        "A PNG of the artwork on white: the part the window shows, the whole document, or the selected objects alone.",
+        "A PNG of the artwork: the part the window shows or the whole document, on white, or the selected objects alone, on nothing.",
         &[
             (
                 "mode",
                 "string",
-                "`current` (default): what the window shows; `whole`: every artboard and all artwork; `selection`: the selected objects alone, cropped to what they draw.",
+                "`current` (default): what the window shows; `whole`: every artboard and all artwork; `selection`: the selected objects alone, cropped to what they draw, transparent around them.",
             ),
             ("longEdgePx", "integer", "Long edge in pixels, 256 to 8192 (default 2048)."),
         ],
@@ -498,8 +498,10 @@ fn capture(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
     let region = region.filter(|r| r.width() > 0.0 && r.height() > 0.0).ok_or("NOTHING_TO_CAPTURE: the document has no artboard and no artwork")?;
     let scale = long_edge / region.width().max(region.height());
     vectorcraft_render::raster_size(region, scale)?;
-    // Drawn as a PNG export on white draws it, so the picture is what an export would give.
-    let options = RasterExportOptions { background: Some([255; 3]), ..Default::default() }.render_options(RasterFormat::Png);
+    // Drawn as a PNG export draws it, so the picture is what an export would give: on white, or
+    // for the selection alone on nothing, so only the objects come back where they were.
+    let background = (mode != "selection").then_some([255; 3]);
+    let options = RasterExportOptions { background, ..Default::default() }.render_options(RasterFormat::Png);
     let image = app.canvas.renderer.render_region_with(&document, region, scale, &options);
     let png = image.to_png()?;
     Ok(json!({
@@ -745,7 +747,8 @@ mod tests {
         assert!(tool(&mut app, "capture-view", json!({ "mode": "selection" })).unwrap_err().starts_with("NOTHING_SELECTED: "), "nothing drawn yet");
         let id = tool(&mut app, "run-command", rectangle()).unwrap()["result"]["id"].clone();
         // An ellipse over part of the rectangle, and beyond it.
-        tool(&mut app, "run-command", json!({ "command": "shape.ellipse", "params": { "x": 40, "y": 20, "width": 200, "height": 100 } })).unwrap();
+        let ellipse =
+            tool(&mut app, "run-command", json!({ "command": "shape.ellipse", "params": { "x": 40, "y": 20, "width": 200, "height": 100 } })).unwrap()["result"]["id"].clone();
         tool(&mut app, "run-command", json!({ "command": "select.set", "params": { "ids": [id] } })).unwrap();
         let shot = tool(&mut app, "capture-view", json!({ "mode": "selection", "longEdgePx": 256 })).unwrap();
         assert_eq!(shot["mode"], "selection");
@@ -763,6 +766,15 @@ mod tests {
         assert_eq!(pixels(&shot), pixels(&only));
         let whole = tool(&mut app, "capture-view", json!({ "mode": "whole", "longEdgePx": 256 })).unwrap();
         assert!(whole["region"][2].as_f64().unwrap() > region[2], "the other modes still draw everything");
+        assert_eq!(pixels(&whole).2[3], 255, "on white");
+        // Around the selected objects the picture is transparent: the corner of the ellipse's box.
+        tool(&mut app, "run-command", json!({ "command": "select.all", "params": {} })).unwrap();
+        tool(&mut app, "run-command", json!({ "command": "select.set", "params": { "ids": [ellipse] } })).unwrap();
+        let round = tool(&mut app, "capture-view", json!({ "mode": "selection", "longEdgePx": 256 })).unwrap();
+        let (width, height, rgba) = pixels(&round);
+        assert_eq!(rgba[3], 0, "outside the ellipse");
+        let centre = ((height / 2 * width + width / 2) * 4 + 3) as usize;
+        assert_eq!(rgba[centre], 255, "inside it");
         // Nothing selected is its own error, which Studio reads by its code.
         tool(&mut app, "run-command", json!({ "command": "select.none", "params": {} })).unwrap();
         assert!(tool(&mut app, "capture-view", json!({ "mode": "selection" })).unwrap_err().starts_with("NOTHING_SELECTED: "));
