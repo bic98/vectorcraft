@@ -85,6 +85,7 @@ pub const TOOLS: &[Tool] = &[
         &[
             ("geometry", "boolean", "Also return each object's name, kind, bounds and paint (default false)."),
             ("limit", "integer", "Most objects returned with geometry (default 200, at most 5000)."),
+            ("idsFilePath", "string", "PAULGA Studio's new selection id file (software-snapshots/<uuid>.ids): the whole selection is written there and only counts are returned."),
         ],
     ),
     read("query-buckets", "layer", "The document's top-level layers as buckets: id `layer:<id>`, name, color, whether shown.", &[]),
@@ -367,6 +368,8 @@ pub fn capabilities() -> Value {
         "cadVersion": env!("CARGO_PKG_VERSION"),
         "units": "points",
         "supportsDocumentFence": true,
+        // get-selection writes Studio's selection id file and export-selected-mesh reads it (ids_file.rs).
+        "selectionIdsFileVersion": 1,
         "operations": operations,
     })
 }
@@ -536,6 +539,10 @@ fn context(app: &mut VectorcraftApp) -> Value {
 }
 
 fn selection(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    // `idsFilePath`: the selection goes into Studio's id file, whatever its size; only counts come back.
+    if let Some(raw) = p.get("idsFilePath").and_then(Value::as_str) {
+        return super::exchange::capture_selection_ids(app, raw);
+    }
     let ids = inspect(app, json!({ "limit": 0 })).and_then(|mut document| document.remove("selection")).unwrap_or_else(|| json!([]));
     let count = ids.as_array().map_or(0, Vec::len);
     let mut out = json!({ "selectedIds": ids, "selectedCount": count });

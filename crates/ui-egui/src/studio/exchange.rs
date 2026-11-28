@@ -178,14 +178,54 @@ fn collect_node(
     }
 }
 
+/// `get-selection` with `idsFilePath`: the selection written into Studio's new id file (object id, the
+/// top layer it is on, that layer's colour), answered with counts only: a selection of any size.
+pub fn capture_selection_ids(app: &VectorcraftApp, raw: &str) -> Result<Value, String> {
+    let path = super::ids_file::new_file(raw)?;
+    let active = app.session.active().ok_or("NO_DOCUMENT: no document is open in PAULGA Vector")?;
+    let doc = &active.doc;
+    let mut rows: Vec<(String, String, String)> = Vec::with_capacity(active.selection.objects.len());
+    let mut layers: Vec<(String, usize, String)> = Vec::new();
+    let mut seen: HashSet<u64> = HashSet::new();
+    for id in &active.selection.objects {
+        if !seen.insert(id.0) {
+            continue;
+        }
+        let layer = doc.layer_of(*id).and_then(|layer| doc.node(layer));
+        let name = layer.map(|layer| layer.display_name().to_string()).unwrap_or_default();
+        let colour = match layer.map(|layer| &layer.kind) {
+            Some(NodeKind::Layer { color, .. }) => {
+                let [r, g, b] = color.rgb();
+                format!("#{r:02x}{g:02x}{b:02x}")
+            }
+            _ => String::new(),
+        };
+        match layers.iter_mut().find(|(layer, ..)| *layer == name) {
+            Some((_, count, _)) => *count += 1,
+            None => layers.push((name.clone(), 1, colour.clone())),
+        }
+        rows.push((id.0.to_string(), name, colour));
+    }
+    super::ids_file::write(&path, super::PLATFORM, &rows)?;
+    Ok(json!({
+        "count": rows.len(),
+        "layers": layers.iter().map(|(name, count, colour)| json!({ "name": name, "count": count, "colorHex": colour })).collect::<Vec<_>>(),
+        "documentName": active.title().to_string(),
+        "documentPath": Value::Null,
+    }))
+}
+
 pub fn export_selected_mesh(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
     let active = app.session.active().ok_or("NO_DOCUMENT: no document is open in PAULGA Vector")?;
     let doc = active.doc.clone();
     let doc_name = active.title().to_string();
     let scope = p.get("scope").and_then(Value::as_str).unwrap_or("selection-or-all");
 
+    // `handlesFile`: Studio's selection id file (ids_file.rs), for a card of any number of objects.
     let selected_ids: HashSet<u64> = if scope == "all" {
         HashSet::new()
+    } else if let Some(raw) = p.get("handlesFile").and_then(Value::as_str) {
+        super::ids_file::read_ids(&super::ids_file::existing_file(raw)?)?.iter().filter_map(|id| id.parse().ok()).collect()
     } else if let Some(ids) = p.get("ids").and_then(Value::as_array) {
         ids.iter()
             .filter_map(|v| v.as_u64().or_else(|| v.as_str().and_then(|s| s.parse().ok())))
