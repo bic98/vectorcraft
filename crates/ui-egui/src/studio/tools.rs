@@ -482,9 +482,14 @@ pub fn authorize(request: &Value, open: Option<&str>, now_unix_ms: u64) -> Resul
 }
 
 /// `document.inspect` of the active document without its layer tree; `None` with no document.
-fn inspect(app: &mut VectorcraftApp, mut query: Value) -> Option<Map<String, Value>> {
+fn inspect(app: &mut VectorcraftApp, query: Value) -> Option<Map<String, Value>> {
+    inspect_to(app, query, 0)
+}
+
+/// The document with the rows under each layer down to `depth` (0: the layers alone).
+fn inspect_to(app: &mut VectorcraftApp, mut query: Value, depth: u64) -> Option<Map<String, Value>> {
     app.session.active()?;
-    query["depth"] = json!(0);
+    query["depth"] = json!(depth);
     match app.run("document.inspect", query) {
         Ok(Value::Object(document)) => Some(document),
         _ => None,
@@ -577,6 +582,12 @@ fn layer_visibility(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String
                 wanted.retain(|(w, _)| w != id);
                 wanted.push((*id, visible));
             }
+            // A row under a layer (an object, a group, a sublayer) by its bucket id: `layer.setProps` takes any row.
+            None if by_id.is_some() => {
+                let id = by_id.unwrap_or_default();
+                wanted.retain(|(w, _)| *w != id);
+                wanted.push((id, visible));
+            }
             None => failed.push(json!({ "name": name.unwrap_or_default(), "error": "no such layer" })),
         }
     }
@@ -597,8 +608,42 @@ fn layer_visibility(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String
     Ok(json!({ "changed": changed, "unchanged": unchanged, "failed": failed }))
 }
 
+/// How deep the rows under a layer are listed for Studio, and how many rows and pictures at the most.
+const BUCKET_DEPTH: u64 = 8;
+const BUCKET_ROWS: usize = 2000;
+const BUCKET_PICTURES: usize = 400;
+
+/// The rows under one row of the Layers panel (a layer's objects, a group's members, a sublayer), in the panel's
+/// order: Studio's layer list shows what the panel shows, a group as a group with its members under it.
+fn child_buckets(doc: Option<&vectorcraft_doc::Document>, nodes: &Value, parent: u64, depth: u64, out: &mut Vec<Value>, listed: &mut Vec<u64>) {
+    for node in nodes.as_array().into_iter().flatten() {
+        if out.len() >= BUCKET_ROWS {
+            return;
+        }
+        let Some(id) = node.get("id").and_then(Value::as_u64) else { continue };
+        let members = node.get("children").filter(|v| v.is_array());
+        let mut meta = json!({
+            "layerId": id,
+            "parent": format!("layer:{parent}"),
+            "depth": depth,
+            "layerKind": node["kind"],
+            "locked": node["locked"],
+            "bounds": node["bounds"],
+        });
+        if let Some(members) = members.and_then(Value::as_array) {
+            meta["children"] = json!(members.len());
+        }
+        meta["thumbnail"] = json!(doc.filter(|_| out.len() < BUCKET_PICTURES).and_then(|doc| layer_thumbnail(doc, id)));
+        listed.push(id);
+        out.push(json!({ "id": format!("layer:{id}"), "name": node["name"], "kind": "layer", "visible": node["visible"], "meta": meta }));
+        if let Some(members) = members.filter(|_| depth < BUCKET_DEPTH) {
+            child_buckets(doc, members, id, depth + 1, out, listed);
+        }
+    }
+}
+
 fn buckets(app: &mut VectorcraftApp) -> Value {
-    let Some(document) = inspect(app, json!({})) else { return json!({ "kinds": ["layer"], "count": 0, "buckets": [] }) };
+    let Some(document) = inspect_to(app, json!({ "limit": BUCKET_ROWS }), BUCKET_DEPTH) else { return json!({ "kinds": ["layer"], "count": 0, "buckets": [] }) };
     let current = document.get("currentLayer").cloned().unwrap_or(Value::Null);
     let doc = app.session.active().map(|d| d.doc.clone());
     let mut out = Vec::new();
@@ -611,15 +656,21 @@ fn buckets(app: &mut VectorcraftApp) -> Value {
         meta["locked"] = layer["locked"].clone();
         meta["current"] = json!(current == layer["id"]);
         meta["bounds"] = layer["bounds"].clone();
-        if let Some(children) = layer.get("childCount") {
-            meta["children"] = children.clone();
+        let members = layer.get("children").filter(|v| v.is_array());
+        if let Some(count) = layer.get("childCount").cloned().or_else(|| members.and_then(Value::as_array).map(|m| json!(m.len()))) {
+            meta["children"] = count;
         }
+        meta["depth"] = json!(0);
+        meta["layerKind"] = json!("Layer");
         // The layer's picture, as the Layers panel draws it.
         meta["thumbnail"] = json!(doc.as_deref().and_then(|doc| layer_thumbnail(doc, id)));
         listed.push(id);
         out.push(
             json!({ "id": format!("layer:{id}"), "name": layer["name"], "kind": "layer", "visible": layer["visible"], "color": color, "meta": meta }),
         );
+        if let Some(members) = members {
+            child_buckets(doc.as_deref(), members, id, 1, &mut out, &mut listed);
+        }
     }
     LAYER_PICTURES.with(|pictures| pictures.borrow_mut().retain(|id, _| listed.contains(id)));
     json!({ "kinds": ["layer"], "count": out.len(), "buckets": out })
