@@ -6,6 +6,7 @@
 //! hands each tool Studio asks for to the UI thread as a [`ToolRequest`], which [`serve`] runs.
 
 pub mod exchange;
+mod ids_file;
 pub mod panel;
 pub mod tools;
 
