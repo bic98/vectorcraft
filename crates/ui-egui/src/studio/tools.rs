@@ -1067,7 +1067,7 @@ mod tests {
         let bundle = json!({
             "schemaVersion": "3.1", "units": "mm",
             "curves": [{ "points": [0,0,0, 10,0,0] }, { "points": [5,5,0] }],
-            "meshes": [{ "vertices": [0,0,0, 10,0,0, 10,10,0], "indices": triangles }],
+            "meshes": [{ "vertices": [0,0,0, 10,0,0, 10,10,0], "faces": triangles }],
             "points": [{ "position": { "x": 0, "y": 0 } }],
         });
         let imported = tool(&mut dst, "import-mesh-bundle", json!({ "bundle": bundle })).unwrap();

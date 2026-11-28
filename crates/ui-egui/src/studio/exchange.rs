@@ -287,6 +287,13 @@ pub fn export_selected_mesh(app: &mut VectorcraftApp, p: &Value) -> Result<Value
     Ok(result)
 }
 
+/// A mesh's triangle indices: `faces` in the shared bundle (AutoCAD, Rhino, SketchUp, Revit, Blender and
+/// Studio), or `indices` from a PAULGA app from before it wrote `faces` — it wrote and read only
+/// `indices`, so its meshes reached no other program and theirs never came in.
+fn mesh_faces(mesh: &Value) -> Option<&Vec<Value>> {
+    mesh.get("faces").or_else(|| mesh.get("indices")).and_then(Value::as_array)
+}
+
 fn load_bundles(p: &Value) -> Result<Vec<Value>, String> {
     if let Some(bundle) = p.get("bundle").filter(|v| v.is_object()) {
         return Ok(vec![bundle.clone()]);
@@ -389,7 +396,7 @@ pub fn import_mesh_bundle(app: &mut VectorcraftApp, p: &Value) -> Result<Value, 
                     continue;
                 }
                 let (Some(verts_arr), Some(idx_arr)) =
-                    (mesh.get("vertices").and_then(Value::as_array), mesh.get("indices").and_then(Value::as_array))
+                    (mesh.get("vertices").and_then(Value::as_array), mesh_faces(mesh))
                 else {
                     empty += 1;
                     continue;
