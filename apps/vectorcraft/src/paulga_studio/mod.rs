@@ -222,6 +222,7 @@ fn open(bridge: &bridge::Bridge) -> Result<Socket, Failure> {
 /// One connection's progress.
 struct Session {
     signed_in: bool,
+    client_id: String,
     /// The document Studio was last told about.
     told: Option<Document>,
     opened: Instant,
@@ -249,6 +250,7 @@ fn answer(host: &Host, bridge: &bridge::Bridge, socket: &mut Socket, session: &m
         "auth:required" if !session.signed_in => send(socket, wire::envelope("auth", json!({ "token": bridge.token })))?,
         "auth:success" if !session.signed_in => {
             session.signed_in = true;
+            session.client_id = payload["clientId"].as_str().unwrap_or_default().to_string();
             host.link.connected(bridge.port, bridge.desktop_version.clone());
             host.ctx.request_repaint();
         }
@@ -259,7 +261,7 @@ fn answer(host: &Host, bridge: &bridge::Bridge, socket: &mut Socket, session: &m
         "ping" => send(socket, wire::envelope("pong", json!({})))?,
         "disconnect" => return Ok(Some(if wire::shutting_down(payload) { End::StudioExited } else { End::Closed })),
         "cad:execute-tool" if session.signed_in => {
-            if let Some(reply) = execute(host, socket, payload)? {
+            if let Some(reply) = execute(host, socket, payload, &session.client_id)? {
                 send(socket, reply)?;
             }
         }
@@ -274,7 +276,7 @@ fn answer(host: &Host, bridge: &bridge::Bridge, socket: &mut Socket, session: &m
 /// One connection, from the TCP connect until it ends.
 fn serve(host: &Host, bridge: &bridge::Bridge) -> Result<End, Failure> {
     let mut socket = open(bridge)?;
-    let mut session = Session { signed_in: false, told: None, opened: Instant::now(), heard: Instant::now() };
+    let mut session = Session { signed_in: false, client_id: String::new(), told: None, opened: Instant::now(), heard: Instant::now() };
     loop {
         let state = host.link.snapshot();
         if !state.wanted {
@@ -317,7 +319,7 @@ fn patience(payload: &Value) -> Duration {
 
 /// Run the tool `payload` asks for on the UI thread and build its answer. `None` when the
 /// request has no usable id, so there is nothing to address an answer to.
-fn execute(host: &Host, socket: &mut Socket, payload: &Value) -> Result<Option<String>, Failure> {
+fn execute(host: &Host, socket: &mut Socket, payload: &Value, client_id: &str) -> Result<Option<String>, Failure> {
     let Some(request_id) = wire::identifier(&payload["requestId"]) else { return Ok(None) };
     let started = Instant::now();
     let Some(tool) = wire::identifier(&payload["toolName"]) else {
@@ -327,6 +329,11 @@ fn execute(host: &Host, socket: &mut Socket, payload: &Value) -> Result<Option<S
     let mut params = json!({ "name": tool, "parameters": payload["parameters"] });
     if let Some(expected) = payload["expectedRuntimeDocumentId"].as_str() {
         params["expectedRuntimeDocumentId"] = json!(expected);
+    }
+    if payload["scriptAuthorization"].is_object() {
+        params["scriptAuthorization"] = payload["scriptAuthorization"].clone();
+        params["requestId"] = json!(request_id);
+        params["clientId"] = json!(client_id);
     }
     let wait = patience(payload);
     let (request, pending) = ToolRequest::new(params);

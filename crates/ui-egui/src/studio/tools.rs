@@ -16,6 +16,9 @@ use crate::VectorcraftApp;
 pub enum Access {
     Read,
     Change,
+    /// Runs JavaScript/ExtendScript Studio sent. Only with the authorization Studio's bridge puts
+    /// on that one request ([`authorize`]), never from a parameter.
+    Script,
 }
 
 pub struct Tool {
@@ -37,6 +40,16 @@ const fn read(
     Tool { name, access: Access::Read, domain, risk: "low", description, params }
 }
 
+const fn change(
+    name: &'static str,
+    domain: &'static str,
+    risk: &'static str,
+    description: &'static str,
+    params: &'static [(&'static str, &'static str, &'static str)],
+) -> Tool {
+    Tool { name, access: Access::Change, domain, risk, description, params }
+}
+
 /// Every tool, in the order `get-capabilities` lists them. Studio's allowlist for this program
 /// names exactly these.
 pub const TOOLS: &[Tool] = &[
@@ -46,6 +59,24 @@ pub const TOOLS: &[Tool] = &[
         "document",
         "The open documents and the active one: name, path, units, color mode, artboards, current layer, object count, selection, view.",
         &[],
+    ),
+    read(
+        "inspect-document",
+        "document",
+        "Inspect the active document tree (layers, artboards, objects) as JSON.",
+        &[
+            ("depth", "integer", "Tree depth to return (default 2)."),
+            ("limit", "integer", "Most objects returned (default 200, at most 5000)."),
+        ],
+    ),
+    read(
+        "query-objects",
+        "data",
+        "Query vector objects by ids or inspect the active document's object list.",
+        &[
+            ("ids", "array", "Optional object ids to inspect."),
+            ("limit", "integer", "Most objects returned (default 200, at most 5000)."),
+        ],
     ),
     read(
         "get-selection",
@@ -79,6 +110,141 @@ pub const TOOLS: &[Tool] = &[
             ("longEdgePx", "integer", "Long edge in pixels, 256 to 8192 (default 2048)."),
         ],
     ),
+    change(
+        "new-document",
+        "document",
+        "medium",
+        "Create a new vector document (width, height in points; defaults 612x792).",
+        &[
+            ("width", "number", "Artboard width in points."),
+            ("height", "number", "Artboard height in points."),
+            ("name", "string", "Optional document name."),
+        ],
+    ),
+    change(
+        "open-document",
+        "document",
+        "medium",
+        "Open a vector document (.vectorcraft, .svg, .pdf, .ai, .eps, etc.) from disk.",
+        &[("path", "string", "Absolute file path to open.")],
+    ),
+    change(
+        "save-document",
+        "document",
+        "medium",
+        "Save or export the active document to a file path (.vectorcraft, .svg, .pdf, .png, etc.).",
+        &[
+            ("path", "string", "Destination file path."),
+            ("format", "string", "Optional export format."),
+        ],
+    ),
+    change(
+        "place-image",
+        "object",
+        "medium",
+        "Place an image or SVG file from disk into the active document.",
+        &[
+            ("path", "string", "Absolute file path to place."),
+            ("x", "number", "Optional X position in points."),
+            ("y", "number", "Optional Y position in points."),
+            ("width", "number", "Optional placed width in points."),
+            ("height", "number", "Optional placed height in points."),
+            ("link", "boolean", "Link instead of embedding (default false)."),
+        ],
+    ),
+    change(
+        "select",
+        "object",
+        "low",
+        "Select objects by id, select all, or clear the selection.",
+        &[
+            ("ids", "array", "Object ids to select."),
+            ("all", "boolean", "Select all objects."),
+            ("clear", "boolean", "Clear the selection."),
+        ],
+    ),
+    change(
+        "create-shape",
+        "object",
+        "low",
+        "Create a rectangle, ellipse, polygon, star, or line.",
+        &[
+            ("kind", "string", "`rectangle` (default), `ellipse`, `polygon`, `star`, or `line`."),
+            ("x", "number", "X position in points."),
+            ("y", "number", "Y position in points."),
+            ("width", "number", "Width in points."),
+            ("height", "number", "Height in points."),
+            ("radius", "number", "Corner radius (rectangle) or radius (polygon/star)."),
+            ("sides", "integer", "Number of sides/points (polygon/star)."),
+        ],
+    ),
+    change(
+        "create-path",
+        "object",
+        "low",
+        "Create a vector path from points or SVG path data.",
+        &[
+            ("points", "array", "Array of [x, y] points."),
+            ("d", "string", "Optional SVG path `d` string."),
+            ("closed", "boolean", "Close the path (default false)."),
+        ],
+    ),
+    change(
+        "create-text",
+        "object",
+        "low",
+        "Create point or area text at [x, y].",
+        &[
+            ("text", "string", "Text content."),
+            ("x", "number", "X position in points."),
+            ("y", "number", "Y position in points."),
+            ("fontSize", "number", "Font size in points."),
+            ("fontFamily", "string", "Optional font family name."),
+        ],
+    ),
+    change(
+        "set-style",
+        "object",
+        "low",
+        "Set fill color, stroke color, or stroke width on the selected objects (or given `ids`).",
+        &[
+            ("ids", "array", "Optional object ids to select before styling."),
+            ("fill", "string", "Fill hex color `#rrggbb` or `none`."),
+            ("stroke", "string", "Stroke hex color `#rrggbb` or `none`."),
+            ("strokeWidth", "number", "Stroke width in points."),
+        ],
+    ),
+    change(
+        "transform-objects",
+        "object",
+        "medium",
+        "Move, scale, or rotate the selected objects (or given `ids`).",
+        &[
+            ("ids", "array", "Optional object ids to transform."),
+            ("dx", "number", "Horizontal offset in points."),
+            ("dy", "number", "Vertical offset in points."),
+            ("scaleX", "number", "Horizontal scale factor."),
+            ("scaleY", "number", "Vertical scale factor."),
+            ("angle", "number", "Rotation angle in degrees."),
+        ],
+    ),
+    change(
+        "delete-objects",
+        "object",
+        "medium",
+        "Delete the selected objects (or given `ids`).",
+        &[("ids", "array", "Optional object ids to delete.")],
+    ),
+    change(
+        "create-layer",
+        "layer",
+        "low",
+        "Create a new top-level layer.",
+        &[
+            ("name", "string", "Optional layer name."),
+            ("color", "string", "Optional highlight color `#rrggbb`."),
+        ],
+    ),
     Tool {
         name: "run-command",
         access: Access::Change,
@@ -90,6 +256,13 @@ pub const TOOLS: &[Tool] = &[
             ("params", "object", "The command's parameters."),
         ],
     },
+    change(
+        "run-batch",
+        "system",
+        "high",
+        "Run multiple PAULGA Vector commands in one undo step (`commands`: `[{command, params}]`).",
+        &[("commands", "array", "Array of `{command, params}` objects to run as one undo step.")],
+    ),
     Tool {
         name: "undo",
         access: Access::Change,
@@ -98,6 +271,7 @@ pub const TOOLS: &[Tool] = &[
         description: "Undo the last change, or the last `count` changes.",
         params: &[("count", "integer", "Steps to undo (default 1).")],
     },
+    change("redo", "system", "medium", "Redo the last undone change, or the last `count` changes.", &[("count", "integer", "Steps to redo (default 1).")]),
     Tool {
         name: "apply-layer-visibility",
         access: Access::Change,
@@ -128,6 +302,17 @@ pub const TOOLS: &[Tool] = &[
             ("bundleFilePaths", "array", "Chunked Send Mode bundle JSON file paths."),
         ],
     },
+    Tool {
+        name: "execute-script",
+        access: Access::Script,
+        domain: "system",
+        risk: "high",
+        description: "Run JavaScript / ExtendScript in PAULGA Vector through `vc.run(id, params)` and `vc.document`, as one transactional undo step (rolled back on error). Needs script execution switched on for PAULGA Vector in PAULGA Studio.",
+        params: &[
+            ("code", "string", "JavaScript/ExtendScript source (at most 16000 chars). Use `vc.run(id, params)` and `vc.log(...)`."),
+            ("args", "object", "Optional JSON arguments exposed as `vc.args`."),
+        ],
+    },
 ];
 
 /// Commands `run-command` does not run, by how their id starts (compared in lower case): they
@@ -143,6 +328,8 @@ const REFUSED: &[&str] =
 const DEFAULT_PAGE: u64 = 200;
 const MAX_PAGE: u64 = 5000;
 const DEFAULT_LONG_EDGE: f64 = 2048.0;
+const MAX_SCRIPT_CHARS: usize = 16_000;
+const MAX_AUTHORIZATION_MS: u64 = 5 * 60 * 1000;
 
 pub fn find(name: &str) -> Option<&'static Tool> {
     TOOLS.iter().find(|tool| tool.name == name)
@@ -166,8 +353,9 @@ pub fn capabilities() -> Value {
                 "access": match tool.access {
                     Access::Read => "read",
                     Access::Change => "change",
+                    Access::Script => "script",
                 },
-                "requiresScriptAuthorization": false,
+                "requiresScriptAuthorization": tool.access == Access::Script,
                 "paramSchema": { "type": "object", "properties": properties },
             })
         })
@@ -203,6 +391,11 @@ pub fn call(app: &mut VectorcraftApp, params: &Value) -> Result<Value, String> {
             return Err(format!("DOCUMENT_FENCE_MISMATCH: the request was for document {expected}, and PAULGA Vector now shows {open}"));
         }
     }
+    if tool.access == Access::Script {
+        let open = app.studio.as_ref().map(|link| link.snapshot().document.runtime_id);
+        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| u64::try_from(d.as_millis()).unwrap_or(u64::MAX));
+        authorize(params, open.as_deref(), now)?;
+    }
     if tool.access != Access::Read
         && let Some(why) = super::busy(app)
     {
@@ -220,16 +413,71 @@ fn run(app: &mut VectorcraftApp, name: &str, p: &Value) -> Result<Value, String>
     match name {
         "get-capabilities" => Ok(capabilities()),
         "get-context" => Ok(context(app)),
+        "inspect-document" => inspect_document(app, p),
+        "query-objects" => query_objects(app, p),
         "get-selection" => selection(app, p),
         "query-buckets" => Ok(buckets(app)),
         "list-commands" => Ok(commands(app, p)),
         "capture-view" => capture(app, p),
+        "new-document" => run_checked(app, "file.new", p.clone()),
+        "open-document" => run_checked(app, "file.open", p.clone()),
+        "save-document" => {
+            if p.get("format").is_some() {
+                run_checked(app, "file.export", p.clone())
+            } else {
+                run_checked(app, "file.save", p.clone())
+            }
+        }
+        "place-image" => run_checked(app, "file.place", p.clone()),
+        "select" => select_tool(app, p),
+        "create-shape" => create_shape(app, p),
+        "create-path" => run_checked(app, "path.create", p.clone()),
+        "create-text" => run_checked(app, "text.create", p.clone()),
+        "set-style" => set_style(app, p),
+        "transform-objects" => transform_objects(app, p),
+        "delete-objects" => delete_objects(app, p),
+        "create-layer" => run_checked(app, "layer.new", p.clone()),
         "run-command" => run_command(app, p),
+        "run-batch" => run_checked(app, "command.batch", p.clone()),
         "undo" => undo(app, p),
+        "redo" => redo(app, p),
         "apply-layer-visibility" => layer_visibility(app, p),
         "export-selected-mesh" => super::exchange::export_selected_mesh(app, p),
         "import-mesh-bundle" => super::exchange::import_mesh_bundle(app, p),
+        "execute-script" => execute_script(app, p),
         other => Err(format!("UNSUPPORTED_TOOL: {other}")),
+    }
+}
+
+/// Whether the request may run a script: `scriptAuthorization` must be Studio's, for this very
+/// request (`requestId`), this connection (`clientId`) and the document that is open (`open`),
+/// and not expired.
+pub fn authorize(request: &Value, open: Option<&str>, now_unix_ms: u64) -> Result<(), String> {
+    let invalid = |why: &str| Err(format!("SCRIPT_AUTHORIZATION_INVALID: {why}"));
+    let Some(auth) = request.get("scriptAuthorization").filter(|a| a.is_object()) else {
+        return Err("SCRIPT_AUTHORIZATION_REQUIRED: PAULGA Vector runs a script only when PAULGA Studio authorizes that request; switch script execution on for PAULGA Vector in PAULGA Studio".into());
+    };
+    let text = |v: &Value, key: &str| v.get(key).and_then(Value::as_str).map(str::trim).filter(|s| !s.is_empty()).map(str::to_string);
+    if auth.get("enabled") != Some(&Value::Bool(true)) {
+        return invalid("it is not enabled");
+    }
+    let (Some(request_id), Some(client_id), Some(open)) = (text(request, "requestId"), text(request, "clientId"), open) else {
+        return invalid("the request does not come from a PAULGA Studio connection");
+    };
+    if text(auth, "requestId").as_deref() != Some(request_id.as_str()) {
+        return invalid("it is for another request");
+    }
+    if text(auth, "targetClientId").as_deref() != Some(client_id.as_str()) {
+        return invalid("it is for another connection");
+    }
+    if text(auth, "runtimeDocumentId").as_deref() != Some(open) {
+        return invalid("it is for another document than the open one");
+    }
+    match auth.get("expiresAtUnixMs").and_then(Value::as_u64) {
+        Some(expires) if expires <= now_unix_ms => Err("SCRIPT_AUTHORIZATION_EXPIRED: the authorization ran out before the script started".into()),
+        Some(expires) if expires - now_unix_ms > MAX_AUTHORIZATION_MS => invalid("it lasts longer than five minutes"),
+        Some(_) => Ok(()),
+        None => invalid("it has no expiry"),
     }
 }
 
@@ -515,6 +763,15 @@ fn capture(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
     }))
 }
 
+fn run_checked(app: &mut VectorcraftApp, id: &str, params: Value) -> Result<Value, String> {
+    if let Some(why) = refusal(id, &params, 0) {
+        return Err(format!("COMMAND_REFUSED: {why}"));
+    }
+    crate::menus::check_params(&app.session, id, &params)?;
+    let result = app.run(id, params)?;
+    Ok(json!({ "command": id, "result": result }))
+}
+
 fn run_command(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
     let id = p
         .get("command")
@@ -528,13 +785,130 @@ fn run_command(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
         Some(params) if params.is_object() => params.clone(),
         Some(_) => return Err("run-command `params` must be an object".into()),
     };
-    if let Some(why) = refusal(id, &params, 0) {
-        return Err(format!("COMMAND_REFUSED: {why}"));
+    run_checked(app, id, params)
+}
+
+fn inspect_document(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    if app.session.active().is_none() {
+        return Err("NO_DOCUMENT: no document is open in PAULGA Vector".into());
     }
-    // A key the command's description doesn't name is an error, as it is for `engine.execute`.
-    crate::menus::check_params(&app.session, id, &params)?;
-    let result = app.run(id, params)?;
-    Ok(json!({ "command": id, "result": result }))
+    let depth = p.get("depth").and_then(Value::as_u64).unwrap_or(2).clamp(0, 16);
+    let limit = p.get("limit").and_then(Value::as_u64).unwrap_or(DEFAULT_PAGE).clamp(1, MAX_PAGE);
+    app.run("document.inspect", json!({ "depth": depth, "limit": limit }))
+}
+
+fn query_objects(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    if app.session.active().is_none() {
+        return Err("NO_DOCUMENT: no document is open in PAULGA Vector".into());
+    }
+    let limit = p.get("limit").and_then(Value::as_u64).unwrap_or(DEFAULT_PAGE).clamp(1, MAX_PAGE);
+    let mut query = json!({ "depth": 1, "limit": limit });
+    if let Some(ids) = p.get("ids").filter(|v| v.is_array()) {
+        query["ids"] = ids.clone();
+    }
+    app.run("document.inspect", query)
+}
+
+fn select_tool(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    if p.get("clear").and_then(Value::as_bool) == Some(true) {
+        return run_checked(app, "select.none", json!({}));
+    }
+    if p.get("all").and_then(Value::as_bool) == Some(true) {
+        return run_checked(app, "select.all", json!({}));
+    }
+    if let Some(ids) = p.get("ids").filter(|v| v.is_array()) {
+        return run_checked(app, "select.set", json!({ "ids": ids }));
+    }
+    Err("select needs `ids`, `all: true`, or `clear: true`".into())
+}
+
+fn create_shape(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    let kind = p.get("kind").and_then(Value::as_str).unwrap_or("rectangle").to_ascii_lowercase();
+    let cmd = match kind.as_str() {
+        "ellipse" | "circle" => "shape.ellipse",
+        "polygon" => "shape.polygon",
+        "star" => "shape.star",
+        "line" => "shape.line",
+        _ => "shape.rectangle",
+    };
+    let mut params = p.as_object().cloned().unwrap_or_default();
+    params.remove("kind");
+    run_checked(app, cmd, Value::Object(params))
+}
+
+fn set_style(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    if let Some(ids) = p.get("ids").filter(|v| v.is_array()) {
+        app.run("select.set", json!({ "ids": ids }))?;
+    }
+    let mut applied = Vec::new();
+    if let Some(fill) = p.get("fill") {
+        let param = if fill.as_str() == Some("none") { json!({ "none": true }) } else { json!({ "color": fill }) };
+        app.run("paint.setFill", param)?;
+        applied.push("fill");
+    }
+    if let Some(stroke) = p.get("stroke") {
+        let param = if stroke.as_str() == Some("none") { json!({ "none": true }) } else { json!({ "color": stroke }) };
+        app.run("paint.setStroke", param)?;
+        applied.push("stroke");
+    }
+    if let Some(width) = p.get("strokeWidth").and_then(Value::as_f64) {
+        app.run("stroke.set", json!({ "width": width }))?;
+        applied.push("strokeWidth");
+    }
+    if applied.is_empty() {
+        return Err("set-style needs at least one of `fill`, `stroke`, or `strokeWidth`".into());
+    }
+    Ok(json!({ "applied": applied }))
+}
+
+fn transform_objects(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    if let Some(ids) = p.get("ids").filter(|v| v.is_array()) {
+        app.run("select.set", json!({ "ids": ids }))?;
+    }
+    let mut applied = Vec::new();
+    if p.get("dx").is_some() || p.get("dy").is_some() {
+        app.run("transform.move", json!({ "dx": p.get("dx").and_then(Value::as_f64).unwrap_or(0.0), "dy": p.get("dy").and_then(Value::as_f64).unwrap_or(0.0) }))?;
+        applied.push("move");
+    }
+    if p.get("scaleX").is_some() || p.get("scaleY").is_some() {
+        let sx = p.get("scaleX").and_then(Value::as_f64).unwrap_or(1.0);
+        let sy = p.get("scaleY").and_then(Value::as_f64).unwrap_or(sx);
+        app.run("transform.scale", json!({ "sx": sx, "sy": sy }))?;
+        applied.push("scale");
+    }
+    if let Some(angle) = p.get("angle").and_then(Value::as_f64) {
+        app.run("transform.rotate", json!({ "angle": angle }))?;
+        applied.push("rotate");
+    }
+    if applied.is_empty() {
+        return Err("transform-objects needs `dx`/`dy`, `scaleX`/`scaleY`, or `angle`".into());
+    }
+    Ok(json!({ "applied": applied }))
+}
+
+fn delete_objects(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    if let Some(ids) = p.get("ids").filter(|v| v.is_array()) {
+        app.run("select.set", json!({ "ids": ids }))?;
+    }
+    run_checked(app, "edit.delete", json!({}))
+}
+
+fn execute_script(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    let code = p
+        .get("code")
+        .or_else(|| p.get("script"))
+        .or_else(|| p.get("source"))
+        .and_then(Value::as_str)
+        .filter(|c| !c.trim().is_empty())
+        .ok_or("execute-script needs `code`")?;
+    if code.chars().count() > MAX_SCRIPT_CHARS {
+        return Err(format!("SCRIPT_TOO_LONG: a script is at most {MAX_SCRIPT_CHARS} characters"));
+    }
+    let mut run = json!({ "source": code, "name": "studio-script" });
+    if let Some(args) = p.get("args").filter(|v| v.is_object()) {
+        run["args"] = args.clone();
+    }
+    app.run("script.run", run)
 }
 
 fn undo(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
@@ -549,6 +923,19 @@ fn undo(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
         }
     }
     Ok(json!({ "undone": undone.len(), "steps": undone }))
+}
+
+fn redo(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    let count = p.get("count").and_then(Value::as_u64).unwrap_or(1).clamp(1, 1000);
+    let mut redone = Vec::new();
+    for _ in 0..count {
+        match app.run("edit.redo", json!({})) {
+            Ok(step) => redone.push(step),
+            Err(error) if redone.is_empty() => return Err(error),
+            Err(_) => break,
+        }
+    }
+    Ok(json!({ "redone": redone.len(), "steps": redone }))
 }
 
 #[cfg(test)]
@@ -585,7 +972,8 @@ mod tests {
             let error = tool(&mut app, name, json!({})).err().unwrap_or_default();
             assert!(!error.starts_with("UNSUPPORTED_TOOL"), "{name}: {error}");
         }
-        assert!(tool(&mut app, "execute-script", json!({})).unwrap_err().starts_with("UNSUPPORTED_TOOL"));
+        assert!(tool(&mut app, "execute-script", json!({})).unwrap_err().starts_with("SCRIPT_AUTHORIZATION_REQUIRED"));
+        assert!(tool(&mut app, "execute-python", json!({})).unwrap_err().starts_with("UNSUPPORTED_TOOL"));
     }
 
     #[test]
