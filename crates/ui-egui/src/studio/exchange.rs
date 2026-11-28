@@ -9,13 +9,15 @@ use std::fmt::Write as _;
 use std::path::Path;
 
 use serde_json::{Value, json};
-use vectorcraft_doc::{Node, NodeKind};
+use vectorcraft_doc::{Node, NodeId, NodeKind};
 
 use crate::VectorcraftApp;
 
 const SCHEMA_VERSION: &str = "3.1";
 const PT_TO_MM: f64 = 25.4 / 72.0;
 const MM_TO_PT: f64 = 72.0 / 25.4;
+/// Triangles of one received mesh drawn as lines; the rest is reported as left out.
+const MAX_MESH_TRIANGLES: usize = 5_000;
 
 #[derive(Default)]
 struct Bounds {
@@ -69,6 +71,14 @@ fn eval_cubic(p0: [f64; 2], p1: [f64; 2], p2: [f64; 2], p3: [f64; 2], t: f64) ->
     ]
 }
 
+/// Which objects the curves came from: every path that gave one, and every chosen object (group,
+/// layer) above it. A chosen object missing from here (text, an image, an empty path) sent nothing.
+#[derive(Default)]
+struct Sent {
+    chosen_above: Vec<u64>,
+    objects: HashSet<u64>,
+}
+
 fn collect_paths(
     node: &Node,
     layer_name: &str,
@@ -76,18 +86,42 @@ fn collect_paths(
     in_selected: bool,
     curves: &mut Vec<Value>,
     bounds: &mut Bounds,
+    sent: &mut Sent,
 ) {
-    let selected_here = in_selected || filter.is_none_or(|set| set.contains(&node.id.0));
+    let chosen = filter.is_some_and(|set| set.contains(&node.id.0));
+    if chosen {
+        sent.chosen_above.push(node.id.0);
+    }
+    let before = curves.len();
+    collect_node(node, layer_name, filter, in_selected || chosen || filter.is_none(), curves, bounds, sent);
+    if curves.len() > before && matches!(node.kind, NodeKind::Path { .. }) {
+        sent.objects.insert(node.id.0);
+        sent.objects.extend(sent.chosen_above.iter().copied());
+    }
+    if chosen {
+        sent.chosen_above.pop();
+    }
+}
+
+fn collect_node(
+    node: &Node,
+    layer_name: &str,
+    filter: Option<&HashSet<u64>>,
+    selected_here: bool,
+    curves: &mut Vec<Value>,
+    bounds: &mut Bounds,
+    sent: &mut Sent,
+) {
     match &node.kind {
         NodeKind::Layer { children, .. } => {
             let next_layer = node.name.as_deref().filter(|s| !s.is_empty()).unwrap_or(layer_name);
             for child in children {
-                collect_paths(child, next_layer, filter, selected_here, curves, bounds);
+                collect_paths(child, next_layer, filter, selected_here, curves, bounds, sent);
             }
         }
         NodeKind::Group { children, .. } | NodeKind::Compound { children, .. } => {
             for child in children {
-                collect_paths(child, layer_name, filter, selected_here, curves, bounds);
+                collect_paths(child, layer_name, filter, selected_here, curves, bounds, sent);
             }
         }
         NodeKind::Path { path, .. } if selected_here => {
@@ -167,23 +201,35 @@ pub fn export_selected_mesh(app: &mut VectorcraftApp, p: &Value) -> Result<Value
     let filter = (!selected_ids.is_empty()).then_some(&selected_ids);
     let mut curves = Vec::new();
     let mut bounds = Bounds::default();
+    let mut sent = Sent::default();
     for layer in &doc.layers {
         let name = layer.name.as_deref().filter(|s| !s.is_empty()).unwrap_or("Layer 1");
-        collect_paths(layer, name, filter, false, &mut curves, &mut bounds);
+        collect_paths(layer, name, filter, false, &mut curves, &mut bounds, &mut sent);
     }
 
     if curves.is_empty() {
         return Err("NO_GEOMETRY: PAULGA Vector에서 내보낼 벡터 패스가 없습니다".into());
     }
 
-    let exported_count = curves.len();
+    // Counted in objects, as Studio asked for them: a group, a compound path or a path of several
+    // subpaths is one object however many curves it gives. Chosen objects that are not in the
+    // document are missing; chosen ones that gave no curve (text, images, empty paths) are left out.
+    let (selected_count, exported_count) = match filter {
+        Some(chosen) => {
+            let found = chosen.iter().filter(|id| doc.node(NodeId(**id)).is_some()).count();
+            (found, chosen.iter().filter(|id| sent.objects.contains(id)).count())
+        }
+        None => (sent.objects.len(), sent.objects.len()),
+    };
+    let missing_count = selected_ids.len().saturating_sub(selected_count);
+    let left_out = selected_count - exported_count;
     let stats = json!({
         "meshCount": 0,
         "objectCount": exported_count,
         "vertexCount": 0,
         "faceCount": 0,
         "triangleCount": 0,
-        "curveCount": exported_count,
+        "curveCount": curves.len(),
         "pointCount": 0,
         "textCount": 0,
     });
@@ -195,7 +241,7 @@ pub fn export_selected_mesh(app: &mut VectorcraftApp, p: &Value) -> Result<Value
             "platform": super::PLATFORM,
             "documentName": doc_name,
         },
-        "selectedCount": if selected_ids.is_empty() { exported_count } else { selected_ids.len() },
+        "selectedCount": selected_count,
         "exportedCount": exported_count,
         "meshes": [],
         "curves": curves,
@@ -211,9 +257,15 @@ pub fn export_selected_mesh(app: &mut VectorcraftApp, p: &Value) -> Result<Value
     }
 
     let mut result = json!({
-        "selectedElementCount": exported_count,
-        "selectedCount": exported_count,
+        "selectedElementCount": selected_count,
+        "selectedCount": selected_count,
         "exportedCount": exported_count,
+        "missingIdCount": missing_count,
+        "skipped": {
+            "count": left_out,
+            "byReason": if left_out > 0 { json!({ "unsupported": left_out }) } else { json!({}) },
+            "partialPieces": 0,
+        },
         "stats": stats,
     });
     if bounds.any {
@@ -303,33 +355,60 @@ pub fn import_mesh_bundle(app: &mut VectorcraftApp, p: &Value) -> Result<Value, 
 
     let mut polylines: Vec<(Vec<[f64; 2]>, bool)> = Vec::new();
     let mut images: Vec<(String, Option<[f64; 4]>)> = Vec::new();
+    // What the bundle held, how many of its objects the drawing below carries, and why the rest
+    // stayed out (the transfer report's counts): every line goes into one placed SVG.
+    let mut given = 0usize;
+    let mut drawn = 0usize;
+    let (mut unsupported, mut empty, mut over_limit) = (0usize, 0usize, 0usize);
 
     for bundle in &bundles {
+        // Points, texts, hatches and block instances are not drawn here.
+        let kinds = ["points", "texts", "hatches", "instances"].iter().filter_map(|key| bundle.get(*key).and_then(Value::as_array)).map(Vec::len).sum::<usize>();
+        given += kinds;
+        unsupported += kinds;
         if let Some(curves) = bundle.get("curves").and_then(Value::as_array) {
             for curve in curves {
+                given += 1;
                 let pts = curve.get("points").map(parse_points_2d).unwrap_or_default();
                 let closed = curve.get("closed").and_then(Value::as_bool).unwrap_or(false);
                 if pts.len() >= 2 {
                     polylines.push((pts, closed));
+                    drawn += 1;
+                } else {
+                    empty += 1;
                 }
             }
         }
         if let Some(meshes) = bundle.get("meshes").and_then(Value::as_array) {
             for mesh in meshes {
+                given += 1;
                 if let Some(url) = mesh.pointer("/material/textureDataUrl").and_then(Value::as_str)
                     && let Some(b64) = url.strip_prefix("data:image/png;base64,")
                 {
                     images.push((b64.to_string(), placement_region(mesh)?));
                     continue;
                 }
-                let Some(verts_arr) = mesh.get("vertices").and_then(Value::as_array) else { continue };
-                let Some(idx_arr) = mesh.get("indices").and_then(Value::as_array) else { continue };
+                let (Some(verts_arr), Some(idx_arr)) =
+                    (mesh.get("vertices").and_then(Value::as_array), mesh.get("indices").and_then(Value::as_array))
+                else {
+                    empty += 1;
+                    continue;
+                };
                 let verts: Vec<[f64; 2]> = verts_arr.chunks_exact(3).filter_map(|c| Some([c[0].as_f64()?, c[1].as_f64()?])).collect();
                 let indices: Vec<usize> = idx_arr.iter().filter_map(|v| v.as_u64().map(|n| n as usize)).collect();
-                for tri in indices.chunks_exact(3).take(5_000) {
+                let before = polylines.len();
+                for tri in indices.chunks_exact(3).take(MAX_MESH_TRIANGLES) {
                     if let (Some(&a), Some(&b), Some(&c)) = (verts.get(tri[0]), verts.get(tri[1]), verts.get(tri[2])) {
                         polylines.push((vec![a, b, c], true));
                     }
+                }
+                if polylines.len() == before {
+                    empty += 1;
+                    continue;
+                }
+                drawn += 1;
+                if indices.len() / 3 > MAX_MESH_TRIANGLES {
+                    over_limit += 1;
                 }
             }
         }
@@ -382,7 +461,7 @@ pub fn import_mesh_bundle(app: &mut VectorcraftApp, p: &Value) -> Result<Value, 
                 "link": false,
             }),
         )?;
-        imported_count += polylines.len();
+        imported_count += drawn;
     }
 
     for (idx, (b64, region)) in images.into_iter().enumerate() {
@@ -400,8 +479,16 @@ pub fn import_mesh_bundle(app: &mut VectorcraftApp, p: &Value) -> Result<Value, 
         imported_count += 1;
     }
 
+    let by = |list: &[(&str, usize)]| list.iter().filter(|(_, n)| *n > 0).map(|(reason, n)| (reason.to_string(), json!(n))).collect::<serde_json::Map<String, Value>>();
     Ok(json!({
+        "sourceCount": given,
         "importedCount": imported_count,
         "createdCount": imported_count,
+        "skipped": {
+            "count": unsupported + empty,
+            "byReason": by(&[("unsupported", unsupported), ("empty", empty)]),
+            "partialPieces": over_limit,
+            "piecesByReason": by(&[("limit", over_limit)]),
+        },
     }))
 }

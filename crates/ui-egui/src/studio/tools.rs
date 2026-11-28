@@ -1043,6 +1043,40 @@ mod tests {
         assert!(objects(&mut dst) > before);
     }
 
+    // Studio's agent transfer compares these counts with the ids it asked for: a group of two
+    // rectangles answered "2" (its curves), and the receiver said neither how many it was given
+    // nor what it left out.
+    #[test]
+    fn mesh_exchange_counts_objects_not_curves_and_what_was_left_out() {
+        let mut src = app();
+        tool(&mut src, "run-command", rectangle()).unwrap();
+        tool(&mut src, "run-command", json!({ "command": "shape.rectangle", "params": { "x": 200, "y": 10, "width": 30, "height": 30 } })).unwrap();
+        tool(&mut src, "run-command", json!({ "command": "select.all", "params": {} })).unwrap();
+        let group = tool(&mut src, "run-command", json!({ "command": "object.group", "params": {} })).unwrap()["result"]["id"].clone();
+        let text = tool(&mut src, "run-command", json!({ "command": "text.create", "params": { "x": 20, "y": 120, "text": "A" } })).unwrap()["result"]["id"].clone();
+        assert!(group.is_u64() && text.is_u64(), "{group} {text}");
+        let exported = tool(&mut src, "export-selected-mesh", json!({ "scope": "selection-only", "ids": [group, text, "999999"] })).unwrap();
+        assert_eq!(exported["selectedCount"], 2, "the group and the text, not the group's two curves");
+        assert_eq!(exported["exportedCount"], 1);
+        assert_eq!(exported["missingIdCount"], 1);
+        assert_eq!(exported["skipped"]["count"], 1, "the text gives no curve");
+        assert_eq!(exported["stats"]["curveCount"], 2);
+
+        let mut dst = app();
+        let triangles: Vec<u32> = (0..5_001u32).flat_map(|_| [0, 1, 2]).collect();
+        let bundle = json!({
+            "schemaVersion": "3.1", "units": "mm",
+            "curves": [{ "points": [0,0,0, 10,0,0] }, { "points": [5,5,0] }],
+            "meshes": [{ "vertices": [0,0,0, 10,0,0, 10,10,0], "indices": triangles }],
+            "points": [{ "position": { "x": 0, "y": 0 } }],
+        });
+        let imported = tool(&mut dst, "import-mesh-bundle", json!({ "bundle": bundle })).unwrap();
+        assert_eq!(imported["sourceCount"], 4);
+        assert_eq!(imported["importedCount"], 2);
+        assert_eq!(imported["skipped"]["byReason"], json!({ "unsupported": 1, "empty": 1 }));
+        assert_eq!(imported["skipped"]["piecesByReason"], json!({ "limit": 1 }));
+    }
+
     #[test]
     fn a_command_studio_runs_draws_and_undoes_like_one_the_person_chose() {
         let mut app = app();
