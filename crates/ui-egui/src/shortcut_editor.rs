@@ -559,6 +559,7 @@ const GROUPS: &[(&str, &str)] = &[
     ("ui.newLayer", "Window › Layers"),
     ("ui.newParaStyle", "Window › Paragraph Styles"),
     ("ui.newSwatch", "Window › Swatches"),
+    ("ui.panel.studio", "Window › PAULGA Studio"),
     ("ui.perspectivePlane", "View › Perspective Grid"),
     ("ui.perspectiveUserPreset1.", "View › Perspective Grid › One Point Perspective"),
     ("ui.perspectiveUserPreset2.", "View › Perspective Grid › Two Point Perspective"),
@@ -579,6 +580,7 @@ const GROUPS: &[(&str, &str)] = &[
     ("ui.spotColors", "Window › Swatches"),
     ("ui.symbolOptions", "Window › Symbols"),
     ("ui.tateChuYokoSettings", "Window › Character"),
+    ("ui.toggle.studio", "Window › PAULGA Studio"),
     ("ui.warichuSettings", "Window › Character"),
 ];
 

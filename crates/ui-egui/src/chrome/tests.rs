@@ -546,7 +546,7 @@ fn the_app_bar_keeps_its_right_hand_controls_an_item_gap_apart() {
     });
     bar.frame(Vec::new()).frame(Vec::new());
     assert!(gap.get() > 0.0, "the item gap is read from the theme");
-    let controls = ["Discord", "Search commands", "Choose a workspace"];
+    let controls = ["PAULGA Studio", "Search commands", "Choose a workspace"];
     let rects: Vec<egui::Rect> = controls.iter().map(|c| bar.app_bar_control(c).unwrap_or_else(|| panic!("{c} shows")).rect).collect();
     for pair in rects.windows(2) {
         let between = pair[1].left() - pair[0].right();

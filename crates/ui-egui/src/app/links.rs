@@ -185,7 +185,7 @@ mod tests {
         assert_eq!(files.borrow().len(), 1, "a frame without a request opens nothing again");
 
         app.open_link("help.discord");
-        assert_eq!(opened_in_frame(&mut app, &ctx), ["https://discord.gg/artcraft"]);
+        assert_eq!(opened_in_frame(&mut app, &ctx), ["https://studio.paulga.com"]);
         assert_eq!(files.borrow().len(), 1, "a web link does not reach the file opener");
     }
 

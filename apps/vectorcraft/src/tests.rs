@@ -30,7 +30,7 @@ fn help_links_open_through_the_main_windows_link_opener() {
 
     app.open_link("help.discord");
     frames.idle(2, |ui| app.tick(ui.ctx()));
-    assert_eq!(*opened.lock().unwrap(), ["https://discord.gg/artcraft"], "the opener gets the link once");
+    assert_eq!(*opened.lock().unwrap(), ["https://studio.paulga.com"], "the opener gets the link once");
     assert!(frames.opened().is_empty(), "the integration is not asked to open it too");
 }
 

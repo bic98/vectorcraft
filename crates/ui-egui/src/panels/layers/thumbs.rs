@@ -325,7 +325,9 @@ pub(crate) fn studio_layer_thumbnail(doc: &Document, n: &Node, px: u32) -> Optio
     thread_local! {
         static RENDERER: std::cell::RefCell<vectorcraft_render::Renderer> = std::cell::RefCell::new(vectorcraft_render::Renderer::new());
     }
-    RENDERER.with(|r| render_thumb(&mut r.borrow_mut(), doc, n, px))?.to_png().ok()
+    // The panel's options, rendered in bytes: `render_thumb` hands the panel words for its image,
+    // and the PNG encoder takes bytes.
+    RENDERER.with(|r| r.borrow_mut().render_node_thumbnail_with(doc, n, px, None, &thumb_options()))?.to_png().ok()
 }
 
 /// The thumbnail of `n` (`px` pixels square) as `r` renders it, on the UI thread or a lane.
