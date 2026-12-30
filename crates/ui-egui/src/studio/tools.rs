@@ -688,10 +688,13 @@ fn buckets(app: &mut VectorcraftApp) -> Value {
 /// A layer picture's side in pixels: a 16-point cell at twice the pixels.
 const THUMBNAIL_PX: u32 = 32;
 
+/// By layer id: the layer a picture was made of, and the picture.
+type LayerPictures = std::collections::HashMap<u64, (std::sync::Arc<vectorcraft_doc::Node>, Option<String>)>;
+
 thread_local! {
     /// The pictures already made for Studio's layer list, by layer id, with the layer each was
     /// made of: an unchanged layer keeps its `Arc`, so its picture is not drawn again.
-    static LAYER_PICTURES: std::cell::RefCell<std::collections::HashMap<u64, (std::sync::Arc<vectorcraft_doc::Node>, Option<String>)>> =
+    static LAYER_PICTURES: std::cell::RefCell<LayerPictures> =
         std::cell::RefCell::default();
 }
 
