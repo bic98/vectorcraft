@@ -83,9 +83,9 @@ mod tests {
     #[cfg(not(target_arch = "wasm32"))]
     fn settings_export_names_include_the_current_date() {
         let before = chrono::Local::now().format("%Y-%m-%d").to_string();
-        let name = dated_settings_filename("VectorCraft Preferences", "json");
+        let name = dated_settings_filename("PAULGA Vector Preferences", "json");
         let after = chrono::Local::now().format("%Y-%m-%d").to_string();
-        assert!(name == format!("VectorCraft Preferences {before}.json") || name == format!("VectorCraft Preferences {after}.json"));
+        assert!(name == format!("PAULGA Vector Preferences {before}.json") || name == format!("PAULGA Vector Preferences {after}.json"));
     }
 
     /// The message dialog open on the host, closed as its Close button closes it: its message and detail.

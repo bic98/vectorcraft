@@ -837,7 +837,7 @@ pub(crate) fn options_method(app: &mut VectorcraftApp, ctx: &egui::Context, meth
 /// dialog (the web downloads it). Changes in the window not yet applied with OK are not in it.
 fn export_preferences(app: &mut VectorcraftApp) {
     // PLAN: assumed fl.A21 `save_command_output_named(app, id, name, params, then)` returning `Result<Value, String>`.
-    let name = crate::io::dated_settings_filename("VectorCraft Preferences", "json");
+    let name = crate::io::dated_settings_filename("PAULGA Vector Preferences", "json");
     let r = crate::io::save_command_output_named(app, "prefs.export", &name, json!({}), |_, _| Ok(Value::Null));
     if let Err(e) = r
         && e != "cancelled"

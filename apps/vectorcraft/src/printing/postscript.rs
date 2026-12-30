@@ -442,7 +442,7 @@ mod imp {
             return Err("PostScript print: there is no default printer".into());
         };
         let name = PCWSTR::from_raw(name.as_ptr());
-        let doc_name = wide(if title.trim().is_empty() { "VectorCraft" } else { title });
+        let doc_name = wide(if title.trim().is_empty() { "PAULGA Vector" } else { title });
         let raw = wide("RAW");
         // SAFETY: the printer handle is opened here and closed on every path; the document and
         // datatype strings outlive the call; each spooler failure is reported before cleanup.
