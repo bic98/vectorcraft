@@ -32,8 +32,7 @@ const NO_TRUE_COLOR: &str = "true colour needs DXF 2004 or later: colours are wr
 const NO_TRANSPARENCY: &str = "transparency needs DXF 2004 or later: transparent objects are written opaque";
 const NO_FILLS: &str = "DXF R12 has no fills: filled areas are written as their outlines";
 const NO_IMAGES: &str = "DXF R12 has no images: placed images are left out";
-const NO_UNITS: &str =
-    "DXF before 2000 records no drawing unit: an app that opens the file reads its numbers in the unit it assumes (PAULGA Vector assumes millimeters)";
+const NO_UNITS: &str = "DXF before 2000 records no drawing unit: an app that opens the file reads its numbers in the unit it assumes (PAULGA Vector assumes millimeters)";
 
 /// The warning for a 1:1 drawing in `unit`, which has no `$INSUNITS` code: the file is unitless,
 /// and VectorCraft reads it in millimeters when it reads as `metric`, else in inches.

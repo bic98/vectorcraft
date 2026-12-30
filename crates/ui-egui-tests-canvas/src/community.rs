@@ -30,12 +30,7 @@ mod tests {
         }
         assert_eq!(
             opened,
-            [
-                "https://studio.paulga.com",
-                "https://paulga.com",
-                "https://github.com/storytold/vectorcraft",
-                "https://github.com/bic98/vectorcraft"
-            ]
+            ["https://studio.paulga.com", "https://paulga.com", "https://github.com/storytold/vectorcraft", "https://github.com/bic98/vectorcraft"]
         );
         // The control channel / MCP path returns the URL without opening a browser.
         let v = app.run("help.discord", serde_json::json!({})).unwrap();

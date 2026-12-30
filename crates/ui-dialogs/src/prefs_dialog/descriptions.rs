@@ -474,7 +474,10 @@ pub const DESCRIPTIONS: &[(&str, &str)] = &[
         "On the desktop, Install Plug-in… also offers .zip files and installs a .wasm or .vcplugin plug-in from inside one, asking which when it holds several. The plug-in still asks for approval like a plug-in file.",
     ),
     ("scratchPrimary", "The first scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet."),
-    ("scratchSecondary", "The second scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet."),
+    (
+        "scratchSecondary",
+        "The second scratch disk choice: Startup, None or a folder path; PAULGA Vector stores it but does not use scratch disks yet.",
+    ),
     // User Interface
     ("uiBrightness", "How light or dark the interface is."),
     ("uiColorScheme", "The set of colors the interface is drawn in."),

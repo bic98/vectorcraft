@@ -64,7 +64,9 @@ fn recorded(root: &winsafe::HKEY, name: &str) -> Option<String> {
 
 /// The installed Studio's executable: the person's own install, then the computer's.
 fn installed() -> Option<PathBuf> {
-    [winsafe::HKEY::CURRENT_USER, winsafe::HKEY::LOCAL_MACHINE].iter().find_map(|root| recorded(root, "InstallLocation").as_deref().and_then(executable_in))
+    [winsafe::HKEY::CURRENT_USER, winsafe::HKEY::LOCAL_MACHINE]
+        .iter()
+        .find_map(|root| recorded(root, "InstallLocation").as_deref().and_then(executable_in))
 }
 
 /// Whether the process `pid` is a running Studio (a connection file can outlive its Studio, and

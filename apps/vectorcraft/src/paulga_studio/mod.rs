@@ -467,10 +467,17 @@ mod tests {
         // A script's authorization reaches the app with this request's id and this connection's
         // (the `sessionId` of Studio's auth:success), which the grant's targetClientId must name.
         let grant = json!({ "enabled": true, "requestId": "r-s", "targetClientId": "client-7", "runtimeDocumentId": "d", "expiresAtUnixMs": 1 });
-        say(&mut studio, "cad:execute-tool", json!({ "toolName": "execute-script", "requestId": "r-s", "parameters": { "code": "1" }, "scriptAuthorization": grant }));
+        say(
+            &mut studio,
+            "cad:execute-tool",
+            json!({ "toolName": "execute-script", "requestId": "r-s", "parameters": { "code": "1" }, "scriptAuthorization": grant }),
+        );
         assert_eq!(hear(&mut studio).0, "cad:tool-started");
         let asked = hear(&mut studio).1["result"]["asked"].clone();
-        assert_eq!((asked["requestId"].clone(), asked["clientId"].clone(), asked["scriptAuthorization"].clone()), (json!("r-s"), json!("client-7"), grant));
+        assert_eq!(
+            (asked["requestId"].clone(), asked["clientId"].clone(), asked["scriptAuthorization"].clone()),
+            (json!("r-s"), json!("client-7"), grant)
+        );
 
         // A tool name that is not one answers as a failure; a data request is declined, not ignored.
         say(&mut studio, "cad:execute-tool", json!({ "toolName": "../x", "requestId": "r-2" }));

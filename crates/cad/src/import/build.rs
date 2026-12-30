@@ -83,8 +83,7 @@ const TOO_MUCH_BLOCK_WORK: &str = "the drawing's blocks take too much work to pl
 const TOO_MANY_DASHES: &str = "the drawing has more dashed lines than can be kept: the rest are drawn solid";
 const TOO_SMALL: &str = "block copies drawn too small to place are left out";
 const TOO_MUCH_TEXT: &str = "the drawing has more than 64 MB of text and block names for each 64 MB of it: the rest are left out";
-const TOO_LARGE_TO_SAVE: &str =
-    "the drawing has more objects or path points than PAULGA Vector reads back from its own files: save a copy in another format, or import less of it";
+const TOO_LARGE_TO_SAVE: &str = "the drawing has more objects or path points than PAULGA Vector reads back from its own files: save a copy in another format, or import less of it";
 const UNWRAPPED: &str = "some multiline text comes in wider than the width its drawing wraps it to: only its own line breaks are kept";
 const UNCHECKED_COLUMNS: &str =
     "some multiline text is not compared with the width its drawing wraps it to: only 1 MB in all for each 64 MB of the drawing is";

@@ -27,17 +27,13 @@ const MAX_LINE_BYTES: usize = 64 * 1024;
 fn named(path: &Path) -> bool {
     let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
     let Some(stem) = name.strip_suffix(".ids") else { return false };
-    let uuid = stem.len() == 36
-        && stem.char_indices().all(|(i, c)| if matches!(i, 8 | 13 | 18 | 23) { c == '-' } else { c.is_ascii_hexdigit() });
+    let uuid = stem.len() == 36 && stem.char_indices().all(|(i, c)| if matches!(i, 8 | 13 | 18 | 23) { c == '-' } else { c.is_ascii_hexdigit() });
     uuid && path.parent().and_then(Path::file_name).and_then(|n| n.to_str()) == Some("software-snapshots")
 }
 
 /// `dir` (a real path) lies under `%APPDATA%`.
 fn under_app_data(dir: &Path) -> bool {
-    std::env::var_os("APPDATA")
-        .map(PathBuf::from)
-        .and_then(|root| root.canonicalize().ok())
-        .is_some_and(|root| dir.starts_with(root))
+    std::env::var_os("APPDATA").map(PathBuf::from).and_then(|root| root.canonicalize().ok()).is_some_and(|root| dir.starts_with(root))
 }
 
 /// The new file `get-selection` is asked to write: it must not exist yet, in an existing folder.

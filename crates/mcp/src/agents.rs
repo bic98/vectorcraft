@@ -353,7 +353,9 @@ impl Backend for Window {
             }
             Err(NoAnswer::Lost(e)) => {
                 self.conn = None;
-                Err(format!("lost the connection to the PAULGA Vector window ({e}); `{method}` may or may not have run: inspect state before retrying"))
+                Err(format!(
+                    "lost the connection to the PAULGA Vector window ({e}); `{method}` may or may not have run: inspect state before retrying"
+                ))
             }
         }
     }

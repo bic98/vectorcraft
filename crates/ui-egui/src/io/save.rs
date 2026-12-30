@@ -3219,7 +3219,9 @@ fn losing_question(path: &str, what: &str) -> (String, String) {
     let name = fileio::file_name(path);
     let message = crate::i18n::fmt(tl!("Replace “{name}”, the file this document was opened from?"), &[("name", &name)]);
     let detail = crate::i18n::fmt(
-        tl!("Opening it left out what PAULGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it."),
+        tl!(
+            "Opening it left out what PAULGA Vector can't read yet ({what}), so replacing it loses that for good. Save under another name to keep it."
+        ),
         &[("what", what)],
     );
     (message, detail)

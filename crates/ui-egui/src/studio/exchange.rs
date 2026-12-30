@@ -66,10 +66,7 @@ fn eval_cubic(p0: [f64; 2], p1: [f64; 2], p2: [f64; 2], p3: [f64; 2], t: f64) ->
     let b = 3.0 * mt2 * t;
     let c = 3.0 * mt * t2;
     let d = t2 * t;
-    [
-        a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0],
-        a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1],
-    ]
+    [a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]]
 }
 
 /// Which objects the curves came from: every path that gave one, and every chosen object (group,
@@ -139,19 +136,13 @@ fn collect_node(
                     let p1 = [a.h_out.x, a.h_out.y];
                     let p2 = [b.h_in.x, b.h_in.y];
                     let p3 = [b.p.x, b.p.y];
-                    let is_line = (p1[0] - p0[0]).abs() < 1e-6
-                        && (p1[1] - p0[1]).abs() < 1e-6
-                        && (p2[0] - p3[0]).abs() < 1e-6
-                        && (p2[1] - p3[1]).abs() < 1e-6;
+                    let is_line =
+                        (p1[0] - p0[0]).abs() < 1e-6 && (p1[1] - p0[1]).abs() < 1e-6 && (p2[0] - p3[0]).abs() < 1e-6 && (p2[1] - p3[1]).abs() < 1e-6;
                     let steps = if is_line { 1 } else { 12 };
                     let start_step = usize::from(i > 0);
                     for s in start_step..=steps {
                         let t = s as f64 / steps as f64;
-                        let pt = if is_line {
-                            if s == 0 { p0 } else { p3 }
-                        } else {
-                            eval_cubic(p0, p1, p2, p3, t)
-                        };
+                        let pt = if is_line { if s == 0 { p0 } else { p3 } } else { eval_cubic(p0, p1, p2, p3, t) };
                         let x_mm = pt[0] * PT_TO_MM;
                         let y_mm = -pt[1] * PT_TO_MM;
                         bounds.add(x_mm, y_mm, 0.0);
@@ -228,9 +219,7 @@ pub fn export_selected_mesh(app: &mut VectorcraftApp, p: &Value) -> Result<Value
     } else if let Some(raw) = p.get("handlesFile").and_then(Value::as_str) {
         super::ids_file::read_ids(&super::ids_file::existing_file(raw)?)?.iter().filter_map(|id| id.parse().ok()).collect()
     } else if let Some(ids) = p.get("ids").and_then(Value::as_array) {
-        ids.iter()
-            .filter_map(|v| v.as_u64().or_else(|| v.as_str().and_then(|s| s.parse().ok())))
-            .collect()
+        ids.iter().filter_map(|v| v.as_u64().or_else(|| v.as_str().and_then(|s| s.parse().ok()))).collect()
     } else {
         active.selection.objects.iter().map(|id| id.0).collect()
     };
@@ -392,7 +381,9 @@ fn placement_region(mesh: &Value) -> Result<Option<[f64; 4]>, String> {
     let Some(region) = mesh.pointer("/placement/region").filter(|v| !v.is_null()) else { return Ok(None) };
     let numbers: Option<Vec<f64>> = region.as_array().map(|a| a.iter().filter_map(Value::as_f64).filter(|n| n.is_finite()).collect());
     match numbers.as_deref() {
-        Some(&[x, y, width, height]) if region.as_array().is_some_and(|a| a.len() == 4) && width > 0.0 && height > 0.0 => Ok(Some([x, y, width, height])),
+        Some(&[x, y, width, height]) if region.as_array().is_some_and(|a| a.len() == 4) && width > 0.0 && height > 0.0 => {
+            Ok(Some([x, y, width, height]))
+        }
         _ => Err("INVALID_PLACEMENT: placement.region must be [x, y, width, height] with a positive width and height".into()),
     }
 }
@@ -413,7 +404,11 @@ pub fn import_mesh_bundle(app: &mut VectorcraftApp, p: &Value) -> Result<Value, 
 
     for bundle in &bundles {
         // Points, texts, hatches and block instances are not drawn here.
-        let kinds = ["points", "texts", "hatches", "instances"].iter().filter_map(|key| bundle.get(*key).and_then(Value::as_array)).map(Vec::len).sum::<usize>();
+        let kinds = ["points", "texts", "hatches", "instances"]
+            .iter()
+            .filter_map(|key| bundle.get(*key).and_then(Value::as_array))
+            .map(Vec::len)
+            .sum::<usize>();
         given += kinds;
         unsupported += kinds;
         if let Some(curves) = bundle.get("curves").and_then(Value::as_array) {
@@ -438,9 +433,7 @@ pub fn import_mesh_bundle(app: &mut VectorcraftApp, p: &Value) -> Result<Value, 
                     images.push((b64.to_string(), placement_region(mesh)?));
                     continue;
                 }
-                let (Some(verts_arr), Some(idx_arr)) =
-                    (mesh.get("vertices").and_then(Value::as_array), mesh_faces(mesh))
-                else {
+                let (Some(verts_arr), Some(idx_arr)) = (mesh.get("vertices").and_then(Value::as_array), mesh_faces(mesh)) else {
                     empty += 1;
                     continue;
                 };
@@ -486,9 +479,8 @@ pub fn import_mesh_bundle(app: &mut VectorcraftApp, p: &Value) -> Result<Value, 
         }
         let width = (max_x - min_x).max(1.0);
         let height = (max_y - min_y).max(1.0);
-        let mut svg = format!(
-            r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width:.2}" height="{height:.2}" viewBox="0 0 {width:.2} {height:.2}">"#
-        );
+        let mut svg =
+            format!(r#"<svg xmlns="http://www.w3.org/2000/svg" width="{width:.2}" height="{height:.2}" viewBox="0 0 {width:.2} {height:.2}">"#);
         for (pts, closed) in &polylines {
             let mut d = String::new();
             for (idx, &[x, y]) in pts.iter().enumerate() {
@@ -529,7 +521,9 @@ pub fn import_mesh_bundle(app: &mut VectorcraftApp, p: &Value) -> Result<Value, 
         imported_count += 1;
     }
 
-    let by = |list: &[(&str, usize)]| list.iter().filter(|(_, n)| *n > 0).map(|(reason, n)| (reason.to_string(), json!(n))).collect::<serde_json::Map<String, Value>>();
+    let by = |list: &[(&str, usize)]| {
+        list.iter().filter(|(_, n)| *n > 0).map(|(reason, n)| (reason.to_string(), json!(n))).collect::<serde_json::Map<String, Value>>()
+    };
     Ok(json!({
         "sourceCount": given,
         "importedCount": imported_count,

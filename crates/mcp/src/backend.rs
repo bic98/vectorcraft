@@ -219,7 +219,9 @@ impl Backend for Remote {
             Err(_) if cancellable && cancel::is_cancelled() => Err(format!(
                 "PAULGA Vector app at {addr}: `{method}` cancelled; the app may still finish what it was asked, which can't be stopped from here"
             )),
-            Err(e) => Err(format!("PAULGA Vector app at {addr}: `{method}` failed: {e}; operation may have completed; inspect state before retrying")),
+            Err(e) => {
+                Err(format!("PAULGA Vector app at {addr}: `{method}` failed: {e}; operation may have completed; inspect state before retrying"))
+            }
         }
     }
 

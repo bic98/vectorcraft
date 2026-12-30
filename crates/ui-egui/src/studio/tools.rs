@@ -64,19 +64,13 @@ pub const TOOLS: &[Tool] = &[
         "inspect-document",
         "document",
         "Inspect the active document tree (layers, artboards, objects) as JSON.",
-        &[
-            ("depth", "integer", "Tree depth to return (default 2)."),
-            ("limit", "integer", "Most objects returned (default 200, at most 5000)."),
-        ],
+        &[("depth", "integer", "Tree depth to return (default 2)."), ("limit", "integer", "Most objects returned (default 200, at most 5000).")],
     ),
     read(
         "query-objects",
         "data",
         "Query vector objects by ids or inspect the active document's object list.",
-        &[
-            ("ids", "array", "Optional object ids to inspect."),
-            ("limit", "integer", "Most objects returned (default 200, at most 5000)."),
-        ],
+        &[("ids", "array", "Optional object ids to inspect."), ("limit", "integer", "Most objects returned (default 200, at most 5000).")],
     ),
     read(
         "get-selection",
@@ -85,7 +79,11 @@ pub const TOOLS: &[Tool] = &[
         &[
             ("geometry", "boolean", "Also return each object's name, kind, bounds and paint (default false)."),
             ("limit", "integer", "Most objects returned with geometry (default 200, at most 5000)."),
-            ("idsFilePath", "string", "PAULGA Studio's new selection id file (software-snapshots/<uuid>.ids): the whole selection is written there and only counts are returned."),
+            (
+                "idsFilePath",
+                "string",
+                "PAULGA Studio's new selection id file (software-snapshots/<uuid>.ids): the whole selection is written there and only counts are returned.",
+            ),
         ],
     ),
     read("query-buckets", "layer", "The document's top-level layers as buckets: id `layer:<id>`, name, color, whether shown.", &[]),
@@ -158,11 +156,7 @@ pub const TOOLS: &[Tool] = &[
         "object",
         "low",
         "Select objects by id, select all, or clear the selection.",
-        &[
-            ("ids", "array", "Object ids to select."),
-            ("all", "boolean", "Select all objects."),
-            ("clear", "boolean", "Clear the selection."),
-        ],
+        &[("ids", "array", "Object ids to select."), ("all", "boolean", "Select all objects."), ("clear", "boolean", "Clear the selection.")],
     ),
     change(
         "create-shape",
@@ -241,10 +235,7 @@ pub const TOOLS: &[Tool] = &[
         "layer",
         "low",
         "Create a new top-level layer.",
-        &[
-            ("name", "string", "Optional layer name."),
-            ("color", "string", "Optional highlight color `#rrggbb`."),
-        ],
+        &[("name", "string", "Optional layer name."), ("color", "string", "Optional highlight color `#rrggbb`.")],
     ),
     Tool {
         name: "run-command",
@@ -272,7 +263,13 @@ pub const TOOLS: &[Tool] = &[
         description: "Undo the last change, or the last `count` changes.",
         params: &[("count", "integer", "Steps to undo (default 1).")],
     },
-    change("redo", "system", "medium", "Redo the last undone change, or the last `count` changes.", &[("count", "integer", "Steps to redo (default 1).")]),
+    change(
+        "redo",
+        "system",
+        "medium",
+        "Redo the last undone change, or the last `count` changes.",
+        &[("count", "integer", "Steps to redo (default 1).")],
+    ),
     Tool {
         name: "apply-layer-visibility",
         access: Access::Change,
@@ -319,17 +316,8 @@ pub const TOOLS: &[Tool] = &[
 /// Commands `run-command` does not run, by how their id starts (compared in lower case): they
 /// run a script, an action or plug-in code, change which plug-ins load, or are this connection's
 /// own.
-const REFUSED_PREFIXES: &[&str] = &[
-    "script.",
-    "plugin.",
-    "action.",
-    "actionset.",
-    "actionstudio.",
-    "ui.action.",
-    "ui.actionset.",
-    "ui.actionstudio.",
-    "studio.",
-];
+const REFUSED_PREFIXES: &[&str] =
+    &["script.", "plugin.", "action.", "actionset.", "actionstudio.", "ui.action.", "ui.actionset.", "ui.actionstudio.", "studio."];
 /// Commands `run-command` does not run, by id (in lower case): the interface's ways to the same
 /// (Other Script…, an installed script, Check Script…, Install Plug-in…, a plug-in's panel, Batch…,
 /// Safe Mode…), and quitting.
@@ -662,7 +650,9 @@ fn child_buckets(doc: Option<&vectorcraft_doc::Document>, nodes: &Value, parent:
 }
 
 fn buckets(app: &mut VectorcraftApp) -> Value {
-    let Some(document) = inspect_to(app, json!({ "limit": BUCKET_ROWS }), BUCKET_DEPTH) else { return json!({ "kinds": ["layer"], "count": 0, "buckets": [] }) };
+    let Some(document) = inspect_to(app, json!({ "limit": BUCKET_ROWS }), BUCKET_DEPTH) else {
+        return json!({ "kinds": ["layer"], "count": 0, "buckets": [] });
+    };
     let current = document.get("currentLayer").cloned().unwrap_or(Value::Null);
     let doc = app.session.active().map(|d| d.doc.clone());
     let mut out = Vec::new();
@@ -1377,7 +1367,8 @@ mod tests {
         }
 
         let before = objects(&mut app);
-        let batch = json!({ "commands": [rectangle(), rectangle(), { "command": "shape.ellipse", "params": { "x": 0, "y": 0, "width": 9, "height": 9 } }] });
+        let batch =
+            json!({ "commands": [rectangle(), rectangle(), { "command": "shape.ellipse", "params": { "x": 0, "y": 0, "width": 9, "height": 9 } }] });
         tool(&mut app, "run-batch", batch).unwrap();
         assert_eq!(objects(&mut app), before + 3);
         tool(&mut app, "undo", json!({ "count": 1 })).unwrap();
@@ -1432,7 +1423,8 @@ mod tests {
         let mut app = app();
         tool(&mut app, "run-command", rectangle()).unwrap();
         let before = objects(&mut app);
-        let export = |app: &mut VectorcraftApp, folder: &str| tool(app, "export-selected-mesh", json!({ "scope": "all", "bundleFilePath": file(folder) }));
+        let export =
+            |app: &mut VectorcraftApp, folder: &str| tool(app, "export-selected-mesh", json!({ "scope": "all", "bundleFilePath": file(folder) }));
         let import = |app: &mut VectorcraftApp, folder: &str| tool(app, "import-mesh-bundle", json!({ "bundleFilePath": file(folder) }));
         confine(Some(&roots), || {
             export(&mut app, "out").unwrap();
@@ -1477,7 +1469,9 @@ mod tests {
         tool(&mut src, "run-command", json!({ "command": "shape.rectangle", "params": { "x": 200, "y": 10, "width": 30, "height": 30 } })).unwrap();
         tool(&mut src, "run-command", json!({ "command": "select.all", "params": {} })).unwrap();
         let group = tool(&mut src, "run-command", json!({ "command": "object.group", "params": {} })).unwrap()["result"]["id"].clone();
-        let text = tool(&mut src, "run-command", json!({ "command": "text.create", "params": { "x": 20, "y": 120, "text": "A" } })).unwrap()["result"]["id"].clone();
+        let text =
+            tool(&mut src, "run-command", json!({ "command": "text.create", "params": { "x": 20, "y": 120, "text": "A" } })).unwrap()["result"]["id"]
+                .clone();
         assert!(group.is_u64() && text.is_u64(), "{group} {text}");
         let exported = tool(&mut src, "export-selected-mesh", json!({ "scope": "selection-only", "ids": [group, text, "999999"] })).unwrap();
         assert_eq!(exported["selectedCount"], 2, "the group and the text, not the group's two curves");
@@ -1663,7 +1657,9 @@ mod tests {
         let id = tool(&mut app, "run-command", rectangle()).unwrap()["result"]["id"].clone();
         // An ellipse over part of the rectangle, and beyond it.
         let ellipse =
-            tool(&mut app, "run-command", json!({ "command": "shape.ellipse", "params": { "x": 40, "y": 20, "width": 200, "height": 100 } })).unwrap()["result"]["id"].clone();
+            tool(&mut app, "run-command", json!({ "command": "shape.ellipse", "params": { "x": 40, "y": 20, "width": 200, "height": 100 } }))
+                .unwrap()["result"]["id"]
+                .clone();
         tool(&mut app, "run-command", json!({ "command": "select.set", "params": { "ids": [id] } })).unwrap();
         let shot = tool(&mut app, "capture-view", json!({ "mode": "selection", "longEdgePx": 256 })).unwrap();
         assert_eq!(shot["mode"], "selection");
@@ -1726,7 +1722,8 @@ mod tests {
         assert!((own[3] - shot["height"].as_f64().unwrap()).abs() < 1e-6, "{own:?}");
         // A placement that is not a region places nothing.
         let before = objects(&mut app);
-        for bad in [json!([1, 2, 3]), json!([0, 0, 0, 10]), json!([0, 0, 10, -1]), json!([0, 0, "10", 10]), json!([0, 0, 10, 10, 10]), json!("here")] {
+        for bad in [json!([1, 2, 3]), json!([0, 0, 0, 10]), json!([0, 0, 10, -1]), json!([0, 0, "10", 10]), json!([0, 0, 10, 10, 10]), json!("here")]
+        {
             let error = tool(&mut app, "import-mesh-bundle", bundle(Some(json!({ "region": bad })))).unwrap_err();
             assert!(error.starts_with("INVALID_PLACEMENT: "), "{bad}: {error}");
         }
