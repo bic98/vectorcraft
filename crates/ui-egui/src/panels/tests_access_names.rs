@@ -45,16 +45,22 @@ fn mockup() -> VectorcraftApp {
     app
 }
 
+/// A host with a PAULGA Studio connection, whose panel shows its switch only there.
+fn studio_link() -> VectorcraftApp {
+    rectangle().with_studio(crate::studio::Link::new(true))
+}
+
 /// A scene's name, the app it builds, and the one panel it is for or `None` for every panel.
 type Scene = (&'static str, fn() -> VectorcraftApp, Option<&'static str>);
 
 /// What each panel is shown over. The color panels show no color for a selected Mockup, so their sliders have no value to
 /// report: that scene is for the Mockup panel alone.
-const SCENES: [Scene; 4] = [
+const SCENES: [Scene; 5] = [
     ("rectangle", rectangle, None),
     ("type", type_selected, None),
     ("pattern editing", pattern_editing, None),
     ("mockup", mockup, Some(super::mockup::ID)),
+    ("Studio connection", studio_link, Some(crate::studio::PANEL)),
 ];
 
 #[test]
