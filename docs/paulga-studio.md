@@ -59,7 +59,7 @@ same. Coordinates are document points.
 | `get-context` | read | Open documents (`index`, `name`, `path`, `modified`, `active`) and the active one: `document.inspect` without its layer tree (name, path, units, color mode, artboards, current layer, object count, paint), with `layerCount`, `selectedCount` and the `view` (center, zoom, rotation). |
 | `get-selection` | read | `selectedIds`; `geometry: true` adds `objects` (`document.inspect {ids}`: name, kind, bounds, paint; `limit` 200, at most 5000) and `selectionBounds`. |
 | `query-buckets` | read | Top-level layers as buckets: `{id: "layer:<id>", name, kind: "layer", visible, color: "#rrggbb", meta: {layerId, locked, current, template, printable, bounds}}`, front first. |
-| `list-commands` | read | The command catalog for `run-command`: `id`, `label`, `params`, `enabled`; `filter`, `limit` (60, at most 1000). |
+| `list-commands` | read | The command catalog for `run-command`: `id`, `label`, `params`, `enabled`; `filter`, `limit` (60, at most 5000, which is more than there are). |
 | `capture-view` | read | PNG on white as base64 in `image`, with `width`, `height`, `mimeType`, `region` and `scale`. `mode: current` is what the window shows, `whole` every artboard and all artwork; `longEdgePx` 256–8192 (default 2048). |
 | `run-command` | change | One registered command with JSON `params`, checked as `engine.execute` checks them. |
 | `undo` | change | Undo `count` changes (default 1); replies how many were undone. |
@@ -73,11 +73,12 @@ Rules every tool follows:
   under way, a tool is still computing an edit, a dialog or menu that takes the keys is open, or a
   script runs; reads still answer.
 - **No code.** `run-command` refuses (`COMMAND_REFUSED`) every `script.*`, `plugin.*`, `action.*`,
-  `actionSet.*`, `ui.action.*`, `ui.actionSet.*` and `studio.*` command, `ui.runScript`,
+  `actionSet.*`, `actionStudio.*`, `ui.action.*`, `ui.actionSet.*`, `ui.actionStudio.*` and
+  `studio.*` command, `ui.runScript`,
   `ui.runInstalledScript`, `ui.checkScript`, `ui.installPlugin`, `ui.batchDialog`,
-  `help.safeMode` and `app.quit`, in any letter case; a `command.batch` with such a step; and any
-  command whose parameters hold a string that starts with `plugin.` (an effect, importer or
-  exporter a plug-in adds). `list-commands` leaves the refused commands out.
+  `help.safeMode`, `window.pluginPanel` and `app.quit`, in any letter case; a `command.batch` with such a step; and any
+  command whose parameters hold a string that starts with `plugin.` or `plugin:` (an effect, importer,
+  exporter or panel a plug-in adds). `list-commands` leaves the refused commands out.
 - **Undo.** Each change is an ordinary undo step.
 - Results over 50 MB are answered as a failure (`RESULT_TOO_LARGE`), not dropped.
 - A tool that waits longer than Studio does is answered `TIMEOUT_NOT_RUN` (it was withdrawn and

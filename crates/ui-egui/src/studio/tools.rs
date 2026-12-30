@@ -95,7 +95,7 @@ pub const TOOLS: &[Tool] = &[
         "PAULGA Vector's command catalog for `run-command`: id, label and the JSON parameters each takes.",
         &[
             ("filter", "string", "Only commands whose id or label contains this text."),
-            ("limit", "integer", "Most commands returned (default 60, at most 1000)."),
+            ("limit", "integer", "Most commands returned (default 60, at most 5000)."),
         ],
     ),
     read(
@@ -319,12 +319,30 @@ pub const TOOLS: &[Tool] = &[
 /// Commands `run-command` does not run, by how their id starts (compared in lower case): they
 /// run a script, an action or plug-in code, change which plug-ins load, or are this connection's
 /// own.
-const REFUSED_PREFIXES: &[&str] = &["script.", "plugin.", "action.", "actionset.", "ui.action.", "ui.actionset.", "studio."];
+const REFUSED_PREFIXES: &[&str] = &[
+    "script.",
+    "plugin.",
+    "action.",
+    "actionset.",
+    "actionstudio.",
+    "ui.action.",
+    "ui.actionset.",
+    "ui.actionstudio.",
+    "studio.",
+];
 /// Commands `run-command` does not run, by id (in lower case): the interface's ways to the same
-/// (Other Script…, an installed script, Check Script…, Install Plug-in…, Batch…, Safe Mode…), and
-/// quitting.
-const REFUSED: &[&str] =
-    &["app.quit", "ui.runscript", "ui.runinstalledscript", "ui.checkscript", "ui.installplugin", "ui.batchdialog", "help.safemode"];
+/// (Other Script…, an installed script, Check Script…, Install Plug-in…, a plug-in's panel, Batch…,
+/// Safe Mode…), and quitting.
+const REFUSED: &[&str] = &[
+    "app.quit",
+    "ui.runscript",
+    "ui.runinstalledscript",
+    "ui.checkscript",
+    "ui.installplugin",
+    "ui.batchdialog",
+    "help.safemode",
+    "window.pluginpanel",
+];
 
 const DEFAULT_PAGE: u64 = 200;
 const MAX_PAGE: u64 = 5000;
@@ -714,7 +732,7 @@ fn refused(id: &str) -> bool {
 
 /// The first reason `run-command` refuses `command` with `params`, if any: the command itself, a
 /// step of a batch, or a plug-in its parameters name (an effect, importer or exporter a plug-in
-/// adds is `plugin.<id>…`, and running it runs the plug-in's code).
+/// adds is `plugin.<id>…`, its panel `plugin:<id>`, and running either runs the plug-in's code).
 fn refusal(command: &str, params: &Value, depth: usize) -> Option<String> {
     if refused(command) {
         return Some(format!("PAULGA Studio does not run `{command}` through run-command"));
@@ -738,7 +756,10 @@ fn refusal(command: &str, params: &Value, depth: usize) -> Option<String> {
 /// Does a string anywhere in `value` start as a plug-in's id does?
 fn names_plugin(value: &Value) -> bool {
     match value {
-        Value::String(text) => text.trim_start().to_ascii_lowercase().starts_with("plugin."),
+        Value::String(text) => {
+            let text = text.trim_start().to_ascii_lowercase();
+            text.starts_with("plugin.") || text.starts_with("plugin:")
+        }
         Value::Array(items) => items.iter().any(names_plugin),
         Value::Object(fields) => fields.values().any(names_plugin),
         _ => false,
@@ -747,7 +768,7 @@ fn names_plugin(value: &Value) -> bool {
 
 fn commands(app: &VectorcraftApp, p: &Value) -> Value {
     let filter = p.get("filter").and_then(Value::as_str).unwrap_or("").to_lowercase();
-    let limit = usize::try_from(p.get("limit").and_then(Value::as_u64).unwrap_or(60).clamp(1, 1000)).unwrap_or(1000);
+    let limit = usize::try_from(p.get("limit").and_then(Value::as_u64).unwrap_or(60).clamp(1, MAX_PAGE)).unwrap_or(usize::MAX);
     let text = |v: &Value| v.as_str().unwrap_or("").to_lowercase();
     let all = crate::control::all_commands(app);
     let matching: Vec<&Value> = all
@@ -942,7 +963,7 @@ fn place_image(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
     }
     one_step(app, "Place", |app| {
         let mut placed = run_checked(app, "file.place", Value::Object(place))?;
-        let ids = placed.get("ids").cloned().unwrap_or_else(|| json!([]));
+        let ids = placed["result"]["ids"].clone();
         let bounds = |app: &mut VectorcraftApp| -> Result<[f64; 4], String> {
             app.run("select.set", json!({ "ids": ids }))?;
             let found = app.run("document.inspect", json!({ "limit": 0, "depth": 0 }))?;
@@ -1318,6 +1339,70 @@ mod tests {
         std::fs::remove_dir_all(&dir).unwrap();
     }
 
+    /// The parameters the tests above leave out, each with something it changes: a tool hands its
+    /// parameters to a command, and a name the command does not know is refused or does nothing.
+    #[test]
+    fn the_document_layer_and_file_tools_take_the_parameters_they_list() {
+        let mut app = VectorcraftApp::new(Session::new(), Default::default());
+        tool(&mut app, "new-document", json!({ "width": 300, "height": 150, "name": "Plan" })).unwrap();
+        let context = tool(&mut app, "get-context", json!({})).unwrap();
+        assert!(context["document"]["name"].as_str().unwrap().contains("Plan"), "{context}");
+        let artboard = tool(&mut app, "capture-view", json!({ "mode": "whole", "longEdgePx": 600 })).unwrap();
+        assert_eq!((artboard["width"].as_u64(), artboard["height"].as_u64()), (Some(600), Some(300)));
+
+        tool(&mut app, "create-layer", json!({ "name": "Walls", "color": "#ff0000" })).unwrap();
+        let bucket = |app: &mut VectorcraftApp| {
+            let listed = tool(app, "query-buckets", json!({})).unwrap();
+            listed["buckets"].as_array().unwrap().iter().find(|b| b["name"] == "Walls").cloned().unwrap()
+        };
+        assert_eq!(bucket(&mut app)["color"], "#ff0000");
+        for (states, shown) in [(json!({ "states": [{ "name": "Walls", "visible": false }] }), false), (json!({ "showAll": true }), true)] {
+            tool(&mut app, "apply-layer-visibility", states).unwrap();
+            assert_eq!(bucket(&mut app)["visible"], shown);
+        }
+
+        let before = objects(&mut app);
+        let batch = json!({ "commands": [rectangle(), rectangle(), { "command": "shape.ellipse", "params": { "x": 0, "y": 0, "width": 9, "height": 9 } }] });
+        tool(&mut app, "run-batch", batch).unwrap();
+        assert_eq!(objects(&mut app), before + 3);
+        tool(&mut app, "undo", json!({ "count": 1 })).unwrap();
+        assert_eq!(objects(&mut app), before);
+        tool(&mut app, "redo", json!({ "count": 1 })).unwrap();
+        assert_eq!(objects(&mut app), before + 3);
+
+        tool(&mut app, "select", json!({ "all": true })).unwrap();
+        let ids = tool(&mut app, "get-selection", json!({})).unwrap()["selectedIds"].clone();
+        assert_eq!(ids.as_array().unwrap().len(), 3);
+        tool(&mut app, "select", json!({ "ids": [ids[0]] })).unwrap();
+        let found = tool(&mut app, "query-objects", json!({ "ids": ids, "limit": 2 })).unwrap();
+        assert_eq!(found["nodes"].as_array().unwrap().len(), 2, "{found}");
+        tool(&mut app, "inspect-document", json!({ "depth": 1, "limit": 5 })).unwrap();
+
+        let written = tool(&mut app, "create-text", json!({ "text": "A", "x": 20, "y": 60, "fontFamily": "No Such Family" }));
+        let named = written.map_or_else(|e| e, |made| app.run("document.node", json!({ "id": made["result"]["id"] })).unwrap().to_string());
+        assert!(named.contains("No Such Family"), "the family reaches the command: {named}");
+
+        let dir = std::env::temp_dir().join(format!("paulga-vector-params-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = |name: &str| dir.join(name).to_string_lossy().into_owned();
+        let (png, bundle) = (file("a.png"), file("a.json"));
+        tool(&mut app, "save-document", json!({ "path": png, "format": "png" })).unwrap();
+        tool(&mut app, "place-image", json!({ "path": png, "link": true })).unwrap();
+        let placed = tool(&mut app, "place-image", json!({ "path": png, "x": 5, "y": 6, "width": 40, "height": 30, "link": true })).unwrap();
+        let at: Vec<f64> = placed["bounds"].as_array().unwrap().iter().map(|v| v.as_f64().unwrap()).collect();
+        near(&at, [5.0, 6.0, 40.0, 30.0]);
+        let exported = tool(&mut app, "export-selected-mesh", json!({ "ids": [ids[0]], "bundleFilePath": bundle })).unwrap();
+        assert_eq!(exported["exportedCount"], 1);
+        for from in [json!({ "bundleFilePath": bundle }), json!({ "bundleFilePaths": [bundle] })] {
+            assert_eq!(tool(&mut app, "import-mesh-bundle", from).unwrap()["importedCount"], 1);
+        }
+        std::fs::remove_dir_all(&dir).unwrap();
+
+        // What `execute-script` hands to `script.run`.
+        let run = json!({ "source": "vc.log(vc.args.n)", "name": "studio-script", "args": { "n": 7 } });
+        crate::menus::check_params(&app.session, "script.run", &run).unwrap();
+    }
+
     #[test]
     fn mesh_bundle_round_trips_vector_paths_and_cad_curves() {
         let mut src = app();
@@ -1401,6 +1486,10 @@ mod tests {
             ("action.batch", json!({})),
             ("ui.action.play", json!({})),
             ("ui.actionSet.load", json!({})),
+            ("actionStudio.play", json!({ "id": 1 })),
+            ("ui.actionStudio.replay", json!({})),
+            ("window.pluginPanel", json!({ "id": "someone.palette" })),
+            ("window.panel", json!({ "panel": "plugin:someone.palette" })),
             ("app.quit", json!({})),
             ("studio.disconnect", json!({})),
             // A refused command inside a batch, and a plug-in's effect by its name.
@@ -1420,6 +1509,20 @@ mod tests {
         assert_eq!(objects(&mut app), before + 2);
         tool(&mut app, "undo", json!({})).unwrap();
         assert_eq!(objects(&mut app), before);
+    }
+
+    /// The interface's own commands (opening and saving files) come last in the catalog, so a page
+    /// smaller than the catalog would drop them without a word.
+    #[test]
+    fn the_largest_page_lists_every_command_the_file_ones_included() {
+        let mut app = app();
+        let listed = tool(&mut app, "list-commands", json!({ "limit": MAX_PAGE })).unwrap();
+        assert_eq!(listed["returned"], listed["count"]);
+        for id in ["file.new", "file.open", "file.save", "file.saveAs", "file.place", "document.export"] {
+            assert!(listed["commands"].as_array().unwrap().iter().any(|c| c["id"] == id), "{id}");
+            let found = tool(&mut app, "list-commands", json!({ "filter": id })).unwrap();
+            assert!(found["commands"].as_array().unwrap().iter().any(|c| c["id"] == id), "{id} by its name");
+        }
     }
 
     #[test]
