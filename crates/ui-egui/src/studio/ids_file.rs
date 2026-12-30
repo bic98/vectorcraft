@@ -16,6 +16,8 @@
 use std::io::{BufRead, BufReader, BufWriter, Write};
 use std::path::{Path, PathBuf};
 
+use vectorcraft_engine::file_access;
+
 const HEADER: &str = "#paulga-ids v1 ";
 /// A sanity bound on one file, not a product limit (Studio's own reader has the same).
 pub const MAX_IDS: usize = 5_000_000;
@@ -45,6 +47,7 @@ pub fn new_file(raw: &str) -> Result<PathBuf, String> {
     if !path.is_absolute() || !named(&path) {
         return Err(refused());
     }
+    file_access::check_write(raw)?;
     let dir = path.parent().and_then(|dir| dir.canonicalize().ok()).ok_or_else(refused)?;
     let real = dir.join(path.file_name().ok_or_else(refused)?);
     if !named(&real) || !under_app_data(&dir) || real.symlink_metadata().is_ok() {
@@ -60,6 +63,7 @@ pub fn existing_file(raw: &str) -> Result<PathBuf, String> {
     if !path.is_absolute() || !named(&path) {
         return Err(refused());
     }
+    file_access::check_read(raw)?;
     let plain = path.symlink_metadata().map(|meta| meta.file_type().is_file()).unwrap_or(false);
     let real = path.canonicalize().map_err(|_| refused())?;
     let dir = real.parent().ok_or_else(refused)?;
@@ -89,6 +93,7 @@ pub fn write(path: &Path, platform: &str, rows: &[(String, String, String)]) -> 
     if rows.len() > MAX_IDS {
         return Err(format!("CAD_SIZE_LIMIT: more than {MAX_IDS} objects are selected"));
     }
+    file_access::check_write(&path.to_string_lossy())?;
     let file = std::fs::OpenOptions::new().write(true).create_new(true).open(path).map_err(|e| format!("CAD_FILE_IO: {e}"))?;
     let mut out = BufWriter::new(file);
     let io = |e: std::io::Error| format!("CAD_FILE_IO: {e}");
@@ -105,6 +110,7 @@ pub fn write(path: &Path, platform: &str, rows: &[(String, String, String)]) -> 
 /// The ids (first column) of the file at `path`, in its order.
 pub fn read_ids(path: &Path) -> Result<Vec<String>, String> {
     let invalid = |why: &str| format!("CAD_SELECTION_IDS_INVALID: {why}");
+    file_access::check_read(&path.to_string_lossy())?;
     let file = std::fs::File::open(path).map_err(|e| format!("CAD_FILE_IO: {e}"))?;
     let mut lines = BufReader::new(file).lines();
     let header = lines.next().ok_or_else(|| invalid("empty file"))?.map_err(|e| format!("CAD_FILE_IO: {e}"))?;

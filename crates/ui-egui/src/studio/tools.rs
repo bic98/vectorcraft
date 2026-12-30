@@ -1418,6 +1418,39 @@ mod tests {
         crate::menus::check_params(&app.session, "script.run", &run).unwrap();
     }
 
+    /// With `--automation-read-root` and `--automation-write-root` in force, a bundle is read and
+    /// written only inside them, as every other file automation names.
+    #[test]
+    fn a_bundle_file_keeps_to_the_automation_roots() {
+        use vectorcraft_engine::file_access::{AutomationRoots, confine};
+        let base = std::env::temp_dir().join(format!("paulga-vector-roots-{}", std::process::id()));
+        for folder in ["in", "out", "outside"] {
+            std::fs::create_dir_all(base.join(folder)).unwrap();
+        }
+        let file = |folder: &str| base.join(folder).join("a.json").to_string_lossy().into_owned();
+        let roots = AutomationRoots::new(&[&base.join("in")], &[&base.join("out")]).unwrap().unwrap();
+        let mut app = app();
+        tool(&mut app, "run-command", rectangle()).unwrap();
+        let before = objects(&mut app);
+        let export = |app: &mut VectorcraftApp, folder: &str| tool(app, "export-selected-mesh", json!({ "scope": "all", "bundleFilePath": file(folder) }));
+        let import = |app: &mut VectorcraftApp, folder: &str| tool(app, "import-mesh-bundle", json!({ "bundleFilePath": file(folder) }));
+        confine(Some(&roots), || {
+            export(&mut app, "out").unwrap();
+            assert!(export(&mut app, "outside").is_err());
+        });
+        assert!(!std::path::Path::new(&file("outside")).exists(), "nothing was written outside the write root");
+        for folder in ["in", "outside"] {
+            std::fs::copy(file("out"), file(folder)).unwrap();
+        }
+        confine(Some(&roots), || {
+            assert!(import(&mut app, "outside").is_err());
+            assert_eq!(objects(&mut app), before);
+            import(&mut app, "in").unwrap();
+        });
+        assert!(objects(&mut app) > before);
+        std::fs::remove_dir_all(&base).unwrap();
+    }
+
     #[test]
     fn mesh_bundle_round_trips_vector_paths_and_cad_curves() {
         let mut src = app();

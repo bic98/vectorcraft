@@ -10,6 +10,7 @@ use std::path::Path;
 
 use serde_json::{Value, json};
 use vectorcraft_doc::{Node, NodeId, NodeKind};
+use vectorcraft_engine::file_access;
 
 use crate::VectorcraftApp;
 
@@ -313,6 +314,7 @@ pub fn export_selected_mesh(app: &mut VectorcraftApp, p: &Value) -> Result<Value
     }
 
     if let Some(path) = p.get("bundleFilePath").and_then(Value::as_str).filter(|s| !s.trim().is_empty()) {
+        file_access::check_write(path)?;
         let bytes = serde_json::to_vec(&bundle).map_err(|e| format!("bundle serialize failed: {e}"))?;
         if let Some(parent) = Path::new(path).parent() {
             let _ = std::fs::create_dir_all(parent);
@@ -354,6 +356,7 @@ fn load_bundles(p: &Value) -> Result<Vec<Value>, String> {
     }
     let mut bundles = Vec::with_capacity(paths.len());
     for path in paths {
+        file_access::check_read(&path)?;
         let raw = std::fs::read_to_string(&path).map_err(|e| format!("failed to read bundle file {path}: {e}"))?;
         let parsed: Value = serde_json::from_str(&raw).map_err(|e| format!("invalid bundle JSON in {path}: {e}"))?;
         bundles.push(parsed);

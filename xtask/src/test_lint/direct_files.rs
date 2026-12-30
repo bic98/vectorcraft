@@ -192,6 +192,7 @@ const DIRECT: &[Direct<'_>] = &[
     ("crates/ui-egui/src/io/save.rs", &[("same_file", 2)], "compares the files of open documents"),
     ("crates/ui-egui/src/panels/links.rs", &[("openable_original", 1)], "the file of a link; the command is refused to automation"),
     ("crates/ui-egui/src/shortcut_editor.rs", &[("ask_text_file", 1)], "the answer of a save dialog; the write checks its path"),
+    ("crates/ui-egui/src/studio/ids_file.rs", &[("under_app_data", 1)], "the user's own data folder, which a checked path is compared with"),
 ];
 
 /// Files whose code reads and writes only the app's own folders, and why each is one. Their calls are not
