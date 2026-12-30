@@ -80,8 +80,12 @@ pub(crate) fn file_info_in(pdf: &Pdf) -> FileInfo {
     f
 }
 
-/// The names of this app in the Producer of the PDF files it wrote: its present one and its first one.
-const PRODUCERS: [&str; 2] = [crate::APP, "DrawCraft"];
+/// The name this app writes as the Creator and Producer of its PDF files.
+pub(crate) const PRODUCER: &str = "PAULGA Vector";
+
+/// The names of this app in the Producer of the PDF files it wrote: its present one, the original
+/// project's, whose files are written and read alike, and that project's first one.
+const PRODUCERS: [&str; 3] = [PRODUCER, crate::APP, "DrawCraft"];
 
 /// Whether this app wrote `pdf`: the information dictionary names it as the Producer or, in a file
 /// that gives none there (PDF 2.0), the XMP packet does in a description of the file itself

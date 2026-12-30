@@ -266,7 +266,7 @@ fn the_app_icon_and_the_artcraft_mark_sit_left_of_home_in_every_window_frame() {
             bar.fixture.window(egui::vec2(width, 1000.0) / scale);
             bar.settle();
             let rect = |name: &str| bar.app_bar_control(name).unwrap_or_else(|| panic!("{case}: {name} is missing from {:?}", bar.names())).rect;
-            let (icon, mark, home) = (rect("VectorCraft"), rect("About PAULGA Vector"), rect("Home"));
+            let (icon, mark, home) = (rect("PAULGA Vector"), rect("About PAULGA Vector"), rect("Home"));
             let window = bar.fixture.ctx().content_rect();
             let title = craft::ui::runtime::env::Env::of_root(bar.fixture.ctx()).tokens.size.bar.title;
             let strip = egui::Rect::from_min_size(window.min, egui::vec2(window.width(), title));
@@ -294,7 +294,7 @@ fn the_app_bar_clears_the_window_buttons_centered_on_it() {
         bar.fixture.ctx().set_zoom_factor(scale);
         bar.fixture.window(egui::vec2(1600.0, 1000.0) / scale);
         bar.settle();
-        let first = bar.app_bar_control("VectorCraft").unwrap_or_else(|| panic!("the app icon shows in {:?}", bar.names())).rect;
+        let first = bar.app_bar_control("PAULGA Vector").unwrap_or_else(|| panic!("the app icon shows in {:?}", bar.names())).rect;
         let start = first.left() * scale;
         assert!(start >= room - 0.5, "scale {scale}: the app icon starts at {start}, over the buttons' room of {room}");
         assert!(start <= room + 16.0 * scale, "scale {scale}: the app icon starts at {start}, away from the buttons' room of {room}");
@@ -305,7 +305,7 @@ fn the_app_bar_clears_the_window_buttons_centered_on_it() {
 #[test]
 fn the_artcraft_mark_opens_about_from_the_pointer_and_the_keyboard() {
     use craft::host::target::WindowChrome;
-    let link = "ArtCraft website";
+    let link = "PAULGA website";
     let mut clicked = app_bar_in(WindowChrome::Integrated);
     assert!(clicked.find(link).is_none(), "About is closed");
     let mark = clicked.app_bar_control("About PAULGA Vector").expect("the mark shows");

@@ -276,10 +276,11 @@ fn an_unreadable_xmp_packet_leaves_the_information_dictionary() {
 #[test]
 fn the_producer_in_an_xmp_packet_is_a_name_of_this_app() {
     let element = |name: &str| format!("<pdf:Producer>{name}</pdf:Producer>");
-    let ours = element("VectorCraft");
+    let ours = element("PAULGA Vector");
     let from = format!("<h:From xmlns:h=\"urn:example:history\"><rdf:Description>{ours}</rdf:Description></h:From>");
     for (case, body, here) in [
         ("the present name", ours.clone(), true),
+        ("the original project's name", element("VectorCraft"), true),
         ("the first name", element("DrawCraft"), true),
         ("another app", element("Another App"), false),
         ("a comment alone", format!("<!-- {ours} -->"), false),

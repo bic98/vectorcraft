@@ -559,7 +559,7 @@ fn a_black_ink_background_that_art_blends_with_is_black() {
 
 /// `pdf` under another Producer.
 fn from_another_app(mut pdf: Vec<u8>) -> Vec<u8> {
-    let (ours, other) = (b"VectorCraft", b"Another App");
+    let (ours, other) = (b"PAULGA Vector", b"Another App 2");
     let at: Vec<usize> = pdf.windows(ours.len()).enumerate().filter_map(|(i, w)| (w == ours).then_some(i)).collect();
     for i in at {
         pdf[i..i + other.len()].copy_from_slice(other);
@@ -640,7 +640,7 @@ fn blended_mask_art_is_written_apart_from_the_backdrop() {
 #[test]
 fn blended_mask_art_of_an_earlier_file_opens_apart_from_the_backdrop() {
     let info = first_extra(1) + 1;
-    for (producer, here) in [("VectorCraft", true), ("DrawCraft", true), ("Another App", false)] {
+    for (producer, here) in [("PAULGA Vector", true), ("VectorCraft", true), ("DrawCraft", true), ("Another App", false)] {
         let mask = "0 g 0 0 100 100 re f /Multiply gs 1 g 40 40 20 20 re f";
         let pdf = blended_mask(mask, &[&format!("<< /Producer ({producer}) >>")]);
         // The trailer follows the cross-reference table, so a longer trailer moves no object.
