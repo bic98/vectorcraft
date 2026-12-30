@@ -96,6 +96,9 @@ windows = { version = "0.62", features = ["Win32_Devices_Display", "Win32_Founda
 # The loopback WebSocket to PAULGA Studio (src/paulga_studio, docs/paulga-studio.md): the blocking
 # client alone, with no TLS, since it only ever connects to 127.0.0.1. MIT OR Apache-2.0.
 tungstenite = "0.28"
+# The time each message to it carries (src/paulga_studio/wire.rs). MIT OR Apache-2.0, already in the
+# build through the engine.
+chrono = { workspace = true }
 
 # `tablet-wintab`: a pen's pressure, tilt, rotation, wheel and eraser end where the tablet driver has
 # Windows Ink turned off (src/windows_tablet.rs). It loads the driver's own `Wintab32.dll` at run time.
