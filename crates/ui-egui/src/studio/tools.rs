@@ -1211,6 +1211,20 @@ mod tests {
         app
     }
 
+    /// An app that writes real files as the desktop's does, on the background thread where it can.
+    fn writing_app() -> VectorcraftApp {
+        let write = |path: &str, bytes: &[u8]| std::fs::write(path, bytes).map_err(|e| e.to_string());
+        let services = crate::Services {
+            write: Some(Box::new(write)),
+            write_new: Some(crate::testing::new_file_writer()),
+            write_shared: Some(std::sync::Arc::new(write) as crate::background::SharedWriteFn),
+            exists: Some(std::sync::Arc::new(|path: &str| std::path::Path::new(path).exists())),
+            read: Some(Box::new(|path: &str| std::fs::read(path).map_err(|e| e.to_string()))),
+            ..Default::default()
+        };
+        VectorcraftApp::new(Session::new(), services)
+    }
+
     fn tool(app: &mut VectorcraftApp, name: &str, parameters: Value) -> Result<Value, String> {
         call(app, &json!({ "name": name, "parameters": parameters }))
     }
@@ -1307,7 +1321,8 @@ mod tests {
 
     #[test]
     fn saving_writes_the_document_and_any_other_format_is_an_export() {
-        let mut app = app();
+        let mut app = writing_app();
+        app.run("file.new", json!({ "width": 400, "height": 200 })).unwrap();
         app.run("shape.rectangle", json!({ "x": 10, "y": 10, "width": 80, "height": 40 })).unwrap();
         // Never saved, and no path: a save panel would wait for someone.
         assert!(tool(&mut app, "save-document", json!({})).unwrap_err().contains("path"));
@@ -1343,7 +1358,7 @@ mod tests {
     /// parameters to a command, and a name the command does not know is refused or does nothing.
     #[test]
     fn the_document_layer_and_file_tools_take_the_parameters_they_list() {
-        let mut app = VectorcraftApp::new(Session::new(), Default::default());
+        let mut app = writing_app();
         tool(&mut app, "new-document", json!({ "width": 300, "height": 150, "name": "Plan" })).unwrap();
         let context = tool(&mut app, "get-context", json!({})).unwrap();
         assert!(context["document"]["name"].as_str().unwrap().contains("Plan"), "{context}");

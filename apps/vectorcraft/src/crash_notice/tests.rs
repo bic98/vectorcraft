@@ -3,7 +3,7 @@ use super::*;
 const DAY: u64 = DAY_SECS;
 
 fn entry(secs: u64, message: &str) -> String {
-    format!("=== VectorCraft 1.0.0 (unix {secs})\n{message} (at src/x.rs:1, thread main)\n   0: frame\n\n")
+    format!("=== PAULGA Vector 1.0.0 (unix {secs})\n{message} (at src/x.rs:1, thread main)\n   0: frame\n\n")
 }
 
 fn write(dir: &Path, secs: u64, text: &str) {
@@ -201,7 +201,7 @@ fn one_entry_larger_than_the_limit_is_cut() {
     let now = 100 * DAY;
     write(dir.path(), now, &entry(now, &"é".repeat(MAX_TEXT_BYTES)));
     let found = entries_since(dir.path(), at(0, 0)).unwrap();
-    assert!(found.starts_with(&format!("=== VectorCraft 1.0.0 (unix {now})\n")));
+    assert!(found.starts_with(&format!("=== PAULGA Vector 1.0.0 (unix {now})\n")));
     assert!(found.ends_with(&format!("\n[cut at {MAX_TEXT_BYTES} bytes]\n")));
 }
 
@@ -246,11 +246,11 @@ fn a_launch_without_a_log_folder_reads_nothing() {
 
 #[test]
 fn header_lines_are_read_strictly() {
-    assert_eq!(header_secs("=== VectorCraft 1.0.0 (unix 42)\n"), Some(42));
+    assert_eq!(header_secs("=== PAULGA Vector 1.0.0 (unix 42)\n"), Some(42));
     assert_eq!(header_secs("=== PAULGA Vector  (unix 42)"), Some(42));
     assert_eq!(header_secs("== VectorCraft 1.0.0 (unix 42)"), None);
-    assert_eq!(header_secs("=== VectorCraft 1.0.0 (unix )"), None);
-    assert_eq!(header_secs("=== VectorCraft 1.0.0 (unix -4)"), None);
+    assert_eq!(header_secs("=== PAULGA Vector 1.0.0 (unix )"), None);
+    assert_eq!(header_secs("=== PAULGA Vector 1.0.0 (unix -4)"), None);
     assert_eq!(day_of("crash-20000.log"), Some(20_000));
     assert_eq!(day_of("crash-.log"), None);
     assert_eq!(day_of("crash-2x.log"), None);

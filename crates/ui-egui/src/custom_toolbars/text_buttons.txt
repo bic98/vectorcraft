@@ -54,3 +54,10 @@ help.discord
 help.github
 help.safeMode
 help.website
+
+reason: the PAULGA Studio connection, whose panel's icon stands for the panel
+studio.connect
+studio.disconnect
+studio.status
+ui.panel.studio
+ui.toggle.studio

@@ -541,6 +541,8 @@ mod tests {
         let changed = |asks: &[&str]| {
             let (requests, queue) = sync_channel(4);
             let mut app = app().with_studio(Link::new(true)).with_studio_requests(queue);
+            // The questions are dialogs of a window.
+            crate::unsaved::ready_for_test(&mut app);
             new_document(&mut app);
             app.run("document.save", json!({ "path": path })).unwrap();
             app.run("shape.rectangle", json!({ "x": 0, "y": 0, "width": 10, "height": 10 })).unwrap();

@@ -550,7 +550,7 @@ fn the_rows_are_the_platforms() {
     for (target, mac) in [(Target::Mac, true), (Target::Windows, false), (Target::Linux, false), (Target::Web, false)] {
         let items = MenuBarItems::of(menus::menu_tree(), target);
         let titles: Vec<&str> = items.rows.iter().map(|row| if let Row::Menu(title, _) = row { title.as_str() } else { "" }).collect();
-        assert_eq!(titles.contains(&"VectorCraft"), mac, "{target:?}: {titles:?}");
+        assert_eq!(titles.contains(&"PAULGA Vector"), mac, "{target:?}: {titles:?}");
         assert!(titles.contains(&"Object"), "{target:?}: {titles:?}");
         let Some(Row::Menu(_, file)) = items.rows.iter().find(|row| matches!(row, Row::Menu(title, _) if title == "File")) else {
             panic!("{target:?}: no File menu");
