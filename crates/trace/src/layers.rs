@@ -62,7 +62,7 @@ impl Layers<'_> {
     /// say, and up or down by what those to its left and right say (the mean, where there are
     /// two). It depends on the corner alone, so every region around it gets the same point; on the
     /// image's border it stays on the border.
-    fn junction(&self, x: i32, y: i32) -> Option<vectorcraft_geom::Point> {
+    fn junction(&self, x: i32, y: i32) -> Option<craft_geom::Point> {
         let label = |px: i32, py: i32| Crack::new((px, py), (1, 0), self.w, self.h).at(0).and_then(|i| self.q.labels.get(i).copied());
         // The four pixels around the corner (`None` off the image), and the edges between them.
         let around = [label(x - 1, y - 1), label(x, y - 1), label(x, y), label(x - 1, y)];
@@ -86,7 +86,7 @@ impl Layers<'_> {
         };
         let dx = mean(shift((x - 1, y - 1), (1, 0)), shift((x - 1, y), (1, 0)));
         let dy = mean(shift((x - 1, y - 1), (0, 1)), shift((x, y - 1), (0, 1)));
-        Some(vectorcraft_geom::Point::new(f64::from(x) + dx, f64::from(y) + dy))
+        Some(craft_geom::Point::new(f64::from(x) + dx, f64::from(y) + dy))
     }
     /// How far the edge lies from a crack between two pixels, towards the outside one (−0.5 to 0.5).
     ///
@@ -209,7 +209,7 @@ impl Layers<'_> {
         let flat = self.q.palette.get(l as usize)?.map(f64::from);
         let Some(g) = self.gradients.get(l as usize).and_then(Option::as_ref) else { return Some(flat) };
         let i = c.at(k)?;
-        Some(g.color_at(vectorcraft_geom::Point::new((i % self.w) as f64 + 0.5, (i / self.w) as f64 + 0.5)))
+        Some(g.color_at(craft_geom::Point::new((i % self.w) as f64 + 0.5, (i / self.w) as f64 + 0.5)))
     }
 
     /// What the image does across a crack, for `subpixel::low_contrast`. Distances between colors
@@ -318,7 +318,7 @@ impl Layers<'_> {
     /// region whose whole outline is the hole of one other (no junction on it, not on the image's
     /// border), and only a shape inside the image. The shape is read from the outline run one way
     /// from one start, so the region and the hole it fills get the very same one.
-    fn shared_shape(&self, l: &Loop, sp: &vectorcraft_geom::SubPath, hard: bool) -> Option<TracedShape> {
+    fn shared_shape(&self, l: &Loop, sp: &craft_geom::SubPath, hard: bool) -> Option<TracedShape> {
         let (w, h) = (i32::try_from(self.w).ok()?, i32::try_from(self.h).ok()?);
         if l.pts.iter().any(|&(x, y)| x <= 0 || y <= 0 || x >= w || y >= h || self.junction(x, y).is_some()) {
             return None;
@@ -350,7 +350,8 @@ impl Layers<'_> {
         let (thin, lines) = if params.strokes {
             // The ink the lines are read against: the layer's colour; Black and White's own black.
             let ink = if params.mode == Mode::BlackAndWhite { [self.bw_tones[usize::from(ci == 1)]; 3] } else { color.map(f64::from) };
-            centerline::lines(self.traced, u16::try_from(ci).unwrap_or(TRANSPARENT), self.w, self.h, params.stroke_width, self.img, ink, &self.style)
+            let label = u16::try_from(ci).unwrap_or(TRANSPARENT);
+            centerline::lines(self.traced, label, self.w, self.h, (params.stroke_width, params.variable_width), self.img, ink, &self.style)
         } else {
             (vec![], vec![])
         };
@@ -600,14 +601,16 @@ impl Layers<'_> {
         let area_stroke = (params.strokes && !params.fills).then_some(1.0);
         let min_hole = params.noise.max(1) as i64;
         let mut paths = vec![];
-        let mut add = |path: PathData, pixels: usize, stroke: Option<f64>, shape: Option<TracedShape>, square_caps: bool| {
+        // (`stroke`: its width and how that changes along the path.)
+        let mut add = |path: PathData, pixels: usize, stroke: Option<(f64, Vec<(f64, f64)>)>, shape: Option<TracedShape>, square_caps: bool| {
             let n = path.anchor_count();
             if self.anchors.fetch_add(n, Ordering::Relaxed).saturating_add(n) > self.max_anchors {
                 return false;
             }
             // (A gradient fills; a stroked line of it is its middle colour.)
             let gradient = self.gradients.get(ci).cloned().flatten().filter(|_| stroke.is_none());
-            paths.push(TracedPath { path, color, pixels, stroke, shape, gradient, square_caps });
+            let (stroke, widths) = stroke.unzip();
+            paths.push(TracedPath { path, color, pixels, stroke, widths: widths.unwrap_or_default(), shape, gradient, square_caps });
             true
         };
         // One component's paths: a pure function of its loops and the shared read-only state, so components are fitted in
@@ -658,8 +661,8 @@ impl Layers<'_> {
                 };
                 if let Some(exact) = exact.and_then(|shape| shape.path().subpaths.into_iter().next()) {
                     // (Which way round each goes: by the area of the polygon through points along it.)
-                    let turn = |sp: &vectorcraft_geom::SubPath| {
-                        use vectorcraft_geom::ParamCurve;
+                    let turn = |sp: &craft_geom::SubPath| {
+                        use craft_geom::ParamCurve;
                         let pts: Vec<_> =
                             (0..sp.segment_count()).flat_map(|i| (0..6).map(move |k| sp.segment(i).eval(f64::from(k) / 6.0).to_vec2())).collect();
                         pts.iter().zip(pts.iter().cycle().skip(1)).map(|(a, b)| a.cross(*b)).sum::<f64>()
@@ -686,13 +689,13 @@ impl Layers<'_> {
         // the rest of one chunk, not after every component is fitted.
         let accepted = fit_in_chunks(comps, FIT_CHUNK, fit_comp, |comp, fitted| {
             let Some((path, shape)) = fitted else { return true };
-            add(path, comp.pixels, area_stroke, shape, false)
+            add(path, comp.pixels, area_stroke.map(|width| (width, vec![])), shape, false)
         });
         if !accepted {
             return None;
         }
         for line in lines {
-            if !add(line.path, line.pixels, Some(line.width), None, line.square) {
+            if !add(line.path, line.pixels, Some((line.width, line.widths)), None, line.square) {
                 return None;
             }
         }
@@ -1353,7 +1356,7 @@ fn fit_in_chunks<T: Sync, R: Send>(items: &[T], chunk: usize, fit: impl Fn(&T) -
 }
 
 /// `f` of each of `items`, in order, spread over the available cores.
-pub(crate) fn parallel_map<T: Sync, R: Send>(items: &[T], f: impl Fn(&T) -> R + Sync) -> Vec<R> {
+pub fn parallel_map<T: Sync, R: Send>(items: &[T], f: impl Fn(&T) -> R + Sync) -> Vec<R> {
     parallel_map_at_most(usize::MAX, items, f)
 }
 
@@ -1364,21 +1367,38 @@ pub(crate) fn parallel_map_at_most<T: Sync, R: Send>(at_a_time: usize, items: &[
     if threads <= 1 {
         return items.iter().map(f).collect();
     }
+    map_on_workers(threads, |_| std::thread::Builder::new(), items, f)
+}
+
+/// `f` of each of `items`, in order, on up to `threads` threads, the `k`th made by `worker(k)`. The threads that start
+/// share all the items, and this thread works through them when none starts.
+#[cfg(not(target_arch = "wasm32"))]
+pub(crate) fn map_on_workers<T: Sync, R: Send>(
+    threads: usize,
+    worker: impl Fn(usize) -> std::thread::Builder,
+    items: &[T],
+    f: impl Fn(&T) -> R + Sync,
+) -> Vec<R> {
     let next = AtomicUsize::new(0);
     let mut done: Vec<(usize, R)> = std::thread::scope(|s| {
         let workers: Vec<_> = (0..threads)
-            .map(|_| {
-                s.spawn(|| {
-                    let mut mine = vec![];
-                    loop {
-                        let i = next.fetch_add(1, Ordering::Relaxed);
-                        let Some(item) = items.get(i) else { break };
-                        mine.push((i, f(item)));
-                    }
-                    mine
-                })
+            .filter_map(|k| {
+                worker(k)
+                    .spawn_scoped(s, || {
+                        let mut mine = vec![];
+                        loop {
+                            let i = next.fetch_add(1, Ordering::Relaxed);
+                            let Some(item) = items.get(i) else { break };
+                            mine.push((i, f(item)));
+                        }
+                        mine
+                    })
+                    .ok()
             })
             .collect();
+        if workers.is_empty() {
+            return items.iter().map(&f).enumerate().collect();
+        }
         // A worker's panic goes on in this thread, as if it had run here (the engine's guard
         // reports it).
         workers.into_iter().flat_map(|w| w.join().unwrap_or_else(|e| std::panic::resume_unwind(e))).collect()
@@ -1482,14 +1502,17 @@ mod tests {
                     && [s[2], s[3]].iter().all(|v| (v - 8.0 * 3f64.sqrt()).abs() < 1e-9)
                     && (s[4] - 2.0 * 3f64.sqrt()).abs() < 1e-9
             };
+            assert_eq!(shares.len(), 8, "{mode:?}: one crack for each row");
             assert!(shares.iter().all(fits), "{mode:?}: {shares:?}");
             assert!(contour);
         }
         // Black and White's tones are no area's colors.
         let (shares, contour) = steps(40, 20, ramp, &[[120; 3], [160; 3]], Mode::BlackAndWhite);
+        assert_eq!(shares.len(), 8);
         assert!(shares.iter().all(|s| s[0] == 1.0 && s[1] == 1.0 && s[2..].iter().all(|v| v.is_nan())) && !contour, "{shares:?}");
         // By the image's border there is nothing further out.
         let (shares, contour) = steps(6, 3, ramp, &[[90; 3], [130; 3]], Mode::Color);
+        assert_eq!(shares.len(), 8);
         assert!(shares.iter().all(|s| s[1].is_nan()) && contour, "{shares:?}");
     }
 
@@ -1499,22 +1522,26 @@ mod tests {
         // half the step between the two entries, but the same further out.
         let flat = |x: u32| if x < 10 { [140; 3] } else { [255; 3] };
         let (shares, contour) = steps(20, 10, flat, &[[10; 3], [255; 3]], Mode::Color);
+        assert_eq!(shares.len(), 8, "one crack for each row");
         assert!(shares.iter().all(|s| s[0] < 0.5 && s[0] == s[1] && s[4] == 0.0), "{shares:?}");
         assert!(!contour);
         // Two flat grays 6 levels apart, in entries 25 apart: under a half of the step and a
         // change of under `FLAT`, but nothing changes within either side.
         let close = |split: u32| move |x: u32| if x < split { [100; 3] } else { [106; 3] };
         let (shares, contour) = steps(20, 10, close(10), &[[90; 3], [115; 3]], Mode::Color);
+        assert_eq!(shares.len(), 8);
         assert!(shares.iter().all(|s| (s[0] - 0.24).abs() < 1e-9 && s[0] == s[1] && s[4] == 0.0), "{shares:?}");
         assert!(!contour);
         // The same by the image's border, where there is nothing further out.
         let (shares, contour) = steps(6, 3, close(3), &[[90; 3], [115; 3]], Mode::Color);
+        assert_eq!(shares.len(), 8);
         assert!(shares.iter().all(|s| s[1].is_nan() && s[4] == 0.0), "{shares:?}");
         assert!(!contour);
         // Two flat colors whose difference is square to the line between their entries: none of
         // the step near the crack or further out.
         let square = |x: u32| if x < 10 { [100, 100, 100] } else { [100, 106, 94] };
         let (shares, contour) = steps(20, 10, square, &[[90; 3], [115; 3]], Mode::Color);
+        assert_eq!(shares.len(), 8);
         assert!(shares.iter().all(|s| s[0] == 0.0 && s[1] == 0.0 && s[4] == 0.0), "{shares:?}");
         assert!(!contour);
     }
@@ -1535,6 +1562,7 @@ mod tests {
             _ => 2,
         };
         let (shares, contour) = steps_labeled(20, 10, color, label, &[[255; 3], [140; 3], [0; 3]], Mode::Color);
+        assert_eq!(shares.len(), 8, "one crack for each row");
         assert!(shares.iter().all(|s| s[0] < 0.5 && s[1] > 1.25 * s[0] && s[4] == 0.0), "{shares:?}");
         assert!(!contour);
     }
@@ -1545,6 +1573,7 @@ mod tests {
         // same 200, so read as colors the image would make none of the step between them.
         let flat = |x: u32| if x < 10 { [200, 0, 0] } else { [0, 200, 0] };
         let (shares, contour) = steps(20, 10, flat, &[[60; 3], [117; 3]], Mode::Grayscale);
+        assert_eq!(shares.len(), 8, "one crack for each row");
         assert!(shares.iter().all(|s| s[0] == 1.0 && s[1] == 1.0), "{shares:?}");
         assert!(!contour);
     }
@@ -1563,6 +1592,7 @@ mod tests {
             Mode::Grayscale,
             |job, cracks| cracks.into_iter().map(|c| job.shift(c)).collect(),
         );
+        assert_eq!(shifts.len(), 8, "one crack for each row");
         assert!(shifts.iter().all(|&s| s == 0.0), "{shifts:?}");
     }
 
@@ -1572,6 +1602,7 @@ mod tests {
         // from black towards white.
         let flat = |x: u32| if x < 10 { [160, 0, 0] } else { [0, 160, 0] };
         let (shares, contour) = steps(20, 10, flat, &[[0; 3], [255; 3]], Mode::Color);
+        assert_eq!(shares.len(), 8, "one crack for each row");
         assert!(shares.iter().all(|s| s[0] == 0.0 && s[1] == 0.0 && (s[3] - 160.0 * 2f64.sqrt()).abs() < 1e-9), "{shares:?}");
         assert!(!contour);
     }

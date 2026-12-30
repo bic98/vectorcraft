@@ -427,6 +427,7 @@ font-technology	Variable	Вариативные
 	Changes made since it was last saved will be lost.	Изменения, сделанные после последнего сохранения, будут потеряны.
 	Changing these settings changes how raster effects look when exported, flattened or expanded.	Изменение этих параметров влияет на вид растровых эффектов при экспорте, объединении или разборке.
 	Channel	Канал
+	Channels	Каналы
 	Character	Символ
 	Character Alignment	Выравнивание символов
 	Character / Paragraph	Символ / Абзац
@@ -553,7 +554,7 @@ font-technology	Variable	Вариативные
 	Cmd	Cmd
 	CMYK	CMYK
 	CMYK Color	Цвет CMYK
-	CMYK colours print with their own values; off, they go through the colour settings too.	Цвета CMYK печатаются со своими значениями; если выключено, они также проходят через настройки цвета.
+	CMYK colors print with their own values; off, they go through the color settings too.	Цвета CMYK печатаются со своими значениями; если выключено, они также проходят через настройки цвета.
 	Collapse Panels to Icons	Свернуть панели до значков
 	Collapse to Icons	Свернуть до значков
 	Collate	Разобрать по копиям
@@ -641,7 +642,7 @@ font-technology	Variable	Вариативные
 	Compatible Gradient and Gradient Mesh Printing	Совместимая печать градиентов и градиентных сеток
 	Complement	Дополнительный
 	Complexity:	Сложность:
-	Composite colours are converted to it; separations separate with it when it is a CMYK profile.	Составные цвета преобразуются в него; цветоделения разделяются с ним, если это профиль CMYK.
+	Composite colors are converted to it; separations separate with it when it is a CMYK profile.	Составные цвета преобразуются в него; цветоделения разделяются с ним, если это профиль CMYK.
 	Compound Path	Составной контур
 	Compound Shape	Составная фигура
 	Compress (RLE)	Сжать (RLE)
@@ -1521,6 +1522,188 @@ file-filter	Templates	Шаблоны
 	Variable Font	Вариативный шрифт
 	Font:	Шрифт:
 	Fonts	Шрифты
+# Fonts panel (draft translations; native review welcome).
+	Apply {style}	Применить {style}
+	Available to all apps	Доступно всем приложениям
+	Cancel the download	Отменить скачивание
+	Cancel the download of {style}	Отменить скачивание стиля {style}
+	Couldn't save where this family should be available: {error}	Не удалось сохранить, где должно быть доступно это семейство: {error}
+	Left in your system's fonts folder because the copies changed: {files}	Оставлено в системной папке шрифтов, так как копии были изменены: {files}
+	Couldn't copy to your system's fonts folder: {error}	Не удалось скопировать в системную папку шрифтов: {error}
+	Not copied to your system's fonts folder: {file} is in the way	Не скопировано в системную папку шрифтов: мешает файл {file}
+	Not copied to your system's fonts folder: {file} already has the font name {name}	Не скопировано в системную папку шрифтов: в файле {file} уже есть шрифт с именем {name}
+	Couldn't download	Не удалось скачать
+	Couldn't install	Не удалось установить
+	Couldn't remove	Не удалось удалить
+	Couldn't update system fonts	Не удалось обновить системные шрифты
+	Designed by {designer}	Дизайн: {designer}
+	Downloading	Скачивание
+	Install All	Установить все
+	Install for All Apps	Установить для всех приложений
+	More Install All options	Другие варианты команды «Установить все»
+	Install for Craft Apps Only	Установить только для приложений Craft
+	Install {style}	Установить {style}
+	Installed on this system	Установлено в этой системе
+	Installing	Установка
+	Keep in Craft apps only	Оставить только в приложениях Craft
+	Kept in Craft apps only	Только в приложениях Craft
+	Languages · {n}	Языки · {n}
+	{list} and {n} more	{list} и ещё {n}
+	License	Лицензия
+	License text	Текст лицензии
+	Loading…	Загрузка…
+	Make available to all apps	Сделать доступным всем приложениям
+	No styles	Нет стилей
+	Not curated	Не проверено
+	This family comes from a source you added ({url}). Craft doesn't review its fonts or their licenses.	Это семейство получено из источника, который добавили вы ({url}). Craft не проверяет его шрифты и их лицензии.
+	Select a font to see its styles.	Выберите шрифт, чтобы увидеть его стили.
+	Notice	Правовое уведомление
+	Only in Craft apps: {reason}	Только в приложениях Craft: {reason}
+	Preview downloads this font ({size}) for this session without installing it.	Кнопка «Просмотр» скачивает этот шрифт ({size}) на время сеанса, не устанавливая его.
+	{what} {percent}	{what} {percent}
+	{what}…	{what}…
+	Remove All	Удалить все
+	Remove {style}	Удалить {style}
+	Removing	Удаление
+	Retry	Повторить
+	Show License Text	Показать текст лицензии
+	Show Notice	Показать правовое уведомление
+@plural	{n} style|{n} styles	{n} стиль|{n} стиля|{n} стилей
+	{styles}, {size}	{styles}, {size}
+@plural	{n} style installed|{n} styles installed	Установлен {n} стиль|Установлено {n} стиля|Установлено {n} стилей
+	Some styles haven't been copied to your system's fonts folder yet	Некоторые стили ещё не скопированы в системную папку шрифтов
+	System fonts are removed with your system's own font tools.	Системные шрифты удаляются средствами самой системы.
+	Remove it with your system's font tools	Удалите его средствами системы
+	Updating system fonts	Обновление системных шрифтов
+	Upstream: {url}	Исходный проект: {url}
+	Couldn't remove copies from your system's fonts folder: {error}	Не удалось удалить копии из системной папки шрифтов: {error}
+	Preview of {family} unavailable	Просмотр семейства {family} недоступен
+	Unavailable	Недоступно
+	Add a source	Добавить источник
+	A source you add isn't reviewed: add only indexes you trust. Every font is still checked against its index before it is used.	Добавленные вами источники никто не проверяет: добавляйте только те индексы, которым доверяете. Каждый шрифт всё равно сверяется со своим индексом перед использованием.
+	Added. It downloads once downloads are allowed.	Добавлено. Источник скачается, когда скачивание будет разрешено.
+	Allow downloads to update	Чтобы обновить, разрешите скачивание
+	Changed since added	Изменён после добавления
+	The index at this address isn't the one first downloaded from it. Check the source before installing from it.	Индекс по этому адресу отличается от того, который был скачан отсюда в первый раз. Проверьте источник, прежде чем устанавливать из него шрифты.
+	The source couldn't be added: {error}	Не удалось добавить источник: {error}
+	The source couldn't be removed: {error}	Не удалось удалить источник: {error}
+	Downloading the sources…	Скачивание источников…
+@plural	{n} family|{n} families	{n} семейство|{n} семейства|{n} семейств
+	Index address	Адрес индекса
+	Font list from {date}	Список шрифтов от {date}
+	Remove {source}	Удалить {source}
+	Font sources	Источники шрифтов
+	Update sources	Обновить источники
+	All categories	Все категории
+	All sources	Все источники
+	Allow Downloads	Разрешить скачивание
+	Allow font downloads	Разрешить скачивание шрифтов
+	Alphabet	Алфавит
+	Answer the question about downloads first.	Сначала ответьте на вопрос о скачивании.
+	Any language	Любой язык
+	Any script	Любая письменность
+	Apply {family}	Применить {family}
+	Cancel the download of {family}	Отменить скачивание семейства {family}
+	Families	Семейства шрифтов
+	Clear Filters	Очистить фильтры
+	Clear Search	Очистить поиск
+	Keep fonts in Craft apps only	Хранить шрифты только в приложениях Craft
+	Off: Install also copies fonts to your system's fonts folder, for all apps. Fonts already installed keep their own setting.	Выключено: кнопка «Установить» также копирует шрифты в системную папку шрифтов, для всех приложений. Уже установленные шрифты сохраняют свою настройку.
+	From each font's source, only when you install or preview a font.	Из источника каждого шрифта и только когда вы устанавливаете или просматриваете шрифт.
+	Downloads are off	Скачивание выключено
+	Fonts that aren't installed show a sample once you preview them. Nothing is downloaded until you allow it.	Образец неустановленного шрифта появится, когда вы откроете его просмотр. Пока вы не разрешите скачивание, ничего не скачивается.
+	{what}: {error}	{what}: {error}
+	Filters are narrowing the list. Clear them to search every font.	Фильтры сужают список. Очистите их, чтобы искать среди всех шрифтов.
+@plural	Filters: {n} on|Filters: {n} on	Фильтры: включён {n}|Фильтры: включено {n}|Фильтры: включено {n}
+	Hide installed fonts	Скрыть установленные шрифты
+	The font indexes can't be read: {error}	Не удаётся прочитать индексы шрифтов: {error}
+	Install {family}	Установить {family}
+	Fonts you install from Browse go here, for every Craft app.	Здесь появляются шрифты, установленные на вкладке «Обзор». Они доступны всем приложениям Craft.
+	Installed from {source}	Установлено из источника {source}
+	The {source} family of this name is installed. Install offers to replace it.	Семейство с этим именем установлено из источника {source}. Кнопка «Установить» предложит заменить его.
+	Every Craft app uses the fonts in the font store. System fonts are added and removed with your system's own font tools.	Шрифты из хранилища шрифтов используют все приложения Craft. Системные шрифты добавляются и удаляются средствами самой системы.
+	Nothing is installed until you allow downloads.	Пока вы не разрешите скачивание, ничего не устанавливается.
+	Can't open the font list	Не удаётся открыть список шрифтов
+	The list on this computer is damaged. Your installed fonts still work.	Список на этом компьютере повреждён. Установленные шрифты по-прежнему работают.
+	A newer font list couldn't be used in full, so the list in use stays.	Более новый список шрифтов не удалось использовать полностью, поэтому остаётся текущий.
+	A newer font list needs an app update.	Для более нового списка шрифтов нужно обновить приложение.
+	A newer font list failed its check, so it wasn't used.	Более новый список шрифтов не прошёл проверку и не используется.
+	The font list offered is older than the one in use, so it wasn't used.	Предложенный список шрифтов старее текущего и поэтому не используется.
+	Couldn't check for a newer font list. Showing the built-in list.	Не удалось проверить, есть ли более новый список шрифтов. Показан встроенный список.
+	Couldn't check for a newer font list. Showing the list from {date}.	Не удалось проверить, есть ли более новый список шрифтов. Показан список от {date}.
+	Loading fonts…	Загрузка шрифтов…
+	Looking for installed fonts…	Поиск установленных шрифтов…
+	More options for {family}	Другие действия для {family}
+	{shown} of {total} families	Семейства: {shown} из {total}
+	No installed fonts match	Нет подходящих установленных шрифтов
+	No fonts match	Нет подходящих шрифтов
+	No fonts match “{text}”	Нет шрифтов по запросу «{text}»
+	This family comes from a source you added. Craft doesn't review it.	Это семейство получено из источника, который добавили вы. Craft его не проверяет.
+	You're offline	Нет подключения к интернету
+	Samples load when you reconnect.	Образцы загрузятся, когда подключение восстановится.
+	Font previews are unavailable	Просмотр шрифтов недоступен
+	Can't reach the preview server {server}: {error}. Check the address in Settings → Advanced.	Нет связи с сервером просмотра {server}: {error}. Проверьте адрес в разделе «Настройки → Дополнительно».
+	{what} {percent} %	{what} {percent} %
+	{what}, {percent}% of {size}	{what}, {percent} % из {size}
+	Remove…	Удалить…
+	Try {family} again	Повторить для {family}
+	Same name installed	Установлен шрифт с таким же именем
+	A font installed outside the font store has this name. Remove it with your system's font tools to install this one.	Это имя носит шрифт, установленный вне хранилища шрифтов. Чтобы установить этот шрифт, удалите тот средствами системы.
+	Sample Text	Образец текста
+@id	fontsBrowse.script	Письменность
+	Browse	Обзор
+	Category	Категория
+	Install	Установить
+	Installed	Установлено
+@id	fontsBrowse.tabInstalled	Установленные
+	Source	Источник
+	Sample	Образец
+@id	fontsPanel.display	Акцидентные
+@id	fontPicker.scriptFilter	Письменность
+@id	fontPicker.classScript	Каллиграфические
+@id	fontsBrowse.variable	Вариативный
+@id	fontPicker.formatVariable	Вариативный
+	Search fonts	Поиск шрифтов
+	Search installed fonts	Поиск установленных шрифтов
+	Selected text	Выделенный текст
+	Sentence	Предложение
+	Show Details	Показать подробности
+	Show Installed	Показать установленные
+	{source}: {error}	{source}: {error}
+@plural	{n} font source couldn't be loaded|{n} font sources couldn't be loaded	Не удалось загрузить {n} источник шрифтов|Не удалось загрузить {n} источника шрифтов|Не удалось загрузить {n} источников шрифтов
+	Try Again	Повторить
+	Try another name.	Попробуйте другое название.
+	Your text	Ваш текст
+	{family} is {size} from {source}. Your answer applies to every ArtCraft app.	Семейство {family} ({size}) будет скачано из источника {source}. Ваш ответ действует для всех приложений ArtCraft.
+	{family} is {size} from {host}, the server of {source}, a source you added. Your answer applies to every ArtCraft app.	Семейство {family} ({size}) будет скачано с {host}, сервера источника {source}, который добавили вы. Ваш ответ действует для всех приложений ArtCraft.
+	Allow font downloads?	Разрешить скачивание шрифтов?
+	Downloads stay allowed until you turn them off.	Скачивание останется разрешённым, пока вы его не выключите.
+	Craft Font Manager downloads {family} ({size}) from {source}, and checks every file before using it.	Craft Font Manager скачивает семейство {family} ({size}) из источника {source} и проверяет каждый файл перед использованием.
+	Craft Font Manager downloads {family} ({size}) from {host}, the server of {source}, a source you added, and checks every file before using it.	Craft Font Manager скачивает семейство {family} ({size}) с {host}, сервера источника {source}, который добавили вы, и проверяет каждый файл перед использованием.
+	Download from {source}?	Скачать из источника {source}?
+	The Craft apps only setting couldn't be applied: {error}	Не удалось применить настройку «только в приложениях Craft»: {error}
+	Download canceled.	Скачивание отменено.
+	{family} is installed.	Семейство {family} установлено.
+	Font store	Хранилище шрифтов
+	Handwriting	Рукописные
+	Monospace	Моноширинные
+	There are no font files to remove.	Нет файлов шрифтов для удаления.
+	Not Now	Не сейчас
+	Only you can make this change, with your own click or key press. An automation client can't.	Это изменение можете внести только вы сами, щелчком мыши или нажатием клавиши. Клиент автоматизации этого сделать не может.
+	{family} couldn't be removed: {error}	Не удалось удалить семейство {family}: {error}
+	Craft apps stop using this font. Documents that use it show another font in its place.	Приложения Craft перестанут использовать этот шрифт. В документах, где он используется, вместо него будет показан другой шрифт.
+	Remove {family}?	Удалить {family}?
+	{family} is already installed from {installed}. Replace it with the {source} version?	Семейство {family} уже установлено из источника {installed}. Заменить его версией из источника {source}?
+	Replace {family}?	Заменить {family}?
+	{family} from {installed} is being installed. When that is done, you can replace it with the {source} version.	Семейство {family} из источника {installed} сейчас устанавливается. Когда установка закончится, вы сможете заменить его версией из источника {source}.
+	A font from {installed} is being removed. Try again when that finishes.	Шрифт из источника {installed} сейчас удаляется. Повторите попытку, когда удаление закончится.
+	A font installed outside the font store already has the name of {family} or of one of its styles, and the font store can't replace it. To install the {source} version, first remove that font with your system's font tools.	Шрифт, установленный вне хранилища шрифтов, уже носит имя семейства {family} или одного из его стилей, и хранилище шрифтов не может его заменить. Чтобы установить версию из источника {source}, сначала удалите тот шрифт средствами системы.
+	{family} can't be installed	Не удаётся установить семейство {family}
+	Sans serif	Без засечек
+	Serif	С засечками
+	The download setting couldn't be saved: {error}	Не удалось сохранить настройку скачивания: {error}
+	The fonts for {families} couldn't be updated in your system's fonts folder. Open a family to see why.	Не удалось обновить в системной папке шрифтов следующие семейства: {families}. Откройте семейство, чтобы узнать причину.
+	Your system's fonts folder couldn't be updated: {error}	Не удалось обновить системную папку шрифтов: {error}
 	Fonts in Document	Шрифты в документе
 	Fonts in Document: {count}	Шрифты в документе: {count}
 	Fonts whose licence doesn't allow embedding are not copied.	Шрифты, лицензия которых не допускает внедрение, не копируются.
@@ -1915,7 +2098,7 @@ file-filter	Templates	Шаблоны
 	Horizontal Plane	Горизонтальная плоскость
 	Horizontal Scale %	Масштаб по горизонтали, %
 	Horizontal:	По горизонтали:
-	How colours outside the press's gamut are separated.	Как разделяются цвета за пределами цветового охвата печатной машины.
+	How colors outside the press's gamut are separated.	Как разделяются цвета за пределами цветового охвата печатной машины.
 	Hue	Оттенок
 	Hue/Saturation…	Оттенок/насыщенность…
 	Hyphenate	Расставлять переносы
@@ -2599,6 +2782,9 @@ file-filter	Templates	Шаблоны
 	No document open	Документ не открыт
 	No document open.	Документ не открыт.
 	No filter plug-ins installed	Фильтрующие модули не установлены
+	No panel plug-ins installed	Модули панелей не установлены
+	This plug-in is no longer installed.	Этот модуль больше не установлен.
+	The file is larger than 4 MiB, the most a plug-in panel is given.	Файл больше 4 MiB — это максимум, который получает панель модуля.
 	No fonts are available.	Шрифты недоступны.
 	No gradient swatches	Нет градиентных образцов
 	No graphic styles	Нет графических стилей
@@ -2923,6 +3109,8 @@ diagnostics	ui	интерфейс
 	Append adds the default set after the current sets instead.	Кнопка «Добавить» вместо этого добавляет набор по умолчанию после текущих наборов.
 	Append	Добавить
 	Plug-in Info	Сведения о модуле
+	Plug-in Panel	Панель модуля
+	Plug-in Panel Event	Событие панели модуля
 	Plug-ins	Модули
 	Plug-in…	Модуль…
 	Point Sample	Точечный образец
@@ -3444,7 +3632,7 @@ digits	Malayalam	Малаялам
 	With this on, holding Cmd/Ctrl as you start dragging from a ruler makes a guide on the active artboard only, or a canvas guide with the Artboard tool.	Если параметр включен, Cmd/Ctrl, удерживаемая в начале перетаскивания с линейки, создает направляющую только на активной монтажной области, а с инструментом «Монтажная область» направляющую на весь холст.
 	The color of the grid; the lines between major gridlines are drawn in a fainter shade of it.	Цвет сетки; линии между основными линиями сетки рисуются более бледным оттенком этого цвета.
 	Draws the grid as lines, or as dots along the major gridlines at each subdivision.	Рисует сетку линиями или точками вдоль основных линий сетки на каждом делении.
-	The distance between major gridlines, in every open document and in new ones; a VectorCraft document opens with the grid it was saved with.	Расстояние между основными линиями сетки во всех открытых документах и в новых; документ VectorCraft открывается с сеткой, с которой он был сохранен.
+	The distance between major gridlines, in every open document and in new ones; a PAULGA Vector document opens with the grid it was saved with.	Расстояние между основными линиями сетки во всех открытых документах и в новых; документ PAULGA Vector открывается с сеткой, с которой он был сохранен.
 	How many parts each major grid square is divided into; Snap to Grid snaps to these parts, even when the zoom hides their lines.	На сколько частей делится каждый основной квадрат сетки; «Привязать к сетке» привязывает к этим частям, даже когда масштаб скрывает их линии.
 	Draws the grid behind the artwork; off, the grid is drawn over it.	Рисует сетку за графикой; если параметр выключен, сетка рисуется поверх нее.
 	In Pixel Preview at 600% zoom or more, the active view shows a line at the edge of every document pixel over the artwork.	В «Просмотре пикселей» при масштабе 600 % и больше активный вид показывает поверх графики линию по краю каждого пикселя документа.
@@ -3519,7 +3707,7 @@ digits	Malayalam	Малаялам
 	On the desktop, the folder New from Template… and Save as Template… start in; leave it blank for VectorCraft Templates in your documents folder.	В настольной версии папка, с которой начинают «Создать из шаблона…» и «Сохранить как шаблон…»; оставьте пустой для VectorCraft Templates в вашей папке документов.
 	Edit Original opens a linked file in the system's default app for its type; off, a linked raster image opens in PhotoCraft where it is installed.	«Редактировать оригинал» открывает связанный файл в стандартном приложении системы для его типа; если выключено, связанное растровое изображение открывается в PhotoCraft, если он установлен.
 	A file saved by an older PAULGA Vector version opens with [Converted] after its name, and Save asks where to save it; off, Save replaces the file.	Файл, сохранённый более старой версией PAULGA Vector, открывается с [Converted] после имени, а «Сохранить» спрашивает, куда его сохранить; если выключено, «Сохранить» заменяет файл.
-	VectorCraft files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	Файлы и шаблоны VectorCraft сохраняются сжатыми и поэтому меньше, если сохранение не указывает иное; сохранения для версий, которые не открывают сжатые файлы, остаются несжатыми.
+	PAULGA Vector files and templates are saved compressed, so they are smaller, unless a save says otherwise; saves for versions that cannot open compressed files stay uncompressed.	Файлы и шаблоны PAULGA Vector сохраняются сжатыми и поэтому меньше, если сохранение не указывает иное; сохранения для версий, которые не открывают сжатые файлы, остаются несжатыми.
 	Copy and Cut also give other apps SVG code of the art; on the desktop, the code is not copied as text when the art embeds more than 1 MiB of images.	Копировать и Вырезать также передают другим приложениям SVG-код графики; на компьютере код не копируется как текст, если графика встраивает больше 1 МиБ изображений.
 	On Windows, Copy and Cut also give other apps a PDF of the art; the other platforms do not copy a PDF yet.	В Windows Копировать и Вырезать также передают другим приложениям PDF графики; другие платформы пока не копируют PDF.
 	PAULGA Vector stores this choice, but Copy and Cut do not use a legacy vector clipboard format yet.	PAULGA Vector сохраняет этот выбор, но Копировать и Вырезать пока не используют формат устаревшего векторного буфера обмена.
@@ -5520,7 +5708,7 @@ liquify-list-end	{0}, {1}	{0} и {1}
 @msg	no file system here	здесь нет файловой системы
 @msg	no file writer	нет средства записи файлов
 @msg	no files to place	нет файлов для размещения
-@msg	`{file}` isn't a VectorCraft document, a PDF or a PDF-compatible .ai file	`{file}` не является документом VectorCraft, PDF или файлом .ai, совместимым с PDF
+@msg	`{file}` isn't a PAULGA Vector document, a PDF or a PDF-compatible .ai file	`{file}` не является документом PAULGA Vector, PDF или файлом .ai, совместимым с PDF
 @msg	no format to export to	нет формата для экспорта
 @msg	no free recovery area	нет свободной области восстановления
 @msg	no gradient stop or freeform point is selected	не выделена ни точка перехода градиента, ни произвольная точка
@@ -6941,6 +7129,9 @@ axis	Y Axis	Ось Y
 @plural	Packaged {n} file in {folder}|Packaged {n} files in {folder}	Упаковано файлов: {n} в {folder}|Упаковано файлов: {n} в {folder}|Упаковано файлов: {n} в {folder}
 @plural	Packaged {n} file {note}|Packaged {n} files {note}	Упаковано файлов: {n} {note}|Упаковано файлов: {n} {note}|Упаковано файлов: {n} {note}
 @plural	{n} file in {folder}. Show the package folder?|{n} files in {folder}. Show the package folder?	Файлов: {n} в {folder}. Показать папку пакета?|Файлов: {n} в {folder}. Показать папку пакета?|Файлов: {n} в {folder}. Показать папку пакета?
+	Reading	Чтение
+	Overhang	Выступ
+	applied	Применено
 	Clockwise	По часовой стрелке
 	Dither	Дизеринг
 	Fine noise hides banding in the gradient fill	Мелкий шум скрывает полосы в градиентной заливке
@@ -11124,3 +11315,322 @@ shape	Open	Открытый
 # #5804 native-picked raster editor (draft translations; native review welcome).
 	Edit Original with:	Редактировать оригинал в:
 file-filter	Applications	Приложения
+	Add art with Add as Single Graphic, or drop art here.	Добавьте рисунок командой «Добавить как один графический объект» или перетащите его сюда.
+	Add as Single Graphic	Добавить как один графический объект
+	Add to Custom Dictionary	Добавить в пользовательский словарь
+	Anchor Point of Perspective Artwork	Опорная точка перспективного рисунка
+	Apply Gradient Preset	Применить набор градиента
+	Apply SVG Filter	Применить фильтр SVG
+	Automatic Plane Positioning	Автоматическое размещение плоскости
+	Brush Options	Параметры кисти
+	Bulgarian	Болгарский
+	Cancel Image Trace	Отменить трассировку изображения
+	Cancel Opening	Отменить открытие
+	Caps Lock Cursor State	Состояние курсора при Caps Lock
+	Catalan	Каталанский
+	Change in Custom Dictionary	Заменить в пользовательском словаре
+	Check Spelling	Проверить орфографию
+	Chinese	Китайский
+	Clean Up	Очистить
+	Configure Shape	Настроить фигуру
+	Create Gradient Mesh	Создать градиентную сетку
+	Croatian	Хорватский
+	Czech	Чешский
+	Danish	Датский
+	Delete from Custom Dictionary	Удалить из пользовательского словаря
+	Delete Gradient Preset	Удалить набор градиента
+	Delete SVG Filter	Удалить фильтр SVG
+	Devanagari	Деванагари
+	Drop Script Engine	Удалить движок скриптов
+	Duplicate Effects	Дублировать эффекты
+	Edit Character Style	Редактировать стиль символа
+	Edit Paragraph Style	Редактировать стиль абзаца
+	Edit Profile	Редактировать профиль
+	Edit SVG Filter	Редактировать фильтр SVG
+	Emboss	Тиснение
+	Expand as Wireframes	Разобрать в каркасы
+	Export All Open Documents	Экспортировать все открытые документы
+	Face	Грань
+	Finnish	Финский
+	From the next start, the system draws the window's title bar where PAULGA Vector would otherwise draw its own.	Со следующего запуска строку заголовка окна рисует система, а не PAULGA Vector.
+	German: Swiss	Немецкий: Швейцария
+	Glow	Свечение
+	Glyph Categories	Категории глифов
+	Gradient Presets	Наборы градиентов
+	Graphics map onto planar faces: pick the Plane or Extrude object type.	Графика наносится на плоские грани: выберите тип объекта «Плоскость» или «Выдавливание».
+	Graphics map onto the Plane, Extrude and Revolve object types.	Графика наносится на объекты типов «Плоскость», «Выдавливание» и «Вращение».
+	Graphics map onto the Plane, Extrude, Revolve and Inflate object types.	Графика наносится на объекты типов «Плоскость», «Выдавливание», «Вращение» и «Надувание».
+	Gurmukhi	Гурмукхи
+	Heavy Blur	Сильное размытие
+	Hide Presets	Скрыть наборы
+	Import Metadata Template…	Импортировать шаблон метаданных…
+	Import SVG Filter	Импортировать фильтр SVG
+	Import SVG Filter…	Импортировать фильтр SVG…
+	Intersection of Gridlines	Пересечение линий сетки
+	Limit to Library	Ограничить библиотекой
+	Line Gap	Интервал между строками
+	List Installed Scripts	Список установленных сценариев
+	List Script Engines	Список движков скриптов
+	Load All Styles	Загрузить все стили
+	Load Character Styles	Загрузить стили символов
+	Load Paragraph Styles	Загрузить стили абзацев
+	Manage Profiles	Управление профилями
+	Map Graphic	Наложить графику
+	Mapped graphics	Наложенная графика
+	Materials	Материалы
+	Metadata Templates	Шаблоны метаданных
+	Move Document	Переместить документ
+	Move Object on Path	Переместить объект по контуру
+	Move Type Path Handle	Переместить маркер контура текста
+	Neon & Glow	Неон и свечение
+	NEW DOCUMENT PROFILES	ПРОФИЛИ НОВОГО ДОКУМЕНТА
+	New Document Profiles	Профили нового документа
+	New Layer	Новый слой
+	New Sublayer	Новый подслой
+	New SVG Filter	Новый фильтр SVG
+	Norwegian	Норвежский
+	Pick a graphic above to map it onto the object.	Выберите графику выше, чтобы наложить её на объект.
+	Pick from Swatches	Выбрать из образцов
+	Polish	Польский
+	PSD Info	Сведения PSD
+	Reading the file…	Чтение файла…
+	Remove Effects	Удалить эффекты
+	Remove Graphic	Удалить графику
+	Replace the selected 3D objects with the edges of their faces, as stroked paths.	Заменить выделенные 3D-объекты рёбрами их граней в виде контуров с обводкой.
+	Reset Profile	Сбросить профиль
+	Reshape Type Path	Изменить форму контура текста
+	Rough Edges	Неровные края
+	Russian	Русский
+	Save Gradient Preset	Сохранить набор градиента
+	Save Gradient Preset…	Сохранить набор градиента…
+	Select a 3D object to map the graphic onto it.	Выделите 3D-объект, чтобы наложить на него графику.
+	Select Object on Path	Выделить объект на контуре
+	Select Symbol Instance Part	Выделить часть экземпляра символа
+	Serbian: Cyrillic	Сербский: кириллица
+	Serbian: Latin	Сербский: латиница
+	Set Panel View	Задать вид панели
+	Show Hidden Panels at Edge	Показывать скрытые панели у края
+	Show Presets	Показать наборы
+	Soft Blur	Мягкое размытие
+	Spelling Suggestions	Варианты орфографии
+	Stroke Weight Down	Уменьшить толщину обводки
+	Stroke Weight Up	Увеличить толщину обводки
+	SVG Filter	Фильтр SVG
+	Swedish	Шведский
+	The selected objects have different graphics.	У выделенных объектов разная графика.
+	Thicken	Утолщение
+	Thin	Утончение
+	While Zoom with Mouse Wheel is off, the mouse wheel with Cmd/Ctrl held scrolls the canvas sideways.	Пока «Масштабировать колесом мыши» выключено, колесо мыши с нажатой Cmd/Ctrl прокручивает холст по горизонтали.
+	Word Gap	Интервал между словами
+@msg	`anchor` must be a [subpath, anchor] pair	`anchor` должно быть парой [subpath, anchor]
+@msg	`anchor` needs `id`, the path the point is on	`anchor` требуется `id` — контур, на котором лежит точка
+@msg	`artboard` must be a whole number	`artboard` должно быть целым числом
+@msg	`artboard` must be an artboard's index	`artboard` должно быть индексом монтажной области
+@msg	`artboards` must contain whole numbers	`artboards` должно содержать целые числа
+@msg	`base` is empty	`base` пусто
+@msg	`baseAlong` must be one of x, y	`baseAlong` должно быть одним из значений x, y
+@msg	`family` is required	`family` обязательно
+@msg	`family` must be a string	`family` должно быть строкой
+@msg	`fontAxes` must be an object of axis tags and values, such as {{"wght": 650}}	`fontAxes` должно быть объектом тегов осей и значений, например {{"wght": 650}}
+@msg	`from.byte` is past the end of {id}'s text	`from.byte` находится за концом текста объекта {id}
+@msg	`from.byte` must be a whole number	`from.byte` должно быть целым числом
+@msg	`from.id` must be a type object's id	`from.id` должно быть id текстового объекта
+@msg	`from.id` {id} is not a type object	`from.id` {id} не является текстовым объектом
+@msg	`from.id` {id} is not one of the type objects checked	`from.id` {id} нет среди проверенных текстовых объектов
+@msg	`from` must be {{id, byte}}	`from` должно быть {{id, byte}}
+@msg	`from` takes id and byte, not `{k}`	`from` принимает id и byte, а не `{k}`
+@msg	`glyphForm` must be one of {_1}	`glyphForm` должно быть одним из {_1}
+@msg	`in` must be [x, y]	`in` должно быть [x, y]
+@msg	`index` must be a whole number	`index` должно быть целым числом
+@msg	`index` must be the index of an applied SVG filter	`index` должно быть индексом применённого фильтра SVG
+@msg	`items` is a list of {{kind, item}}	`items` — список {{kind, item}}
+@msg	`items` must be a list of {{id, points}}	`items` должно быть списком {{id, points}}
+@msg	`items` must be an array of {{id, anchors}}	`items` должно быть массивом {{id, anchors}}
+@msg	`limit` must be a whole number from 1 to {MAX_SIMILAR}	`limit` должно быть целым числом от 1 до {MAX_SIMILAR}
+@msg	`lineWidth` must be a number, not {w}	`lineWidth` должно быть числом, а не {w}
+@msg	`lineWidth` must be from {min} to {max} pt, not {w}	`lineWidth` должно быть от {min} до {max} пт, а не {w}
+@msg	`max` must be 1 to {MAX_WORDS}	`max` должно быть от 1 до {MAX_WORDS}
+@msg	`panel` is swatches, graphicStyles or symbols	`panel` имеет значение swatches, graphicStyles или symbols
+@msg	`points` must be three [x, y] pairs of numbers	`points` должно быть тремя парами чисел [x, y]
+@msg	`reference` must be a whole number from 0 to 8	`reference` должно быть целым числом от 0 до 8
+@msg	`ringSeed` must be below 2^53, not {r}	`ringSeed` должно быть меньше 2^53, а не {r}
+@msg	`showImportOptions` must be true or false	`showImportOptions` должно быть true или false
+@msg	`side` must be left, right or null	`side` должно быть left, right или null
+@msg	`source` is the only path, line or label that graph group `target` stands for	`source` — единственный контур, линия или подпись, которые представляет группа графика `target`
+@msg	`start` is a number up to 1 (below 0: before an open path's start)	`start` — число не больше 1 (меньше 0: до начала открытого контура)
+@msg	`style` must be "pencil" or "brush", not {v}	`style` должно быть "pencil" или "brush", а не {v}
+@msg	`tolerance` must be from {_1} to {_2} pt	`tolerance` должно быть от {_1} до {_2} пт
+@msg	`words` must be a list of {{id, start, end}}	`words` должно быть списком {{id, start, end}}
+@msg	`{_1}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{_1}`: набор символов содержит не более {CUSTOM_CHARS_MAX} символов
+@msg	`{_1}`: U+{_2} is a control character or past U+FFFF	`{_1}`: U+{_2} является управляющим символом или лежит за U+FFFF
+@msg	`{code}` is not a code from U+0000 to U+FFFF	`{code}` не является кодом от U+0000 до U+FFFF
+@msg	`{font}`: `{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{font}`: `{name}`: набор символов содержит не более {CUSTOM_CHARS_MAX} символов
+@msg	`{font}`: `{name}`: characters must be a string	`{font}`: `{name}`: characters должно быть строкой
+@msg	`{font}`: `{name}`: {e}	`{font}`: `{name}`: {e}
+@msg	`{font}`: each character set must be {{name, characters, font…}}	`{font}`: каждый набор символов должен быть {{name, characters, font…}}
+@msg	`{font}`: each character set needs a name	`{font}`: каждому набору символов нужно имя
+@msg	`{font}`: unknown key `{k}` in a character set	`{font}`: неизвестный ключ `{k}` в наборе символов
+@msg	`{GRAPHICS}` face must be front or back	Грань `{GRAPHICS}` должна быть front или back
+@msg	`{key}` must be a list of artboard indices	`{key}` должно быть списком индексов монтажных областей
+@msg	`{key}` must be a non-empty list of artboard indices	`{key}` должно быть непустым списком индексов монтажных областей
+@msg	`{key}` must be a number from 0 to 1	`{key}` должно быть числом от 0 до 1
+@msg	`{key}` must be a whole number between {min} and {max} (got {n})	`{key}` должно быть целым числом от {min} до {max} (получено {n})
+@msg	`{key}` must be a whole number of at least 0, not {v}	`{key}` должно быть целым числом не меньше 0, а не {v}
+@msg	`{key}` must be from 0 to {max} pt	`{key}` должно быть от 0 до {max} пт
+@msg	`{key}` must be from 0 to {max}, not {n}	`{key}` должно быть от 0 до {max}, а не {n}
+@msg	`{key}` must contain whole numbers	`{key}` должно содержать целые числа
+@msg	`{k}` isn't an export setting: {_1}, openLocation	`{k}` не является параметром экспорта: {_1}, openLocation
+@msg	`{name}` already carries the {_1} role	`{name}` уже имеет тип линии {_1}
+@msg	`{name}` can't name a character set	`{name}` нельзя использовать как имя набора символов
+@msg	`{name}` isn't a global or spot color	`{name}` не является глобальным или плашечным цветом
+@msg	`{name}`: a character set keeps at most {CUSTOM_CHARS_MAX} characters	`{name}`: набор символов содержит не более {CUSTOM_CHARS_MAX} символов
+@msg	`{name}`: a composite font keeps at most {CUSTOM_SETS_MAX} character sets	`{name}`: составной шрифт содержит не более {CUSTOM_SETS_MAX} наборов символов
+@msg	`{name}`: custom must be a list of character sets	`{name}`: custom должно быть списком наборов символов
+@msg	`{name}`: U+{code} is a control character or past U+FFFF	`{name}`: U+{code} является управляющим символом или лежит за U+FFFF
+@msg	`{name}`: U+{code} is listed twice	`{name}`: U+{code} указан дважды
+@msg	`{raw}` can't name a character set (1 to {COMPOSITE_NAME_MAX} characters, no control characters)	`{raw}` нельзя использовать как имя набора символов (от 1 до {COMPOSITE_NAME_MAX} символов, без управляющих символов)
+@msg	`{var_key}` must be from {_1} to {most}	`{var_key}` должно быть от {_1} до {most}
+@msg	a composite font keeps at most {CUSTOM_SETS_MAX} character sets	составной шрифт содержит не более {CUSTOM_SETS_MAX} наборов символов
+@msg	a document holds at most {_1} SVG filters, and applying a default filter adds it	документ содержит не более {_1} фильтров SVG, и применение фильтра по умолчанию добавляет его
+@msg	a new document has no artboard	у нового документа нет монтажной области
+@msg	a slice's text has more than the {MAX_SLICE_TEXT} characters a PSD file holds	текст фрагмента содержит больше символов, чем {MAX_SLICE_TEXT}, которые вмещает файл PSD
+@msg	a word's `id` must be a type object's id	`id` слова должен быть id текстового объекта
+@msg	a word's `{k}` must be a whole number	`{k}` слова должно быть целым числом
+@msg	alignToPixelGrid must be true or false	alignToPixelGrid должно быть true или false
+@msg	an image is too large to draw	изображение слишком большое, чтобы его нарисовать
+@msg	an image of {sw} × {sh} pixels is too large to resample	изображение {sw} × {sh} пикселей слишком большое для передискретизации
+@msg	anchor [{_1}, {_2}] of object {id} is not a selected anchor point	опорная точка [{_1}, {_2}] объекта {id} не является выделенной опорной точкой
+@msg	artboardLayout must be {{layout?, columns?, spacing?, rightToLeft?}}	artboardLayout должно быть {{layout?, columns?, spacing?, rightToLeft?}}
+@msg	byColor needs the seam fills' group under every path: move it to the bottom or delete it	byColor требуется группа заливок швов под каждым контуром: переместите её вниз или удалите
+@msg	can't open `{_1}`: not a PDF	не удаётся открыть `{_1}`: это не PDF
+@msg	cannot apply brush `{name}`: path has no stroke	не удаётся применить кисть `{name}`: у контура нет обводки
+@msg	commands[{i}]: `prefs.import` runs on its own, not as a batch step	commands[{i}]: `prefs.import` выполняется отдельно, а не как шаг пакета
+@msg	could not decode image: {_1}	не удалось декодировать изображение: {_1}
+@msg	data set `{name}` holds a graph value for `{var}` with {_1}	набор данных `{name}` содержит значение графика для `{var}` с {_1}
+@msg	data set `{name}` holds a graph value for `{var}` without rows or series	набор данных `{name}` содержит значение графика для `{var}` без строк или рядов
+@msg	data set `{name}` holds an image value for `{var}` that isn't a file's absolute path	набор данных `{name}` содержит значение изображения для `{var}`, которое не является абсолютным путём к файлу
+@msg	data set `{set}` holds a graph value for `{var}` longer than {MAX_GRAPH_CSV} bytes	набор данных `{set}` содержит значение графика для `{var}` длиннее {MAX_GRAPH_CSV} байт
+@msg	data set `{set}` holds a graph value for `{var}` with {_1}	набор данных `{set}` содержит значение графика для `{var}` с {_1}
+@msg	data set `{set}` holds a value for `{_1}` that isn't {what}	набор данных `{set}` содержит значение для `{_1}`, которое не является {what}
+@msg	data set `{set}` holds a value for `{var}` that isn't a graph's `data` element	набор данных `{set}` содержит значение для `{var}`, которое не является элементом `data` графика
+@msg	direct-select three anchor points, or give `points`	выделите прямым выделением три опорные точки или укажите `points`
+@msg	duplicate attribute `{key}`	повторяющийся атрибут `{key}`
+@msg	duplicate expanded attribute `{key}`	повторяющийся развёрнутый атрибут `{key}`
+@msg	each format is an object {{format, scale?, suffix?}}	каждый формат — объект {{format, scale?, suffix?}}
+@msg	each of `fonts` is {{family, style?}}; 1 to 1000 of them	каждый элемент `fonts` — {{family, style?}}; их от 1 до 1000
+@msg	each of `items` is {{kind, item}}	каждый элемент `items` — {{kind, item}}
+@msg	each of `words` must be {{id, start, end}}	каждый элемент `words` должен быть {{id, start, end}}
+@msg	each of `words` takes id, start and end, not `{k}`	каждый элемент `words` принимает id, start и end, а не `{k}`
+@msg	files must be {{name, dataBase64}}	files должно быть {{name, dataBase64}}
+@msg	give `anchor` or `guide`, not both	укажите `anchor` или `guide`, но не оба
+@msg	give `char` or `text`	укажите `char` или `text`
+@msg	give `matches`: [{{kind, name, target}}]	укажите `matches`: [{{kind, name, target}}]
+@msg	give `points` or `rect`, not both	укажите `points` или `rect`, но не оба
+@msg	give the settings to change, e.g. {{"formats": [{{"format": "png", "scale": "2x"}}]}}	укажите изменяемые параметры, например {{"formats": [{{"format": "png", "scale": "2x"}}]}}
+@msg	give {{key, value}} or {{values}}	укажите {{key, value}} или {{values}}
+@msg	Graphics map onto planar faces: use the Extrude or Plane object type	Графика наносится на плоские грани: используйте тип объекта «Выдавливание» или «Плоскость»
+@msg	image is too large to draw	изображение слишком большое, чтобы его нарисовать
+@msg	Image Trace finished, but its document was reverted: trace it again	Трассировка изображения завершена, но её документ был возвращён к сохранённой версии: выполните трассировку ещё раз
+@msg	importSlices must be true or false	importSlices должно быть true или false
+@msg	invalid 16-bit pixel buffer	недопустимый 16-битный буфер пикселей
+@msg	invalid 8-bit pixel buffer	недопустимый 8-битный буфер пикселей
+@msg	knockout groups with brushed strokes over other translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	группы с вырезанием, у которых мазки кисти перекрывают другие полупрозрачные элементы, записываются как группы с вырезанием PDF: их полупрозрачные элементы вырезают то, что полностью перекрывают
+@msg	knockout groups with too many overlapping translucent elements are written as PDF knockout groups: their translucent elements knock out what they cover fully	группы с вырезанием со слишком большим числом перекрывающихся полупрозрачных элементов записываются как группы с вырезанием PDF: их полупрозрачные элементы вырезают то, что полностью перекрывают
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` gives a graph value longer than {MAX_GRAPH_CSV} bytes	строка {line}, столбец {column}: файл данных графика `{path}` для `{var}` задаёт значение графика длиннее {MAX_GRAPH_CSV} байт
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` is a relative path: give `base`, or an absolute path	строка {line}, столбец {column}: файл данных графика `{path}` для `{var}` задан относительным путём: укажите `base` или абсолютный путь
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` is larger than {MAX_GRAPH_DATA_FILE} bytes	строка {line}, столбец {column}: файл данных графика `{path}` для `{var}` больше {MAX_GRAPH_DATA_FILE} байт
+@msg	line {line}, column {column}: the graph data file `{path}` for `{var}` isn't followed: {r}	строка {line}, столбец {column}: файл данных графика `{path}` для `{var}` не используется: {r}
+@msg	line {line}, column {column}: the graph data file for `{var}` can't be read: {e}	строка {line}, столбец {column}: файл данных графика для `{var}` не удаётся прочитать: {e}
+@msg	line {line}, column {column}: the graph data files hold more than {MAX_GRAPH_FILES_TOTAL} bytes in all	строка {line}, столбец {column}: файлы данных графика в сумме занимают больше {MAX_GRAPH_FILES_TOTAL} байт
+@msg	linkPages can't be used with textAs: outlines: linked pages show the file's own type	linkPages нельзя использовать вместе с textAs: outlines: связанные страницы показывают собственный текст файла
+@msg	linkPages can't open a file with a password: linked pages are read again without it	linkPages не может открыть файл с паролем: связанные страницы читаются снова без него
+@msg	linkPages must be true or false	linkPages должно быть true или false
+@msg	linkPages needs the file's path: linked pages are read from it	linkPages требуется путь к файлу: связанные страницы читаются из него
+@msg	linkPages: `{file}` is over {_1} MB	linkPages: `{file}` больше {_1} МБ
+@msg	linkPages: `{file}` isn't a PDF or a PDF-compatible .ai file	linkPages: `{file}` не является PDF или совместимым с PDF файлом .ai
+@msg	match applies only with scope {scopes}	match применяется только при scope {scopes}
+@msg	match must be a paint as the document stores it	match должно быть заливкой или обводкой в том виде, в каком её хранит документ
+@msg	missing `map` (rows [{{from, to}}] or {{current: new}})	отсутствует `map` (строки [{{from, to}}] или {{current: new}})
+@msg	missing `newName` or `kind`	отсутствует `newName` или `kind`
+@msg	missing `role`	отсутствует `role`
+@msg	missing `swatch`	отсутствует `swatch`
+@msg	mode must be replace or append	режим должен быть replace или append
+@msg	no character set	нет набора символов
+@msg	no panels are docked on the {_1} side	на стороне {_1} нет закреплённых панелей
+@msg	no pattern `{pat}`	нет узора `{pat}`
+@msg	no selected object fits on the sheet	ни один выделенный объект не помещается на листе
+@msg	no similar objects found (rotated or reflected copies are not matched); change the Global Edit Options and try again	похожие объекты не найдены (повёрнутые или отражённые копии не учитываются); измените параметры глобального редактирования и повторите попытку
+@msg	not a gradient mesh or mesh envelope	это не градиентная сетка и не сетка оболочки
+@msg	not an RTF file: it doesn't start with {\\rtf	это не файл RTF: он не начинается с {\\rtf
+@msg	pdfs `single` writes artboards as the pages of one PDF: assets, layers and selection `each` write a PDF each	для pdfs значение `single` записывает монтажные области как страницы одного PDF: для ресурсов, слоёв и выделения `each` записывает отдельный PDF для каждого
+@msg	plugin.remove: {_1}: {e}: nothing was removed	plugin.remove: {_1}: {e}: ничего не удалено
+@msg	ppi can't be more than {max} for this image	для этого изображения ppi не может быть больше {max}
+@msg	preserveText writes type layers: it needs layers: true	preserveText записывает текстовые слои: для этого нужно layers: true
+@msg	quotes must be {{double?, single?}}	quotes должно быть {{double?, single?}}
+@msg	rect is [x, y, width, height] in points, with a width and a height above 0	rect — это [x, y, width, height] в пунктах, причём ширина и высота больше 0
+@msg	scope applies to a click: leave out points	scope применяется к щелчку: не указывайте points
+@msg	scope must be "one", "connected" or "samePaint"	scope должно быть "one", "connected" или "samePaint"
+@msg	Script file dialogs are not available	Диалоги файлов скрипта недоступны
+@msg	Script file writing is not available	Запись файлов скрипта недоступна
+@msg	select a compound shape	выделите составную фигуру
+@msg	select a path that is neither locked nor hidden: text, images and symbol instances can't have a fold line role	выделите контур, который не заблокирован и не скрыт: текст, изображения и экземпляры символов не могут иметь тип линии сгиба
+@msg	select another anchor point to align to the key anchor	выделите другую опорную точку, чтобы выровнять по ключевой
+@msg	select at most {MAX_SHAPES} objects to nest	чтобы вложить объекты, выделите не более {MAX_SHAPES}
+@msg	select members of a compound shape	выделите элементы составной фигуры
+@msg	slice {number} has no finite bounds and can't be written to PSD	у фрагмента {number} нет конечных границ, его нельзя записать в PSD
+@msg	sort `{x}`: name, kind, status or size	sort `{x}`: name, kind, status или size
+@msg	style `{style}` of `{family}` is not available	начертание `{style}` семейства `{family}` недоступно
+@msg	text must be {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}}	text должно быть {{characterSet?, platform?, removeLineReturns?, removeParagraphReturns?, replaceSpaces?}}
+@msg	textureImage: give {{path}} or {{name, dataBase64}} of an image file, or a texture as effect.list gives it	textureImage: укажите {{path}} или {{name, dataBase64}} файла изображения либо текстуру в том виде, в каком её возвращает effect.list
+@msg	the character at byte {start} is not drawn: it falls before its path's start	символ в байте {start} не рисуется: он находится до начала своего контура
+@msg	the composite fonts make a file larger than 4 MB, which Import can't read; export fewer of them	составные шрифты дают файл больше 4 МБ, который «Импорт» не может прочитать; экспортируйте их меньше
+@msg	the decoded samples don't fit the image	декодированные отсчёты не соответствуют изображению
+@msg	the document has {count} slices, more than the {MAX_SLICES} a PSD file holds	в документе {count} фрагментов, больше чем {MAX_SLICES}, которые вмещает файл PSD
+@msg	the document it was dropped on was closed	документ, на который это было перетащено, закрыт
+@msg	the document it was dropped on was reverted	документ, на который это было перетащено, возвращён к сохранённой версии
+@msg	the document was switched	документ был переключён
+@msg	the file has {_1} slices, more than the {MAX_SLICES} read	в файле {_1} фрагментов, больше чем {MAX_SLICES}, которые были прочитаны
+@msg	the image is too large to change	изображение слишком большое, чтобы его изменить
+@msg	the image is too large to draw	изображение слишком большое, чтобы его нарисовать
+@msg	the image's size can't be read	не удаётся прочитать размер изображения
+@msg	the lines and labels in graph group {_1} have different appearance rows: pass `aligned: true` or their ids	линии и подписи в группе графика {_1} имеют разные строки оформления: передайте `aligned: true` или их id
+@msg	the margin leaves no room on the sheet	поля не оставляют места на листе
+@msg	the panels are not hidden	панели не скрыты
+@msg	the place cursor that asked for these import options is no longer loaded	курсор размещения, который запросил эти параметры импорта, больше не загружен
+@msg	the plug-in store can't be locked	хранилище подключаемых модулей не удаётся заблокировать
+@msg	the RGB policy can't be {_1}	политика RGB не может быть {_1}
+@msg	the selection has nothing to nest	в выделении нечего вкладывать
+@msg	the slices are too large for PSD (at most 4 GB)	фрагменты слишком велики для PSD (не более 4 ГБ)
+@msg	the {_1} file holds no records	файл {_1} не содержит записей
+@msg	the {_1} header is damaged	заголовок {_1} повреждён
+@msg	there is no artboard for the sheet	для листа нет монтажной области
+@msg	there is no artboard {i}	монтажной области {i} нет
+@msg	through applies to scope "connected"	through применяется при scope "connected"
+@msg	through must be an array of at most 4096 edge ids	through должно быть массивом не более чем из 4096 id рёбер
+@msg	through: {id} is not an edge of {g}, or is given twice	through: {id} не является ребром {g} или указан дважды
+@msg	too many in-scope namespace declarations	слишком много объявлений пространств имён в области видимости
+@msg	trim keeps the image's pixels as they are: leave out ppi	trim сохраняет пиксели изображения как есть: не указывайте ppi
+@msg	two character sets are named `{name}`	два набора символов названы `{name}`
+@msg	unknown `by` "{name}": expected one of {_1}	неизвестный `by` "{name}": ожидалось одно из {_1}
+@msg	unknown key `{k}`; a font takes name, parts and custom	неизвестный ключ `{k}`; шрифт принимает name, parts и custom
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt, hkna, ital; prefix - to turn off; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom and aalt take an alternate's number as `tag=N` with N from 0 to {_1}, as `salt=2`)	неизвестная функция OpenType `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom, aalt, hkna, ital; префикс - выключает; swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom и aalt принимают номер альтернативы как `tag=N`, где N от 0 до {_1}, например `salt=2`)
+@msg	unknown OpenType feature `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; prefix - to turn off)	неизвестная функция OpenType `{t}` (liga, calt, dlig, smcp, frac, onum, tnum, ordn, swsh, ss01–ss20, salt, titl, pnum, lnum, sups, subs, numr, dnom; префикс - выключает)
+@msg	unknown parameter `{within}settings.{format}`; {why}	неизвестный параметр `{within}settings.{format}`; {why}
+@msg	unknown role `{id}`: cut, crease, partialCut or perforation	неизвестный тип линии `{id}`: cut, crease, partialCut или perforation
+@msg	unknown role `{id}`: cut, crease, partialCut, perforation or none	неизвестный тип линии `{id}`: cut, crease, partialCut, perforation или none
+@msg	variable `{_1}` starts or ends with white space or holds a control character, which a variable library can't hold	переменная `{_1}` начинается или заканчивается пробельным символом либо содержит управляющий символ, который библиотека переменных не может хранить
+@msg	words of {_1} overlap at byte {a}	слова объекта {_1} пересекаются в байте {a}
+@msg	{_1} is not a type object	{_1} не является текстовым объектом
+@msg	{a}..{b} is not a word of {_1}'s text	{a}..{b} не является словом текста объекта {_1}
+@msg	{C}: {_1}: {e}: nothing was installed	{C}: {_1}: {e}: ничего не установлено
+@msg	{EXPORT_SELECTION} must be true or false, not {v}	{EXPORT_SELECTION} должно быть true или false, а не {v}
+@msg	{label} failed: {e}	{label} не выполнено: {e}
+@msg	{label}: the clipping masks hide the selected art	{label}: маски обрезки скрывают выделенный рисунок
+@msg	{mode_key} is one of {ERASER_MODES}, not `{id}`	{mode_key} имеет одно из значений {ERASER_MODES}, а не `{id}`
+@msg	{mode_key} is one of {ERASER_MODES}, not {other}	{mode_key} имеет одно из значений {ERASER_MODES}, а не {other}
+@msg	{name} is a default SVG filter, and the document holds no copy of it to delete	{name} — фильтр SVG по умолчанию, и в документе нет его копии, которую можно удалить
+@msg	{path}: invalid pixel buffer	{path}: недопустимый буфер пикселей
+@msg	{var_key} must be 0 or more	{var_key} должно быть не меньше 0
+@msg	{var_key} must be at most {most}	{var_key} должно быть не больше {most}
+@msg	{why} (the {_1} role's swatch; addon.packaging.setRoleSwatch picks another)	{why} (образец типа линии {_1}; addon.packaging.setRoleSwatch выбирает другой)
+@msg	{w} × {h} pixels take {rgba} bytes as RGBA	{w} × {h} пикселей занимают {rgba} байт в формате RGBA

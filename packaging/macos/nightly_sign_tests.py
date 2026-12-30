@@ -193,7 +193,7 @@ class Fixture:
         checkout = self.root / "source"
         checkout.mkdir()
         notices = APP_NOTICES + tuple(name for name in OPTIONAL_NOTICES if (source / name).is_file())
-        for relative in (*notices, "packaging/env.sh", "packaging/nightly-common.sh", "packaging/nightly_paths.py",
+        for relative in (*notices, "packaging/env.sh", "packaging/build-stage.sh", "packaging/nightly-common.sh", "packaging/nightly_paths.py",
                          "packaging/macos/nightly.sh", "packaging/macos/nightly-lib.sh",
                          "packaging/macos/Info.plist.in", "packaging/macos/nightly_plist.py",
                          "assets/app-icon/vectorcraft-nightly.icns"):
@@ -217,10 +217,12 @@ class Fixture:
             licence = fonts / "fonts" / family / "OFL.txt"
             licence.parent.mkdir(parents=True)
             licence.write_bytes(data)
-        # The existing cargo stub fails for every invocation. Only this producer fixture emits a GUI.
+        # The existing cargo stub fails for every invocation. Only this producer fixture emits a GUI, and
+        # only for a build in the nightly profile, where Cargo puts it (tagged releases keep `release`).
         (self.bin / "cargo").write_text(
             '#!/bin/sh\nset -eu\n'
-            'gui="$CARGO_TARGET_DIR/aarch64-apple-darwin/release/vectorcraft"\n'
+            'case " $* " in *" --profile nightly "*) ;; *) echo "not a nightly-profile build: $*" >&2; exit 9 ;; esac\n'
+            'gui="$CARGO_TARGET_DIR/aarch64-apple-darwin/nightly/vectorcraft"\n'
             'mkdir -p "$(dirname "$gui")"\n'
             "printf \"#!/bin/sh\\necho 'VectorCraft %s (nightly-v1)'\\n\" \"$VECTORCRAFT_VERSION\" >\"$gui\"\n",
         )

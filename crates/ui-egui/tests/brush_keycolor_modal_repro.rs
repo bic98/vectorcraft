@@ -5,11 +5,11 @@
 use craft::ui::patterns::form_dialogs::{FieldValue, HostedParamDialog};
 use craft::ui::runtime::env::WindowKey;
 use craft::ui::shell::{WindowDialogs, embed};
+use craft_geom::Point;
 use egui::{Event, Modifiers, PointerButton, Pos2, RawInput, Rect, vec2};
 use serde_json::json;
 use vectorcraft_color::Color;
 use vectorcraft_engine::Session;
-use vectorcraft_geom::Point;
 use vectorcraft_ui_egui::VectorcraftApp;
 
 const BRUSH: &str = "Original key-color fixture";
@@ -168,6 +168,7 @@ fn key_color_release_samples_once_without_lending_or_sending_up_to_paintbrush() 
     let before = document_defaults(&app);
     let modifiers = Modifiers { ctrl: true, command: true, ..Modifiers::NONE };
     sample_press(&mut app, &ctx, at, modifiers);
+    assert!(!app.session.tool_holds_press(), "the press was the pick's: nothing waits for its release");
     frame(&mut app, &ctx, vec![Event::PointerMoved(at + vec2(2.0, 0.0))]).textures_delta.clear();
     frame(&mut app, &ctx, vec![Event::PointerButton { pos: at, button: PointerButton::Primary, pressed: false, modifiers }]).textures_delta.clear();
     settle(&mut app, &ctx);

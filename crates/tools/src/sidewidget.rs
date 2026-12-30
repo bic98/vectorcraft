@@ -11,9 +11,9 @@
 //! (<https://helpx.adobe.com/illustrator/desktop/draw-shapes-and-paths/modify-live-shapes/add-or-remove-sides-from-stars.html>):
 //! its drag sends `points`, from 3 to 20, with the same rule for a count past either end.
 
+use craft_geom::Point;
 use serde_json::json;
 use vectorcraft_doc::{Document, LiveShape, NodeId, NodeKind, OrientedBox, Selection};
-use vectorcraft_geom::Point;
 
 use crate::select::shown_box;
 use crate::{Action, Overlay, PointerEvent, ToolContext};
@@ -140,6 +140,8 @@ pub struct SideDrag {
     /// The count last sent (the polygon's until the drag changes it).
     sides: u32,
     at: Point,
+    /// The document's revision that `widget` and `bx` were read from.
+    revision: (u64, u64),
 }
 
 impl SideDrag {
@@ -151,7 +153,19 @@ impl SideDrag {
     /// Start a drag when the press `ev` is on the side widget of the selection.
     pub fn hit(cx: &ToolContext, ev: &PointerEvent) -> Option<Self> {
         let (widget, bx) = SideWidget::at(cx, ev.pos)?;
-        Some(Self { widget, bx, start: ev.pos, moved: false, began: false, sides: widget.sides, at: ev.pos })
+        Some(Self { widget, bx, start: ev.pos, moved: false, began: false, sides: widget.sides, at: ev.pos, revision: cx.revision })
+    }
+
+    /// Before the count first changes, reads the shape again when the document changed since the press
+    /// (an edit the press entered, [`crate::Tool::press_shown`], or a command), so the drag counts from
+    /// the sides it has now. False when it shows no widget anymore.
+    fn settle(&mut self, cx: &ToolContext) -> bool {
+        if self.began || self.revision == cx.revision {
+            return true;
+        }
+        let Some((widget, bx)) = SideWidget::for_tool(cx).filter(|(w, _)| w.id == self.widget.id) else { return false };
+        (self.widget, self.bx, self.sides, self.revision) = (widget, bx, widget.sides, cx.revision);
+        true
     }
 
     /// A pointer position that is not finite leaves the count and the readout as they are. A drag
@@ -161,12 +175,10 @@ impl SideDrag {
             return vec![];
         }
         self.at = p;
-        if !self.moved {
-            if p.distance(self.start) < cx.tol(3.0) {
-                return vec![];
-            }
-            self.moved = true;
+        if !self.moved && p.distance(self.start) < cx.tol(3.0) || !self.settle(cx) {
+            return vec![];
         }
+        self.moved = true;
         let down = (self.bx.to_local(p).y - self.bx.to_local(self.start).y) * cx.zoom;
         let steps = (down / STEP_PX).trunc();
         if steps.is_nan() {
@@ -218,8 +230,8 @@ mod tests {
     use crate::select::SelectionTool;
     use crate::testutil::*;
     use crate::{Cursor, Mods, PointerKind, Tool, ToolKey};
+    use craft_geom::Affine;
     use vectorcraft_doc::{Appearance, Node};
-    use vectorcraft_geom::Affine;
 
     /// A document holding a live polygon of `sides` sides and radius 100 placed by `xf`, and a
     /// selection of it.
@@ -300,7 +312,7 @@ mod tests {
         assert_eq!((w.id, w.sides, w.star), (id, 5, true));
         let mut t = SelectionTool::default();
         t.pointer(&c, &ev(PointerKind::Down, w.at));
-        let to = w.at + vectorcraft_geom::Vec2::new(0.0, STEP_PX + 1.0);
+        let to = w.at + craft_geom::Vec2::new(0.0, STEP_PX + 1.0);
         let out = t.pointer(&c, &ev(PointerKind::Drag, to));
         assert_eq!(out[0], Action::Begin("Live Shape".into()));
         assert!(matches!(&out[1], Action::Preview(cmd, v) if cmd == "object.setLiveShape" && *v == json!({ "id": id.0, "points": 6 })), "{out:?}");
@@ -340,7 +352,7 @@ mod tests {
         let (w, _) = SideWidget::for_tool(&c).unwrap();
         let mut t = SelectionTool::default();
         t.pointer(&c, &ev(PointerKind::Down, w.at));
-        let shown = w.at + vectorcraft_geom::Vec2::new(0.0, 24.0);
+        let shown = w.at + craft_geom::Vec2::new(0.0, 24.0);
         assert_eq!(sides_of(&t.pointer(&c, &ev(PointerKind::Drag, shown))), [7]);
         for bad in [Point::new(f64::NAN, w.at.y), Point::new(w.at.x, f64::INFINITY), Point::new(w.at.x, f64::NEG_INFINITY)] {
             assert!(t.pointer(&c, &ev(PointerKind::Drag, bad)).is_empty(), "{bad:?}");
@@ -361,7 +373,7 @@ mod tests {
         let want = |zoom: f64| Point::new(bx.rect.x1 + 16.0 / zoom, bx.rect.center().y);
         assert!(w.at.distance(want(1.0)) < 1e-9, "{w:?} {bx:?}");
         assert!(SideWidget::of(&d, &s, &bx, 4.0).unwrap().at.distance(want(4.0)) < 1e-9);
-        assert!(over_widget(&c, w.at) && !over_widget(&c, w.at + vectorcraft_geom::Vec2::new(0.0, 8.0)));
+        assert!(over_widget(&c, w.at) && !over_widget(&c, w.at + craft_geom::Vec2::new(0.0, 8.0)));
         // Hidden with the bounding box or the shape widgets hidden, with an anchor or segment
         // selected, or with no zoom.
         assert!(SideWidget::for_tool(&ToolContext { show_bbox: false, ..cx(&d, &s, &p) }).is_none());
@@ -389,7 +401,7 @@ mod tests {
         let (d, rect) = doc_with_rect();
         let mut s = Selection::default();
         s.add(rect);
-        let bx = OrientedBox::aligned(vectorcraft_geom::Rect::new(0.0, 0.0, 10.0, 10.0));
+        let bx = OrientedBox::aligned(craft_geom::Rect::new(0.0, 0.0, 10.0, 10.0));
         assert!(SideWidget::of(&d, &s, &bx, 1.0).is_none());
     }
 
@@ -402,7 +414,7 @@ mod tests {
         for zoom in [1.0, 2.0] {
             let c = ToolContext { zoom, ..cx(&d, &s, &p) };
             let (w, _) = SideWidget::for_tool(&c).unwrap();
-            let at = |px: f64| w.at + vectorcraft_geom::Vec2::new(0.0, px / zoom);
+            let at = |px: f64| w.at + craft_geom::Vec2::new(0.0, px / zoom);
             let mut t = SelectionTool::default();
             assert_eq!(t.cursor(&c, w.at, Mods::default()), Cursor::ArrowHollow);
             assert!(t.pointer(&c, &ev(PointerKind::Down, w.at)).is_empty());
@@ -427,7 +439,7 @@ mod tests {
         assert!(t.pointer(&c, &ev(PointerKind::Down, w.at)).is_empty());
         assert!(t.pointer(&c, &ev(PointerKind::Up, w.at)).is_empty());
         t.pointer(&c, &ev(PointerKind::Down, w.at));
-        t.pointer(&c, &ev(PointerKind::Drag, w.at + vectorcraft_geom::Vec2::new(0.0, 13.0)));
+        t.pointer(&c, &ev(PointerKind::Drag, w.at + craft_geom::Vec2::new(0.0, 13.0)));
         let quiet = ToolContext { measurement_labels: false, ..cx(&d, &s, &p) };
         assert!(!t.overlays(&quiet).iter().any(|o| matches!(o, Overlay::Measure { .. })));
         // Back at the start: the release keeps nothing.
@@ -480,7 +492,7 @@ mod tests {
         let mut t = SelectionTool::default();
         assert!(t.pointer(&c, &ev(PointerKind::DoubleClick, w.at)).is_empty());
         // Away from the widget and the art, the double-click leaves isolation.
-        let away = w.at + vectorcraft_geom::Vec2::new(40.0, 0.0);
+        let away = w.at + craft_geom::Vec2::new(40.0, 0.0);
         assert_eq!(t.pointer(&c, &ev(PointerKind::DoubleClick, away)), vec![Action::Exec("object.exitIsolation".into(), json!({}))]);
     }
 
@@ -494,14 +506,14 @@ mod tests {
         let (w, _) = SideWidget::for_tool(&c).unwrap();
         let mut t = SelectionTool::default();
         assert!(t.pointer(&c, &ev(PointerKind::Down, w.at)).is_empty());
-        assert!(t.pointer(&c, &ev(PointerKind::Drag, w.at + vectorcraft_geom::Vec2::new(0.0, 40.0))).is_empty());
-        assert!(t.pointer(&c, &ev(PointerKind::Up, w.at + vectorcraft_geom::Vec2::new(0.0, 40.0))).is_empty());
+        assert!(t.pointer(&c, &ev(PointerKind::Drag, w.at + craft_geom::Vec2::new(0.0, 40.0))).is_empty());
+        assert!(t.pointer(&c, &ev(PointerKind::Up, w.at + craft_geom::Vec2::new(0.0, 40.0))).is_empty());
         t.pointer(&c, &ev(PointerKind::Down, w.at));
-        let a = t.pointer(&c, &ev(PointerKind::Drag, w.at - vectorcraft_geom::Vec2::new(0.0, 12.0)));
+        let a = t.pointer(&c, &ev(PointerKind::Drag, w.at - craft_geom::Vec2::new(0.0, 12.0)));
         assert_eq!(a[0], Action::Begin("Live Shape".into()));
         assert_eq!(sides_of(&a), [11]);
         assert!(t.overlays(&c).iter().any(|o| matches!(o, Overlay::Measure { text, .. } if text == "Sides: 11")));
-        assert_eq!(sides_of(&t.pointer(&c, &ev(PointerKind::Drag, w.at - vectorcraft_geom::Vec2::new(0.0, 24.0)))), [10]);
+        assert_eq!(sides_of(&t.pointer(&c, &ev(PointerKind::Drag, w.at - craft_geom::Vec2::new(0.0, 24.0)))), [10]);
     }
 
     /// Escape during a drag puts the count back; the release after it sends nothing.
@@ -513,7 +525,7 @@ mod tests {
         let (w, _) = SideWidget::for_tool(&c).unwrap();
         let mut t = SelectionTool::default();
         t.pointer(&c, &ev(PointerKind::Down, w.at));
-        t.pointer(&c, &ev(PointerKind::Drag, w.at + vectorcraft_geom::Vec2::new(0.0, 30.0)));
+        t.pointer(&c, &ev(PointerKind::Drag, w.at + craft_geom::Vec2::new(0.0, 30.0)));
         assert_eq!(t.key(&c, ToolKey::Escape, Mods::default()), vec![Action::Cancel]);
         assert!(!t.busy() && !t.transforming());
         assert!(!t.overlays(&c).iter().any(|o| matches!(o, Overlay::Measure { .. })));
@@ -530,11 +542,11 @@ mod tests {
         let (w, _) = SideWidget::for_tool(&c).unwrap();
         let mut t = SelectionTool::default();
         t.pointer(&c, &ev(PointerKind::Down, w.at));
-        assert_eq!(sides_of(&t.pointer(&c, &ev(PointerKind::Drag, w.at + vectorcraft_geom::Vec2::new(0.0, 30.0)))), [7]);
+        assert_eq!(sides_of(&t.pointer(&c, &ev(PointerKind::Drag, w.at + craft_geom::Vec2::new(0.0, 30.0)))), [7]);
         assert_eq!(t.deactivate(&c), vec![Action::Cancel]);
         assert!(!t.busy() && !t.transforming());
         t.pointer(&c, &ev(PointerKind::Down, w.at));
-        assert!(t.pointer(&c, &ev(PointerKind::Drag, w.at + vectorcraft_geom::Vec2::new(0.0, 6.0))).is_empty());
+        assert!(t.pointer(&c, &ev(PointerKind::Drag, w.at + craft_geom::Vec2::new(0.0, 6.0))).is_empty());
         assert!(t.deactivate(&c).is_empty());
         assert!(!t.busy() && !t.transforming());
     }
@@ -547,7 +559,7 @@ mod tests {
         let p = paint();
         let c = cx(&d, &s, &p);
         let (w, _) = SideWidget::for_tool(&c).unwrap();
-        let at = |px: f64| w.at + vectorcraft_geom::Vec2::new(0.0, px);
+        let at = |px: f64| w.at + craft_geom::Vec2::new(0.0, px);
         let mut t = SelectionTool::default();
         t.pointer(&c, &ev(PointerKind::Down, w.at));
         assert_eq!(sides_of(&t.pointer(&c, &ev(PointerKind::Drag, at(12.0)))), [6]);
@@ -564,6 +576,38 @@ mod tests {
         );
     }
 
+    /// An edit that the press enters, or a command before the drag, changes the count: the drag goes on
+    /// from the new one, and sends nothing once the polygon is no longer selected.
+    #[test]
+    fn a_drag_counts_from_the_sides_a_change_after_the_press_left() {
+        let place = Affine::translate((300.0, 300.0));
+        let ((d, id, s), (edited, same, _)) = (polygon_doc(5, place), polygon_doc(8, place));
+        assert_eq!(id, same);
+        let p = paint();
+        let shown = cx(&d, &s, &p);
+        let now = ToolContext { revision: (0, 1), ..cx(&edited, &s, &p) };
+        let none = Selection::default();
+        let deselected = ToolContext { revision: (0, 1), ..cx(&edited, &none, &p) };
+        let (w, _) = SideWidget::for_tool(&shown).unwrap();
+        let (press, to) = (ev(PointerKind::Down, w.at), w.at + craft_geom::Vec2::new(0.0, 13.0));
+        let tools: [Box<dyn Tool>; 2] = [Box::new(SelectionTool::default()), Box::new(crate::shape::ShapeTool::new("polygon"))];
+        for mut t in tools {
+            assert_eq!(t.pointer(&shown, &press), vec![]);
+            assert_eq!(sides_of(&t.pointer(&now, &ev(PointerKind::Drag, to))), [9], "{}", t.id());
+            // Back at the start, the polygon has the count that the change gave it.
+            assert_eq!(sides_of(&t.pointer(&now, &ev(PointerKind::Drag, w.at))), [8], "{}", t.id());
+            assert_eq!(t.pointer(&now, &ev(PointerKind::Up, w.at)), vec![Action::Cancel], "{}", t.id());
+
+            assert_eq!(t.pointer(&shown, &press), vec![]);
+            assert_eq!(t.pointer(&deselected, &ev(PointerKind::Drag, to)), vec![], "{}", t.id());
+            assert_eq!(t.pointer(&deselected, &ev(PointerKind::Up, to)), vec![], "{}", t.id());
+        }
+        let mut t = SelectionTool::default();
+        assert_eq!(t.press_shown(&shown, &now, &press), vec![]);
+        assert_eq!(sides_of(&t.pointer(&now, &ev(PointerKind::Drag, to))), [9]);
+        assert_eq!(t.pointer(&now, &ev(PointerKind::Up, to)), vec![Action::Commit]);
+    }
+
     /// A double-click on the widget with the Selection tool does nothing to the artwork under it.
     #[test]
     fn a_double_click_on_the_widget_leaves_the_artwork_under_it_alone() {
@@ -573,13 +617,13 @@ mod tests {
         let l = d.layers[0].id;
         let under = d.alloc_id();
         let at = d.layers[0].children().map_or(0, |c| c.len());
-        let r = vectorcraft_geom::Rect::new(w.at.x - 20.0, w.at.y - 20.0, w.at.x + 20.0, w.at.y + 20.0);
-        d.insert(Some(l), at, Node::path(under, vectorcraft_geom::shapes::rectangle(r), Appearance::default_art())).unwrap();
+        let r = craft_geom::Rect::new(w.at.x - 20.0, w.at.y - 20.0, w.at.x + 20.0, w.at.y + 20.0);
+        d.insert(Some(l), at, Node::path(under, craft_geom::shapes::rectangle(r), Appearance::default_art())).unwrap();
         let c = cx(&d, &s, &p);
         assert!(over_widget(&c, w.at));
         let mut t = SelectionTool::default();
         assert!(t.pointer(&c, &ev(PointerKind::DoubleClick, w.at)).is_empty());
         // Beside the widget, the double-click reaches the artwork.
-        assert!(!t.pointer(&c, &ev(PointerKind::DoubleClick, w.at + vectorcraft_geom::Vec2::new(0.0, 15.0))).is_empty());
+        assert!(!t.pointer(&c, &ev(PointerKind::DoubleClick, w.at + craft_geom::Vec2::new(0.0, 15.0))).is_empty());
     }
 }

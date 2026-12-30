@@ -15,7 +15,8 @@
   ],
   "payloads": [
     "vectorcraft-cli.exe",
-    "vectorcraft.exe"
+    "vectorcraft.exe",
+    "vectorcraft_thumbnail_handler.dll"
   ],
   "registry": [
     [
@@ -35,6 +36,191 @@
       "Software\\PAULGA Vector",
       "DesktopShortcut",
       "#1"
+    ],
+    [
+      "-1",
+      "Software\\PAULGA Vector",
+      "StartMenuShortcut",
+      "#1"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\CLSID\\{306E6479-116B-4F3F-ABF8-3ABA5DC535AA}",
+      "",
+      "PAULGA Vector document thumbnail handler"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\CLSID\\{306E6479-116B-4F3F-ABF8-3ABA5DC535AA}\\InprocServer32",
+      "",
+      "[#ThumbnailHandlerDll]"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\CLSID\\{306E6479-116B-4F3F-ABF8-3ABA5DC535AA}\\InprocServer32",
+      "ThreadingModel",
+      "Apartment"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.vectorcraft\\ShellEx\\{e357fccd-a995-4576-b01f-234630154e96}",
+      "",
+      "{306E6479-116B-4F3F-ABF8-3ABA5DC535AA}"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.drawcraft\\ShellEx\\{e357fccd-a995-4576-b01f-234630154e96}",
+      "",
+      "{306E6479-116B-4F3F-ABF8-3ABA5DC535AA}"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.vctemplate\\ShellEx\\{e357fccd-a995-4576-b01f-234630154e96}",
+      "",
+      "{306E6479-116B-4F3F-ABF8-3ABA5DC535AA}"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PaulgaVector.Document",
+      "",
+      "PAULGA Vector Document"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PaulgaVector.Document\\DefaultIcon",
+      "",
+      "[#VectorcraftExe],0"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PaulgaVector.Document\\shell\\open\\command",
+      "",
+      "\"[#VectorcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PaulgaVector.Template",
+      "",
+      "PAULGA Vector Template"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PaulgaVector.Template\\DefaultIcon",
+      "",
+      "[#VectorcraftExe],0"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PaulgaVector.Template\\shell\\open\\command",
+      "",
+      "\"[#VectorcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.vectorcraft\\OpenWithProgids",
+      "PaulgaVector.Document",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.drawcraft\\OpenWithProgids",
+      "PaulgaVector.Document",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.vctemplate\\OpenWithProgids",
+      "PaulgaVector.Template",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.vectorcraft",
+      "",
+      "PaulgaVector.Document"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.drawcraft",
+      "",
+      "PaulgaVector.Document"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.vctemplate",
+      "",
+      "PaulgaVector.Template"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\vectorcraft.exe",
+      "FriendlyAppName",
+      "PAULGA Vector"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\vectorcraft.exe\\DefaultIcon",
+      "",
+      "[#VectorcraftExe],0"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\vectorcraft.exe\\shell\\open\\command",
+      "",
+      "\"[#VectorcraftExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\RegisteredApplications",
+      "PAULGA Vector",
+      "Software\\Classes\\Applications\\vectorcraft.exe\\Capabilities"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\vectorcraft.exe\\Capabilities",
+      "ApplicationName",
+      "PAULGA Vector"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\vectorcraft.exe\\Capabilities",
+      "ApplicationDescription",
+      "PAULGA Vector vector illustration app"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\vectorcraft.exe\\Capabilities\\FileAssociations",
+      ".vectorcraft",
+      "PaulgaVector.Document"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\vectorcraft.exe\\Capabilities\\FileAssociations",
+      ".drawcraft",
+      "PaulgaVector.Document"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\vectorcraft.exe\\Capabilities\\FileAssociations",
+      ".vctemplate",
+      "PaulgaVector.Template"
+    ]
+  ],
+  "fileTypes": [
+    ".vectorcraft",
+    ".drawcraft",
+    ".vctemplate"
+  ],
+  "shortcuts": [
+    [
+      "StartMenuShortcut",
+      "ProgramMenuFolder",
+      "[#VectorcraftExe]"
+    ],
+    [
+      "DesktopShortcut",
+      "DesktopFolder",
+      "[#VectorcraftExe]"
     ]
   ],
   "mode": "dualScope"

@@ -1,4 +1,4 @@
-use vectorcraft_geom::{BezPath, CubicBez, FillRule, PathData, Point, Rect};
+use craft_geom::{BezPath, CubicBez, FillRule, PathData, Point, Rect};
 
 use super::build::Turn;
 use super::*;
@@ -78,9 +78,9 @@ fn curves(p: &PathData) -> Vec<CubicBez> {
 /// `b` flattened to within 1e-6 pt, each point moved by `map`.
 fn fine(b: &BezPath, map: impl Fn(Point) -> Point) -> Vec<Vec<Point>> {
     let mut out: Vec<Vec<Point>> = vec![];
-    vectorcraft_geom::kurbo::flatten(b, 1e-6, |el| match el {
-        vectorcraft_geom::kurbo::PathEl::MoveTo(p) => out.push(vec![map(p)]),
-        vectorcraft_geom::kurbo::PathEl::LineTo(p) => out.last_mut().into_iter().for_each(|r| r.push(map(p))),
+    craft_geom::kurbo::flatten(b, 1e-6, |el| match el {
+        craft_geom::kurbo::PathEl::MoveTo(p) => out.push(vec![map(p)]),
+        craft_geom::kurbo::PathEl::LineTo(p) => out.last_mut().into_iter().for_each(|r| r.push(map(p))),
         _ => {}
     });
     out
@@ -281,6 +281,48 @@ fn inflate_keeps_the_curves_of_its_outline() {
     for c in &rim {
         assert!(farthest(c, &circle) <= 0.05 + 1e-6, "{c:?}");
     }
+}
+
+/// The path itself, turned, lies on the edges of the plane inside it, with and without perspective.
+#[test]
+fn plane_lines_are_the_edges_of_the_plane() {
+    for b in [circle(Point::new(50.0, 50.0), 40.0), letter_d()] {
+        let (p, b) = shape(&b);
+        for perspective in [0.0, 90.0] {
+            let view = View { rotation_x: 20.0, rotation_y: 30.0, perspective, ..front() };
+            let faces = plane(&p, FillRule::EvenOdd, b, view).unwrap();
+            let [face] = faces.as_slice() else { panic!("one plane") };
+            let (face, lines) = (face.path(), plane_lines(&p, false, b, view).unwrap());
+            assert_eq!(anatomy(&lines), anatomy(&face));
+            assert!(lines.subpaths.iter().all(|sp| sp.closed));
+            let anchors = |p: &PathData| p.subpaths.iter().flat_map(|sp| &sp.anchors).map(|a| a.p).collect::<Vec<_>>();
+            for a in anchors(&lines) {
+                assert!(anchors(&face).iter().any(|b| a.distance(*b) < 0.01), "{a:?} is not on the plane's edge");
+            }
+        }
+    }
+}
+
+/// An open path stays open unless `close` closes it, a lone anchor has no line, and a path past the
+/// limit or with a point that is not finite is refused.
+#[test]
+fn plane_lines_keep_open_ends_and_refuse_what_a_plane_refuses() {
+    use craft_geom::{Anchor, SubPath};
+    let corners = [Point::new(0.0, 0.0), Point::new(100.0, 0.0), Point::new(100.0, 100.0)];
+    let bounds = Rect::new(0.0, 0.0, 100.0, 100.0);
+    let mut path = PathData::single(SubPath::polyline(&corners, false));
+    path.subpaths.push(SubPath::new(vec![Anchor::corner(Point::new(50.0, 50.0))], false));
+    for close in [false, true] {
+        let lines = plane_lines(&path, close, bounds, front()).unwrap();
+        assert_eq!((lines.subpaths.len(), lines.subpaths[0].closed, lines.subpaths[0].anchors.len()), (1, close, 3));
+        for (a, p) in lines.subpaths[0].anchors.iter().zip(corners) {
+            assert!(a.p.distance(p) < 1e-6, "straight on, {p:?} stays where it is, not {:?}", a.p);
+        }
+    }
+    let bad = PathData::single(SubPath::polyline(&[corners[0], Point::new(f64::NAN, 0.0)], false));
+    assert!(plane_lines(&bad, false, bounds, front()).is_err());
+    let long = PathData::single(SubPath::new(vec![Anchor::corner(corners[0]); 65_538], false));
+    assert!(plane_lines(&long, false, bounds, front()).is_err());
 }
 
 /// A shape of straight edges gets no curves; a tiny circle and a twisted, tapered Inflate keep

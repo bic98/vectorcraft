@@ -8,12 +8,11 @@ pub mod contour;
 pub mod cutting;
 pub(crate) mod dialogs;
 pub mod document;
-pub mod enclosing_lasso;
 pub mod image;
+pub(crate) mod options_focus;
 pub mod packaging;
 pub mod pathtools;
 pub mod pen;
-pub mod polygonal_lasso;
 pub mod select;
 pub mod shapes;
 pub mod typetools;
@@ -36,6 +35,8 @@ pub(crate) struct Panels {
     pub fold_view: packaging::preview::View,
     /// The Anchor Inspector panel's settings.
     pub inspector: pathtools::Inspector,
+    /// The first option of a tool that is to take the keyboard focus once its panel shows.
+    pub options_focus: Option<options_focus::OptionsFocus>,
     /// The Unit Converter panel's values.
     pub units: units::Converter,
 }
@@ -51,11 +52,9 @@ pub fn plugin_menu() -> Vec<Node> {
         sub("Contour", contour::menu()),
         sub("Cutting Tools", cutting::menu()),
         sub("Document Tools", document::menu()),
-        sub("Enclosing Lasso", enclosing_lasso::menu()),
         sub("Image Tools", image::menu()),
         sub("Packaging Tools", packaging::menu()),
         sub("Path Precision Tools", pathtools::menu()),
-        sub("Polygonal Lasso", polygonal_lasso::menu()),
         sub("Selection Tools", select::menu()),
         sub("Smart Pen", pen::menu()),
         sub("Type Tools", typetools::menu()),

@@ -16,11 +16,11 @@
 
 use std::sync::Arc;
 
+use craft_geom::{FillRule, PathData};
 use craft_metafile::write::{Image, PICT_MAX_POLY_POINTS as MAX_POLY_POINTS, PictWriter};
 use kurbo::{Affine, BezPath, PathEl, Point, Rect, Shape};
 use vectorcraft_color::Paint;
 use vectorcraft_doc::StrokeLayer;
-use vectorcraft_geom::{FillRule, PathData};
 
 use crate::scene::{Op, Pen};
 
@@ -125,7 +125,7 @@ pub(crate) fn write(ops: &[Op], region: Rect) -> Result<Pict, String> {
             Op::Fill { path, rule, rgb, .. } => wr.fill(path, *rule, *rgb),
             Op::Stroke { path, pen } => wr.stroke(path, pen),
             Op::Image { image, xf, opacity } => wr.image(image, *xf, *opacity),
-            Op::Clip { .. } | Op::Unclip => {}
+            Op::Clip { .. } | Op::Unclip | Op::Unpainted { .. } => {}
         }
     }
     Ok(Pict { bytes: wr.pic.finish(), ..wr.lost })
@@ -145,19 +145,11 @@ impl Writer {
         let clean = if rule == FillRule::EvenOdd && inside {
             path.clone()
         } else {
-            let cut = PathData::from_bezpath(&self.cut.to_path(0.1));
-            match vectorcraft_pathops::try_boolean(
-                &PathData::from_bezpath(path),
-                rule,
-                &cut,
-                FillRule::NonZero,
-                vectorcraft_pathops::BoolOp::Intersect,
-                vectorcraft_pathops::DEFAULT_PRECISION,
-            ) {
-                Ok(p) => p.to_bezpath(),
+            match self.cut_to_frame(&PathData::from_bezpath(path), rule) {
+                Some(p) => p.to_bezpath(),
                 // Too complex to resolve: written as it is, filled even-odd, its coordinates kept
                 // within 16 bits.
-                Err(_) => {
+                None => {
                     self.lost.unresolved_fills |= rule == FillRule::NonZero;
                     let d = self.to_dev.transform_rect_bbox(b);
                     self.lost.uncut_fills |= [d.x0, d.y0, d.x1, d.y1].iter().any(|v| v.abs() > MAX_I16);
@@ -166,6 +158,21 @@ impl Writer {
             }
         };
         self.polygons(&clean, rgb);
+    }
+
+    /// The part of `path`, filled by `rule`, inside the frame, as figures that don't overlap. A
+    /// non-zero fill with too many overlaps to cut at once is united in parts first. `None` when it
+    /// is too complex for that too.
+    fn cut_to_frame(&self, path: &PathData, rule: FillRule) -> Option<PathData> {
+        let frame = PathData::from_bezpath(&self.cut.to_path(0.1));
+        let cut = |path: &PathData| {
+            let (op, precision) = (craft_pathops::BoolOp::Intersect, craft_pathops::DEFAULT_PRECISION);
+            craft_pathops::try_boolean(path, rule, &frame, FillRule::NonZero, op, precision).ok()
+        };
+        cut(path).or_else(|| {
+            let united = (rule == FillRule::NonZero).then(|| craft_pathops::try_normalize_in_parts(path, rule).ok()).flatten()?;
+            cut(&united)
+        })
     }
 
     /// A stroke's outline (`vectorcraft_effects::stroke::line_outline`, with its dashes, caps,
@@ -200,7 +207,7 @@ impl Writer {
             cur.clear();
         };
         let dev = self.to_dev * path.clone();
-        vectorcraft_geom::flatten(dev.iter(), flatness, |el| match el {
+        craft_geom::flatten(dev.iter(), flatness, |el| match el {
             PathEl::MoveTo(p) => {
                 done(&mut cur);
                 cur.push([i16_of(p.x), i16_of(p.y)]);
@@ -233,7 +240,7 @@ impl Writer {
             }
             flatness *= 4.0;
             coarsened = false;
-            figs = vectorcraft_geom::bez::subpaths(path)
+            figs = craft_geom::bez::subpaths(path)
                 .into_iter()
                 .flat_map(|(range, _)| {
                     let subpath = BezPath::from_vec(path.elements()[range].to_vec());

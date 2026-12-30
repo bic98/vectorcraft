@@ -307,11 +307,10 @@ pub fn serve(app: &mut VectorcraftApp) {
         if !request.begin() {
             continue;
         }
-        // Where automation is held to its folders (`--automation-read-root`), so is Studio. A bug
-        // that panics costs this one tool, not the requests behind it.
-        let roots = app.automation_roots.clone();
-        let ran =
-            vectorcraft_engine::file_access::confine(roots.as_ref(), || vectorcraft_engine::guard::catch_panic(|| tools::call(app, &request.params)));
+        // As a control request: held to the automation's folders (`--automation-read-root`), and
+        // nothing asks the person or opens another app for it. A bug that panics costs this one
+        // tool, not the requests behind it.
+        let ran = app.with_control_origin(|app| tools::call(app, &request.params));
         let result = match ran {
             Ok(result) => result,
             Err(message) => {
@@ -518,5 +517,54 @@ mod tests {
         let (request, pending) = ToolRequest::new(draw());
         assert!(request.begin());
         assert_eq!(pending.wait(Duration::ZERO), Waited::MayHaveRun);
+    }
+
+    /// Runs `command` as Studio does, through the queue the host fills.
+    fn studio_runs(app: &mut VectorcraftApp, requests: &SyncSender<ToolRequest>, command: &str) -> Result<Value, String> {
+        let (request, pending) = ToolRequest::new(json!({ "name": "run-command", "parameters": { "command": command } }));
+        requests.send(request).unwrap();
+        serve(app);
+        match pending.wait(Duration::from_secs(5)) {
+            Waited::Done(result) => result,
+            other => panic!("{command}: {other:?}"),
+        }
+    }
+
+    /// Studio's requests count as automation, the person's own do not: once Studio's request is
+    /// answered, whether it worked or not, closing and reverting changed work still ask.
+    #[test]
+    fn a_studio_request_leaves_the_questions_before_losing_work_as_they_were() {
+        let dir = std::env::temp_dir().join(format!("paulga-vector-asks-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("a.vectorcraft").to_string_lossy().into_owned();
+        // A saved document with a change since, after `asks` Studio requests.
+        let changed = |asks: &[&str]| {
+            let (requests, queue) = sync_channel(4);
+            let mut app = app().with_studio(Link::new(true)).with_studio_requests(queue);
+            new_document(&mut app);
+            app.run("document.save", json!({ "path": path })).unwrap();
+            app.run("shape.rectangle", json!({ "x": 0, "y": 0, "width": 10, "height": 10 })).unwrap();
+            for command in asks {
+                let _ = studio_runs(&mut app, &requests, command);
+                assert!(!app.automation_is_acting(), "{command} left the app answering Studio");
+            }
+            (app, requests)
+        };
+        let kept = |app: &VectorcraftApp| app.session.active().is_some_and(|d| d.is_dirty());
+
+        for command in ["file.close", "file.revert"] {
+            // The person's own, before and after Studio's requests: the same question.
+            let (mut alone, _requests) = changed(&[]);
+            let question = alone.run(command, json!({})).unwrap();
+            assert!(question["pending"].is_string(), "{command} did not ask: {question}");
+            let (mut after, _requests) = changed(&["select.all", "no.such.command"]);
+            assert_eq!(after.run(command, json!({})).unwrap(), question);
+            assert!(kept(&alone) && kept(&after), "{command} lost the change before it was answered");
+            // Studio's own request loses nothing without an answer either.
+            let (mut asked, requests) = changed(&[]);
+            let _ = studio_runs(&mut asked, &requests, command);
+            assert!(kept(&asked), "Studio's {command} lost the change without asking");
+        }
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 }

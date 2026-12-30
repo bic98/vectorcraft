@@ -1,6 +1,6 @@
+use craft_geom::{Affine, BezPath, Point, Shape};
 use serde_json::json;
 use vectorcraft_doc::{Document, FillLayer, NodeId, StrokeLayer};
-use vectorcraft_geom::{Affine, BezPath, Point, Shape};
 
 use super::*;
 
@@ -258,7 +258,7 @@ fn a_fills_walls_are_drawn_before_the_stroke_faces_over_them() {
 /// from and whether it is a stroke's.
 fn drawn_parts(n: &Node, id: &str, params: &Value) -> Vec<(Facet, usize, bool)> {
     let (path, rule) = profile(n).unwrap();
-    let shapes = [Profile { path, rule, items: solid_paints(n), opacity: 1.0, scopes: vec![] }];
+    let shapes = [Profile::new(path, rule, solid_paints(n))];
     let p = crate::merged_params(id, params);
     let (parts, bounds) = solid_parts(&shapes, union_bounds(&shapes).unwrap());
     let mut solids = vec![];
@@ -310,6 +310,7 @@ fn wrong_on_top(faces: &[(Facet, bool)]) -> Vec<Point> {
         polygons.iter().flat_map(|f| f.contours.iter().flatten()).fold(Rect::new(f64::MAX, f64::MAX, f64::MIN, f64::MIN), |r, p| r.union_pt(*p));
     let mut wrong = vec![];
     let mut y = extent.y0.floor() + 0.5;
+    #[allow(clippy::while_float, reason = "1 pt steps across the small solids of these tests")]
     while y < extent.y1 {
         let mut x = extent.x0.floor() + 0.5;
         while x < extent.x1 {
@@ -345,6 +346,7 @@ fn misdrawn(faces: &[(Facet, usize, bool)]) -> Vec<Point> {
         faces.iter().flat_map(|(f, ..)| f.contours.iter().flatten()).fold(Rect::new(f64::MAX, f64::MAX, f64::MIN, f64::MIN), |r, p| r.union_pt(*p));
     let mut wrong = vec![];
     let mut y = extent.y0.floor() + 0.5;
+    #[allow(clippy::while_float, reason = "1 pt steps across the small solids of these tests")]
     while y < extent.y1 {
         let mut x = extent.x0.floor() + 0.5;
         while x < extent.x1 {
@@ -461,7 +463,7 @@ fn a_masked_members_fill_and_stroke_faces_go_in_one_order() {
     };
     let cover = Node::path(
         NodeId(900),
-        vectorcraft_geom::shapes::rectangle(Rect::new(0.0, 0.0, 400.0, 400.0)),
+        craft_geom::shapes::rectangle(Rect::new(0.0, 0.0, 400.0, 400.0)),
         Appearance::basic(Paint::solid(Color::WHITE), Paint::None, 0.0),
     );
     let mut masked = member.clone();
@@ -594,11 +596,11 @@ fn a_colored_inflate_with_a_graphic_lies_over_an_underlay_of_its_faces() {
     let mut d = Document::new(1000.0, 1000.0);
     let mark = Node::path(
         NodeId(0),
-        vectorcraft_geom::shapes::rectangle(Rect::new(500.0, 500.0, 510.0, 510.0)),
+        craft_geom::shapes::rectangle(Rect::new(500.0, 500.0, 510.0, 510.0)),
         Appearance::basic(Paint::solid(BLUE), Paint::None, 0.0),
     );
     d.symbols.push(vectorcraft_doc::Symbol { dynamic: false, name: "Mark".into(), art: Arc::new(mark) });
-    let square = vectorcraft_geom::shapes::rectangle(Rect::new(0.0, 0.0, 100.0, 100.0));
+    let square = craft_geom::shapes::rectangle(Rect::new(0.0, 0.0, 100.0, 100.0));
     let mut n = Node::path(NodeId(7), square, Appearance::basic(Paint::solid(RED), Paint::None, 0.0));
     let p = json!({"rotationX": -20, "rotationY": -30, "rotationZ": 0, "lights": [{"color": "#ff8080"}], "graphics": [{"symbol": "Mark", "scale": 300.0}]});
     n.appearance.effects.push(fx(INFLATE, p));
@@ -668,7 +670,7 @@ fn colored_solid_fills_and_strokes_share_face_depth_order() {
                 if id == INFLATE && *style == "plain" {
                     let cover = Node::path(
                         NodeId(900),
-                        vectorcraft_geom::shapes::rectangle(Rect::new(0.0, 0.0, 400.0, 400.0)),
+                        craft_geom::shapes::rectangle(Rect::new(0.0, 0.0, 400.0, 400.0)),
                         Appearance::basic(Paint::solid(Color::WHITE), Paint::None, 0.0),
                     );
                     let mut masked = n.clone();
@@ -908,10 +910,11 @@ fn local_order_puts_overlapping_fill_walls_and_stroke_faces_in_depth_order() {
         .map(|f| Placed { paints: if f.paints == Paints::Other { Paints::Stroke } else { f.paints }, outline: vec![], plane: None, ..*f })
         .collect();
     assert_eq!(draw_order(&covering, false), [2, 1, 0, 3]);
-    // Another shape's stroke, and a stroke face at the same depth where they overlap, move nothing.
+    // Another shape's stroke is ordered by the depth where it overlaps the fill.
     let other_shape: Vec<Placed> =
         faces[..3].iter().map(|f| Placed { member: usize::from(f.paints == Paints::Other), outline: f.outline.clone(), ..*f }).collect();
-    assert_eq!(draw_order(&other_shape, true), [2, 1, 0]);
+    assert_eq!(draw_order(&other_shape, true), [2, 0, 1]);
+    // A stroke face at the same depth where they overlap leaves the order as given.
     let level = [at(5.0, 0.0, 0.0, Paints::Fill), at(2.0, 5.0, 0.0, Paints::Other)];
     assert_eq!(draw_order(&level, true), [1, 0]);
     // A stroke face moved after its fill's wall does not pass a nearer face of another shape that
@@ -924,13 +927,15 @@ fn local_order_puts_overlapping_fill_walls_and_stroke_faces_in_depth_order() {
     // it, 2 the other stroke's face in front.
     let both = [at(3.0, 0.0, 0.0, Paints::Fill), at(3.0, 0.0, -1.0, Paints::Stroke), at(2.0, 5.0, 1.0, Paints::Other)];
     assert_eq!(draw_order(&both, true), [0, 1, 2]);
-    // Faces of a shape's strokes go in the order of their depths where they overlap too, with no
-    // fill face among them: 1 is nearer than 0 there, though sorted before it.
+    // The same depth rule applies without a fill and to an entirely fill-only shape:
+    // 1 is nearer than 0 where they overlap, though sorted before it.
     for (case, (back, front)) in
-        [(Paints::Other, Paints::Other), (Paints::Stroke, Paints::Other), (Paints::Stroke, Paints::Stroke)].into_iter().enumerate()
+        [(Paints::Other, Paints::Other), (Paints::Stroke, Paints::Other), (Paints::Stroke, Paints::Stroke), (Paints::Fill, Paints::Fill)]
+            .into_iter()
+            .enumerate()
     {
-        let strokes = [at(5.0, 0.0, 0.0, back), at(2.0, 5.0, 1.0, front)];
-        assert_eq!(draw_order(&strokes, true), [0, 1], "case {case}");
+        let walls = [at(5.0, 0.0, 0.0, back), at(2.0, 5.0, 1.0, front)];
+        assert_eq!(draw_order(&walls, true), [0, 1], "case {case}");
     }
 }
 
@@ -1485,6 +1490,7 @@ fn a_stroked_open_path_builds_a_ribbon() {
         n.appearance.effects.push(fx(id, json!({"rotationX": 0, "rotationY": 0, "rotationZ": 0, "volume": 0})));
         let art = solid_art(&n).unwrap();
         let faces = faces(&art);
+        assert!(!faces.is_empty(), "{id}");
         assert!(faces.iter().all(|f| blue(f)), "{id}");
         assert_rect(extent(&faces), 100.0, 97.0, 203.0, 200.0);
         let area: f64 = faces.iter().map(|f| f.path_data().unwrap().to_bezpath().area().abs()).sum();
@@ -1505,7 +1511,7 @@ fn a_stroke_past_the_limits_is_left_out() {
             Point::new(20_000.0 + r * c, 20_000.0 + r * s)
         })
         .collect();
-    let path = PathData::single(vectorcraft_geom::SubPath::polyline(&points, true));
+    let path = PathData::single(craft_geom::SubPath::polyline(&points, true));
     for id in [EXTRUDE, INFLATE] {
         let mut n = Node::path(NodeId(1), path.clone(), Appearance::basic(Paint::solid(RED), Paint::solid(BLUE), 2.0));
         n.appearance.effects.push(fx(id, json!({})));
@@ -1517,7 +1523,7 @@ fn a_stroke_past_the_limits_is_left_out() {
 /// Each solid [`built_solids`] gives for effect `id` on `n` within `limit` faces together, as its
 /// face count (`None` for a stroke left out) or the error, every result the iterator gives.
 fn solid_faces(id: &str, n: &Node, limit: usize) -> Vec<Result<Option<usize>, String>> {
-    let shapes = [Profile { path: profile(n).unwrap().0, rule: FillRule::NonZero, items: solid_paints(n), opacity: 1.0, scopes: vec![] }];
+    let shapes = [Profile::new(profile(n).unwrap().0, FillRule::NonZero, solid_paints(n))];
     let p = crate::merged_params(id, &json!({}));
     let (parts, bounds) = solid_parts(&shapes, union_bounds(&shapes).unwrap());
     built_solids(id, &p, &parts, bounds, limit).map(|r| r.map(|f| f.map(|f| f.len()))).collect()
@@ -1535,6 +1541,7 @@ fn an_objects_solids_count_their_faces_together() {
         let counts: Vec<usize> = solid_faces(id, &n, MAX_OBJECT_FACES).into_iter().map(|c| c.unwrap().unwrap()).collect();
         assert!(counts.len() == 3 && counts.iter().all(|c| *c > 0), "{id}: {counts:?}");
         let total: usize = counts.iter().sum();
+        assert_eq!(solid_faces(id, &n, total).len(), 3, "{id}: at the limit");
         assert!(solid_faces(id, &n, total).iter().all(Result::is_ok), "{id}: at the limit");
         let past = solid_faces(id, &n, total - 1);
         assert_eq!(past.last(), Some(&Err(vectorcraft_three_d::TOO_COMPLEX_SOLID.to_string())), "{id}");
@@ -1639,17 +1646,17 @@ fn polygon_node(id: u64, corners: usize) -> Node {
             Point::new(20_000.0 + 10_000.0 * c, 20_000.0 + 10_000.0 * s)
         })
         .collect();
-    let path = PathData::single(vectorcraft_geom::SubPath::polyline(&points, true));
+    let path = PathData::single(craft_geom::SubPath::polyline(&points, true));
     Node::path(NodeId(id), path, Appearance::basic(Paint::solid(RED), Paint::None, 0.0))
 }
 
 /// Sets the faces the solids of one object keep together ([`OBJECT_FACE_LIMIT`]) to a lower limit
 /// on this thread, and sets [`MAX_OBJECT_FACES`] again when dropped, so that a test of the limit
 /// builds small solids.
-struct FaceLimit(usize);
+pub(super) struct FaceLimit(usize);
 
 impl FaceLimit {
-    fn set(limit: usize) -> Self {
+    pub(super) fn set(limit: usize) -> Self {
         Self(OBJECT_FACE_LIMIT.with(|l| l.replace(limit)))
     }
 }
@@ -1919,7 +1926,7 @@ fn even_odd_shapes(items: Vec<AppearanceItem>) -> [Node; 2] {
 /// Check that `art` draws `item` as one flat child: an even-odd path with a hole in the middle,
 /// below the 3D art after it.
 fn assert_flat_item_keeps_the_hole(art: &Node, item: &AppearanceItem, what: &str) {
-    use vectorcraft_geom::hit::fill_contains;
+    use craft_geom::hit::fill_contains;
     let children = art.children().unwrap();
     let flat: Vec<usize> =
         (0..children.len()).filter(|&i| children[i].appearance.items == [item.clone()] && children[i].path_data().is_some()).collect();
@@ -2065,6 +2072,7 @@ fn an_earlier_light_direction_shades_as_its_rotation_and_height() {
             let new = with(json!({"lightRotation": r, "lightHeight": h, "lightBehind": behind}));
             assert!(!old.is_empty() && old.len() == new.len(), "{id}");
             for (a, b) in old.iter().zip(&new) {
+                // test-lint: allow all-unguarded a color is always three channels
                 assert!(a.iter().zip(b).all(|(a, b)| (a - b).abs() < 1e-6), "{id} {azimuth} {elevation}: {a:?} against {b:?}");
             }
         }
@@ -2264,7 +2272,7 @@ fn colored_solids_past_the_face_limit_draw_as_composites() {
     base.appearance.effects.push(fx(INFLATE, lights.clone()));
     let stroke = base.appearance.items.iter().find(|i| matches!(i, AppearanceItem::Stroke(_))).cloned().unwrap();
     // The facets each solid draws under these lights. Strokes alike each build the same solid.
-    let shapes = [Profile { path: profile(&base).unwrap().0, rule: FillRule::NonZero, items: solid_paints(&base), opacity: 1.0, scopes: vec![] }];
+    let shapes = [Profile::new(profile(&base).unwrap().0, FillRule::NonZero, solid_paints(&base))];
     let (parts, bounds) = solid_parts(&shapes, union_bounds(&shapes).unwrap());
     let counts: Vec<usize> = built_solids(INFLATE, &crate::merged_params(INFLATE, &lights), &parts, bounds, MAX_OBJECT_FACES)
         .map(|f| f.unwrap().map_or(0, |f| f.len()))
@@ -2404,14 +2412,21 @@ fn a_3d_effect_on_a_group_turns_every_member_about_one_shared_axis() {
     // Hidden members and guides are left out; a group holding what can't become a solid is
     // refused with what to do.
     let mut g = group(EXTRUDE, json!({}));
-    let mut woven = Node::group(NodeId(5), vec![Arc::new(square_at(6, 0.0, RED))]);
-    woven.kind = NodeKind::Intertwine { children: woven.children().unwrap().clone() };
+    let placed = vectorcraft_doc::PlacedDocument {
+        link: vectorcraft_doc::LinkInfo::new("/art/solid-member.vectorcraft"),
+        key: "solid-member".into(),
+        bounding: false,
+        page_box: Default::default(),
+        width: 10.0,
+        height: 10.0,
+        xf: craft_geom::Affine::IDENTITY,
+        placement: Default::default(),
+    };
     if let NodeKind::Group { children, .. } = &mut g.kind {
-        children.push(Arc::new(woven));
+        children.push(Arc::new(Node::new(NodeId(5), NodeKind::PlacedDocument(Box::new(placed)))));
     }
     let err = validate_solid(&g, EXTRUDE, &json!({})).unwrap_err();
-    assert!(err.contains("release or expand its other objects"), "{err}");
-    assert!(err.contains("type, groups, clipping groups, blends and symbol instances"), "{err}");
+    assert!(err.contains("the placed document \"solid-member.vectorcraft\": its file isn't read"), "{err}");
     assert!(solid_art(&g).is_none(), "drawn as the group it is");
 }
 
@@ -3150,5 +3165,87 @@ fn classic_revolves_seams_are_round() {
             }
         });
         assert!(seams > 0, "{what}: seams checked");
+    }
+}
+
+/// A stroke counts the steps of its outline before it is outlined: more where the outlines of its
+/// segments overlap, and more for each dash and for a pattern that starts again on every subpath.
+/// One that takes more than are left gives no area.
+#[test]
+fn a_stroke_counts_its_outline_before_it_is_built() {
+    // Forty lines, 10 pt apart.
+    let line = |i: i32| craft_geom::SubPath::polyline(&[Point::new(0.0, f64::from(i) * 10.0), Point::new(100.0, f64::from(i) * 10.0)], false);
+    let path = PathData::new((0..40).map(line).collect());
+    let stroke = |width: f64, pattern: Vec<f64>| {
+        let mut s = StrokeLayer::new(Paint::solid(RED), width);
+        s.dash = (!pattern.is_empty()).then_some(vectorcraft_doc::Dash { pattern, offset: 0.0, align_corners: false });
+        AppearanceItem::Stroke(s)
+    };
+    let steps = |item: &AppearanceItem| {
+        let before = vectorcraft_three_d::geometry_work();
+        let (area, _) = region(&path, FillRule::NonZero, item);
+        assert!(!area.is_empty());
+        vectorcraft_three_d::geometry_work() - before
+    };
+    let narrow = steps(&stroke(1.0, vec![]));
+    // The outlines of a stroke this wide all overlap: 40 × 39 / 2 pairs.
+    assert!(steps(&stroke(1_000.0, vec![])) >= narrow + 780 * 64, "{narrow}");
+    assert!(steps(&stroke(1.0, vec![2.0, 2.0])) > 10 * narrow, "{narrow}");
+    // Four million dashes are drawn as a solid line.
+    assert_eq!(steps(&stroke(1.0, vec![0.001, 0.001])), narrow);
+    // About 1.4 of these patterns fit on each line, more than 200,000 entries in all. Aligned to
+    // corners, one is drawn on each: 160,400 entries.
+    let mut fine = vec![0.0; 4_008];
+    fine.extend([70.0, 1.4]);
+    let counted = |align_corners: bool| {
+        let mut s = StrokeLayer::new(Paint::solid(RED), 1.0);
+        s.dash = Some(vectorcraft_doc::Dash { pattern: fine.clone(), offset: 0.0, align_corners });
+        let before = vectorcraft_three_d::geometry_work();
+        assert!(crate::geometry::spend_stroke_work(&path, &s));
+        vectorcraft_three_d::geometry_work() - before
+    };
+    assert_eq!(counted(false), narrow);
+    assert!(counted(true) >= 160_400 * 64);
+    let mut long = vec![0.0; 1_000];
+    long.extend([1e6, 1.0]);
+    assert!(steps(&stroke(1.0, long)) >= 40 * 1_000, "the pattern is followed on every subpath");
+    let (area, _) = vectorcraft_three_d::within_geometry_work(narrow - 1, || region(&path, FillRule::NonZero, &stroke(1.0, vec![])));
+    assert!(area.is_empty());
+    // So does one outlined where an envelope or an effect needs its area.
+    let s = StrokeLayer::new(Paint::solid(RED), 1.0);
+    let live = || crate::geometry::live_outline_region(&path, FillRule::NonZero, &s);
+    let before = vectorcraft_three_d::geometry_work();
+    assert!(!live().is_empty());
+    assert_eq!(vectorcraft_three_d::geometry_work() - before, narrow);
+    assert!(vectorcraft_three_d::within_geometry_work(narrow - 1, live).is_empty());
+}
+
+/// Cutting the curved outline of a face in two counts its steps before the cut, and gives no piece
+/// when they are more than are left.
+#[test]
+fn a_face_cut_in_two_counts_the_cut() {
+    let c = [Point::new(0.0, 0.0), Point::new(10.0, 0.0), Point::new(10.0, 10.0), Point::new(0.0, 10.0)];
+    let outline = PathData::single(craft_geom::SubPath::polyline(&c, true));
+    let half = || clip_to_side(&outline, &c, &[-1.0, 1.0, 1.0, -1.0], 1.0);
+    let before = vectorcraft_three_d::geometry_work();
+    assert!(half().is_some());
+    // Eight segments of 8 steps, and at least the four corners of each outline as pairs of 64.
+    assert!(vectorcraft_three_d::geometry_work() - before >= 8 * 8 + 8 * 64);
+    assert!(vectorcraft_three_d::within_geometry_work(8 * 64, half).is_none());
+}
+
+/// The isometric presets tilt by atan(1/√2) exactly, so each object axis draws at √(2/3) of its length in all
+/// four views, as a true isometric view draws it.
+#[test]
+fn the_isometric_presets_foreshorten_every_axis_equally() {
+    assert!((ISOMETRIC_TILT - 0.5f64.sqrt().atan().to_degrees()).abs() < 1e-12);
+    let isometric: Vec<_> = ROTATION_PRESETS.iter().filter(|(id, _)| id.starts_with("isometric")).collect();
+    assert_eq!(isometric.len(), 4);
+    for (id, [x, y, z]) in isometric {
+        let view = vectorcraft_three_d::Revolve { rotation_x: *x, rotation_y: *y, rotation_z: *z, ..Default::default() };
+        for (axis, p) in view.view_axes().into_iter().enumerate() {
+            let drawn = p.x.hypot(p.y);
+            assert!((drawn - (2.0f64 / 3.0).sqrt()).abs() < 1e-12, "{id}: axis {axis} draws at {drawn}");
+        }
     }
 }

@@ -1,7 +1,7 @@
+use craft_geom::BezPath;
 use serde_json::json;
 use vectorcraft_doc::NodeId;
 use vectorcraft_doc::color::BlendMode;
-use vectorcraft_geom::BezPath;
 
 use super::*;
 
@@ -80,13 +80,14 @@ fn fill_colors(n: &Node) -> Vec<[f32; 3]> {
     colors
 }
 
-/// [`fill_colors`] of [`extrude_scene`] and [`inflate_scene`] as `main` at `f1335a5f19` draws them,
-/// before the 3D effects took a material: their count, and the first, second, middle and last.
+/// [`fill_colors`] of [`extrude_scene`] and [`inflate_scene`] before the 3D effects took a material:
+/// their count, and the first, second, middle and last. The extrusion's corrected depth order
+/// puts a different existing face at the middle sample (#7023).
 const MAIN_EXTRUDE_LEN: usize = 24;
-const MAIN_EXTRUDE_COLORS: [[f32; 3]; 4] = [
+const EXTRUDE_COLORS: [[f32; 3]; 4] = [
     [0.7347116, 0.1836779, 0.09183895],
     [0.6111859, 0.15279648, 0.07639824],
-    [0.3282661, 0.08206653, 0.041033264],
+    [0.26191688, 0.06547922, 0.03273961],
     [0.4674851, 0.116871275, 0.058435638],
 ];
 const MAIN_INFLATE_LEN: usize = 93524;
@@ -146,7 +147,7 @@ fn the_default_material_draws_as_before() {
         }
     }
     for (id, params, len, expected) in
-        [(EXTRUDE, extrude_scene(), MAIN_EXTRUDE_LEN, MAIN_EXTRUDE_COLORS), (INFLATE, inflate_scene(), MAIN_INFLATE_LEN, MAIN_INFLATE_COLORS)]
+        [(EXTRUDE, extrude_scene(), MAIN_EXTRUDE_LEN, EXTRUDE_COLORS), (INFLATE, inflate_scene(), MAIN_INFLATE_LEN, MAIN_INFLATE_COLORS)]
     {
         let colors = fill_colors(&art(id, params));
         assert_eq!(colors.len(), len, "{id} fill count");
@@ -333,8 +334,8 @@ fn finite_art_colors(n: &Node, counts: &mut [usize; 2]) {
 
 #[test]
 fn issue_2126_bevel_facets_are_finite_and_continuous() {
+    use craft_geom::{Shape, kurbo::RoundedRect};
     use vectorcraft_doc::color::{Gradient, GradientKind, GradientPaint, GradientStop};
-    use vectorcraft_geom::{Shape, kurbo::RoundedRect};
 
     // #2126: a curved outline with a Classic bevel shape keeps finite colors and joined highlights.
     let path = PathData::from_bezpath(&RoundedRect::new(100.0, 100.0, 240.0, 200.0, 20.0).to_path(0.1));
@@ -368,13 +369,111 @@ fn a_shiny_material_screens_a_highlight_over_its_faces() {
     }
 }
 
+fn studio() -> Value {
+    json!({"environment": "studio", "environmentRotation": 0, "environmentIntensity": 100})
+}
+
+fn check_params(id: &str, params: &Value) -> Result<(), String> {
+    validate_three_d_params(id, &crate::merged_params(id, params))
+}
+
+#[test]
+fn an_environment_takes_known_names_and_values_in_range() {
+    for id in TAKES {
+        for name in ["studio", "studioSoft", "studioContrast", "overcast", "sunset", "warehouse", "night"] {
+            assert_eq!(check_params(id, &json!({ "environment": name })), Ok(()), "{id} {name}");
+        }
+        for ok in
+            [json!({"environmentRotation": -180, "environmentIntensity": 0}), json!({"environmentRotation": 180, "environmentIntensity": 200.0})]
+        {
+            assert_eq!(check_params(id, &ok), Ok(()), "{id} {ok}");
+        }
+        for (bad, why) in [
+            (json!({"environment": "beach"}), "environment must be one of studio, studioSoft,"),
+            (json!({"environment": ""}), "environment must be one of"),
+            (json!({"environment": 1}), "environment must be one of"),
+            (json!({"environment": null}), "environment must be one of"),
+            (json!({"environmentRotation": 180.5}), "environmentRotation must be a number from -180 to 180"),
+            (json!({"environmentRotation": "90"}), "environmentRotation must be a number from -180 to 180"),
+            (json!({"environmentIntensity": -1}), "environmentIntensity must be a number from 0 to 200"),
+            (json!({"environmentIntensity": 201}), "environmentIntensity must be a number from 0 to 200"),
+            (json!({"environmentIntensity": null}), "environmentIntensity must be a number from 0 to 200"),
+        ] {
+            let Err(e) = check_params(id, &bad) else { panic!("{id} takes {bad}") };
+            assert!(e.contains(why), "{id} {bad}: {e}");
+        }
+    }
+    for id in [CLASSIC_EXTRUDE, CLASSIC_ROTATE, crate::CLASSIC_REVOLVE] {
+        assert!(check_params(id, &json!({"environment": "night"})).is_err(), "{id}");
+    }
+}
+
+/// The default environment, given or left out, draws the same art, and so does a loaded value that
+/// is out of range or of the wrong kind.
+#[test]
+fn the_default_environment_draws_as_before() {
+    for id in TAKES {
+        for material in [json!({}), json!({"roughness": 0.2, "metallic": 1.0})] {
+            let mut given = studio();
+            given[MATERIAL] = material.clone();
+            let plain = art(id, json!({ MATERIAL: material.clone() }));
+            assert_eq!(art(id, given), plain, "{id} {material}");
+            for bad in [json!({"environment": "beach"}), json!({"environmentRotation": 900}), json!({"environmentIntensity": "50"})] {
+                let mut loaded = bad.clone();
+                loaded[MATERIAL] = material.clone();
+                assert_eq!(loaded_art(id, loaded), plain, "{id} {material} {bad}");
+            }
+        }
+    }
+}
+
+/// Each environment setting changes a reflecting surface, a chosen environment lights the default
+/// material too, and neither Shading off nor Ambient Light 0% shows one.
+#[test]
+fn a_chosen_environment_is_reflected_in_proportion_to_ambient_light() {
+    let metal = json!({"roughness": 0.2, "metallic": 1.0});
+    // Seen from straight in front, so a face toward the viewer reflects the light behind the viewer.
+    let front = |id: &str, settings: [&Value; 2]| {
+        let mut params = json!({"rotationX": 0, "rotationY": 0, "rotationZ": 0});
+        for (key, value) in settings.into_iter().filter_map(Value::as_object).flatten() {
+            params[key] = value.clone();
+        }
+        art(id, params)
+    };
+    let none = json!({});
+    for id in TAKES {
+        for changed in [json!({"environment": "sunset"}), json!({"environmentRotation": -90}), json!({"environmentIntensity": 20})] {
+            let polished = json!({ MATERIAL: metal });
+            assert_ne!(front(id, [&changed, &polished]), front(id, [&none, &polished]), "{id} {changed}");
+            assert!(screened(&front(id, [&changed, &none])) > 0, "{id} {changed} on the default material");
+            let unshaded = json!({"shade": false});
+            assert_eq!(front(id, [&changed, &unshaded]), front(id, [&none, &unshaded]), "{id} {changed} unshaded");
+            for unlit in [json!({ MATERIAL: metal, "ambient": 0 }), json!({"ambient": 0})] {
+                assert_eq!(front(id, [&changed, &unlit]), front(id, [&none, &unlit]), "{id} {changed} {unlit}");
+            }
+        }
+    }
+}
+
+/// Wireframe mode draws the same edges in every environment.
+#[test]
+fn an_environment_leaves_the_wireframe_as_it_is() {
+    for id in TAKES {
+        let mut params = if id == EXTRUDE { extrude_scene() } else { json!({}) };
+        params["render"] = json!({"mode": "wireframe"});
+        let plain = art(id, params.clone());
+        params["environment"] = json!("night");
+        assert_eq!(art(id, params), plain, "{id}");
+    }
+}
+
 /// A surface painted with a pattern draws no material highlight, so no highlight covers the gaps
 /// between the pattern's tiles.
 #[test]
 fn a_pattern_takes_no_material_highlight() {
     for id in TAKES {
         let mut n = square_node();
-        let paint = Paint::Pattern { pattern: "Dots".into(), xf: vectorcraft_geom::Affine::IDENTITY };
+        let paint = Paint::Pattern { pattern: "Dots".into(), xf: craft_geom::Affine::IDENTITY };
         n.appearance = Appearance::basic(paint, Paint::None, 0.0).into();
         n.appearance.effects.push(crate::new_effect(id, &json!({ MATERIAL: {"roughness": 0.3, "metallic": 0.0} })).unwrap_or_else(|| panic!("{id}")));
         let art = if id == crate::REVOLVE { crate::revolve_art(&n) } else { solid_art(&n) };

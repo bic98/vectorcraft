@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# App-owned GUI-only Nightly for Apple silicon, compile step only (no signing material):
+# App-owned GUI-only Nightly for macOS, compile step only (no signing material):
 #
-#   $DIST/vectorcraft-<version>-macos-aarch64-nightly.zip   VectorCraft Nightly.app, unsigned
+#   $DIST/vectorcraft-<version>-macos-$ARCH-nightly.zip   VectorCraft Nightly.app, unsigned
 #
-# Usage: packaging/macos/nightly.sh --arch aarch64
+# Usage: packaging/macos/nightly.sh --arch aarch64|x86_64 [--stage all|libraries|link|package|link-package]
+# --stage builds or packages a part of it (../build-stage.sh); the default does all of it.
 #
 # Required env (nightly-common.sh): VECTORCRAFT_BUILD_CHANNEL=nightly-v1, VECTORCRAFT_VERSION,
 # VECTORCRAFT_BUILD_SHA, VECTORCRAFT_BUILD_DATE, absolute CARGO_TARGET_DIR and DIST; CRAFT_FONTS_DIR optional.
@@ -13,26 +14,32 @@
 # runs on the signed bundle (nightly-verify.sh).
 set -euo pipefail
 ARCH=
+BUILD_STAGE=all
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --arch) [[ $# -ge 2 ]] || { echo 'missing --arch value' >&2; exit 2; }; ARCH="$2"; shift 2 ;;
-    -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+    --stage) [[ $# -ge 2 ]] || { echo 'missing --stage value' >&2; exit 2; }; BUILD_STAGE="$2"; shift 2 ;;
+    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
     *) echo "unsupported nightly argument: $1" >&2; exit 2 ;;
   esac
 done
-[[ "$ARCH" == aarch64 && "$(uname -s)" == Darwin && "$(uname -m)" == arm64 ]] || { echo 'only native macOS aarch64 nightly packaging is supported' >&2; exit 2; }
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=../nightly-common.sh
 . "$HERE/../nightly-common.sh"
 # shellcheck source=nightly-lib.sh
 . "$HERE/nightly-lib.sh"
+[[ "$(uname -s)" == Darwin && "$(uname -m)" == "$(mac_nightly_cpu "$ARCH")" ]] || {
+  echo 'nightly packaging needs a native macOS runner for --arch aarch64 or x86_64' >&2
+  exit 2
+}
 nightly_refuse_signing_env
-nightly_init macos "$ARCH" aarch64-apple-darwin
+nightly_init macos "$ARCH" "$ARCH-apple-darwin" "$BUILD_STAGE"
 # Keep in sync with LSMinimumSystemVersion in Info.plist.in (as package.sh).
 export MACOSX_DEPLOYMENT_TARGET=11.0
-OUTPUT="$DIST/vectorcraft-$VERSION-macos-aarch64-nightly.zip"
+OUTPUT="$DIST/vectorcraft-$VERSION-macos-$ARCH-nightly.zip"
 [[ ! -e "$OUTPUT" && ! -L "$OUTPUT" ]] || nightly_die 'refusing to replace an existing nightly archive'
 nightly_compile_gui
+if stage_ends_before_packaging; then exit 0; fi
 
 APP="$NIGHTLY_WORK/stage/$MAC_NIGHTLY_APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/docs"
@@ -47,7 +54,7 @@ cp "$HERE/Info.plist.in" "$NIGHTLY_WORK/Info.plist.in"
   --output "stage/$MAC_NIGHTLY_APP/Contents/Info.plist" --version "$VERSION" --source-commit "$VECTORCRAFT_BUILD_SHA")
 plutil -lint "$APP/Contents/Info.plist"
 printf 'APPL????' >"$APP/Contents/PkgInfo"
-mac_nightly_check_bundle "$NIGHTLY_WORK/stage" "$VERSION"
+mac_nightly_check_bundle "$NIGHTLY_WORK/stage" "$VERSION" "$ARCH"
 
 # No resource forks, extended attributes or ACLs: the Launcher restores none, so nothing may depend on them.
 ditto -c -k --norsrc --noextattr --noacl --keepParent "$APP" "$NIGHTLY_WORK/archive.zip"

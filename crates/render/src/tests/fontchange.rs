@@ -3,9 +3,9 @@
 
 use std::sync::{PoisonError, RwLock, RwLockReadGuard, RwLockWriteGuard};
 
+use craft_geom::{PathData, Point};
 use vectorcraft_doc::text::{CharStyle, TextKind, TextObject};
 use vectorcraft_doc::{Node, NodeKind};
-use vectorcraft_geom::{PathData, Point};
 
 use crate::*;
 
@@ -42,7 +42,7 @@ pub(crate) fn with_fonts_unchanged<T>(mut step: impl FnMut() -> T) -> T {
 }
 
 /// The bundled Source Serif 4 renamed `family` (as long as the original name).
-fn serif_as(family: &str) -> Vec<u8> {
+pub(crate) fn serif_as(family: &str) -> Vec<u8> {
     let mut data = include_bytes!("../../../../assets/fonts/SourceSerif4-Regular.ttf").to_vec();
     let utf16 = |s: &str| s.encode_utf16().flat_map(u16::to_be_bytes).collect::<Vec<u8>>();
     for (from, to) in [(utf16("Source Serif 4"), utf16(family)), (b"Source Serif 4".to_vec(), family.as_bytes().to_vec())] {
@@ -73,6 +73,30 @@ fn type_redraws_when_its_font_becomes_available() {
     let after = r.render(&d, 300, 150, Affine::IDENTITY, &opts).pixels;
     assert_ne!(before, after, "drawn in the font that arrived");
     assert_eq!(after, Renderer::new().render(&d, 300, 150, Affine::IDENTITY, &opts).pixels, "as a new renderer draws it");
+}
+
+/// Cached cull bounds measure type again when its font becomes available.
+#[test]
+fn type_bounds_change_when_its_font_becomes_available() {
+    let _adding = adding_fonts();
+    const FAMILY: &str = "Bounds Serif 4";
+    let mut d = Document::new(300.0, 150.0);
+    let style = CharStyle { size: 60.0, font_family: FAMILY.into(), ..Default::default() };
+    let n = Arc::new(Node::new(d.alloc_id(), NodeKind::Text(Box::new(TextObject::point(Point::new(10.0, 100.0), "Hamburg", style)))));
+    let symbols = d.symbol_boxes();
+    let (mut r, before) = with_fonts_unchanged(|| {
+        let mut r = Renderer::new();
+        r.check_symbols(&d);
+        let before = r.bounds_of(&symbols, &n).unwrap();
+        (r, before)
+    });
+    let inputs = vectorcraft_text::layout_inputs();
+    assert!(vectorcraft_text::FontDb::global().add_font(serif_as(FAMILY)) > 0);
+    assert_ne!(vectorcraft_text::layout_inputs(), inputs, "adding the font changes the layout inputs");
+    r.check_symbols(&d);
+    let after = r.bounds_of(&symbols, &n).unwrap();
+    assert_ne!(before, after, "the cached bounds change with the glyphs");
+    assert_eq!(after, Renderer::new().bounds_of(&symbols, &n).unwrap(), "the bounds match a fresh measurement");
 }
 
 /// Same serialized text and node ids are not the same glyph geometry when each document owns
@@ -149,6 +173,65 @@ fn type_with_raster_effects_redraws_when_its_font_becomes_available() {
     assert_eq!(after, Renderer::new().render(&d, 300, 150, Affine::IDENTITY, &opts).pixels, "as a new renderer draws it");
 }
 
+/// Feather and Inner Glow clip type to the glyphs of a font that becomes available, whether the
+/// type is drawn between pixels or on whole ones: the art they clip to is made again with the font.
+#[test]
+fn effects_clip_type_to_a_font_that_becomes_available() {
+    let _adding = adding_fonts();
+    const FAMILY: &str = "Feather Serif4";
+    let mut d = Document::new(300.0, 150.0);
+    let l = d.layers[0].id;
+    let effects = [("stylize.feather", serde_json::json!({"radius": 1})), ("stylize.innerGlow", serde_json::json!({"color": "#ff0000", "blur": 2}))];
+    for (i, (id, params)) in effects.into_iter().enumerate() {
+        let style = CharStyle { size: 50.0, font_family: FAMILY.into(), ..Default::default() };
+        let mut n = Node::new(d.alloc_id(), NodeKind::Text(Box::new(TextObject::point(Point::new(10.3, 60.4 + 70.0 * i as f64), "Hamburg", style))));
+        n.appearance.effects.push(vectorcraft_doc::Effect { id: id.into(), params, visible: true });
+        d.insert(Some(l), i, n).unwrap();
+    }
+    let mut kept = [AntiAlias::Art, AntiAlias::Type].map(|anti_alias| {
+        let opts = RenderOptions { background: Some([255, 255, 255, 255]), anti_alias, ..Default::default() };
+        let mut r = Renderer::new();
+        let before = r.render(&d, 300, 150, Affine::IDENTITY, &opts).pixels;
+        (opts, r, before)
+    });
+    assert!(vectorcraft_text::FontDb::global().add_font(serif_as(FAMILY)) > 0);
+    for (opts, r, before) in &mut kept {
+        let after = r.render(&d, 300, 150, Affine::IDENTITY, opts).pixels;
+        assert_ne!(*before, after, "{:?}: drawn in the font that arrived", opts.anti_alias);
+        assert_eq!(after, Renderer::new().render(&d, 300, 150, Affine::IDENTITY, opts).pixels, "{:?}: as a new renderer draws it", opts.anti_alias);
+    }
+}
+
+/// A clip group whose clipping path is type clips to the glyphs of a font that becomes available.
+/// The type paints nothing, so only the region it clips to shows.
+#[test]
+fn a_clipping_path_of_type_clips_to_a_font_that_becomes_available() {
+    use vectorcraft_color::{Color, Paint};
+
+    let _adding = adding_fonts();
+    const FAMILY: &str = "Region Serif 4";
+    let mut d = Document::new(300.0, 150.0);
+    let style = CharStyle { size: 60.0, font_family: FAMILY.into(), fill: Paint::None, ..Default::default() };
+    let type_path = Node::new(d.alloc_id(), NodeKind::Text(Box::new(TextObject::point(Point::new(10.0, 100.0), "Hamburg", style))));
+    let page = craft_geom::shapes::rectangle(Rect::new(0.0, 0.0, 300.0, 150.0));
+    let art = Node::path(d.alloc_id(), page, vectorcraft_doc::Appearance::basic(Paint::solid(Color::BLACK), Paint::None, 0.0));
+    let group = Node::new(d.alloc_id(), NodeKind::Group { children: vec![Arc::new(type_path), Arc::new(art)], clip: true });
+    let l = d.layers[0].id;
+    d.insert(Some(l), 0, group).unwrap();
+    let mut kept = [AntiAlias::Art, AntiAlias::Type].map(|anti_alias| {
+        let opts = RenderOptions { background: Some([255, 255, 255, 255]), anti_alias, ..Default::default() };
+        let mut r = Renderer::new();
+        let before = r.render(&d, 300, 150, Affine::IDENTITY, &opts).pixels;
+        (opts, r, before)
+    });
+    assert!(vectorcraft_text::FontDb::global().add_font(serif_as(FAMILY)) > 0);
+    for (opts, r, before) in &mut kept {
+        let after = r.render(&d, 300, 150, Affine::IDENTITY, opts).pixels;
+        assert_ne!(*before, after, "{:?}: clipped to the font that arrived", opts.anti_alias);
+        assert_eq!(after, Renderer::new().render(&d, 300, 150, Affine::IDENTITY, opts).pixels, "{:?}: as a new renderer draws it", opts.anti_alias);
+    }
+}
+
 /// Type with Variable Font settings is drawn in a face of their own, which is not a substitute:
 /// Document Setup's highlight of substituted glyphs leaves it alone, and so does Highlight
 /// Alternate Glyphs.
@@ -173,7 +256,7 @@ fn characters_before_an_open_path_are_not_highlighted() {
     let _steady = fonts_steady();
     let style = CharStyle { size: 20.0, font_family: "No Such Family 5932".into(), ..Default::default() };
     let mut t = TextObject::point(Point::ZERO, "MMMM", style);
-    let mut line = vectorcraft_geom::BezPath::new();
+    let mut line = craft_geom::BezPath::new();
     line.move_to((0.0, 50.0));
     line.line_to((500.0, 50.0));
     t.kind = TextKind::OnPath { path: PathData::from_bezpath(&line), start: 0.0, end: None };

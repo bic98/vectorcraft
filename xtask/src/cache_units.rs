@@ -3,14 +3,13 @@
 //! In a gate leg that saves the dependency cache, craft-common-actions' `rust-cache` action names a
 //! file in `CRAFT_CACHE_UNITS`, and its `cache-trim` action deletes every build unit of the target
 //! directory that the file does not name before the entry is saved. Cargo prints a JSON message for
-//! every unit a build compiled or found fresh. The builds of `cargo xtask ci archive` append those
+//! every unit a build compiled or found fresh. The build of `cargo xtask ci group` appends those
 //! messages to the file, so the saved entry holds this build and no older builds of updated
-//! dependencies. Without `CRAFT_CACHE_UNITS` the commands run as they always have.
+//! dependencies. Without `CRAFT_CACHE_UNITS` the command runs as it always has.
 //!
-//! The trim keeps an unrecorded unit that was built during the job, so the integration tests'
-//! builds, which stay out of the record, would put their executables in the entry. `ci archive`
-//! collects those units with [`run_unrecorded`] and deletes them with [`drop_units`] once the
-//! archives are written.
+//! The trim keeps an unrecorded unit that was built during the job, and names it in a warning.
+//! The build records every unit except the integration test executables ([`run_split`]).
+//! `ci group <group> clean` deletes those with [`drop_kept_units`] once the group's tests have run.
 
 use std::collections::HashSet;
 use std::fs::OpenOptions;
@@ -64,36 +63,55 @@ fn no_separator(cmd: &Command, what: &str) -> Result<(), String> {
     if cmd.get_args().any(|a| a == "--") { Err(format!("{what}: a recorded build takes no `--` arguments")) } else { Ok(()) }
 }
 
-/// Runs `cmd`, a cargo build shown as `what` whose units stay out of the record, which must exit
-/// successfully. When this leg saves the cache, it returns the unit directories of the integration
-/// test executables the build compiled or found fresh, for [`drop_units`]; otherwise none.
-pub fn run_unrecorded(cmd: Command, what: &str) -> Result<Vec<PathBuf>, String> {
-    if file().is_none() {
-        crate::run(cmd, what)?;
-        return Ok(Vec::new());
+/// Runs `cmd`, a cargo build shown as `what` that also builds integration tests, which must exit
+/// successfully. When this leg saves the cache, it appends Cargo's messages to the record, except
+/// those of the integration test executables, and returns those executables' unit directories for
+/// [`drop_units`]; otherwise it returns none. The other units the build compiled or found fresh
+/// (the binaries the integration tests run, and the libraries they link) are in the record.
+pub fn run_split(cmd: Command, what: &str) -> Result<Vec<PathBuf>, String> {
+    match file() {
+        Some(file) => run_split_recorded(cmd, what, &file),
+        None => crate::run(cmd, what).map(|()| Vec::new()),
     }
-    let mut messages = Vec::new();
-    run_routed(cmd, what, &mut messages, "reading the build messages")?;
-    Ok(integration_units(&messages))
 }
 
-/// The unit directory of each integration test executable that Cargo's `messages` name, or the
-/// executable itself when it lies in no unit directory.
-fn integration_units(messages: &[u8]) -> Vec<PathBuf> {
+/// [`run_split`] with the record in `file`.
+fn run_split_recorded(cmd: Command, what: &str, file: &Path) -> Result<Vec<PathBuf>, String> {
+    let mut messages = Vec::new();
+    run_routed(cmd, what, &mut messages, "reading the build messages")?;
+    let mut record = OpenOptions::new().create(true).append(true).open(file).map_err(|e| format!("{}: {e}", file.display()))?;
+    split_messages(&messages, &mut record).map_err(|e| format!("{what}: recording the build units in {}: {e}", file.display()))
+}
+
+/// Writes each of Cargo's `messages` to `record`, except those of integration test executables,
+/// and returns the unit directory of each such executable, or the executable itself when it lies
+/// in no unit directory.
+fn split_messages(messages: &[u8], record: &mut impl Write) -> std::io::Result<Vec<PathBuf>> {
     let mut units = Vec::new();
-    for line in messages.split(|b| *b == b'\n') {
+    for line in messages.split(|b| *b == b'\n').filter(|l| !l.is_empty()) {
         let Ok(m) = serde_json::from_slice::<serde_json::Value>(line) else { continue };
         let integration = m["reason"] == "compiler-artifact"
             && m["profile"]["test"] == true
             && m["target"]["kind"].as_array().is_some_and(|k| k.iter().any(|k| k == "test"));
-        let Some(exe) = m["executable"].as_str().filter(|_| integration) else { continue };
+        let Some(exe) = m["executable"].as_str().filter(|_| integration) else {
+            record.write_all(line)?;
+            record.write_all(b"\n")?;
+            continue;
+        };
         let exe = Path::new(exe);
         let unit = unit_of(exe).unwrap_or(exe).to_path_buf();
         if !units.contains(&unit) {
             units.push(unit);
         }
     }
-    units
+    record.flush()?;
+    Ok(units)
+}
+
+/// The unit directories [`split_messages`] returns for `messages`.
+#[cfg(test)]
+fn integration_units(messages: &[u8]) -> Vec<PathBuf> {
+    split_messages(messages, &mut std::io::sink()).unwrap_or_default()
 }
 
 /// The `<profile>/build/<package>/<hash>` directory `path` lies in, as actions/cache-trim finds it.
@@ -104,13 +122,50 @@ fn unit_of(path: &Path) -> Option<&Path> {
     })
 }
 
-/// Deletes `units` ([`run_unrecorded`]) from the target directory before the cache is saved, except
-/// those the record names. Nothing later in the build job runs the integration tests' executables:
-/// the shards run them from their archives. A unit that cannot be deleted is named in a warning and
-/// stays in the entry.
-pub fn drop_units(units: &[PathBuf]) {
+/// Deletes `units` ([`run_split`]) from the target directory before the cache is saved, except
+/// those the record names. Nothing later in the job runs the integration tests' executables. A unit
+/// that cannot be deleted is named in a warning and stays in the entry.
+fn drop_units(units: &[PathBuf]) {
     if let Some(record) = file().filter(|_| !units.is_empty()) {
         drop_units_in(units, &record);
+    }
+}
+
+/// The file beside `record` that lists the units a later command of the job deletes, one on a line.
+fn later_file(record: &Path) -> PathBuf {
+    record.with_extension("later")
+}
+
+/// Lists `units` for [`drop_kept_units`], for a job that runs the integration tests in a command
+/// after the one that builds them.
+pub fn keep_units(units: &[PathBuf]) -> Result<(), String> {
+    file().map_or(Ok(()), |record| keep_units_in(units, &record))
+}
+
+/// [`keep_units`] with the record in `record`.
+fn keep_units_in(units: &[PathBuf], record: &Path) -> Result<(), String> {
+    let list = later_file(record);
+    let lines: String = units.iter().map(|u| format!("{}\n", u.display())).collect();
+    std::fs::write(&list, lines).map_err(|e| format!("{}: {e}", list.display()))
+}
+
+/// [`drop_units`] for the units that [`keep_units`] listed in this job.
+pub fn drop_kept_units() {
+    if let Some(record) = file() {
+        drop_units(&kept_units(&record));
+    }
+}
+
+/// The units [`keep_units_in`] listed beside `record`. A list that cannot be read is named in a
+/// warning, and its units stay in the entry.
+fn kept_units(record: &Path) -> Vec<PathBuf> {
+    let list = later_file(record);
+    match std::fs::read_to_string(&list) {
+        Ok(text) => text.lines().map(PathBuf::from).collect(),
+        Err(e) => {
+            println!("::warning::cache units: {}: {e}; the integration test executables stay in the cache entry", list.display());
+            Vec::new()
+        }
     }
 }
 
@@ -119,7 +174,7 @@ fn drop_units_in(units: &[PathBuf], record: &Path) -> usize {
     let recorded = match std::fs::read_to_string(record) {
         Ok(text) => recorded_units(&text),
         Err(e) => {
-            println!("::warning::ci archive: {}: {e}; the integration test executables stay in the cache entry", record.display());
+            println!("::warning::cache units: {}: {e}; the integration test executables stay in the cache entry", record.display());
             return 0;
         }
     };
@@ -129,10 +184,10 @@ fn drop_units_in(units: &[PathBuf], record: &Path) -> usize {
         match removed {
             Ok(()) => dropped += 1,
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
-            Err(e) => println!("::warning::ci archive: could not delete {}: {e}; it stays in the cache entry", unit.display()),
+            Err(e) => println!("::warning::cache units: could not delete {}: {e}; it stays in the cache entry", unit.display()),
         }
     }
-    eprintln!("ci archive: deleted {dropped} integration test units, which the cache entry does not keep");
+    eprintln!("cache units: deleted {dropped} integration test units, which the cache entry does not keep");
     dropped
 }
 
@@ -279,6 +334,22 @@ mod tests {
     }
 
     #[test]
+    fn the_units_a_build_step_lists_are_the_ones_a_later_step_drops() {
+        let dir = tempfile::tempdir().unwrap();
+        let record = dir.path().join("units.jsonl");
+        // Without a build in the job there is no list.
+        assert!(kept_units(&record).is_empty());
+        let units = [PathBuf::from("/w/target/debug/build/a b/0123456789abcdef"), PathBuf::from("/w/target/debug/deps/it-1")];
+        keep_units_in(&units, &record).unwrap();
+        assert_eq!(kept_units(&record), units);
+        // A second build replaces the list, and the record itself is not touched.
+        keep_units_in(&units[1..], &record).unwrap();
+        assert_eq!(kept_units(&record), units[1..]);
+        assert!(!record.exists());
+        assert!(keep_units_in(&units, &dir.path().join("absent/units.jsonl")).unwrap_err().contains("absent"));
+    }
+
+    #[test]
     fn dropping_units_keeps_the_ones_the_record_names() {
         let dir = std::env::temp_dir().join(format!("xtask-cache-units-drop-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
@@ -301,7 +372,20 @@ mod tests {
     }
 
     #[test]
-    fn a_real_integration_test_build_is_dropped_and_the_record_kept() {
+    fn split_messages_record_everything_but_the_integration_test_executables() {
+        let it = "/t/debug/build/fixture/0123456789abcdef/out/it-0123456789abcdef";
+        let bin = artifact("bin", false, Some("/t/debug/build/fixture/2222222222222222/out/fixture"), &[]);
+        let harness = artifact("lib", true, Some("/t/debug/build/fixture/fedcba9876543210/out/fixture-fedcba9876543210"), &[]);
+        let finished = serde_json::json!({ "reason": "build-finished", "success": true }).to_string();
+        let messages = [artifact("test", true, Some(it), &[it]), bin.clone(), harness.clone(), finished.clone()].join("\n");
+        let mut record = Vec::new();
+        let units = split_messages(messages.as_bytes(), &mut record).unwrap();
+        assert_eq!(units, [PathBuf::from("/t/debug/build/fixture/0123456789abcdef")]);
+        assert_eq!(String::from_utf8(record).unwrap(), format!("{bin}\n{harness}\n{finished}\n"));
+    }
+
+    #[test]
+    fn a_real_test_build_records_the_binary_its_integration_tests_run_and_drops_their_executables() {
         let dir = std::env::temp_dir().join(format!("xtask-cache-units-it-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(dir.join("src")).unwrap();
@@ -309,29 +393,39 @@ mod tests {
         std::fs::write(dir.join("Cargo.toml"), "[package]\nname = \"cache-unit-it\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[workspace]\n")
             .unwrap();
         std::fs::write(dir.join("src/lib.rs"), "pub fn one() -> u32 { 1 }\n#[test]\nfn unit() {}\n").unwrap();
-        std::fs::write(dir.join("tests/it.rs"), "#[test]\nfn it() { assert_eq!(cache_unit_it::one(), 1); }\n").unwrap();
-        let build = |args: &[&str]| {
-            let mut c = crate::cargo();
-            c.current_dir(&dir)
-                .env("CARGO_TARGET_DIR", dir.join("target"))
-                .env("CARGO_BUILD_BUILD_DIR", dir.join("target"))
-                .env("CARGO_NET_OFFLINE", "true")
-                .args(args);
-            c
-        };
+        std::fs::write(dir.join("src/main.rs"), "fn main() { println!(\"{}\", cache_unit_it::one()); }\n").unwrap();
+        // The integration test runs the package's binary, so Cargo builds the binary itself as well.
+        std::fs::write(
+            dir.join("tests/it.rs"),
+            "#[test]\nfn it() { assert!(std::path::Path::new(env!(\"CARGO_BIN_EXE_cache-unit-it\")).is_file()); }\n",
+        )
+        .unwrap();
+        let mut c = crate::cargo();
+        c.current_dir(&dir)
+            .env("CARGO_TARGET_DIR", dir.join("target"))
+            .env("CARGO_BUILD_BUILD_DIR", dir.join("target"))
+            .env("CARGO_NET_OFFLINE", "true")
+            .args(["test", "--lib", "--bins", "--tests", "--no-run"]);
         let record = dir.join("units.jsonl");
-        run_recorded(build(&["test", "--lib", "--no-run"]), "cargo test --lib --no-run", &record).unwrap();
-        let mut messages = Vec::new();
-        run_routed(build(&["test", "--test", "*", "--no-run"]), "cargo test --test '*' --no-run", &mut messages, "reading").unwrap();
-        let executable = |m: &serde_json::Value| m["executable"].as_str().map(PathBuf::from);
-        let parsed: Vec<serde_json::Value> = messages.split(|b| *b == b'\n').filter_map(|l| serde_json::from_slice(l).ok()).collect();
-        let it = parsed.iter().find(|m| m["target"]["name"] == "it").and_then(executable).unwrap();
-        let record_text = std::fs::read_to_string(&record).unwrap();
-        let harness = record_text.lines().map(|l| serde_json::from_str::<serde_json::Value>(l).unwrap()).find_map(|m| executable(&m)).unwrap();
-        assert!(it.is_file() && harness.is_file());
-        assert_eq!(drop_units_in(&integration_units(&messages), &record), 1);
+        let units = run_split_recorded(c, "cargo test --lib --bins --tests --no-run", &record).unwrap();
+        let messages: Vec<serde_json::Value> =
+            std::fs::read_to_string(&record).unwrap().lines().map(|line| serde_json::from_str(line).unwrap()).collect();
+        let executable = |m: &&serde_json::Value| m["executable"].as_str().map(PathBuf::from);
+        let built = |kind: &str, test: bool| {
+            messages
+                .iter()
+                .filter(|m| m["target"]["kind"][0] == kind && m["profile"]["test"] == test)
+                .find_map(|m| executable(&m))
+                .unwrap_or_else(|| panic!("no recorded {kind} executable (test {test})"))
+        };
+        let (binary, harness) = (built("bin", false), built("lib", true));
+        assert!(messages.iter().all(|m| m["target"]["kind"][0] != "test"), "an integration test is in the record");
+        let [it] = units.as_slice() else { panic!("{units:?}") };
+        assert!(it.exists() && binary.is_file() && harness.is_file());
+        assert!(!recorded_units(&std::fs::read_to_string(&record).unwrap()).contains(it));
+        assert_eq!(drop_units_in(&units, &record), 1);
         assert!(!it.exists(), "{}", it.display());
-        assert!(harness.is_file(), "{}", harness.display());
+        assert!(binary.is_file() && harness.is_file());
         std::fs::remove_dir_all(dir).unwrap();
     }
 }

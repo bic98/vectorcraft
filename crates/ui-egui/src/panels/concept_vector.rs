@@ -30,11 +30,13 @@ use craft::ui::list::{ThumbAspect, ThumbSize};
 use craft::ui::text::TextField;
 use egui::{Color32, Pos2, Rect, Ui, vec2};
 use serde_json::{Value, json};
+use vectorcraft_color::cms;
 use vectorcraft_doc::cancel::CancelToken;
 use vectorcraft_engine::cmd::conceptvector::{ConceptRun, PartRun, provider_error};
 use vectorcraft_engine::concept_vector::{MAX_STYLES, ProviderError, Variation, offline};
 
 use crate::VectorcraftApp;
+use crate::field_grid::halves;
 
 pub const ID: &str = "conceptVector";
 
@@ -351,6 +353,7 @@ fn finish(app: &mut VectorcraftApp, token: &CancelToken, done: Option<Done>) {
 fn show_job(app: &mut VectorcraftApp, job: &Value) {
     let Some(id) = job["job"].as_u64() else { return };
     let Some(doc) = app.session.concept_job_doc(id) else { return };
+    let Some(made_in) = app.session.concept_job_cms(id) else { return };
     let Some((variations, (w, h))) = app.session.concept_variations(id) else { return };
     let listed = job["variations"].as_array().map(Vec::as_slice).unwrap_or_default();
     let label_of = |style: &str| listed.iter().find(|v| v["style"] == style).and_then(|v| v["label"].as_str());
@@ -358,7 +361,8 @@ fn show_job(app: &mut VectorcraftApp, job: &Value) {
         .iter()
         .map(|v| {
             let label = label_of(&v.style).map_or_else(|| v.style.clone(), str::to_string);
-            Preview { key: preview_key(id, &v.style), ..preview(v, label, (w, h)) }
+            let drawn = cms::with_active(Arc::clone(&made_in), || preview(v, label, (w, h)));
+            Preview { key: preview_key(id, &v.style), ..drawn }
         })
         .collect();
     let picked = previews.iter().map(|p| p.style.clone()).collect();
@@ -501,8 +505,8 @@ fn stroke_rings(img: &mut egui::ColorImage, rings: &[Vec<Pos2>], width: f32, col
 
 /// `path`'s elements, made as they are taken, so that taking the first few of a long path does
 /// not convert the rest.
-fn elements(path: &vectorcraft_geom::PathData) -> impl Iterator<Item = vectorcraft_geom::PathEl> + '_ {
-    use vectorcraft_geom::PathEl;
+fn elements(path: &craft_geom::PathData) -> impl Iterator<Item = craft_geom::PathEl> + '_ {
+    use craft_geom::PathEl;
     path.subpaths.iter().filter_map(|sp| sp.anchors.first().map(|first| (sp, first.p))).flat_map(|(sp, start)| {
         let segments = (0..sp.segment_count()).map(move |i| {
             let c = sp.segment(i);
@@ -515,27 +519,35 @@ fn elements(path: &vectorcraft_geom::PathData) -> impl Iterator<Item = vectorcra
 /// `els` until no point is `left` to take, checked as each element is taken; a closing element
 /// still closes its ring.
 fn within_budget<'a>(
-    els: impl Iterator<Item = vectorcraft_geom::PathEl> + 'a,
+    els: impl Iterator<Item = craft_geom::PathEl> + 'a,
     left: &'a std::cell::Cell<usize>,
-) -> impl Iterator<Item = vectorcraft_geom::PathEl> + 'a {
-    els.take_while(move |el| left.get() > 0 || matches!(el, vectorcraft_geom::PathEl::ClosePath))
+) -> impl Iterator<Item = craft_geom::PathEl> + 'a {
+    els.take_while(move |el| left.get() > 0 || matches!(el, craft_geom::PathEl::ClosePath))
 }
 
 /// How many elements [`elements`] makes of `path`.
-fn element_count(path: &vectorcraft_geom::PathData) -> usize {
+fn element_count(path: &craft_geom::PathData) -> usize {
     path.subpaths.iter().filter(|sp| !sp.anchors.is_empty()).map(|sp| 1 + sp.segment_count() + usize::from(sp.closed)).sum()
 }
 
 /// Variation `v` of an image `size` pixels big: its paths painted in order, each path's fill and
 /// then its stroke, stopping after [`PREVIEW_POINTS`] points in all, and whether that left part of
-/// it out ([`Preview::cut`]).
+/// it out ([`Preview::cut`]). Working RGB colors ([`Variation::working_rgb`]) are shown through the
+/// active color settings.
 fn preview(v: &Variation, label: String, size: (u32, u32)) -> Preview {
     let (w, h) = (f64::from(size.0.max(1)), f64::from(size.1.max(1)));
     let aspect = (w / h) as f32;
     let mut image = egui::ColorImage::filled(image_size(aspect), PAPER);
     let left = std::cell::Cell::new(PREVIEW_POINTS);
-    let at = |q: vectorcraft_geom::Point| Pos2::new((q.x / w) as f32, (q.y / h) as f32);
-    let rgb = |[r, g, b]: [u8; 3]| Color32::from_rgb(r, g, b);
+    let at = |q: craft_geom::Point| Pos2::new((q.x / w) as f32, (q.y / h) as f32);
+    let working = v.working_rgb.then(cms::active);
+    let rgb = |c: [u8; 3]| {
+        let [r, g, b] = working.as_ref().map_or(c, |cms| {
+            let shown = cms.rgb_to_srgb(c.map(|v| f32::from(v) / 255.0));
+            shown.map(|v| (v.clamp(0.0, 1.0) * 255.0).round() as u8)
+        });
+        Color32::from_rgb(r, g, b)
+    };
     let cut = std::cell::Cell::new(false);
     for p in &v.paths {
         if left.get() == 0 {
@@ -549,17 +561,17 @@ fn preview(v: &Variation, label: String, size: (u32, u32)) -> Preview {
         let els = within_budget(elements(&p.path), &left).inspect(|_| taken.set(taken.get() + 1));
         // `flatten` takes an element only after the points of the one before, and makes a bounded
         // number of each curve, so the elements past the points left are neither made nor flattened.
-        vectorcraft_geom::flatten(els, (w.max(h) / 400.0).max(0.25), |el| {
+        craft_geom::flatten(els, (w.max(h) / 400.0).max(0.25), |el| {
             let q = match el {
-                vectorcraft_geom::PathEl::MoveTo(q) => {
+                craft_geom::PathEl::MoveTo(q) => {
                     if ring.len() > 1 {
                         rings.push(std::mem::take(&mut ring));
                     }
                     ring.clear();
                     q
                 }
-                vectorcraft_geom::PathEl::LineTo(q) => q,
-                vectorcraft_geom::PathEl::ClosePath => {
+                craft_geom::PathEl::LineTo(q) => q,
+                craft_geom::PathEl::ClosePath => {
                     if let Some(first) = ring.first().copied() {
                         ring.push(first);
                     }
@@ -613,7 +625,7 @@ fn style_name(label: &str) -> &str {
 /// its style.
 fn draw_preview(ui: &mut Ui, p: &Preview) {
     let image = || p.image.clone();
-    Picture::new(style_name(&p.label).to_string(), p.key, &image)
+    Picture::new(style_name(&p.label).to_string(), p.key, image)
         .aspect(ThumbAspect::from_ratio(p.aspect))
         .extent(PictureSize::Thumb(ThumbSize::Large))
         .show(ui);
@@ -630,14 +642,16 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
         Text::new(format!("{count} / {MAX_STYLES}")).show(ui);
     });
     let mut toggled = None;
-    for s in &offline::STYLES {
-        let on = app.concept_runs.styles.iter().any(|id| id == s.id);
-        let allowed = on || count < MAX_STYLES;
-        let picked = Checkbox::new(Bind::given(on)).label(style_name(s.label)).id_salt(("concept-style", s.id)).enabled(allowed).show(ui);
-        if let Some(next) = picked.value().copied().filter(|next| *next != on) {
-            toggled = Some((s.id, next));
+    halves(ui, "concept-styles", |ui| {
+        for s in &offline::STYLES {
+            let on = app.concept_runs.styles.iter().any(|id| id == s.id);
+            let allowed = on || count < MAX_STYLES;
+            let picked = Checkbox::new(Bind::given(on)).label(style_name(s.label)).id_salt(("concept-style", s.id)).enabled(allowed).show(ui);
+            if let Some(next) = picked.value().copied().filter(|next| *next != on) {
+                toggled = Some((s.id, next));
+            }
         }
-    }
+    });
     if let Some((id, on)) = toggled {
         let styles = &mut app.concept_runs.styles;
         styles.retain(|s| s != id);

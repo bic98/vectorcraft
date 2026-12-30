@@ -1,7 +1,7 @@
 //! Rendering helpers and image comparison with a perceptual tolerance.
 
+use craft_geom::{Affine, Rect};
 use vectorcraft_doc::Document;
-use vectorcraft_geom::{Affine, Rect};
 use vectorcraft_render::{RenderOptions, Rendered, Renderer};
 
 /// A straight-alpha RGBA8 image.
@@ -66,6 +66,12 @@ pub fn render_region(doc: &Document, r: Rect, scale: f64) -> Image {
 /// Render the first artboard at 1 px/pt on white.
 pub fn render_artboard(doc: &Document) -> Image {
     render_region(doc, doc.artboards[0].rect, 1.0)
+}
+
+/// Render the first artboard at 1 px/pt on white with overprint preview.
+pub fn render_artboard_overprints(doc: &Document) -> Image {
+    let opts = RenderOptions { background: Some([255, 255, 255, 255]), skip_templates: true, overprint_preview: true, ..Default::default() };
+    Image::from_rendered(&Renderer::new().render_region_with(doc, doc.artboards[0].rect, 1.0, &opts))
 }
 
 /// Render `w`×`h` pixels with an identity view (doc points = pixels) on white.

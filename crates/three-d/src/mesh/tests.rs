@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use vectorcraft_geom::{BezPath, FillRule, PathData, Rect};
+use craft_geom::{BezPath, FillRule, PathData, Rect};
 
 use super::*;
 use crate::{Bevel, BevelShape, Edge};
@@ -657,7 +657,8 @@ fn an_edge_that_crosses_another_contour_faces_the_hole_only_where_it_walls_it() 
         let walls = wall_directions(&m, radius);
         assert!(walls.iter().any(|s| *s > 0.0) && walls.iter().any(|s| *s < 0.0), "both ways at {radius}");
     }
-    assert!(wall_directions(&m, 150.0).iter().all(|s| *s > 0.0), "the second square's far edge faces out");
+    let far = wall_directions(&m, 150.0);
+    assert!(!far.is_empty() && far.iter().all(|s| *s > 0.0), "the second square's far edge faces out");
 }
 
 #[test]
@@ -801,13 +802,13 @@ fn inflated_solids_and_their_meshes_match_the_two_built_apart() {
     let mut b = BezPath::new();
     square(&mut b, 200.0, 20.0, 60.0, false);
     let (box_, _) = shape(&b);
-    let ring: Vec<vectorcraft_geom::Point> = (0..600)
+    let ring: Vec<craft_geom::Point> = (0..600)
         .map(|k| {
             let (s, c) = (k as f64 * std::f64::consts::TAU / 600.0).sin_cos();
-            vectorcraft_geom::Point::new(100.0 + 90.0 * c, 100.0 + 90.0 * s)
+            craft_geom::Point::new(100.0 + 90.0 * c, 100.0 + 90.0 * s)
         })
         .collect();
-    let ring = PathData::single(vectorcraft_geom::SubPath::polyline(&ring, true));
+    let ring = PathData::single(craft_geom::SubPath::polyline(&ring, true));
     let sets = [vec![(&star, FillRule::NonZero), (&box_, FillRule::NonZero), (&star, FillRule::EvenOdd)], vec![(&ring, FillRule::NonZero)]];
     let bounds = Rect::new(0.0, 0.0, 280.0, 200.0);
     let options = [

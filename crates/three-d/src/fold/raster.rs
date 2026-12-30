@@ -5,7 +5,7 @@
 //! print is drawn without seams under perspective. With perspective, each panel is cut at a near
 //! plane in front of the eye before it is projected.
 
-use vectorcraft_geom::{Point, Rect};
+use craft_geom::{Point, Rect};
 
 use super::pose::{Folded, polygon};
 use super::{Blank, Panel};
@@ -270,7 +270,7 @@ struct Mapped {
 impl Mapped {
     fn flat_at(&self, x: f64, y: f64) -> Option<(f64, f64)> {
         let [u, v, w] = mul(&self.inverse, [x, y, 1.0]);
-        (w > 0.0 && w.is_finite()).then(|| (u / w, v / w)).filter(|(u, v)| u.is_finite() && v.is_finite())
+        (w > 0.0 && w.is_finite()).then_some((u / w, v / w)).filter(|(u, v)| u.is_finite() && v.is_finite())
     }
 }
 

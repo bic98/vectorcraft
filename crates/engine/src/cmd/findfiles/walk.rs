@@ -42,6 +42,11 @@ pub trait Visitor: Send + Sync {
     }
     /// The wanted items (indexes below the search's item count) the file at `path` is.
     fn items(&self, path: &Path) -> Vec<usize>;
+    /// [`Self::items`], for a visitor that takes long over a large file: it may give up once `stop` says
+    /// that the search ended or its time is up.
+    fn items_until(&self, path: &Path, _stop: &dyn Fn() -> bool) -> Vec<usize> {
+        self.items(path)
+    }
 }
 
 /// The caps on a search.
@@ -108,6 +113,8 @@ pub struct Progress {
     /// Folders not entered (other apps', the system's, hidden ones, ones too deep, ones whose
     /// contents aren't on the disk, ones whose names can't be read).
     pub skipped: u64,
+    /// Those of [`Self::skipped`] not entered only because they are deeper than [`Limits::depth`].
+    pub deep: u64,
     /// Folders and files that couldn't be read.
     pub unreadable: u64,
     /// How long it ran, or has been running.
@@ -213,16 +220,15 @@ impl Pool {
 /// The threads of every search.
 static POOL: Pool = Pool::new(MAX_LIVE);
 
-/// The walker threads for a search: the logical CPUs less one and less the renderer's threads,
-/// from 2 to 8.
+/// The walker threads for a search: the logical CPUs the process may use, less one and less the
+/// renderer's threads, counting at most half the CPUs for the renderer; from 2 to 8.
 pub fn threads() -> usize {
-    let cpus = std::thread::available_parallelism().map_or(2, std::num::NonZero::get);
-    threads_for(cpus, usize::from(vectorcraft_render::default_threads()))
+    threads_for(vectorcraft_render::usable_threads(), usize::from(vectorcraft_render::default_threads()))
 }
 
 /// [`threads`] on `cpus` logical CPUs with `render` renderer threads.
 pub(crate) fn threads_for(cpus: usize, render: usize) -> usize {
-    cpus.saturating_sub(1 + render).clamp(2, MAX_THREADS)
+    cpus.saturating_sub(1 + render.min(cpus / 2)).clamp(2, MAX_THREADS)
 }
 
 /// A running (or ended) search. Dropping it stops it.
@@ -238,10 +244,10 @@ impl Search {
         self.shared.finish(&mut w, End::Stopped);
     }
 
-    /// Move the search's deadline to now, as if its time had run out.
+    /// From now on, the search's clock reads `elapsed` since it started.
     #[cfg(test)]
-    pub(crate) fn expire(&self) {
-        self.shared.deadline.store(0, Ordering::Relaxed);
+    pub(crate) fn set_elapsed(&self, elapsed: Duration) {
+        self.shared.set_elapsed.store(u64::try_from(elapsed.as_nanos()).unwrap_or(u64::MAX - 1), Ordering::Relaxed);
     }
 
     /// Where the search stands. Past its deadline it has ended ([`End::Time`]), even while a walker
@@ -260,8 +266,9 @@ impl Search {
             files: w.files,
             read: s.read.load(Ordering::Relaxed).min(s.limits.files),
             skipped: w.skipped,
+            deep: w.deep,
             unreadable: w.unreadable,
-            seconds: if w.end.is_some() { w.seconds } else { s.started.elapsed().as_secs_f64() },
+            seconds: if w.end.is_some() { w.seconds } else { s.elapsed().as_secs_f64() },
         }
     }
 }
@@ -316,6 +323,8 @@ pub(crate) fn start_in(
         entries: AtomicU64::new(0),
         read: AtomicU64::new(0),
         started,
+        #[cfg(test)]
+        set_elapsed: AtomicU64::new(u64::MAX),
         deadline: AtomicU64::new(u64::try_from(Duration::from_secs_f64(seconds).as_nanos()).unwrap_or(u64::MAX)),
         limits,
         items,
@@ -361,6 +370,10 @@ struct Shared {
     entries: AtomicU64,
     read: AtomicU64,
     started: Instant,
+    /// Nanoseconds [`Shared::elapsed`] reads instead of the time since `started` ([`u64::MAX`]: the
+    /// time since `started`), as [`Search::set_elapsed`] sets them.
+    #[cfg(test)]
+    set_elapsed: AtomicU64,
     /// Nanoseconds after `started` at which the search's time is up.
     deadline: AtomicU64,
     limits: Limits,
@@ -399,6 +412,7 @@ struct Walk {
     folders: u64,
     files: u64,
     skipped: u64,
+    deep: u64,
     unreadable: u64,
     /// The home folder was queued from a system's root ([`Rules::home_below`]).
     home_queued: bool,
@@ -413,10 +427,22 @@ impl Shared {
     fn finish(&self, w: &mut Walk, end: End) {
         if w.end.is_none() {
             w.end = Some(end);
-            w.seconds = self.started.elapsed().as_secs_f64();
+            w.seconds = self.elapsed().as_secs_f64();
         }
         self.stop.store(true, Ordering::Relaxed);
         self.wake.notify_all();
+    }
+
+    /// The time since the search started.
+    fn elapsed(&self) -> Duration {
+        #[cfg(test)]
+        {
+            let set = self.set_elapsed.load(Ordering::Relaxed);
+            if set != u64::MAX {
+                return Duration::from_nanos(set);
+            }
+        }
+        self.started.elapsed()
     }
 
     fn end_with(&self, end: End) {
@@ -431,7 +457,7 @@ impl Shared {
 
     /// Whether the search's time is up: [`Shared::deadline`] nanoseconds passed since it started.
     fn time_up(&self) -> bool {
-        u64::try_from(self.started.elapsed().as_nanos()).unwrap_or(u64::MAX) >= self.deadline.load(Ordering::Relaxed)
+        u64::try_from(self.elapsed().as_nanos()).unwrap_or(u64::MAX) >= self.deadline.load(Ordering::Relaxed)
     }
 
     /// Whether the folders waiting to be listed and `more` folders found in the folder being listed
@@ -471,7 +497,7 @@ impl Shared {
     /// List one folder: queue its subfolders, then read the files [`Visitor::wants`] accepts.
     fn list(&self, dir: &Path, depth: u32) {
         let Some(rules) = self.rules.get() else { return };
-        let (mut skipped, mut unreadable, mut files) = (0, 0, 0);
+        let (mut skipped, mut deep, mut unreadable, mut files) = (0, 0, 0, 0);
         let entries = match std::fs::read_dir(dir) {
             Ok(entries) => entries,
             Err(e) => {
@@ -539,8 +565,13 @@ impl Shared {
             }
             let path = entry.path();
             let (hidden, offline) = hidden_and_offline(&entry);
-            if depth >= self.limits.depth || name.starts_with('.') || hidden || offline || rules.never_in(&listed, &name) || rules.is_refused(&path) {
+            if name.starts_with('.') || hidden || offline || rules.never_in(&listed, &name) || rules.is_refused(&path) {
                 skipped += 1;
+                continue;
+            }
+            if depth >= self.limits.depth {
+                skipped += 1;
+                deep += 1;
                 continue;
             }
             queue.push((path, depth + 1));
@@ -553,6 +584,7 @@ impl Shared {
             let mut w = self.lock();
             w.files += files;
             w.skipped += skipped;
+            w.deep += deep;
             w.unreadable += unreadable;
             if w.end.is_none() {
                 if w.stack.len() + queue.len() > self.limits.folders {
@@ -577,7 +609,7 @@ impl Shared {
                 break;
             }
             let path = entry.path();
-            match crate::guard::catch_panic(|| self.visitor.items(&path)) {
+            match crate::guard::catch_panic(|| self.visitor.items_until(&path, &|| self.should_stop())) {
                 Ok(items) if !items.is_empty() => self.keep(path, items),
                 Ok(_) => {}
                 // A file that trips a bug: as one that can't be read, and the search goes on.

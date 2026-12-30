@@ -4,9 +4,9 @@
 //! [`call`] is the single entry: the host's connection ([`super::serve`]), the control method
 //! `studio.tool` and the command of the same name all go through it, with the same checks.
 
+use craft_geom::Rect;
 use serde_json::{Map, Value, json};
 use vectorcraft_doc::NodeKind;
-use vectorcraft_geom::Rect;
 use vectorcraft_render::encode::{RasterExportOptions, RasterFormat};
 
 use crate::VectorcraftApp;
@@ -133,9 +133,9 @@ pub const TOOLS: &[Tool] = &[
         "save-document",
         "document",
         "medium",
-        "Save or export the active document to a file path (.vectorcraft, .svg, .pdf, .png, etc.).",
+        "Save the active document (.vectorcraft), or export it to another format (.svg, .pdf, .png, etc.). An export leaves the document where it is saved.",
         &[
-            ("path", "string", "Destination file path."),
+            ("path", "string", "Destination file path (default: the file the document was opened from or last saved to)."),
             ("format", "string", "Optional export format."),
         ],
     ),
@@ -171,10 +171,10 @@ pub const TOOLS: &[Tool] = &[
         "Create a rectangle, ellipse, polygon, star, or line.",
         &[
             ("kind", "string", "`rectangle` (default), `ellipse`, `polygon`, `star`, or `line`."),
-            ("x", "number", "X position in points."),
-            ("y", "number", "Y position in points."),
-            ("width", "number", "Width in points."),
-            ("height", "number", "Height in points."),
+            ("x", "number", "Left edge in points; the center for a polygon or star given by `radius`; where a line starts."),
+            ("y", "number", "Top edge in points; the center for a polygon or star given by `radius`; where a line starts."),
+            ("width", "number", "Width in points; for a line, how far it runs across."),
+            ("height", "number", "Height in points; for a line, how far it runs down."),
             ("radius", "number", "Corner radius (rectangle) or radius (polygon/star)."),
             ("sides", "integer", "Number of sides/points (polygon/star)."),
         ],
@@ -225,8 +225,8 @@ pub const TOOLS: &[Tool] = &[
             ("dx", "number", "Horizontal offset in points."),
             ("dy", "number", "Vertical offset in points."),
             ("scaleX", "number", "Horizontal scale factor."),
-            ("scaleY", "number", "Vertical scale factor."),
-            ("angle", "number", "Rotation angle in degrees."),
+            ("scaleY", "number", "Vertical scale factor (default: the same as `scaleX`)."),
+            ("angle", "number", "Rotation in degrees, counter-clockwise."),
         ],
     ),
     change(
@@ -423,19 +423,13 @@ fn run(app: &mut VectorcraftApp, name: &str, p: &Value) -> Result<Value, String>
         "list-commands" => Ok(commands(app, p)),
         "capture-view" => capture(app, p),
         "new-document" => run_checked(app, "file.new", p.clone()),
-        "open-document" => run_checked(app, "file.open", p.clone()),
-        "save-document" => {
-            if p.get("format").is_some() {
-                run_checked(app, "file.export", p.clone())
-            } else {
-                run_checked(app, "file.save", p.clone())
-            }
-        }
-        "place-image" => run_checked(app, "file.place", p.clone()),
+        "open-document" => open_document(app, p),
+        "save-document" => save_document(app, p),
+        "place-image" => place_image(app, p),
         "select" => select_tool(app, p),
         "create-shape" => create_shape(app, p),
-        "create-path" => run_checked(app, "path.create", p.clone()),
-        "create-text" => run_checked(app, "text.create", p.clone()),
+        "create-path" => create_path(app, p),
+        "create-text" => create_text(app, p),
         "set-style" => set_style(app, p),
         "transform-objects" => transform_objects(app, p),
         "delete-objects" => delete_objects(app, p),
@@ -696,7 +690,7 @@ thread_local! {
 /// Layer `id`'s picture for Studio's layer list, as a PNG data URL; none for a layer that draws
 /// nothing or is too heavy to draw while Studio waits.
 fn layer_thumbnail(doc: &vectorcraft_doc::Document, id: u64) -> Option<String> {
-    use crate::panels::layers::thumbs;
+    use vectorcraft_ui_dialogs::panels::layers::thumbs;
     let node = thumbs::node_arc(doc, vectorcraft_doc::NodeId(id))?;
     LAYER_PICTURES.with(|pictures| {
         let mut pictures = pictures.borrow_mut();
@@ -791,7 +785,7 @@ fn capture(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
         if state.selection.objects.is_empty() {
             return Err("NOTHING_SELECTED: nothing is selected in PAULGA Vector".into());
         }
-        let (document, crop) = vectorcraft_engine::cmd::fileio::selection_doc(state, "capture-view", false)
+        let (document, crop) = vectorcraft_engine::cmd::fileio::selection_doc(state, "capture-view", "png")
             .map_err(|_| "NOTHING_SELECTED: nothing selected in PAULGA Vector draws anything")?;
         (std::sync::Arc::new(document), Some(crop))
     } else {
@@ -880,75 +874,263 @@ fn select_tool(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
     Err("select needs `ids`, `all: true`, or `clear: true`".into())
 }
 
+/// The file a tool needs: its `path`, which may not be left out. Without one these commands ask
+/// for a file in a dialog, and nobody Studio works for is there to answer it.
+fn needs_path<'a>(p: &'a Value, tool: &str) -> Result<&'a str, String> {
+    p.get("path").and_then(Value::as_str).filter(|path| !path.trim().is_empty()).ok_or_else(|| format!("{tool} needs `path`"))
+}
+
+fn open_document(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    needs_path(p, "open-document")?;
+    run_checked(app, "file.open", p.clone())
+}
+
+/// The file extensions whose files are this program's own documents.
+const OWN_EXTENSIONS: [&str; 2] = ["vectorcraft", "vctemplate"];
+
+/// Saves the document in its own format, or onto the file it was opened from; any other format is
+/// an export, which leaves the document where it is. The file is written before this answers.
+fn save_document(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    let own = app.session.active().ok_or("NO_DOCUMENT: no document is open in PAULGA Vector")?.path.clone();
+    let path = p.get("path").and_then(Value::as_str).filter(|path| !path.trim().is_empty());
+    let format = p.get("format").and_then(Value::as_str).filter(|format| !format.trim().is_empty());
+    let Some(target) = path.or(own.as_deref()) else {
+        return Err("save-document needs `path`: this document has not been saved yet".into());
+    };
+    let extension = std::path::Path::new(target).extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
+    let saves = match format {
+        Some(format) => OWN_EXTENSIONS.contains(&format) || format == "template",
+        None => extension.is_empty() || OWN_EXTENSIONS.contains(&extension.as_str()) || own.as_deref() == Some(target),
+    };
+    let target = target.to_owned();
+    crate::background::in_foreground(app, |app| {
+        if saves {
+            return run_checked(app, "file.save", p.clone());
+        }
+        crate::menus::check_params(&app.session, "document.export", p)?;
+        crate::io::export(app, format, Some(target), p)
+    })
+}
+
+/// Runs `edits` as one undo step named `label`; an error takes back what they had changed.
+fn one_step(app: &mut VectorcraftApp, label: &str, edits: impl FnOnce(&mut VectorcraftApp) -> Result<Value, String>) -> Result<Value, String> {
+    app.run("edit.undoGroup.begin", json!({ "label": label }))?;
+    let result = edits(app);
+    let ended = app.run("edit.undoGroup.end", json!({ "cancel": result.is_err() }));
+    let result = result?;
+    ended?;
+    Ok(result)
+}
+
+/// `file.place` puts a file at its own size around a centre; this puts it with its top-left at
+/// `x`, `y` and at `width` and `height`. One of the two keeps the picture's proportions.
+fn place_image(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    needs_path(p, "place-image")?;
+    let number = |key: &str| p.get(key).and_then(Value::as_f64);
+    let (x, y, width, height) = (number("x"), number("y"), number("width"), number("height"));
+    if [width, height].into_iter().flatten().any(|size| size <= 0.0) {
+        return Err("place-image `width` and `height` must be more than 0".into());
+    }
+    let mut place = p.as_object().cloned().unwrap_or_default();
+    for key in ["x", "y", "width", "height"] {
+        place.remove(key);
+    }
+    // Its import options are not asked for either.
+    place.entry("showImportOptions").or_insert(json!(false));
+    if [x, y, width, height].iter().all(Option::is_none) {
+        return run_checked(app, "file.place", Value::Object(place));
+    }
+    one_step(app, "Place", |app| {
+        let mut placed = run_checked(app, "file.place", Value::Object(place))?;
+        let ids = placed.get("ids").cloned().unwrap_or_else(|| json!([]));
+        let bounds = |app: &mut VectorcraftApp| -> Result<[f64; 4], String> {
+            app.run("select.set", json!({ "ids": ids }))?;
+            let found = app.run("document.inspect", json!({ "limit": 0, "depth": 0 }))?;
+            let edge = |key: &str| found["selectionBounds"][key].as_f64().ok_or("place-image could not measure what it placed");
+            Ok([edge("x")?, edge("y")?, edge("width")?, edge("height")?])
+        };
+        let [left, top, w, h] = bounds(app)?;
+        let (sx, sy) = match (width, height) {
+            (Some(width), Some(height)) => (width / w, height / h),
+            (Some(width), None) => (width / w, width / w),
+            (None, Some(height)) => (height / h, height / h),
+            (None, None) => (1.0, 1.0),
+        };
+        if !(sx.is_finite() && sy.is_finite()) {
+            return Err("place-image could not measure what it placed".into());
+        }
+        if sx != 1.0 || sy != 1.0 {
+            app.run("object.scale", json!({ "ids": ids, "sx": sx * 100.0, "sy": sy * 100.0, "origin": [left, top] }))?;
+        }
+        let [left, top, ..] = bounds(app)?;
+        let (dx, dy) = (x.map_or(0.0, |x| x - left), y.map_or(0.0, |y| y - top));
+        if dx != 0.0 || dy != 0.0 {
+            app.run("object.move", json!({ "ids": ids, "dx": dx, "dy": dy }))?;
+        }
+        let [left, top, w, h] = bounds(app)?;
+        placed["bounds"] = json!([left, top, w, h]);
+        Ok(placed)
+    })
+}
+
+/// Moves `params[from]` to `params[to]`, unless the command's own name was given too.
+fn rename_param(params: &mut Map<String, Value>, from: &str, to: &str) {
+    if let Some(value) = params.remove(from) {
+        params.entry(to).or_insert(value);
+    }
+}
+
+/// `create-shape` names every shape by its box or its centre; the commands each have their own
+/// names, which are taken as they are when given.
 fn create_shape(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
     let kind = p.get("kind").and_then(Value::as_str).unwrap_or("rectangle").to_ascii_lowercase();
-    let cmd = match kind.as_str() {
-        "ellipse" | "circle" => "shape.ellipse",
-        "polygon" => "shape.polygon",
-        "star" => "shape.star",
-        "line" => "shape.line",
-        _ => "shape.rectangle",
-    };
     let mut params = p.as_object().cloned().unwrap_or_default();
     params.remove("kind");
-    run_checked(app, cmd, Value::Object(params))
+    let command = match kind.as_str() {
+        "rectangle" | "rect" | "square" => "shape.rectangle",
+        "ellipse" | "circle" => {
+            // A circle by its centre and radius.
+            if let Some(r) = params.get("radius").and_then(Value::as_f64) {
+                params.remove("radius");
+                for (at, size) in [("x", "width"), ("y", "height")] {
+                    if !params.contains_key(size) {
+                        let centre = params.get(at).and_then(Value::as_f64).unwrap_or(0.0);
+                        params.insert(at.into(), json!(centre - r));
+                        params.insert(size.into(), json!(r * 2.0));
+                    }
+                }
+            }
+            "shape.ellipse"
+        }
+        "polygon" | "star" => {
+            // In a box, its centre and the radius that fits; else `x`, `y` is the centre.
+            let (w, h) = (params.remove("width").and_then(|v| v.as_f64()), params.remove("height").and_then(|v| v.as_f64()));
+            if let Some((w, h)) = w.or(h).map(|size| (w.unwrap_or(size), h.unwrap_or(size))) {
+                for (at, size) in [("x", w), ("y", h)] {
+                    if let Some(edge) = params.get(at).and_then(Value::as_f64) {
+                        params.insert(at.into(), json!(edge + size / 2.0));
+                    }
+                }
+                params.entry("radius").or_insert(json!(w.min(h) / 2.0));
+            }
+            rename_param(&mut params, "x", "cx");
+            rename_param(&mut params, "y", "cy");
+            if kind == "star" {
+                rename_param(&mut params, "radius", "radius1");
+                rename_param(&mut params, "sides", "points");
+                "shape.star"
+            } else {
+                "shape.polygon"
+            }
+        }
+        "line" => {
+            // `width` and `height` are how far it runs from `x`, `y`.
+            for (at, size, from, to) in [("x", "width", "x1", "x2"), ("y", "height", "y1", "y2")] {
+                let length = params.remove(size).and_then(|v| v.as_f64());
+                rename_param(&mut params, at, from);
+                if let (None, Some(length), Some(start)) = (params.get(to), length, params.get(from).and_then(Value::as_f64)) {
+                    params.insert(to.into(), json!(start + length));
+                } else if !params.contains_key(to)
+                    && let Some(start) = params.get(from).cloned()
+                {
+                    params.insert(to.into(), start);
+                }
+            }
+            "shape.line"
+        }
+        other => return Err(format!("create-shape `kind` must be rectangle, ellipse, polygon, star or line, not `{other}`")),
+    };
+    run_checked(app, command, Value::Object(params))
+}
+
+/// `create-path` takes `points` as `[x, y]` or `{x, y}`; `path.create` takes anchors.
+fn create_path(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    let mut params = p.as_object().cloned().unwrap_or_default();
+    if let Some(points) = params.remove("points") {
+        let points = points.as_array().ok_or("create-path `points` must be a list of [x, y]")?;
+        let anchors: Vec<Value> = points
+            .iter()
+            .map(|point| match point {
+                Value::Array(at) if at.len() == 2 && at.iter().all(Value::is_number) => Ok(json!({ "x": at[0], "y": at[1] })),
+                Value::Object(_) => Ok(point.clone()),
+                _ => Err(format!("create-path `points` must be a list of [x, y], not {point}")),
+            })
+            .collect::<Result<_, String>>()?;
+        if !params.contains_key("d") {
+            params.entry("anchors").or_insert(Value::Array(anchors));
+        }
+    }
+    run_checked(app, "path.create", Value::Object(params))
+}
+
+fn create_text(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
+    let mut params = p.as_object().cloned().unwrap_or_default();
+    rename_param(&mut params, "fontSize", "size");
+    rename_param(&mut params, "fontFamily", "font");
+    run_checked(app, "text.create", Value::Object(params))
+}
+
+/// Selects the objects `ids` names, when it names any.
+fn select_given(app: &mut VectorcraftApp, p: &Value) -> Result<(), String> {
+    match p.get("ids").filter(|v| v.is_array()) {
+        Some(ids) => app.run("select.set", json!({ "ids": ids })).map(drop),
+        None => Ok(()),
+    }
 }
 
 fn set_style(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
-    if let Some(ids) = p.get("ids").filter(|v| v.is_array()) {
-        app.run("select.set", json!({ "ids": ids }))?;
-    }
-    let mut applied = Vec::new();
-    if let Some(fill) = p.get("fill") {
-        let param = if fill.as_str() == Some("none") { json!({ "none": true }) } else { json!({ "color": fill }) };
-        app.run("paint.setFill", param)?;
-        applied.push("fill");
-    }
-    if let Some(stroke) = p.get("stroke") {
-        let param = if stroke.as_str() == Some("none") { json!({ "none": true }) } else { json!({ "color": stroke }) };
-        app.run("paint.setStroke", param)?;
-        applied.push("stroke");
-    }
-    if let Some(width) = p.get("strokeWidth").and_then(Value::as_f64) {
-        app.run("stroke.set", json!({ "width": width }))?;
-        applied.push("strokeWidth");
-    }
-    if applied.is_empty() {
+    let given = |key: &str| p.get(key).filter(|v| !v.is_null());
+    if ["fill", "stroke", "strokeWidth"].iter().all(|key| given(key).is_none()) {
         return Err("set-style needs at least one of `fill`, `stroke`, or `strokeWidth`".into());
     }
-    Ok(json!({ "applied": applied }))
+    one_step(app, "Set Style", |app| {
+        select_given(app, p)?;
+        let mut applied = Vec::new();
+        for (key, command) in [("fill", "paint.setFill"), ("stroke", "paint.setStroke")] {
+            if let Some(paint) = given(key) {
+                let params = if paint.as_str() == Some("none") { json!({ "none": true }) } else { json!({ "color": paint }) };
+                run_checked(app, command, params)?;
+                applied.push(key);
+            }
+        }
+        if let Some(width) = given("strokeWidth") {
+            run_checked(app, "stroke.set", json!({ "weight": width }))?;
+            applied.push("strokeWidth");
+        }
+        Ok(json!({ "applied": applied }))
+    })
 }
 
 fn transform_objects(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
-    if let Some(ids) = p.get("ids").filter(|v| v.is_array()) {
-        app.run("select.set", json!({ "ids": ids }))?;
-    }
-    let mut applied = Vec::new();
-    if p.get("dx").is_some() || p.get("dy").is_some() {
-        app.run("transform.move", json!({ "dx": p.get("dx").and_then(Value::as_f64).unwrap_or(0.0), "dy": p.get("dy").and_then(Value::as_f64).unwrap_or(0.0) }))?;
-        applied.push("move");
-    }
-    if p.get("scaleX").is_some() || p.get("scaleY").is_some() {
-        let sx = p.get("scaleX").and_then(Value::as_f64).unwrap_or(1.0);
-        let sy = p.get("scaleY").and_then(Value::as_f64).unwrap_or(sx);
-        app.run("transform.scale", json!({ "sx": sx, "sy": sy }))?;
-        applied.push("scale");
-    }
-    if let Some(angle) = p.get("angle").and_then(Value::as_f64) {
-        app.run("transform.rotate", json!({ "angle": angle }))?;
-        applied.push("rotate");
-    }
-    if applied.is_empty() {
+    let number = |key: &str| p.get(key).and_then(Value::as_f64);
+    let (dx, dy, angle) = (number("dx"), number("dy"), number("angle"));
+    let (sx, sy) = (number("scaleX"), number("scaleY"));
+    if [dx, dy, angle, sx, sy].iter().all(Option::is_none) {
         return Err("transform-objects needs `dx`/`dy`, `scaleX`/`scaleY`, or `angle`".into());
     }
-    Ok(json!({ "applied": applied }))
+    one_step(app, "Transform", |app| {
+        select_given(app, p)?;
+        let mut applied = Vec::new();
+        if dx.is_some() || dy.is_some() {
+            run_checked(app, "object.move", json!({ "dx": dx.unwrap_or(0.0), "dy": dy.unwrap_or(0.0) }))?;
+            applied.push("move");
+        }
+        // Factors here, percent there. One factor scales both ways.
+        if let Some(both) = sx.or(sy) {
+            run_checked(app, "object.scale", json!({ "sx": sx.unwrap_or(both) * 100.0, "sy": sy.unwrap_or(both) * 100.0 }))?;
+            applied.push("scale");
+        }
+        if let Some(angle) = angle {
+            run_checked(app, "object.rotate", json!({ "angle": angle }))?;
+            applied.push("rotate");
+        }
+        Ok(json!({ "applied": applied }))
+    })
 }
 
 fn delete_objects(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
-    if let Some(ids) = p.get("ids").filter(|v| v.is_array()) {
-        app.run("select.set", json!({ "ids": ids }))?;
-    }
-    run_checked(app, "edit.delete", json!({}))
+    let ids = p.get("ids").filter(|v| v.is_array());
+    run_checked(app, "edit.clear", ids.map_or_else(|| json!({}), |ids| json!({ "ids": ids })))
 }
 
 fn execute_script(app: &mut VectorcraftApp, p: &Value) -> Result<Value, String> {
@@ -1032,6 +1214,108 @@ mod tests {
         }
         assert!(tool(&mut app, "execute-script", json!({})).unwrap_err().starts_with("SCRIPT_AUTHORIZATION_REQUIRED"));
         assert!(tool(&mut app, "execute-python", json!({})).unwrap_err().starts_with("UNSUPPORTED_TOOL"));
+    }
+
+    /// The bounds `[x, y, width, height]` of object `id`, as the document reads back.
+    fn bounds(app: &mut VectorcraftApp, id: &Value) -> Vec<f64> {
+        app.run("select.set", json!({ "ids": [id] })).unwrap();
+        let found = app.run("document.inspect", json!({ "limit": 0, "depth": 0 })).unwrap();
+        ["x", "y", "width", "height"].iter().map(|key| found["selectionBounds"][key].as_f64().unwrap()).collect()
+    }
+
+    fn near(got: &[f64], want: [f64; 4]) {
+        assert!(got.len() == 4 && got.iter().zip(want).all(|(a, b)| (a - b).abs() < 0.01), "{got:?} is not {want:?}");
+    }
+
+    #[test]
+    fn the_drawing_tools_take_the_parameters_they_list() {
+        let mut app = app();
+        tool(&mut app, "set-style", json!({ "fill": "none", "stroke": "none" })).unwrap();
+        for (shape, want) in [
+            (json!({ "kind": "rectangle", "x": 10, "y": 20, "width": 80, "height": 40 }), [10.0, 20.0, 80.0, 40.0]),
+            (json!({ "x": 10, "y": 20, "width": 80, "height": 40, "radius": 5 }), [10.0, 20.0, 80.0, 40.0]),
+            (json!({ "kind": "ellipse", "x": 10, "y": 20, "width": 80, "height": 40 }), [10.0, 20.0, 80.0, 40.0]),
+            (json!({ "kind": "circle", "x": 100, "y": 100, "radius": 30 }), [70.0, 70.0, 60.0, 60.0]),
+            (json!({ "kind": "polygon", "x": 100, "y": 100, "radius": 40, "sides": 4 }), [60.0, 60.0, 80.0, 80.0]),
+            (json!({ "kind": "polygon", "x": 60, "y": 60, "width": 80, "height": 80, "sides": 4 }), [60.0, 60.0, 80.0, 80.0]),
+            (json!({ "kind": "star", "x": 100, "y": 100, "radius": 40, "sides": 4 }), [60.0, 60.0, 80.0, 80.0]),
+            (json!({ "kind": "line", "x": 10, "y": 20, "width": 50, "height": 30 }), [10.0, 20.0, 50.0, 30.0]),
+        ] {
+            let id = tool(&mut app, "create-shape", shape.clone()).unwrap_or_else(|e| panic!("{shape}: {e}"))["result"]["id"].clone();
+            near(&bounds(&mut app, &id), want);
+        }
+        assert!(tool(&mut app, "create-shape", json!({ "kind": "banana", "x": 0, "y": 0 })).is_err());
+
+        let id = tool(&mut app, "create-path", json!({ "points": [[0, 0], [30, 0], [30, 50]], "closed": true })).unwrap()["result"]["id"].clone();
+        near(&bounds(&mut app, &id), [0.0, 0.0, 30.0, 50.0]);
+        assert!(tool(&mut app, "create-path", json!({ "points": ["a"] })).is_err());
+        tool(&mut app, "create-path", json!({ "d": "M0 0L10 10" })).unwrap();
+
+        let id = tool(&mut app, "create-text", json!({ "text": "A", "x": 20, "y": 60, "fontSize": 36 })).unwrap()["result"]["id"].clone();
+        let node = app.run("document.inspect", json!({ "ids": [id], "depth": 0 })).unwrap()["nodes"][0].to_string();
+        assert!(node.contains("36"), "{node}");
+    }
+
+    #[test]
+    fn objects_move_scale_turn_and_go_each_as_one_undo_step() {
+        let mut app = app();
+        let id = tool(&mut app, "create-shape", json!({ "x": 10, "y": 10, "width": 80, "height": 40 })).unwrap()["result"]["id"].clone();
+        tool(&mut app, "set-style", json!({ "ids": [id], "fill": "#ff0000", "stroke": "none" })).unwrap();
+        tool(&mut app, "select", json!({ "clear": true })).unwrap();
+
+        tool(&mut app, "transform-objects", json!({ "ids": [id], "dx": 5, "dy": 6, "scaleX": 2 })).unwrap();
+        // Moved, then twice the size about its centre.
+        near(&bounds(&mut app, &id), [-25.0, -4.0, 160.0, 80.0]);
+        tool(&mut app, "undo", json!({})).unwrap();
+        near(&bounds(&mut app, &id), [10.0, 10.0, 80.0, 40.0]);
+        tool(&mut app, "transform-objects", json!({ "ids": [id], "angle": 90 })).unwrap();
+        near(&bounds(&mut app, &id), [30.0, -10.0, 40.0, 80.0]);
+        tool(&mut app, "undo", json!({})).unwrap();
+
+        tool(&mut app, "set-style", json!({ "ids": [id], "stroke": "#0000ff", "strokeWidth": 7 })).unwrap();
+        let node = app.run("document.inspect", json!({ "ids": [id], "depth": 0 })).unwrap()["nodes"][0].to_string();
+        assert!(node.contains("7"), "{node}");
+        assert!(tool(&mut app, "set-style", json!({ "ids": [id] })).is_err());
+
+        let before = objects(&mut app);
+        tool(&mut app, "delete-objects", json!({ "ids": [id] })).unwrap();
+        assert_eq!(objects(&mut app), before - 1);
+        tool(&mut app, "undo", json!({})).unwrap();
+        assert_eq!(objects(&mut app), before);
+    }
+
+    #[test]
+    fn saving_writes_the_document_and_any_other_format_is_an_export() {
+        let mut app = app();
+        app.run("shape.rectangle", json!({ "x": 10, "y": 10, "width": 80, "height": 40 })).unwrap();
+        // Never saved, and no path: a save panel would wait for someone.
+        assert!(tool(&mut app, "save-document", json!({})).unwrap_err().contains("path"));
+        assert!(tool(&mut app, "open-document", json!({})).unwrap_err().contains("path"));
+        assert!(tool(&mut app, "place-image", json!({})).unwrap_err().contains("path"));
+
+        let dir = std::env::temp_dir().join(format!("paulga-vector-save-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = |name: &str| dir.join(name).to_string_lossy().into_owned();
+        let (native, png, svg) = (file("a.vectorcraft"), file("a.png"), file("b.svg"));
+        tool(&mut app, "save-document", json!({ "path": native })).unwrap();
+        tool(&mut app, "save-document", json!({ "path": png })).unwrap();
+        tool(&mut app, "save-document", json!({ "path": svg, "format": "svg" })).unwrap();
+        for path in [&native, &png, &svg] {
+            assert!(std::fs::metadata(path).unwrap().len() > 0, "{path}");
+        }
+        assert_eq!(app.session.active().unwrap().path.as_deref(), Some(native.as_str()), "an export leaves the document where it is");
+
+        // Placed where and as large as asked, as one undo step.
+        let before = objects(&mut app);
+        let placed = tool(&mut app, "place-image", json!({ "path": png, "x": 30, "y": 40, "width": 60 })).unwrap();
+        let at: Vec<f64> = placed["bounds"].as_array().unwrap().iter().map(|v| v.as_f64().unwrap()).collect();
+        assert!((at[0] - 30.0).abs() < 0.01 && (at[1] - 40.0).abs() < 0.01 && (at[2] - 60.0).abs() < 0.01, "{at:?}");
+        tool(&mut app, "undo", json!({})).unwrap();
+        assert_eq!(objects(&mut app), before);
+
+        tool(&mut app, "open-document", json!({ "path": svg })).unwrap();
+        assert_eq!(app.session.documents().len(), 2);
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

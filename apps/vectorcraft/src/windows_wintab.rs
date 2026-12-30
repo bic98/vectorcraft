@@ -6,7 +6,9 @@
 //! reference describes the context, packet and message calls used here
 //! (<https://developer-docs.wacom.com/docs/icbt/windows/wintab/wintab-reference/>), and the
 //! Windows Ink comparison says the wheel comes only through Wintab
-//! (<https://developer-support.wacom.com/hc/en-us/articles/12844630619415-Windows-Ink>).
+//! (<https://developer-support.wacom.com/hc/en-us/articles/12844630619415-Windows-Ink>). It serves
+//! pens that send pointer messages; one whose driver has Windows Ink turned off is read, with its
+//! wheel, by [`crate::windows_tablet`], and the two never have a context open at once.
 //!
 //! - Nothing here runs until the active tool draws with a brush or tip that varies with the
 //!   finger wheel (Stylus Wheel), as the app says through [`set_wheel_used`]: until then pen
@@ -625,7 +627,7 @@ fn message(message: u32, wparam: usize, lparam: isize) -> Message {
 }
 
 #[cfg(windows)]
-pub use win::{forget, hook_sent_messages, msg_hook, pen_wheel, set_wheel_used, wheel_pen};
+pub use win::{forget, is_active, msg_hook, pen_wheel, set_wheel_used, wheel_pen};
 
 #[cfg(windows)]
 #[allow(unsafe_code)]
@@ -748,7 +750,7 @@ mod win {
 
     /// Whether this app is the active one: the foreground window belongs to this thread, which
     /// runs every window of the app.
-    fn is_active() -> bool {
+    pub fn is_active() -> bool {
         // SAFETY: `GetForegroundWindow` takes no arguments.
         let foreground = unsafe { GetForegroundWindow() };
         // SAFETY: `GetWindowThreadProcessId` takes any handle value, and no process id is asked for.
@@ -758,9 +760,8 @@ mod win {
     /// The thread's hook on the messages Windows sends to its windows' procedures, which winit's
     /// message hook does not see: another app becoming the active one (`WM_ACTIVATEAPP`, sent to a
     /// top-level window of the app, <https://learn.microsoft.com/en-us/windows/win32/winmsg/wm-activateapp>)
-    /// closes the context ([`deactivate`]), and a pointer's `WM_POINTERENTER`, `WM_POINTERLEAVE`
-    /// (<https://learn.microsoft.com/en-us/windows/win32/inputmsg/wm-pointerleave>) and
-    /// `WM_POINTERCAPTURECHANGED` go to
+    /// closes the context ([`deactivate`]), and a pen's `WM_POINTERENTER` and `WM_POINTERLEAVE`
+    /// (<https://learn.microsoft.com/en-us/windows/win32/inputmsg/wm-pointerleave>) go to
     /// [`crate::windows_stylus::sent_message`]. The hook sees them whichever of the app's windows
     /// they are sent to (<https://learn.microsoft.com/en-us/windows/win32/winmsg/callwndproc>).
     unsafe extern "system" fn call_wnd_proc(code: i32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
@@ -1088,13 +1089,6 @@ mod win {
             }
         });
         settle();
-    }
-
-    /// Installs [`call_wnd_proc`] for a pointer that went into contact at the message time `time`,
-    /// so the pointer's sent `WM_POINTERLEAVE` and `WM_POINTERCAPTURECHANGED` reach
-    /// [`crate::windows_stylus::sent_message`] whether or not a context opens ([`hook_thread`]).
-    pub fn hook_sent_messages(time: u32) -> bool {
-        hook_thread(time)
     }
 
     /// The pen whose leaving starts the readings afresh, for a message of the pen with the pointer

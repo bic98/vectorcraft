@@ -10,10 +10,10 @@
 
 use std::sync::Arc;
 
+use craft_geom::{Affine, PathData, PathEl, Point, SubPath};
 use serde_json::{Value, json};
 use vectorcraft_color::{Color, Paint};
 use vectorcraft_doc::{Appearance, Document, Node, NodeId, NodeKind, Symbol};
-use vectorcraft_geom::{Affine, PathData, PathEl, Point, SubPath};
 use vectorcraft_render::effects::{BEVEL_NAME, BEVEL_PROFILE, BevelProfile};
 
 use super::arrowheads::{may_reach, read, same_file, shown_error};
@@ -120,7 +120,7 @@ pub fn bevels_of(doc: &Document) -> Read {
 /// [`bevels_of`] with `work` point-to-line distances to simplify the paths with.
 pub fn bevels_within(doc: &Document, mut work: u64) -> Read {
     let mut out = Read::default();
-    for (i, sym) in doc.symbols.iter().enumerate() {
+    for (i, sym) in doc.listed_symbols().enumerate() {
         if i >= MAX_BEVELS {
             out.skipped.push((sym.name.clone(), format!("only the first {MAX_BEVELS} symbols are read")));
             continue;
@@ -163,7 +163,7 @@ fn points_of(n: &Node, work: &mut u64) -> std::result::Result<Vec<(f64, f64)>, &
         }
         match (el, at) {
             (PathEl::MoveTo(p), _) => line.push(p),
-            (_, Some(start)) => vectorcraft_geom::flatten([PathEl::MoveTo(start), el], tolerance, |e| {
+            (_, Some(start)) => craft_geom::flatten([PathEl::MoveTo(start), el], tolerance, |e| {
                 if let PathEl::LineTo(p) = e {
                     line.push(p);
                 }
@@ -354,7 +354,8 @@ fn edit(s: &mut Session, _: &Value) -> Result<Value> {
         std::fs::create_dir_all(&*dir).map_err(|e| super::fileio::naming_in_error(bad(C, format!("{dir}: {e}")), &dir))?;
     }
     // Made only when no file is there, also when another run makes one at the same moment.
-    let bytes = vectorcraft_format::save_file(&starter());
+    let doc = starter();
+    let bytes = vectorcraft_format::save_with(&doc, &vectorcraft_format::SaveOptions::for_doc(&doc)).map_err(|e| bad(C, e.to_string()))?;
     let created = match crate::file_access::unconfined(|| super::fileio::write_new_file(&path, &bytes)) {
         Ok(()) => true,
         Err(_) if std::path::Path::new(&path).exists() => false,

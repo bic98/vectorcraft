@@ -2,11 +2,11 @@
 // Integration tests: unwrapping and panicking on failure is fine here, unlike in shipped code (AGENTS.md › Robustness).
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
+use craft_geom::Affine;
 use proptest::prelude::*;
 use serde_json::{Value, json};
 use vectorcraft_doc::{Document, ImageBlob, ImageObject, Node, NodeId, NodeKind};
 use vectorcraft_format::{SaveOptions, base64_decode, base64_encode, load, load_file, pdf_content, preview, save, save_with, sniff};
-use vectorcraft_geom::Affine;
 use vectorcraft_testkit::fixtures;
 use vectorcraft_testkit::invariants::{check_document, check_native_roundtrip, check_native_roundtrip_exact, doc_json, json_approx_eq};
 use vectorcraft_testkit::strategies::arb_ops;
@@ -42,6 +42,7 @@ proptest! {
         prop_assert_eq!(base64_decode(&spaced), Some(data));
     }
 
+    // test-lint: allow no-assertion a fuzz test: any text may decode or not; it only must not panic
     #[test]
     fn base64_decode_never_panics(s in ".{0,64}") {
         let _ = base64_decode(&s);
@@ -56,6 +57,7 @@ proptest! {
     }
 
     /// Mutating a valid file (byte flips / truncation) never panics the loader.
+    // test-lint: allow no-assertion a fuzz test: a damaged file may load or not; it only must not panic
     #[test]
     fn load_mutated_file_never_panics(cut in 0usize..4000, flips in prop::collection::vec((0usize..4000, any::<u8>()), 0..8)) {
         let mut bytes = save(&Document::new(100.0, 100.0), false);
@@ -102,7 +104,7 @@ proptest! {
     #[test]
     fn area_type_rows_and_columns_read_as_1_to_100(rows in prop_oneof![0u64..=200, any::<u64>()], columns in prop_oneof![0u64..=200, any::<u64>()]) {
         use vectorcraft_doc::{AreaOptions, TextKind, TextObject};
-        use vectorcraft_geom::{Point, Rect, shapes};
+        use craft_geom::{Point, Rect, shapes};
         let count = |n: u64| usize::try_from(n).unwrap_or(usize::MAX);
         let mut t = TextObject::point(Point::ZERO, "Rows and columns", Default::default());
         t.kind = TextKind::Area { frame: shapes::rectangle(Rect::new(0.0, 0.0, 300.0, 120.0)) };
@@ -186,7 +188,7 @@ fn rich_document_roundtrips() {
     assert!(sniff(&bytes));
     let v: Value = serde_json::from_slice(&bytes).unwrap();
     assert_eq!(v["format"], "vectorcraft");
-    assert_eq!(v["version"], vectorcraft_format::VERSION);
+    assert_eq!(v["version"], vectorcraft_format::LIVE_STAR_SINCE);
 }
 
 /// A file's Path Effects are its own business: whatever their parameters hold, they load and save
@@ -305,8 +307,8 @@ fn saved_selections_from_a_file_are_tidied() {
 /// and a zoom the canvas can show.
 #[test]
 fn saved_views_round_trip_and_from_a_file_are_tidied() {
+    use craft_geom::Point;
     use vectorcraft_doc::SavedView;
-    use vectorcraft_geom::Point;
     let mut d = rich_doc();
     let mut v: Value = serde_json::from_slice(&save(&d, false)).unwrap();
     assert!(v["document"].get("views").is_none(), "nothing written when there are none");

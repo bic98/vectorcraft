@@ -16,7 +16,7 @@
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
-use std::sync::mpsc::{Receiver, TryRecvError, channel};
+use std::sync::mpsc::{Receiver, RecvTimeoutError, TryRecvError, channel};
 
 use serde_json::{Value, json};
 use vectorcraft_doc::NodeId;
@@ -140,7 +140,7 @@ pub fn start(app: &mut VectorcraftApp, command: &str, p: Value, from_panel: bool
 /// dialog is open (its OK acts on the active document, which a trace's result changes), nor while
 /// an interaction is open or a tool drags with the pointer button held, as [`crate::placing::poll`].
 pub fn poll(app: &mut VectorcraftApp) {
-    if app.asking_dialog_open() || app.session.in_interaction() || (app.session.tool_busy() && app.session.pointer_held()) {
+    if app.asking_dialog_open() || crate::canvas::edit_in_progress(app) {
         return;
     }
     let mut i = 0;
@@ -157,24 +157,57 @@ pub fn poll(app: &mut VectorcraftApp) {
     }
 }
 
+/// Waits for each trace running to end, for at most `limit` each, and leaves what it handed back for [`poll`] to
+/// apply → whether every one ended.
+pub fn wait_until_done(app: &mut VectorcraftApp, limit: std::time::Duration) -> bool {
+    let mut all = true;
+    for r in &mut app.trace_runs.running {
+        let (tx, done) = channel();
+        match r.done.recv_timeout(limit) {
+            Ok(handed) => {
+                let _ = tx.send(handed);
+            }
+            // Its thread ended without a result: the new channel's sender is dropped too.
+            Err(RecvTimeoutError::Disconnected) => {}
+            Err(RecvTimeoutError::Timeout) => {
+                all = false;
+                continue;
+            }
+        }
+        r.done = done;
+    }
+    all
+}
+
 /// Waits for each trace running to end, in the order they were started, and applies it as
 /// [`poll`] does once it is done.
 #[cfg(test)]
 pub(crate) fn finish_all(app: &mut VectorcraftApp) {
-    while let Some(r) = app.trace_runs.running.first() {
-        let done = r.done.recv().ok();
-        land(app, 0, done);
-    }
+    while finish_first(app) {}
+}
+
+/// Waits for the trace that started first and applies it → whether there was one.
+#[cfg(test)]
+pub(crate) fn finish_first(app: &mut VectorcraftApp) -> bool {
+    let Some(r) = app.trace_runs.running.first() else { return false };
+    let done = r.done.recv().ok();
+    land(app, 0, done);
+    true
 }
 
 /// Takes trace `i`, which has ended with `done`, off the list and applies it.
 fn land(app: &mut VectorcraftApp, i: usize, done: Option<Done>) {
     let r = app.trace_runs.running.remove(i);
-    // The status bar no longer says it is tracing.
-    if app.ui.status == format!("{}…", crate::i18n::msg(LABEL)) {
+    // The status bar no longer says it is tracing, unless the trace that took its place still runs.
+    let is_replaced = r.superseded && app.trace_runs.running.iter().any(|other| !other.token.is_cancelled());
+    if !is_replaced && app.ui.status == format!("{}…", crate::i18n::msg(LABEL)) {
         app.ui.status.clear();
     }
     finish(app, r, done);
+    // The hover notes of a message that this one replaced; a script's failed print keeps its own.
+    if app.ui.script_print_failure_notes.is_empty() && app.ui.status_notes.as_ref().is_some_and(|(shown, _)| *shown != app.ui.status) {
+        app.ui.status_notes = None;
+    }
 }
 
 /// Applies trace `r`'s result in its document, which becomes the active one again, as its command
@@ -214,7 +247,7 @@ fn finish(app: &mut VectorcraftApp, r: Running, done: Option<Done>) {
     }
     traced.hand_in(&mut app.session);
     match app.run(run.command(), run.params().clone()) {
-        Ok(v) if r.from_panel => crate::panels::image_trace::traced(app, &v),
+        Ok(_) if r.from_panel => crate::panels::image_trace::traced(app),
         Ok(_) => {}
         Err(e) => app.status(format!("Image Trace failed: {e}")),
     }

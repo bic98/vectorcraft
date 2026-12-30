@@ -28,8 +28,8 @@ use crate::directives;
 use crate::lex::{Lexer, T, Token, expr_after};
 use crate::report::{self, Acc, OutsideId};
 use sig::{
-    COMPOUND, LineBreaks, NEWER, Read, Sig, ends_value, exact_unquote, for_in, goes_on_after, goes_on_with, is, member_mark, newer_number, unquote,
-    word,
+    COMPOUND, LineBreaks, NEWER, Read, Sig, ends_bare_declaration, ends_value, exact_unquote, for_in, goes_on_after, goes_on_with, is, member_mark,
+    newer_number, unquote, word,
 };
 
 mod declared;
@@ -261,6 +261,14 @@ enum Pending<'s> {
     /// `Window`: `(` and a string literal with the window's type may follow.
     Window(Option<usize>),
     WindowType(Option<usize>),
+    /// `ExternalObject`: a member (`.name`, or a string literal in brackets), or `(`, a string
+    /// literal with the library's name and `)`, may follow.
+    External(Option<usize>),
+    ExternalMember(Option<usize>),
+    ExternalIndex(Option<usize>),
+    ExternalIndexName(Option<usize>, &'s str),
+    ExternalArg(Option<usize>),
+    ExternalLibrary(Option<usize>, &'s str),
     /// `.executeMenuCommand(`: a string literal and `)` may follow, with a trailing comma
     /// between them.
     Menu(Option<usize>),
@@ -727,6 +735,8 @@ struct Analyzer<'s, 'a, 'l> {
     global_indexes: Vec<usize>,
     /// The last token was the `]` that closes an index of the global object.
     global_index_closed: bool,
+    /// This token ends a declaration of the name before it without a value ([`ends_bare_declaration`]).
+    bare_var: bool,
     /// The offset of the last `]` that closes an index of the global object by a string literal
     /// alone, with the variable name it reads (`$.global['local']`, `this['local']`), or `None` when
     /// the literal does not decode to one exact name.
@@ -803,6 +813,10 @@ struct Analyzer<'s, 'a, 'l> {
     includes: Vec<IncludeRef>,
     /// The folders the last `#includepath` named.
     paths: Rc<[String]>,
+    /// Code or an `#include` line was read.
+    code_seen: bool,
+    /// A `#targetengine` or `#engine` line was read.
+    engine_named: bool,
     /// The last construct of later syntax reported, and its line: reported once per line.
     last_newer: Option<(usize, &'s str)>,
 }
@@ -838,6 +852,7 @@ impl<'s, 'a, 'l> Analyzer<'s, 'a, 'l> {
             index_stable: false,
             global_indexes: vec![],
             global_index_closed: false,
+            bare_var: false,
             global_bracket: None,
             global_member: None,
             with_head: None,
@@ -869,6 +884,8 @@ impl<'s, 'a, 'l> Analyzer<'s, 'a, 'l> {
             module: false,
             includes: vec![],
             paths,
+            code_seen: false,
+            engine_named: false,
             last_newer: None,
         };
         // The names the global code's function declarations declare are the script's own from the
@@ -926,12 +943,15 @@ impl<'s, 'a, 'l> Analyzer<'s, 'a, 'l> {
 
     fn token(&mut self, mut t: Sig<'s>) {
         self.acc.steps = self.acc.steps.saturating_add(1);
+        self.code_seen = true;
         self.closed_body = None;
         // The name of a grouped value whose last `)` was read, or of a value without parentheses that
         // `t` ends, holds the value, or nothing the check follows, before `t` starts a member chain or
         // closes a function body.
         self.settle_groups(&t);
         self.settle_literal(&t);
+        // Read before `t` closes a bracket or ends the `var` statement.
+        self.bare_var = ends_bare_declaration(&t, self.h[0], self.h[1], self.h[2], self.var_depth == Some(self.depth()));
         // A line break ends a `var` statement when it is outside the statement's brackets, and the
         // tokens on either side of it don't go on with the expression.
         if t.nl && self.var_depth == Some(self.depth()) && !goes_on_after(self.h[0]) && !goes_on_with(&t) {
@@ -1539,10 +1559,14 @@ impl<'s, 'a, 'l> Analyzer<'s, 'a, 'l> {
             }
             return;
         }
-        if t.word("var") {
+        if t.word("var") && !member_mark(self.h[0]) && !is(self.h[0], "@") {
             self.var_depth = Some(self.depth());
         }
         if (t.is(";") || for_in(t, self.h[0], self.h[1])) && self.var_depth == Some(self.depth()) {
+            self.var_depth = None;
+        }
+        // A `var` followed by `:` is an object key.
+        if t.is(":") && word(self.h[0], "var") && !member_mark(self.h[1]) && !is(self.h[1], "@") {
             self.var_depth = None;
         }
         if t.is("=")
@@ -1916,6 +1940,16 @@ impl<'s, 'a, 'l> Analyzer<'s, 'a, 'l> {
         let line = self.agg(t.line);
         self.acc.feature(feature, line);
         self.acc.directive(name, d.value, t.line, d.form, self.file);
+        // In the order a run looks: the text of the line, an engine line's place, then the value.
+        let place = if matches!(name, "targetengine" | "engine") { self.engine_line_problem() } else { None };
+        let code = match directives::run_value(d.raw) {
+            Some((value, quote)) => place.or_else(|| directives::refused(name, value, quote).then_some(report::REFUSED_DIRECTIVE)),
+            None => Some(report::REFUSED_DIRECTIVE),
+        };
+        if let Some(code) = code {
+            self.acc.problem(code, Some(t.line), self.file, Some(t.text.trim()));
+        }
+        self.code_seen |= name == "include";
         match name {
             "target" => self.acc.target(d.value, t.line, self.file),
             "include" if self.includes.len() < self.acc.limits.entries => {
@@ -1923,6 +1957,19 @@ impl<'s, 'a, 'l> Analyzer<'s, 'a, 'l> {
             }
             "includepath" => self.paths = directives::include_paths(d.value).into(),
             _ => {}
+        }
+    }
+
+    /// What is wrong with the place of the `#targetengine` or `#engine` line being read: only the
+    /// script itself has one, once, before its code and `#include` lines.
+    fn engine_line_problem(&mut self) -> Option<&'static str> {
+        let repeated = std::mem::replace(&mut self.engine_named, true);
+        if self.file.is_some() {
+            Some(report::MISPLACED_ENGINE)
+        } else if repeated {
+            Some(report::REPEATED_ENGINE)
+        } else {
+            self.code_seen.then_some(report::MISPLACED_ENGINE)
         }
     }
 

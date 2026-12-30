@@ -3,8 +3,9 @@
 //! submenu selects them. Tool gestures emit engine commands. Four tools are the exceptions: the
 //! Trim at Crossings Tool is in the Scissors tool's group, the Enclosing Lasso and Polygonal Lasso
 //! tools are in the Lasso tool's group and the Smart Pen Tool is in the Pen tool's group
-//! ([`crate::TOOL_GROUPS`]), where the toolbars and the All Tools drawer show them, as well as in
-//! their add-ons' submenus.
+//! ([`crate::TOOL_GROUPS`]), where the toolbars and the All Tools drawer show them. The Trim at
+//! Crossings and Smart Pen tools are also in their add-ons' submenus; the Enclosing Lasso and
+//! Polygonal Lasso tools have no submenu.
 
 pub mod anchor_eraser;
 pub mod box3d;
@@ -13,6 +14,7 @@ pub mod corner_tool;
 pub mod enclosing_lasso;
 pub mod extend_path;
 pub mod measure_inspect;
+pub mod parallel_offset;
 pub mod parametric_shape;
 pub mod polygonal_lasso;
 pub mod shared_edge;
@@ -34,6 +36,7 @@ pub const PATH_TOOLS: &[ToolInfo] = &[
     ToolInfo { id: slide_anchor::ID, label: "Slide Anchor Along Path", shortcut: None, icon: "dc-slide-anchor" },
     ToolInfo { id: shared_edge::ID, label: "Shared Edge Merge Tool", shortcut: None, icon: "dc-shared-edge" },
     ToolInfo { id: tangent_circle::ID, label: "Tangent Circle Tool", shortcut: None, icon: "dc-tangent-circle" },
+    ToolInfo { id: parallel_offset::ID, label: "Parallel Offset Tool", shortcut: None, icon: "dc-parallel-offset" },
 ];
 
 pub const CONTOUR: &[ToolInfo] = &[ToolInfo { id: contour::ID, label: "Contour Tool", shortcut: None, icon: "tool-contour" }];
@@ -59,6 +62,7 @@ pub fn create(id: &str) -> Option<Box<dyn Tool>> {
         corner_tool::ID => Box::new(corner_tool::CornerTool::default()),
         extend_path::ID => Box::new(extend_path::ExtendPathTool::default()),
         measure_inspect::ID => Box::new(measure_inspect::MeasureInspectTool::default()),
+        parallel_offset::ID => Box::new(parallel_offset::ParallelOffsetTool::default()),
         parametric_shape::ID => Box::new(parametric_shape::ParametricShapeTool::default()),
         shared_edge::ID => Box::new(shared_edge::SharedEdgeTool::default()),
         slide_anchor::ID => Box::new(slide_anchor::SlideAnchorTool::default()),

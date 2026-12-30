@@ -8,7 +8,8 @@
 //! applies it to the active proxy, without changing the base, and selects it; Shift- or
 //! Cmd/Ctrl-click adds cells to the selection that Save Colors as Swatches saves as swatches and
 //! Save Color Group to Swatches saves as one group (without a selection, the group holds the
-//! harmony colors). The framework drops the selection when the guide changes. A harmony color or
+//! harmony colors). A tile's context menu can save that tile as a swatch or save the selected
+//! cells as a group. The framework drops the selection when the guide changes. A harmony color or
 //! a cell dragged carries its color alone, as shown; the Swatches panel makes a swatch of it.
 //! When the base is a spot color, or a tint of one, chosen from the Swatches panel, the Color
 //! panel's tint slider or the base chip ([`SpotBase`]), the cells right of the center in the base
@@ -16,12 +17,17 @@
 //! and saving makes tint swatches linked to the spot color. Every other cell is a process color.
 //! Limit to Library (the library button, `ui.colorGuideLimit`) snaps every colour to a swatch
 //! library or the document's swatches; Edit or Apply Colors opens Recolor Artwork with the
-//! harmony colours, limited the same way.
+//! harmony colours, limited the same way. The None, Black and White swatches beside the rule apply
+//! no paint, or black or white in the document's color mode, and leave the base, the rule and the
+//! selected cells as they are; Limit to Library does not change them, and Show None, Black and
+//! White in the panel menu hides them (`UiState::color_guide_plain_colors`).
 
 use craft::behavior::IconId;
-use craft::color_ui::ui::{GuideCell, GuideCellAt, HarmonyCommand, HarmonyMenu, HarmonyMenuAction, HarmonyPanel, HarmonyPanelState, HarmonyPicked};
+use craft::color_ui::ui::{
+    GuideCell, GuideCellAt, HarmonyCommand, HarmonyMenu, HarmonyMenuAction, HarmonyPanel, HarmonyPanelState, HarmonyPicked, PlainColor,
+};
 use craft::theme::Srgba;
-use craft::ui::contract::{Bind, PopupKind, Show as _, ShowContainer as _, Trigger};
+use craft::ui::contract::{Bind, PopupKind, Props as _, Show as _, ShowContainer as _, Trigger};
 use craft::ui::display::Divider;
 use craft::ui::menu::{Menu, MenuItem, PanelRow};
 use craft::ui::primitives::IconSpec;
@@ -34,6 +40,8 @@ use vectorcraft_color::recolor::Palette;
 use vectorcraft_color::{Color, Paint};
 use vectorcraft_engine::cmd::swatchlib;
 
+use super::artboards::fill_colors;
+use super::color::{cmyk_document, printable_color, printable_display};
 use super::swatches::{self, colour_libraries, limit_key, limit_name};
 use super::{active_paint, apply_click, color_json, library_panel, paint_params};
 use crate::VectorcraftApp;
@@ -101,6 +109,17 @@ pub(crate) fn choose_linked_base(app: &mut VectorcraftApp, c: Color, link: Optio
         st.doc.swatch(&swatch).filter(|w| w.spot)?;
         Some(SpotBase { doc: st.uid, swatch, tint: tint.clamp(0.0, 1.0), earlier: Vec::new(), resting: false })
     });
+}
+
+/// Ends a click that applied a swatch or color with the result `applied`: `color`, the solid color clicked if there is
+/// one, becomes the base ([`choose_linked_base`]). After a click that failed, as while a plug-in run holds the
+/// documents, the base stays as it was and the error shows in the status line.
+pub(crate) fn choose_applied_base(app: &mut VectorcraftApp, applied: Result<(), String>, color: Option<Color>, link: Option<(String, f32)>) {
+    match (applied, color) {
+        (Ok(()), Some(c)) => choose_linked_base(app, c, link),
+        (Ok(()), None) => {}
+        (Err(e), _) => app.status(e),
+    }
 }
 
 /// The spot color base before a command runs ([`before_command`]).
@@ -209,7 +228,7 @@ impl BatchDocs {
             }
             _ if id.starts_with("file.open")
                 || id.starts_with("recovery.")
-                || matches!(id, "document.open" | "document.compare" | "stroke.arrowheads.edit") =>
+                || matches!(id, "document.open" | "document.compare" | "library.editGraphic" | "library.editText" | "stroke.arrowheads.edit") =>
             {
                 match (opened, self.len) {
                     (Some(i), Some(n)) if i <= n => (self.active, self.len) = (Some(i), Some(n.max(i + 1))),
@@ -430,7 +449,7 @@ pub(crate) fn check_spot(app: &mut VectorcraftApp, ran: Ran) {
 }
 
 /// The global swatch and tint (0..1) a solid paint links to.
-fn paint_link(p: &Paint) -> Option<(String, f32)> {
+pub(crate) fn paint_link(p: &Paint) -> Option<(String, f32)> {
     match p {
         Paint::Solid { swatch: Some(n), tint, .. } => Some((n.clone(), *tint)),
         _ => None,
@@ -512,11 +531,25 @@ fn color_of(c: Srgba) -> Color {
 /// The panel's settings as the framework keeps them.
 // `HarmonyPanelState` is `#[non_exhaustive]`: only `Default` and its fields build one.
 #[allow(clippy::field_reassign_with_default)]
-fn panel_state(rule: Harmony, options: GuideOptions) -> HarmonyPanelState {
+fn panel_state(rule: Harmony, options: GuideOptions, plain_colors: bool) -> HarmonyPanelState {
     let mut state = HarmonyPanelState::default();
     state.rule = rule;
     state.options = options;
+    state.plain_colors = plain_colors;
     state
+}
+
+/// The paint the None, Black or White swatch `plain` applies, carries and draws: no paint, or black
+/// or white in the active document's color mode, as its default swatches have them.
+fn plain_paint(app: &VectorcraftApp, plain: PlainColor) -> Paint {
+    let [none, white, black] = fill_colors(app);
+    let color = match plain {
+        PlainColor::None => none,
+        PlainColor::White => white,
+        PlainColor::Black => black,
+        _ => plain.color().map(color_of),
+    };
+    color.map_or(Paint::None, Paint::solid)
 }
 
 /// The key of the limit palette now; `None` without a limit.
@@ -588,9 +621,9 @@ fn tint_or_solid(tints: &[(usize, Paint)], spot: Option<(usize, usize)>, color: 
     tint_at(tints, spot).cloned().unwrap_or_else(|| Paint::solid(color_of(color)))
 }
 
-/// What a cell carries when dragged.
-fn drag_payload(tints: &[(usize, Paint)], spot: Option<(usize, usize)>, color: Srgba) -> PanelDrag {
-    PanelDrag::paint(tint_or_solid(tints, spot, color))
+/// What a cell of document `source` (its uid and revert count) carries when dragged.
+fn drag_payload(tints: &[(usize, Paint)], spot: Option<(usize, usize)>, color: Srgba, source: Option<(u64, u64)>) -> PanelDrag {
+    PanelDrag::paint_from(tint_or_solid(tints, spot, color), source)
 }
 
 /// `ui.colorGuideLimit {library}`: limit the panel's colours to a swatch library (an id or name),
@@ -613,7 +646,7 @@ fn edit_or_apply(app: &mut VectorcraftApp) {
     if limit_name(app, &app.ui.color_guide_limit).is_some() {
         p["library"] = json!(app.ui.color_guide_limit);
     }
-    app.run("ui.recolorDialog", p).ok();
+    super::run_or_report(app, "ui.recolorDialog", p);
 }
 
 /// The `swatch.new` / `swatch.newGroup` entries of the grid cells at `cells` (row, column), in the
@@ -632,10 +665,25 @@ fn picked(app: &VectorcraftApp) -> Vec<(usize, usize)> {
 fn save_selected(app: &mut VectorcraftApp, cells: &[(usize, usize)]) -> Result<(), String> {
     let g = guide(app);
     let colors = cell_entries(app, &g, cells);
+    save_swatches(app, colors)
+}
+
+fn save_swatches(app: &mut VectorcraftApp, colors: Vec<Value>) -> Result<(), String> {
     if !colors.is_empty() {
         app.run("swatch.new", json!({ "colors": colors, "keepModel": true }))?;
     }
     Ok(())
+}
+
+/// Save the tile the menu was opened on, using the guide's document colors and spot links.
+fn save_tile(app: &mut VectorcraftApp, at: GuideCellAt) -> Result<(), String> {
+    let g = guide(app);
+    let entry = match at {
+        GuideCellAt::Strip(index) => g.colors.get(index).map(color_json),
+        GuideCellAt::Grid { row, column, .. } => cell_entry(app, &g, row, column),
+        _ => None,
+    };
+    save_swatches(app, entry.into_iter().collect())
 }
 
 /// Save Color Group to Swatches: `cells` as one swatch group in the order given; with none, the
@@ -671,6 +719,11 @@ const LIMIT: usize = 0;
 const SAVE_GROUP: usize = 1;
 const SAVE_SELECTED: usize = 2;
 const EDIT: usize = 3;
+
+enum TileAction {
+    SaveColor(GuideCellAt),
+    SaveGroup,
+}
 
 /// The Limit to Library popup's rows: None, Document Swatches, then the colour libraries. → the
 /// key of the row that ran.
@@ -708,18 +761,26 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     // The model leaves the app for the pass so the panel can borrow its palette while the footer
     // reads the app; it goes back before any action runs.
     let mut model = std::mem::take(&mut app.ui.color_guide_panel);
-    let mut state = panel_state(model.rule, app.ui.color_guide);
-    let base = srgba(&base_color(app));
+    let mut state = panel_state(model.rule, app.ui.color_guide, app.ui.color_guide_plain_colors);
+    let native_base = base_color(app);
+    let base = srgba(&native_base);
+    // A CMYK document's guide draws its colors as they print; what a click, a drag and a save take stays as it is.
+    let cmyk = cmyk_document(app);
+    let base_drawn = match native_base {
+        Color::Rgb { .. } | Color::Lab { .. } => srgba(&printable_color(cmyk, native_base)),
+        _ => printable_display(cmyk, base),
+    };
     let tints = spot_paints(app, model.rule);
     let tint_colors: Vec<(usize, Srgba)> = tints.iter().filter_map(|(col, p)| Some((*col, srgba(&p.color()?)))).collect();
     let limit = model.palette.as_ref().map(|l| l.shown.as_slice()).filter(|s| !s.is_empty());
     let has_cells = !model.picked.cells().is_empty();
-    let doc = app.session.active().is_some();
+    let source = app.session.active().map(|st| (st.uid, st.reverts));
+    let doc = source.is_some();
     let can_save_swatches = crate::menus::enabled(app, "swatch.new");
     let can_save_group = crate::menus::enabled(app, "swatch.newGroup");
     let (tip, limited) = limit_tip(app);
     let shared: &VectorcraftApp = app;
-    let (mut cell, mut base_clicked, mut footer_picked, mut limit_picked) = (None, false, None, None);
+    let (mut cell, mut plain, mut base_clicked, mut footer_picked, mut limit_picked, mut tile_action) = (None, None, false, None, None, None);
     let icon = |name: &'static str| IconSpec::svg(IconId::new(name));
     // A docked panel shows no header: its dock tab names it.
     let _shown = Panel::new(tl!("Color Guide").to_string())
@@ -741,16 +802,43 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
             // The body can run more than once in a pass: each run starts from nothing chosen.
             let payload_tints = tints.clone();
             let mut panel = HarmonyPanel::new(Bind::bound(&mut state), Bind::bound(&mut model.picked), base)
+                .base_drawn(base_drawn)
+                .cell_drawn(|c: &GuideCell| match tint_at(&tints, grid_spot(c.at)).and_then(Paint::color) {
+                    Some(tint) => srgba(&printable_color(cmyk, tint)),
+                    None if c.color == base => base_drawn,
+                    None => printable_display(cmyk, c.color),
+                })
+                .cell_menu()
                 .cell_color(|c: &GuideCell| match grid_spot(c.at) {
                     Some((0, column)) => tint_colors.iter().find(|(col, _)| *col == column).map_or(c.color, |(_, s)| *s),
                     _ => c.color,
                 })
-                .drag_payload(move |c: &GuideCell| Some(drag_payload(&payload_tints, grid_spot(c.at), c.color)));
+                .drag_payload(move |c: &GuideCell| Some(drag_payload(&payload_tints, grid_spot(c.at), c.color, source)))
+                .plain_colors()
+                .plain_drawn(|plain| plain_paint(shared, plain).color().map(|c| srgba(&c)))
+                .plain_payload(|plain| Some(PanelDrag::paint_from(plain_paint(shared, plain), source)));
             if let Some(palette) = limit {
                 panel = panel.limit(palette);
             }
-            let out = panel.show(ui);
-            (cell, base_clicked) = (out.chosen, out.set_base);
+            // With no document open the guide has nothing to paint: its rule, swatches and tiles are dimmed.
+            let out = if super::paint_controls_enabled(shared) {
+                panel.show(ui)
+            } else {
+                craft::ui::runtime::env::with_env(ui, |env| env.enabled = Some(false), |ui| panel.show(ui))
+            };
+            (cell, plain, base_clicked) = (out.chosen, out.plain, out.set_base);
+            tile_action = None;
+            if let Some((tile, response)) = out.context {
+                let has_selection = !model.picked.cells().is_empty();
+                let _ = Menu::context(tl!("Color Guide"), &response).show(ui, |ui, _| {
+                    if MenuItem::new(tl!("Add This Color to Swatches")).enabled(can_save_swatches).show(ui).ran {
+                        tile_action = Some(TileAction::SaveColor(tile.at));
+                    }
+                    if MenuItem::new(tl!("Save Color Group to Swatches")).enabled(has_selection && can_save_group).show(ui).ran {
+                        tile_action = Some(TileAction::SaveGroup);
+                    }
+                });
+            }
         });
     model.rule = state.rule;
     if state.options != app.ui.color_guide {
@@ -763,10 +851,24 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     if let Some(cell) = cell {
         chosen(app, ui, grid_spot(cell.at), cell.color);
     }
+    if let Some(plain) = plain {
+        let paint = plain_paint(app, plain);
+        apply_click(app, ui, paint_params(&paint));
+    }
     if let Some(key) = limit_picked {
         set_limit(app, &json!({ "library": key })).ok();
     }
-    let cells = picked(app);
+    let needs_cells = matches!(tile_action, Some(TileAction::SaveGroup)) || matches!(footer_picked, Some(SAVE_SELECTED | SAVE_GROUP));
+    let cells = if needs_cells { picked(app) } else { Vec::new() };
+    match tile_action {
+        Some(TileAction::SaveColor(at)) => {
+            if let Err(error) = save_tile(app, at) {
+                app.status(error);
+            }
+        }
+        Some(TileAction::SaveGroup) if !cells.is_empty() => save_group(app, &cells),
+        _ => {}
+    }
     match footer_picked {
         Some(EDIT) => edit_or_apply(app),
         Some(SAVE_SELECTED) => {
@@ -779,14 +881,20 @@ pub fn show(app: &mut VectorcraftApp, ui: &mut Ui) {
     }
 }
 
-/// The rows of the panel menu: the variation, Save Colors as Swatches and Color Guide Options.
+/// The panel's settings now.
+fn state_now(app: &VectorcraftApp) -> HarmonyPanelState {
+    panel_state(app.ui.color_guide_panel.rule, app.ui.color_guide, app.ui.color_guide_plain_colors)
+}
+
+/// The rows of the panel menu: the variation, Show None, Black and White, Save Colors as Swatches
+/// and Color Guide Options.
 pub(crate) fn menu_rows() -> Vec<PanelRow> {
-    HarmonyMenu::rows()
+    HarmonyMenu::rows_with_plain_colors()
 }
 
 /// The state of each menu command.
 pub(crate) fn menu_states(app: &VectorcraftApp) -> Vec<(HarmonyCommand, CommandState)> {
-    HarmonyMenu::states(&panel_state(app.ui.color_guide_panel.rule, app.ui.color_guide), &app.ui.color_guide_panel.picked)
+    HarmonyMenu::states_with_plain_colors(&state_now(app), &app.ui.color_guide_panel.picked)
         .into_iter()
         .map(|(command, state)| {
             let state =
@@ -801,9 +909,10 @@ pub(crate) fn run(app: &mut VectorcraftApp, command: HarmonyCommand) -> Result<(
     if command == HarmonyCommand::SaveAsSwatches && app.session.active().is_none() {
         return Err(tl!("No document").into());
     }
-    let mut state = panel_state(app.ui.color_guide_panel.rule, app.ui.color_guide);
+    let mut state = state_now(app);
     let action = HarmonyMenu::run_command(&mut state, &app.ui.color_guide_panel.picked, command);
     app.ui.color_guide = state.options;
+    app.ui.color_guide_plain_colors = state.plain_colors;
     match action {
         // The cells go through `save_selected`, not the colours the action carries: each swatch
         // keeps its model and a spot tint stays a tint swatch.
@@ -812,7 +921,7 @@ pub(crate) fn run(app: &mut VectorcraftApp, command: HarmonyCommand) -> Result<(
             save_selected(app, &cells)?;
         }
         Some(HarmonyMenuAction::Options) => {
-            app.run("ui.colorGuideOptions", json!({})).ok();
+            super::run_or_report(app, "ui.colorGuideOptions", json!({}));
         }
         _ => {}
     }
@@ -822,6 +931,7 @@ pub(crate) fn run(app: &mut VectorcraftApp, command: HarmonyCommand) -> Result<(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use vectorcraft_color::cms;
     use vectorcraft_engine::Session;
 
     fn app() -> VectorcraftApp {
@@ -988,6 +1098,324 @@ mod tests {
         let sw = &app.session.doc().unwrap().doc.swatches;
         let saved: Vec<Color> = sw[sw.len() - 2..].iter().filter_map(|w| w.paint.color()).collect();
         assert_eq!(saved, [g.grid[0][0], g.grid[0][6]]);
+    }
+
+    fn shown_guide(app: &VectorcraftApp) -> craft::color_ui::harmony::Guide {
+        craft::color_ui::harmony::Guide::new(srgba(&base_color(app)), app.ui.color_guide_panel.rule, &app.ui.color_guide)
+    }
+
+    #[test]
+    fn tile_menu_saves_the_clicked_harmony_strip_color() {
+        use crate::tests::panel_harness::Panel;
+        use craft::ui::contract::Role;
+
+        let mut app = app();
+        choose_base(&mut app, Color::rgb(0.2, 0.4, 0.8));
+        let color = guide_of(&app).colors[1];
+        let mut panel = Panel::new(app, show);
+        panel.room(egui::vec2(360.0, 900.0)).frame();
+        let before = panel.app().session.active().unwrap().doc.swatches.len();
+
+        // The strip's options precede the grid, which repeats every harmony color in its center column.
+        panel.secondary_click_nth(Role::LIST_BOX_OPTION, 1);
+        panel.click_menu_item("Add This Color to Swatches");
+
+        let app = panel.app();
+        let swatches = &app.session.active().unwrap().doc.swatches;
+        assert_eq!(swatches.len(), before + 1);
+        assert_eq!(swatches.last().unwrap().paint.color(), Some(color));
+    }
+
+    /// In a CMYK document the base, its strip tile and its variation draw an out-of-gamut base as its nearest CMYK color.
+    /// A click applies the base itself and a drag carries it, and an RGB document draws it as it is.
+    #[test]
+    fn a_cmyk_documents_guide_draws_printable_colors_and_applies_stored_ones() {
+        use crate::tests::panel_harness::{Panel, assert_shown_printable, previews_of};
+        use craft::ui::contract::Role;
+
+        let base = Color::rgb8(3, 7, 250);
+        for mode in ["cmyk", "rgb"] {
+            let mut app = app();
+            app.run("file.documentColorMode", json!({"mode": mode})).unwrap();
+            app.session.execute("paint.setFill", &json!({"color": base.to_hex()})).unwrap();
+            let applied = app.session.paint.fill.color();
+            app.session.execute("paint.setFill", &json!({"color": "#808080"})).unwrap();
+            choose_base(&mut app, base);
+            let mut panel = Panel::new(app, show);
+            panel.room(egui::vec2(360.0, 900.0)).frame();
+            if mode == "cmyk" {
+                assert_shown_printable(&mut panel, base, 3);
+            } else {
+                assert_eq!(previews_of(&mut panel, base), 3, "an RGB document's guide shows the base itself");
+            }
+            panel.click_role(&base.to_hex(), Role::LIST_BOX_OPTION);
+            assert_eq!(panel.app().session.paint.fill.color(), applied, "{mode}: the click applies the base");
+            panel.drag_hold_role(&base.to_hex(), Role::LIST_BOX_OPTION, egui::vec2(0.0, 300.0));
+            let dragged = craft::ui::runtime::drag::active::<PanelDrag>(panel.ctx()).expect("the tile is dragged");
+            assert!(matches!(&*dragged, PanelDrag::Paint { paint, .. } if *paint == Paint::solid(base)), "{mode}: {dragged:?}");
+        }
+    }
+
+    /// With a working RGB profile other than sRGB, the base and its tiles draw the same printable color.
+    #[test]
+    fn a_cmyk_documents_guide_tiles_match_the_base_in_a_wide_working_profile() {
+        use crate::tests::panel_harness::{Panel, previews_of};
+
+        let settings = cms::ColorSettings { rgb: cms::DISPLAY_P3.into(), ..Default::default() };
+        cms::with_active(std::sync::Arc::new(cms::Cms::new(&settings).unwrap()), || {
+            let base = Color::rgb8(40, 200, 90);
+            let mut app = app();
+            app.run("file.documentColorMode", json!({"mode": "cmyk"})).unwrap();
+            choose_base(&mut app, base);
+            let printable = printable_color(true, base);
+            assert_ne!(srgba(&printable).to_hex(), srgba(&base).to_hex(), "the color is outside the CMYK gamut");
+            let mut panel = Panel::new(app, show);
+            panel.room(egui::vec2(360.0, 900.0)).frame();
+            assert_eq!(previews_of(&mut panel, printable), 3, "the base, its strip tile and its variation");
+        });
+    }
+
+    /// A gray base and its tiles draw the same printable color in a CMYK document.
+    #[test]
+    fn a_cmyk_documents_guide_tiles_match_a_gray_base() {
+        use crate::tests::panel_harness::{Panel, previews_of};
+
+        let settings = cms::ColorSettings { bpc: false, ..Default::default() };
+        cms::with_active(std::sync::Arc::new(cms::Cms::new(&settings).unwrap()), || {
+            let base = Color::gray(0.97);
+            let mut app = app();
+            app.run("file.documentColorMode", json!({"mode": "cmyk"})).unwrap();
+            choose_base(&mut app, base);
+            let printable = crate::panels::color::gamut(&app).nearest(srgba(&base)).expect("gray outside the CMYK gamut");
+            assert_ne!(printable.to_hex(), srgba(&base).to_hex(), "the gray is outside the CMYK gamut");
+            let mut panel = Panel::new(app, show);
+            panel.room(egui::vec2(360.0, 900.0)).frame();
+            assert_eq!(previews_of(&mut panel, base), 0, "the stored gray is never drawn");
+            assert!(previews_of(&mut panel, color_of(printable)) >= 3, "the base, its strip tile and its variation");
+        });
+    }
+
+    /// A spot tint of the guide's base row draws as the tint prints and is dragged as that tint.
+    #[test]
+    fn a_cmyk_documents_guide_draws_printable_spot_tints() {
+        use crate::tests::panel_harness::{Panel, previews_of};
+
+        let mut app = app();
+        app.run("file.documentColorMode", json!({"mode": "cmyk"})).unwrap();
+        app.run("swatch.new", json!({"name": "Ink", "color": "#0307fa", "keepModel": true, "spot": true})).unwrap();
+        choose_linked_base(&mut app, Color::rgb8(3, 7, 250), Some(("Ink".into(), 1.0)));
+        let tint = spot_paints(&app, app.ui.color_guide_panel.rule)[0].1.clone();
+        let stored = tint.color().unwrap();
+        let printable = printable_color(true, stored);
+        assert_ne!(printable.to_hex(), stored.to_hex(), "the tint is outside the CMYK gamut");
+        let mut panel = Panel::new(app, show);
+        panel.room(egui::vec2(360.0, 900.0)).frame();
+        assert_eq!((previews_of(&mut panel, printable), previews_of(&mut panel, stored)), (1, 0));
+
+        panel.drag_hold_role(&srgba(&stored).to_hex(), craft::ui::contract::Role::LIST_BOX_OPTION, egui::vec2(0.0, 300.0));
+        let dragged = craft::ui::runtime::drag::active::<PanelDrag>(panel.ctx()).expect("the tile is dragged");
+        assert!(matches!(&*dragged, PanelDrag::Paint { paint, .. } if *paint == tint), "{dragged:?}");
+    }
+
+    /// A click on None, Black or White paints the selected art with no paint, or with black or white in the document's
+    /// color mode, in one undo step. The base, the rule and the selected cells stay, Alt paints the inactive proxy, and
+    /// Limit to Library changes none of it.
+    #[test]
+    fn plain_swatches_paint_none_black_or_white_and_keep_the_guide() {
+        use crate::tests::panel_harness::Panel;
+
+        let modes = [("rgb", Color::BLACK, Color::WHITE), ("cmyk", Color::cmyk(0.0, 0.0, 0.0, 1.0), Color::cmyk(0.0, 0.0, 0.0, 0.0))];
+        for (mode, black, white) in modes {
+            let mut app = app();
+            app.run("file.documentColorMode", json!({"mode": mode})).unwrap();
+            app.run("shape.rectangle", json!({"x": 0, "y": 0, "width": 10, "height": 10})).unwrap();
+            app.run("paint.setFill", json!({"color": "#3366cc"})).unwrap();
+            choose_base(&mut app, Color::rgb(0.2, 0.4, 0.8));
+            let (base, cell) = (base_color(&app), shown_guide(&app).grid[0][0].to_hex());
+            let mut panel = Panel::new(app, show);
+            panel.room(egui::vec2(360.0, 900.0)).frame();
+            panel.click(&cell);
+            let kept = |app: &VectorcraftApp| (base_color(app), app.ui.color_guide_panel.rule, app.ui.color_guide_panel.picked.clone());
+            let before = kept(&panel.app());
+            assert_eq!((before.0, before.2.cells().len()), (base, 1), "{mode}: a cell is selected");
+
+            for (name, paint) in [("Black", Paint::solid(black)), ("None", Paint::None), ("White", Paint::solid(white))] {
+                let steps = panel.app().session.doc().unwrap().history.undo.len();
+                panel.click(name);
+                assert_eq!(crate::panels::current_paints(&panel.app()).0, paint, "{mode}: a click on {name}");
+                assert_eq!(panel.app().session.doc().unwrap().history.undo.len(), steps + 1, "{mode}: {name} is one undo step");
+                assert_eq!(kept(&panel.app()), before, "{mode}: {name} keeps the guide");
+            }
+            assert!(!crate::panels::current_paints(&panel.app()).1.is_none(), "{mode}: the art has a stroke");
+            panel.click_with("None", egui::Modifiers::ALT);
+            assert_eq!(crate::panels::current_paints(&panel.app()), (Paint::solid(white), Paint::None), "{mode}: Alt paints the stroke");
+
+            panel.app().run("ui.colorGuideLimit", json!({"library": "earth-tones"})).unwrap();
+            panel.click("Black");
+            assert_eq!(crate::panels::current_paints(&panel.app()).0, Paint::solid(black), "{mode}: Black under a library limit");
+        }
+    }
+
+    /// The Black swatch draws the black it applies, which in a CMYK document is not the screen's, and each swatch drags
+    /// its own paint.
+    #[test]
+    fn plain_swatches_draw_and_drag_what_they_apply() {
+        use crate::tests::panel_harness::{Panel, previews_of};
+
+        cms::with_active(std::sync::Arc::new(cms::Cms::new(&cms::ColorSettings::default()).unwrap()), || {
+            let (ink, paper) = (Color::cmyk(0.0, 0.0, 0.0, 1.0), Color::cmyk(0.0, 0.0, 0.0, 0.0));
+            assert_ne!(ink.to_hex(), Color::BLACK.to_hex(), "the black ink does not show as the screen's black");
+            let mut app = app();
+            app.run("file.documentColorMode", json!({"mode": "cmyk"})).unwrap();
+            let mut panel = Panel::new(app, show);
+            panel.room(egui::vec2(360.0, 900.0)).frame();
+            let shown = previews_of(&mut panel, ink);
+            panel.app().ui.color_guide_plain_colors = false;
+            panel.frame();
+            assert_eq!(previews_of(&mut panel, ink) + 1, shown, "only the Black swatch draws the black ink");
+            panel.app().ui.color_guide_plain_colors = true;
+            panel.frame();
+
+            for (name, carried) in [("None", Paint::None), ("Black", Paint::solid(ink)), ("White", Paint::solid(paper))] {
+                let from = panel.rect(name).center();
+                panel.drag_hold_between(from, from + egui::vec2(0.0, 300.0));
+                let dragged = craft::ui::runtime::drag::active::<PanelDrag>(panel.ctx()).unwrap_or_else(|| panic!("{name} is dragged"));
+                assert!(matches!(&*dragged, PanelDrag::Paint { paint, .. } if *paint == carried), "{name}: {dragged:?}");
+                panel.release();
+            }
+        });
+    }
+
+    /// With no document open there is nothing to paint: the guide's base and its None, Black and White swatches are off,
+    /// and on again once a document opens.
+    #[test]
+    fn the_guide_is_off_without_a_document() {
+        use crate::tests::panel_harness::Panel;
+
+        let names = ["Set base color to the current color", "None", "Black", "White"];
+        let mut panel = Panel::new(crate::testing::windowed(VectorcraftApp::new(Session::new(), Default::default())), show);
+        panel.room(egui::vec2(360.0, 900.0)).frame();
+        assert_eq!(names.map(|name| panel.enabled(name)), [false; 4]);
+        panel.app().run("file.new", json!({"width": 100, "height": 100})).unwrap();
+        panel.frame();
+        assert_eq!(names.map(|name| panel.enabled(name)), [true; 4]);
+    }
+
+    /// Show None, Black and White is in the panel menu, checked at first. It hides and shows the swatches, `ui.inspect`
+    /// reports it and it is saved; a saved value that is not true or false, and none, show them.
+    #[test]
+    fn show_none_black_and_white_hides_the_plain_swatches_and_is_saved() {
+        use crate::tests::panel_harness::Panel;
+
+        let id = craft::keymap::CommandRef::from(HarmonyCommand::PlainColors).id;
+        assert!(menu_rows().iter().any(|row| matches!(row, PanelRow::Command(command) if command.id == id)));
+        let state = |app: &VectorcraftApp| menu_states(app).into_iter().find(|(command, _)| *command == HarmonyCommand::PlainColors).unwrap().1;
+        let mut panel = Panel::new(app(), show);
+        panel.room(egui::vec2(360.0, 900.0));
+        for shown in [true, false, true] {
+            panel.frame();
+            assert_eq!(["None", "Black", "White"].map(|name| panel.shows(name)), [shown; 3]);
+            assert_eq!(state(&panel.app()), CommandState::new().checked(shown));
+            let inspected = crate::control::inspect(&panel.app(), panel.ctx());
+            assert_eq!(inspected["ui"]["color_guide_plain_colors"], shown);
+            let saved = serde_json::to_value(&panel.app().ui).unwrap();
+            assert_eq!(serde_json::from_value::<crate::UiState>(saved).unwrap().color_guide_plain_colors, shown);
+            panel.app().run(&id, json!({})).unwrap();
+        }
+
+        let mut prefs = serde_json::to_value(crate::UiState::default()).unwrap();
+        prefs["color_guide_plain_colors"] = json!("off");
+        assert!(serde_json::from_value::<crate::UiState>(prefs.clone()).unwrap().color_guide_plain_colors, "a value that is not true or false");
+        prefs.as_object_mut().unwrap().remove("color_guide_plain_colors");
+        assert!(serde_json::from_value::<crate::UiState>(prefs).unwrap().color_guide_plain_colors, "saved before the swatches");
+    }
+
+    #[test]
+    fn tile_menu_keeps_an_rgb_variation_rgb_in_a_cmyk_document() {
+        use crate::tests::panel_harness::Panel;
+
+        let mut app = app();
+        app.run("file.documentColorMode", json!({"mode": "cmyk"})).unwrap();
+        choose_base(&mut app, Color::rgb(0.2, 0.4, 0.8));
+        let guide = guide_of(&app);
+        let column = guide.centre() - 1;
+        let color = guide.grid[0][column];
+        let name = shown_guide(&app).grid[0][column].to_hex();
+        let mut panel = Panel::new(app, show);
+        panel.room(egui::vec2(360.0, 900.0)).frame();
+        let before = panel.app().session.active().unwrap().doc.swatches.len();
+
+        panel.secondary_click(&name);
+        panel.click_menu_item("Add This Color to Swatches");
+
+        let app = panel.app();
+        let swatches = &app.session.active().unwrap().doc.swatches;
+        assert_eq!(swatches.len(), before + 1);
+        let saved = swatches.last().unwrap().paint.color().unwrap();
+        assert!(matches!(saved, Color::Rgb { .. }));
+        assert_eq!(saved, color);
+    }
+
+    #[test]
+    fn tile_menu_saves_the_clicked_tint_and_groups_the_selected_cells() {
+        use crate::tests::panel_harness::Panel;
+
+        let app = spot_app(0.8);
+        let guide = guide_of(&app);
+        let center = guide.centre();
+        let shown = shown_guide(&app);
+        let first = guide.grid[0][center - 1];
+        let second = guide.grid[1][center - 1];
+        let (ink, tint) = cell_tint(&app, &guide, 0, center + 1).unwrap();
+        let clicked = tint_color(&app, &ink, tint).unwrap().to_hex();
+        let mut panel = Panel::new(app, show);
+        panel.room(egui::vec2(360.0, 900.0)).frame();
+        panel.click(&shown.grid[0][center - 1].to_hex());
+        panel.click_with(&shown.grid[1][center - 1].to_hex(), egui::Modifiers::COMMAND);
+        let before = panel.app().session.active().unwrap().doc.swatches.len();
+
+        panel.secondary_click(&clicked);
+        panel.click_menu_item("Add This Color to Swatches");
+        {
+            let app = panel.app();
+            let swatches = &app.session.active().unwrap().doc.swatches;
+            assert_eq!(swatches.len(), before + 1);
+            let (saved_ink, saved_tint) = swatches.last().unwrap().tint_of().unwrap();
+            assert_eq!(saved_ink, ink);
+            assert!((saved_tint - tint).abs() < 1e-4);
+        }
+
+        panel.secondary_click(&clicked);
+        panel.click_menu_item("Save Color Group to Swatches");
+        assert_eq!(last_group(&panel.app()).1, [first, second]);
+    }
+
+    #[test]
+    fn tile_menu_opens_by_keyboard_and_saves_cmyk_in_its_own_model() {
+        use crate::tests::panel_harness::Panel;
+
+        let mut app = app();
+        choose_base(&mut app, Color::cmyk(0.12, 0.75, 0.3, 0.08));
+        let guide = guide_of(&app);
+        let color = guide.grid[0][guide.centre() - 1];
+        let name = shown_guide(&app).grid[0][guide.centre() - 1].to_hex();
+        let mut panel = Panel::new(app, show);
+        panel.room(egui::vec2(360.0, 900.0)).frame();
+        panel.secondary_click(&name);
+        assert!(panel.menu_item_enabled("Add This Color to Swatches"));
+        assert!(!panel.menu_item_enabled("Save Color Group to Swatches"));
+        panel.key(egui::Key::Escape, egui::Modifiers::NONE);
+
+        panel.click(&name);
+        panel.key(egui::Key::F10, egui::Modifiers::SHIFT);
+        panel.click_menu_item("Add This Color to Swatches");
+        let saved = panel.app().session.active().unwrap().doc.swatches.last().unwrap().paint.color().unwrap();
+        assert!(matches!(saved, Color::Cmyk { .. }));
+        assert_eq!(saved, color);
+
+        panel.secondary_click(&name);
+        panel.click_menu_item("Save Color Group to Swatches");
+        assert_eq!(last_group(&panel.app()).1, [color]);
     }
 
     /// The colors of the document's newest swatch group, and the group's name.
@@ -1566,13 +1994,13 @@ mod tests {
         let c = guide_of(&app).centre();
         let tints = spot_paints(&app, app.ui.color_guide_panel.rule);
         let (spot, color) = cell_at(&guide_of(&app), grid(0, c + 1));
-        let PanelDrag::Paint { paint, .. } = drag_payload(&tints, spot, color) else { panic!("a paint drag") };
+        let PanelDrag::Paint { paint, .. } = drag_payload(&tints, spot, color, None) else { panic!("a paint drag") };
         let Paint::Solid { swatch, tint, .. } = &paint else { panic!("a solid paint: {paint:?}") };
         assert_eq!(swatch.as_deref(), Some("Ink"));
         assert!((tint - expected_tint(&app, 1.0, 1)).abs() < 1e-4);
         // A cell outside the tint row carries its color alone.
         let (spot, color) = cell_at(&guide_of(&app), grid(0, c - 1));
-        assert!(matches!(drag_payload(&tints, spot, color), PanelDrag::Paint { paint: Paint::Solid { swatch: None, .. }, .. }));
+        assert!(matches!(drag_payload(&tints, spot, color, None), PanelDrag::Paint { paint: Paint::Solid { swatch: None, .. }, .. }));
         app.run("swatch.new", paint_params(&paint)).unwrap();
         let newest = app.session.doc().unwrap().doc.swatches.last().cloned().expect("a swatch");
         let (base, made) = newest.tint_of().unwrap_or_else(|| panic!("a tint swatch: {newest:?} {}", app.ui.status));

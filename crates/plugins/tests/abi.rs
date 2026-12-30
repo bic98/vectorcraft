@@ -7,7 +7,8 @@ use serde_json::{Value, json};
 use vectorcraft_plugins::manifest::{MANIFEST_SECTION, MAX_MANIFEST_BYTES};
 use vectorcraft_plugins::storage::{Meter, Storage, StorageError};
 use vectorcraft_plugins::{
-    Error, FUEL_SLICE, HEAVY_FUEL, HEAVY_WALL_TIME_MS, Kind, LARGE_FUEL, Limits, Plugin, Report, heavy_terms, registry, wat as tpl,
+    Error, FUEL_SLICE, HEAVY_FUEL, HEAVY_WALL_TIME_MS, INSTRUCTION_BUDGET, Kind, LARGE_FUEL, Limits, Plugin, Report, TIME_BUDGET, heavy_terms,
+    registry, wat as tpl,
 };
 
 /// The example Desaturate plug-in, built from `crates/plugins/example`.
@@ -82,9 +83,9 @@ fn example_desaturate_moves_every_colour_model_to_grey() {
 /// exactly and stays live.
 #[test]
 fn example_desaturate_keeps_the_geometry_exactly() {
+    use craft_geom::{Affine, PathData, Point, SubPath};
     use vectorcraft_color::{Color, Paint};
     use vectorcraft_doc::{Appearance, Document, LiveShape, Node, NodeKind};
-    use vectorcraft_geom::{Affine, PathData, Point, SubPath};
     use vectorcraft_plugins::objects;
     let p = Plugin::load(DESATURATE, Limits::default()).unwrap();
     let mut d = Document::new(2000.0, 2000.0);
@@ -105,7 +106,7 @@ fn example_desaturate_keeps_the_geometry_exactly() {
     let id = d.insert(Some(layer), usize::MAX, n).unwrap();
     let before = d.node(id).unwrap().kind.clone();
     let out = p.run(&objects::encode_input(&d, &[id]), b"{}").unwrap();
-    objects::apply_output(&mut d, &[id], objects::decode(&out).unwrap(), None, &|fx, _| Ok(fx.to_vec())).unwrap();
+    objects::apply_output(&mut d, &[id], objects::decode(&out).unwrap(), None, &|_, fx, _| Ok(fx.to_vec())).unwrap();
     let after = d.node(id).unwrap();
     assert!(after.kind == before, "the path or its live shape changed");
     assert!(after.appearance != red, "the fill was not desaturated");
@@ -154,8 +155,8 @@ fn hostile_modules_fail_within_their_budget() {
         ("manifest with a bad id", module(r#"{"id":"a b","name":"x","kind":"filter"}"#, "(i64.const 0)", ""), "plug-in manifest: invalid id \"a b\""),
         (
             "manifest of the wrong kind",
-            module(r#"{"id":"a","name":"x","kind":"panel"}"#, "(i64.const 0)", ""),
-            "plug-in manifest: manifest: unknown variant `panel`",
+            module(r#"{"id":"a","name":"x","kind":"brush"}"#, "(i64.const 0)", ""),
+            "plug-in manifest: manifest: unknown variant `brush`",
         ),
         ("start function loops", module(MANIFEST, "(i64.const 0)", "(func $spin (loop $l (br $l))) (start $spin)"), budget),
         (
@@ -285,7 +286,7 @@ fn a_function_type_past_32_values_is_refused_before_any_function_body_is_validat
 fn budgets_stop_runaway_plugins() {
     let spin = ok_module("(loop $l (br $l)) (i64.const 0)");
     let e = run_err(&spin, Limits { fuel_base: 1_000_000, fuel_per_byte: 10, ..Limits::default() });
-    assert_eq!(e, Error::Limit("instruction budget".into()));
+    assert_eq!(e, Error::Limit(INSTRUCTION_BUDGET.into()));
 }
 
 /// A filter that runs `op`, an 8 MiB bulk memory instruction costing about 131,000 instructions,
@@ -322,8 +323,8 @@ fn bulk_run(op: &str, endless: bool, fuel_base: u64) -> vectorcraft_plugins::Res
 fn a_bulk_memory_instruction_at_the_end_of_a_slice_keeps_the_run_s_fuel() {
     for op in ["fill", "copy"] {
         assert_eq!(bulk_run(op, false, 21_000_000), Ok(INPUT.as_bytes().to_vec()), "{op} within its budget");
-        assert_eq!(bulk_run(op, false, 15_000_000), Err(Error::Limit("instruction budget".into())), "{op} over its budget");
-        assert_eq!(bulk_run(op, true, 21_000_000), Err(Error::Limit("instruction budget".into())), "endless {op}");
+        assert_eq!(bulk_run(op, false, 15_000_000), Err(Error::Limit(INSTRUCTION_BUDGET.into())), "{op} over its budget");
+        assert_eq!(bulk_run(op, true, 21_000_000), Err(Error::Limit(INSTRUCTION_BUDGET.into())), "endless {op}");
     }
 }
 
@@ -334,8 +335,8 @@ fn a_bulk_memory_instruction_at_the_end_of_a_slice_keeps_the_run_s_fuel() {
 #[test]
 fn wall_clock_budget_stops_runaway_plugins() {
     let spin = ok_module("(loop $l (br $l)) (i64.const 0)");
-    assert_eq!(run_err(&spin, Limits { wall_time_ms: 0, ..two_slices() }), Error::Limit("time budget".into()));
-    assert_eq!(run_err(&spin, two_slices()), Error::Limit("instruction budget".into()));
+    assert_eq!(run_err(&spin, Limits { wall_time_ms: 0, ..two_slices() }), Error::Limit(TIME_BUDGET.into()));
+    assert_eq!(run_err(&spin, two_slices()), Error::Limit(INSTRUCTION_BUDGET.into()));
 }
 
 /// Cancelling stops a run where one slice of its budget ends: an endless loop given two slices of
@@ -350,7 +351,7 @@ fn cancelling_stops_a_run_between_two_slices_of_its_budget() {
     let r = vectorcraft_doc::cancel::scope(&token, None, || p.run(INPUT.as_bytes(), b"{}"));
     assert_eq!(r, Err(Error::Cancelled));
     // Outside a cancelled scope the same module still runs to its budget.
-    assert_eq!(p.run(INPUT.as_bytes(), b"{}"), Err(Error::Limit("instruction budget".into())));
+    assert_eq!(p.run(INPUT.as_bytes(), b"{}"), Err(Error::Limit(INSTRUCTION_BUDGET.into())));
 }
 
 /// Compiling a plug-in's code takes none of a run's instructions, so a first run takes as many as the
@@ -383,10 +384,11 @@ fn a_first_run_takes_no_more_instructions_than_the_next() {
 fn a_heavy_filter_finishes_what_a_light_one_cannot() {
     let heavy = r#"{"id":"test.heavy","name":"Heavy","version":"1","kind":"filter","budget":"heavy"}"#;
     let (light, heavy) = (build(&tpl::spinning(MANIFEST, 100_000_000, INPUT)), build(&tpl::spinning(heavy, 100_000_000, INPUT)));
-    assert_eq!(run_err(&light, Limits::default()), Error::Limit("instruction budget".into()));
+    assert_eq!(run_err(&light, Limits::default()), Error::Limit(INSTRUCTION_BUDGET.into()));
     let p = Plugin::load(&heavy, Limits::default()).unwrap();
     assert_eq!((p.limits().fuel_base, p.limits().wall_time_ms), (HEAVY_FUEL, HEAVY_WALL_TIME_MS));
-    assert_eq!(heavy_terms(), (5, 20));
+    assert_eq!(heavy_terms(Kind::Filter), (5, 20));
+    assert_eq!(heavy_terms(Kind::Exporter), (5, 10));
     assert_eq!(p.run(INPUT.as_bytes(), b"{}").unwrap(), INPUT.as_bytes());
 }
 
@@ -396,7 +398,7 @@ fn a_heavy_filter_finishes_what_a_light_one_cannot() {
 #[test]
 fn the_large_budget_finishes_what_a_light_one_cannot_and_keeps_a_heavy_one() {
     let light = Plugin::load(&build(&tpl::spinning(MANIFEST, 20_000_000, INPUT)), Limits::default()).unwrap();
-    assert_eq!(light.run(INPUT.as_bytes(), b"{}"), Err(Error::Limit("instruction budget".into())));
+    assert_eq!(light.run(INPUT.as_bytes(), b"{}"), Err(Error::Limit(INSTRUCTION_BUDGET.into())));
     let large = light.large_limits();
     assert_eq!(large, Limits { fuel_base: LARGE_FUEL, ..Limits::default() });
     assert_eq!(LARGE_FUEL, 5 * Limits::default().fuel_base);
@@ -426,6 +428,23 @@ fn an_exporter_returns_its_file_with_an_export_s_budget() {
     let importer = Plugin::load(&build(&tpl::returning(&tpl::importer("test.reads", r#"["tst"]"#, "{}"), "{}")), Limits::default()).unwrap();
     let e = export::run(&importer, b"{}", &Value::Null, target).unwrap_err();
     assert!(e.to_string().contains("is a plug-in of kind `importer`, not an exporter"), "{e}");
+}
+
+/// A heavy exporter's export gets the larger budget its host allows for one: an export that needs
+/// more than an export's usual instructions finishes when its exporter is heavy and is stopped when
+/// it isn't.
+#[test]
+fn a_heavy_exporter_finishes_what_a_plain_one_cannot() {
+    use vectorcraft_plugins::export::{self, Target};
+    let target = Target { extension: "tst", name: "a" };
+    let limits = Limits { fuel_per_byte: 0, export_fuel: 500_000, heavy_export_fuel: 100_000_000, ..Limits::default() };
+    let plain = tpl::exporter("test.export.plain", r#"["tst"]"#, "{}");
+    let heavy = plain.replace("test.export.plain", "test.export.heavy").replace(r#""kind":"exporter""#, r#""kind":"exporter","budget":"heavy""#);
+    let load = |m: &str| Plugin::load(&build(&tpl::spinning(m, 1_000_000, r#"{"dataBase64":"SGk="}"#)), limits.clone()).unwrap();
+    let (plain, heavy) = (load(&plain), load(&heavy));
+    let run = |p: &Plugin| export::run(p, b"{}", &Value::Null, target).map(|out| out.data_base64);
+    assert_eq!(run(&plain), Err(Error::Limit("instruction budget".into())));
+    assert_eq!(run(&heavy), Ok("SGk=".to_string()));
 }
 
 /// An importer runs on an import's budget, which replaces its own instruction and time budgets and
@@ -460,7 +479,7 @@ fn an_importer_runs_on_an_import_s_budget() {
     assert_eq!(import::run(&p, file, &Value::Null, source).map(|i| i.objects.len()), Ok(1));
 
     let p = Plugin::load(&wasm, Limits { fuel_base: 10_000_000, fuel_per_byte: 0, export_fuel: 9_000, ..Limits::default() }).unwrap();
-    assert_eq!(import::run(&p, file, &Value::Null, source), Err(Error::Limit("instruction budget".into())));
+    assert_eq!(import::run(&p, file, &Value::Null, source), Err(Error::Limit(INSTRUCTION_BUDGET.into())));
 }
 
 /// The echo exporter the engine and UI tests read back what they hand a plug-in with: its file is
@@ -476,8 +495,67 @@ fn the_echo_exporter_writes_what_it_is_given() {
     for doc in ["{}", r#"{"a":1}"#, r#"{"ab":12}"#, r#"{"format":"vectorcraft","é":"\u0000"}"#] {
         assert_eq!(decoded(export::run(&input, doc.as_bytes(), &Value::Null, target).unwrap()), doc);
     }
-    let sent: Value = serde_json::from_str(&decoded(export::run(&params, b"{}", &Value::Null, target).unwrap())).unwrap();
+    let mut sent: Value = serde_json::from_str(&decoded(export::run(&params, b"{}", &Value::Null, target).unwrap())).unwrap();
+    for key in ["fuel", "timeMs"] {
+        assert!(sent["_context"][key].as_u64().is_some_and(|f| f > 0), "{key}: {sent}");
+        sent["_context"].as_object_mut().unwrap().remove(key);
+    }
     assert_eq!(sent, json!({"_context": {"mode": "export", "extension": "txt", "name": "a"}}));
+}
+
+/// An export's `_context.fuel` is the instructions the run gets: an export that needs more than it
+/// is told is stopped, one that needs less finishes, and a longer document is told more. Its
+/// `_context.timeMs` is the time budget it runs on, an export's, not the plug-in's own.
+#[test]
+fn an_export_is_told_the_instructions_it_may_run() {
+    use vectorcraft_plugins::export::{self, Target};
+    let target = Target { extension: "tst", name: "a" };
+    let limits = Limits { export_fuel: 500_000, fuel_per_byte: 1_000, wall_time_ms: 8_000, export_wall_time_ms: 7_000, ..Limits::default() };
+    let manifest = tpl::exporter("test.export.fuel", r#"["tst"]"#, "{}");
+    let echo = Plugin::load(&build(&tpl::echo_exporter(&manifest, tpl::Echo::Params)), limits.clone()).unwrap();
+    let told = |doc: &[u8], key: &str| -> u64 {
+        let out = export::run(&echo, doc, &Value::Null, target).unwrap();
+        let sent: Value = serde_json::from_slice(&base64_decode(&out.data_base64)).unwrap();
+        sent["_context"][key].as_u64().unwrap()
+    };
+    let (short, long) = (told(b"{}", "fuel"), told(br#"{"objects":[1,2,3,4,5,6,7,8,9]}"#, "fuel"));
+    assert!(long > short, "{long} {short}");
+    let time = told(b"{}", "timeMs");
+    assert_eq!(time, export::limits(&echo).wall_time_ms);
+    assert_ne!(time, limits.wall_time_ms);
+    // A run of more steps than it is told instructions is stopped; one of a fiftieth of them finishes.
+    let spin = |steps: u64| Plugin::load(&build(&tpl::spinning(&manifest, steps, r#"{"dataBase64":""}"#)), limits.clone()).unwrap();
+    assert_eq!(export::run(&spin(short), b"{}", &Value::Null, target).map(|_| ()), Err(Error::Limit("instruction budget".into())));
+    assert!(export::run(&spin(short / 50), b"{}", &Value::Null, target).is_ok());
+}
+
+/// An import's and a place's `_context` name the instructions the run gets and its time budget, as
+/// an export's do: an import that needs more instructions than it is told is stopped, one that
+/// needs less finishes, a longer file is told more, and the time is an import's budget.
+#[test]
+fn an_import_is_told_the_instructions_it_may_run() {
+    use vectorcraft_plugins::import::{self, Mode, Source};
+    let source = Source { extension: "tst", name: "a" };
+    let limits = Limits { export_fuel: 500_000, fuel_per_byte: 1_000, wall_time_ms: 8_000, export_wall_time_ms: 7_000, ..Limits::default() };
+    let manifest = r#"{"id":"test.import.fuel","name":"Test","version":"1","kind":"importer","extensions":["tst"],"place":true,"params":{}}"#;
+    let one = r#"{"objects":[{"type":"path","path":{"subpaths":[{"closed":false,"anchors":[{"p":[0,0]},{"p":[1,0]}]}]}}]}"#;
+    let budget = import::limits(&Plugin::load(&build(&tpl::returning(manifest, one)), limits.clone()).unwrap());
+    let (short, long) = (br#"{}"#.as_slice(), br#"{"objects":[1,2,3,4,5,6,7,8,9]}"#.as_slice());
+    assert!(budget.run_fuel(long.len()) > budget.run_fuel(short.len()));
+    assert_ne!(budget.wall_time_ms, limits.wall_time_ms);
+    // The importer finds what it is told among its parameters, or declines.
+    for (file, mode) in [(short, Mode::Import), (long, Mode::Import), (short, Mode::Place)] {
+        for needle in [format!(r#""fuel":{},"#, budget.run_fuel(file.len())), format!(r#""timeMs":{}}}"#, budget.wall_time_ms)] {
+            let wasm = build(&tpl::when_given_else(manifest, tpl::Given::Params, &needle, one, r#"{"error":"not told"}"#));
+            let p = Plugin::load(&wasm, limits.clone()).unwrap();
+            assert_eq!(import::run_as(&p, file, &Value::Null, source, mode).map(|i| i.objects.len()), Ok(1), "{needle}");
+        }
+    }
+    // A run of more steps than it is told instructions is stopped; one of a fiftieth of them finishes.
+    let told = budget.run_fuel(short.len());
+    let spin = |steps: u64| Plugin::load(&build(&tpl::spinning(manifest, steps, one)), limits.clone()).unwrap();
+    assert_eq!(import::run(&spin(told), short, &Value::Null, source).map(|_| ()), Err(Error::Limit("instruction budget".into())));
+    assert!(import::run(&spin(told / 50), short, &Value::Null, source).is_ok());
 }
 
 /// Standard base64 (RFC 4648, padded), decoded here so the test needs no other crate.
@@ -668,7 +746,7 @@ fn hostile_manifest_sections_are_refused() {
         ("not JSON", with(br#"{"id":"test.plugin","#), "manifest"),
         ("empty", with(b""), "manifest"),
         ("a bad id", with(br#"{"id":"a b","name":"x","kind":"filter","abi":1}"#), "invalid id"),
-        ("an unknown kind", with(br#"{"id":"a","name":"x","kind":"panel","abi":1}"#), "manifest"),
+        ("an unknown kind", with(br#"{"id":"a","name":"x","kind":"brush","abi":1}"#), "manifest"),
     ] {
         match Plugin::load(&build(&src), Limits::default()) {
             Err(Error::Manifest(e)) => assert!(e.contains(says), "{name}: {e}"),
@@ -708,6 +786,23 @@ fn a_sectioned_module_s_imports_and_exports_are_checked_before_it_runs() {
     let at_limits = tpl::sectioned(SECTION, tpl::ECHO, "(table 100000 funcref) (table 0 funcref) (table 0 externref) (table 2 3 funcref)", 1);
     let p = Plugin::load(&build(&at_limits), Limits::default()).unwrap();
     assert_eq!(p.run(INPUT.as_bytes(), b"{}").unwrap(), INPUT.as_bytes());
+}
+
+/// A tool whose initial memory is past the smaller limit of a tool's runs doesn't load, whichever
+/// way its manifest is read.
+#[test]
+fn a_tool_s_initial_memory_fits_the_limit_of_its_runs() {
+    let manifest =
+        r#"{"id":"test.tool.memory","name":"T","version":"1.0.0","abi":1,"api":8,"kind":"tool","toolGroup":"pen","permissions":["ui.tool"]}"#;
+    let most = (vectorcraft_plugins::tool::MAX_MEMORY >> 16) as u32;
+    for text in [tpl::module, tpl::sectioned] {
+        let load = |pages: u32| Plugin::load(&build(&text(manifest, tpl::ECHO, "", pages)), Limits::default());
+        assert!(load(most).is_ok());
+        let e = load(most + 1).unwrap_err().to_string();
+        assert!(e.contains("the module's initial memory"), "{e}");
+    }
+    let e = Plugin::load_checked(&build(&tpl::module(manifest, tpl::ECHO, "", most + 1)), Limits::default(), manifest.as_bytes()).unwrap_err();
+    assert!(e.to_string().contains("the module's initial memory"), "{e}");
 }
 
 /// Progress is clamped and passed on to the caller's sink as a share; the run's last report is kept.
@@ -760,12 +855,12 @@ fn cancel_reaches_a_cooperating_plugin_and_a_budget_ends_one_that_ignores_it() {
     let late =
         Plugin::load(&build(&tpl::cooperating(LEVEL2, 1000, r#"{"stopped":1}"#, INPUT)), Limits { wall_time_ms: 0, ..Limits::default() }).unwrap();
     let (out, report) = late.run_reporting(INPUT.as_bytes(), b"{}", late.limits());
-    assert_eq!((out, report.progress), (Err(Error::Limit("time budget".into())), Some((0, 1000))));
+    assert_eq!((out, report.progress), (Err(Error::Limit(TIME_BUDGET.into())), Some((0, 1000))));
     // One that never checks ends at its budget, cancelled or not.
     let ignoring = build(&tpl::reporting(LEVEL2, "(loop $l (br $l))", INPUT));
     let p = Plugin::load(&ignoring, Limits { fuel_base: 1_000_000, ..Limits::default() }).unwrap();
     let r = vectorcraft_doc::cancel::scope(&token, None, || p.run(INPUT.as_bytes(), b"{}"));
-    assert_eq!(r, Err(Error::Limit("instruction budget".into())));
+    assert_eq!(r, Err(Error::Limit(INSTRUCTION_BUDGET.into())));
 }
 
 /// A log line longer than the cap is cut; lines past the run's budget are dropped, with one line
@@ -1025,7 +1120,7 @@ fn storage_calls_pay_instructions_for_the_bytes_they_move() {
         "(local $n i32) (drop (memory.grow (i32.const 17))) (local.set $n (i32.const 64)) \
          (loop $work {write} (local.set $n (i32.sub (local.get $n) (i32.const 1))) (br_if $work (local.get $n)))"
     );
-    let budget = Err(Error::Limit("instruction budget".into()));
+    let budget = Err(Error::Limit(INSTRUCTION_BUDGET.into()));
     let done = Ok(INPUT.as_bytes().to_vec());
     let small = expect(&format!("(call $vc_settings_get {zoom} (i32.const 0x3000) (i32.const 16))"), 5);
     assert_eq!(run(&small, 10_000), done, "a small read on 10,000 instructions");
@@ -1083,7 +1178,7 @@ fn storage_calls_pay_instructions_for_the_bytes_they_move() {
             let mid = (lo + hi) / 2;
             match run(first, mid) {
                 Ok(_) => hi = mid,
-                Err(Error::Limit(why)) if why == "instruction budget" => lo = mid,
+                Err(Error::Limit(why)) if why == INSTRUCTION_BUDGET => lo = mid,
                 Err(e) => panic!("the writes failed on {mid} instructions: {e:?}"),
             }
         }
@@ -1121,11 +1216,11 @@ fn after_cancel_or_the_deadline_a_storage_call_takes_no_more_of_the_budget() {
     assert_eq!(r, Err(Error::Cancelled));
     assert_eq!(kept.cache_bytes(), MAX_CACHE_ENTRY as u64, "the entry is unchanged");
     let timed = Limits { wall_time_ms: 0, ..limits };
-    assert_eq!(p.run_limited(INPUT.as_bytes(), b"{}", &timed), Err(Error::Limit("time budget".into())));
+    assert_eq!(p.run_limited(INPUT.as_bytes(), b"{}", &timed), Err(Error::Limit(TIME_BUDGET.into())));
     assert_eq!(kept.cache_bytes(), MAX_CACHE_ENTRY as u64, "the entry is unchanged after the deadline");
     // With both, the time budget, as between two slices.
     let r = vectorcraft_doc::cancel::scope(&token, None, || p.run_limited(INPUT.as_bytes(), b"{}", &timed));
-    assert_eq!(r, Err(Error::Limit("time budget".into())));
+    assert_eq!(r, Err(Error::Limit(TIME_BUDGET.into())));
     assert_eq!(p.run(INPUT.as_bytes(), b"{}"), Ok(INPUT.as_bytes().to_vec()), "the same run without Cancel");
     assert_eq!(kept.cache_bytes(), 32 << 20, "the entry is written");
     registry::set_storage(id, None);
@@ -1154,7 +1249,7 @@ fn a_run_past_its_deadline_or_canceled_stops_after_a_storage_call() {
         names
     };
     let timed = Limits { wall_time_ms: 0, ..p.limits().clone() };
-    assert_eq!(p.run_limited(INPUT.as_bytes(), b"{}", &timed), Err(Error::Limit("time budget".into())));
+    assert_eq!(p.run_limited(INPUT.as_bytes(), b"{}", &timed), Err(Error::Limit(TIME_BUDGET.into())));
     assert_eq!(written(), (true, false), "after the deadline");
     let token = vectorcraft_doc::cancel::CancelToken::new();
     token.cancel();
@@ -1212,7 +1307,7 @@ fn settings_gets_answered_from_memory_pay_for_the_bytes_they_copy() {
         let limits = Limits { fuel_base, fuel_per_byte: 0, ..Limits::default() };
         Plugin::load(&build(&tpl::with_imports(&storing(id), &storage_data(), &first, INPUT)), limits).unwrap().run(INPUT.as_bytes(), b"{}")
     };
-    assert_eq!(run(1_000_000), Err(Error::Limit("instruction budget".into())), "on 1 M instructions");
+    assert_eq!(run(1_000_000), Err(Error::Limit(INSTRUCTION_BUDGET.into())), "on 1 M instructions");
     assert_eq!(run(4_000_000), Ok(INPUT.as_bytes().to_vec()), "on 4 M instructions");
     registry::set_storage(id, None);
 }
@@ -1286,12 +1381,9 @@ fn vc_event_is_given_the_event_and_its_code_is_checked() {
     let (r, report) = p.run_event(event, None);
     r.unwrap();
     assert_eq!(report.lines.iter().map(|l| l.text.as_str()).collect::<Vec<_>>(), [std::str::from_utf8(event).unwrap()]);
-    for (handler, says) in [
-        ("(i32.const 3)", "vc_event returned 3"),
-        ("unreachable", "trapped"),
-        // The instruction budget, or the time budget on a loaded machine.
-        ("(loop $l (br $l)) (i32.const 0)", "budget"),
-    ] {
+    for (handler, says) in
+        [("(i32.const 3)", "vc_event returned 3"), ("unreachable", "trapped"), ("(loop $l (br $l)) (i32.const 0)", INSTRUCTION_BUDGET)]
+    {
         let p = Plugin::load(&build(&tpl::reacting(&manifest, tpl::HOST_IMPORTS, handler)), Limits::default()).unwrap();
         let e = p.run_event(event, None).0.unwrap_err().to_string();
         assert!(e.contains(says), "{handler}: {e}");
@@ -1306,8 +1398,7 @@ fn vc_event_is_given_the_event_and_its_code_is_checked() {
 
 /// The start function, `vc_alloc` and `vc_event` share one event budget: work that fits it in the
 /// handler alone fits it no longer when the start function has done as much first. The budget is
-/// 200,000 instructions, which run in far less than the 200 ms an event is given, so the run that
-/// fails is stopped by its instruction budget.
+/// 200,000 instructions, and the run that fails is stopped by it.
 #[test]
 fn a_handler_and_its_start_function_share_the_event_budget() {
     let manifest = reacting_manifest("test.events.shared", r#"["layer.changed"]"#);
@@ -1337,6 +1428,128 @@ fn a_handler_and_its_start_function_share_the_event_budget() {
     assert!(e.contains("instruction budget"), "{e}");
 }
 
+/// In a test build a tool event and an event handler that take half a minute, far longer than the app
+/// gives them, still finish, so a loaded machine doesn't end the ones of other tests. Both still end
+/// with the time budget once the longer one has passed, and at once when they are given no time. A
+/// filter's run keeps the time it is given.
+#[test]
+fn a_test_build_gives_events_time_on_a_loaded_machine() {
+    use vectorcraft_plugins::steady::{EVENT_WALL_TIME_MS, with_time_passed};
+    let out_of_time = || Error::Limit(TIME_BUDGET.into());
+    let half = EVENT_WALL_TIME_MS / 2;
+
+    let manifest =
+        r#"{"id":"test.tool.slow","name":"T","version":"1.0.0","abi":1,"api":8,"kind":"tool","toolGroup":"pen","permissions":["ui.tool"]}"#;
+    let tool = Plugin::load(&module(manifest, tpl::ECHO, ""), Limits::default()).unwrap();
+    let run = || tool.run(b"{}", b"{}");
+    assert_eq!(with_time_passed(half, run), Ok(b"{}".to_vec()));
+    assert_eq!(with_time_passed(EVENT_WALL_TIME_MS, run), Err(out_of_time()));
+    let no_time = Limits { wall_time_ms: 0, ..tool.limits().clone() };
+    assert_eq!(tool.run_limited(b"{}", b"{}", &no_time), Err(out_of_time()));
+
+    // Its manifest is in a custom section, so it also loads when its code gets no time.
+    let manifest = r#"{"id":"test.events.slow","name":"T","kind":"filter","api":2,"permissions":["events"],"events":["layer.changed"],"abi":1}"#;
+    let handles = r#"(func (export "vc_event") (param i32 i32) (result i32) (i32.const 0))"#;
+    let handler = build(&tpl::sectioned(manifest, tpl::ECHO, handles, 1));
+    let event = br#"{"type":"layer.changed","document":1}"#;
+    let given = |limits: Limits| Plugin::load(&handler, limits).unwrap().run_event(event, None).0;
+    assert_eq!(with_time_passed(half, || given(Limits::default())), Ok(()));
+    assert_eq!(with_time_passed(EVENT_WALL_TIME_MS, || given(Limits::default())), Err(out_of_time()));
+    assert_eq!(given(Limits { wall_time_ms: 0, ..Limits::default() }), Err(out_of_time()));
+
+    let filter = Plugin::load(&ok_module(tpl::ECHO), Limits::default()).unwrap();
+    let short = Limits { wall_time_ms: half, ..filter.limits().clone() };
+    assert_eq!(with_time_passed(half, || filter.run_limited(b"{}", b"{}", &short)), Err(out_of_time()));
+}
+
+/// Work that a press has the instructions for is too much for a hover event, and a tool without
+/// `ui.hover` gets none.
+#[test]
+fn a_hover_event_has_a_smaller_budget_than_a_press() {
+    use vectorcraft_plugins::tool::{self, EventKind, Gesture, Given};
+    let run = |permissions: &str, kind: EventKind, turns: u32| {
+        let manifest = format!(
+            r#"{{"id":"test.tool.hovers","name":"T","version":"1.0.0","abi":1,"api":10,"kind":"tool","toolGroup":"pen","permissions":{permissions}}}"#
+        );
+        let burn = format!(
+            "(local $k i32) (local.set $k (i32.const {turns}))
+    (loop $l (br_if $l (local.tee $k (i32.sub (local.get $k) (i32.const 1)))))"
+        );
+        let plugin = Plugin::load(&build(&tpl::with_imports(&manifest, "", &burn, "{}")), Limits::default()).unwrap();
+        let at = craft_geom::Point::new(1.0, 2.0);
+        let gesture =
+            Gesture { kind, press: at, pos: at, shift: false, alt: false, cmd: false, pressure: 1.0, steps: [0, 0], tolerance: 4.0, moved: false };
+        let params = serde_json::Map::new();
+        tool::run(&plugin, &Given { gesture, state: &Value::Null, params: &params, objects: None, selection: None, selected: None }).map(drop)
+    };
+    let hovers = r#"["ui.tool","ui.hover"]"#;
+    let mut turns = 1u32 << 16;
+    while run(hovers, EventKind::Hover, turns).is_ok() {
+        turns *= 2;
+        assert!(turns < 1 << 30, "a hover event that never runs out of its budget");
+    }
+    assert_eq!(run(hovers, EventKind::Hover, turns), Err(Error::Limit(INSTRUCTION_BUDGET.into())));
+    assert_eq!(run(hovers, EventKind::Down, turns), Ok(()));
+    let refused = run(r#"["ui.tool"]"#, EventKind::Hover, 1).unwrap_err().to_string();
+    assert!(refused.contains("ui.hover"), "{refused}");
+}
+
+#[test]
+fn hover_events_stop_at_the_runtime_deadline() {
+    use vectorcraft_plugins::steady::{EVENT_WALL_TIME_MS, with_time_passed};
+    use vectorcraft_plugins::tool::{self, EventKind, Gesture, Given};
+
+    let manifest = r#"{"id":"test.tool.deadline","name":"T","version":"1.0.0","abi":1,"api":10,"kind":"tool","toolGroup":"pen","permissions":["ui.tool","ui.hover"]}"#;
+    let plugin = Plugin::load(&build(&tpl::returning(manifest, "{}")), Limits::default()).unwrap();
+    let at = craft_geom::Point::new(1.0, 2.0);
+    let params = serde_json::Map::new();
+    for kind in [EventKind::Hover, EventKind::HoverEnd] {
+        let gesture =
+            Gesture { kind, press: at, pos: at, shift: false, alt: false, cmd: false, pressure: 0.0, steps: [0, 0], tolerance: 4.0, moved: false };
+        let given = Given { gesture, state: &Value::Null, params: &params, objects: None, selection: None, selected: None };
+        let run = || tool::run(&plugin, &given).map(drop);
+        assert_eq!(with_time_passed(EVENT_WALL_TIME_MS / 2, run), Ok(()));
+        assert_eq!(with_time_passed(EVENT_WALL_TIME_MS, run), Err(Error::Limit(TIME_BUDGET.into())));
+    }
+}
+
+/// The start function, both `vc_alloc` calls and `vc_run` of a tool share one event's budget of
+/// 200,000 instructions: work that fits it in any one of them doesn't fit twice.
+#[test]
+fn a_tool_s_start_function_allocations_and_run_share_the_event_budget() {
+    let manifest =
+        r#"{"id":"test.tool.shared","name":"T","version":"1.0.0","abi":1,"api":8,"kind":"tool","toolGroup":"pen","permissions":["ui.tool"]}"#;
+    let run = |start: u32, alloc: u32, run: u32| {
+        let extra = format!(
+            r#"(func $burn (param $k i32) (block $b (loop $l
+      (br_if $b (i32.eqz (local.get $k)))
+      (local.set $k (i32.sub (local.get $k) (i32.const 1)))
+      (br $l))))
+  (func $s (call $burn (i32.const {start}))) (start $s)"#
+        );
+        let text = tpl::module(manifest, &format!("(call $burn (i32.const {run})) {}", tpl::ECHO), &extra, 1);
+        let grow = "(local.set $old (memory.grow";
+        assert_eq!(text.matches(grow).count(), 1, "`vc_alloc` grows memory once");
+        let text = text.replace(grow, &format!("(call $burn (i32.const {alloc})) {grow}"));
+        let limits = Limits { fuel_base: 200_000, fuel_per_byte: 0, ..Limits::default() };
+        Plugin::load(&build(&text), limits).unwrap().run(b"{}", b"{}")
+    };
+    let over = || Err(Error::Limit(INSTRUCTION_BUDGET.into()));
+    // The most loop turns, doubling, that fit the budget in `vc_run` alone.
+    let mut k = 1u32 << 8;
+    while run(0, 0, k * 2).is_ok() {
+        k *= 2;
+        assert!(k < 1 << 30, "a run that never runs out of its budget");
+    }
+    assert_eq!(run(0, 0, k * 2), over());
+    let done = || Ok(b"{}".to_vec());
+    assert_eq!((run(k, 0, 0), run(0, k / 2, 0), run(0, 0, k)), (done(), done(), done()), "each alone fits");
+    assert_eq!(run(k, 0, k), over(), "the start function and `vc_run`");
+    assert_eq!(run(0, k, 0), over(), "the two `vc_alloc` calls");
+    assert_eq!(run(k, k / 2, 0), over(), "the start function and `vc_alloc`");
+    assert_eq!(run(0, k / 2, k), over(), "`vc_alloc` and `vc_run`");
+}
+
 /// A heavy filter installs once the user agrees, which loading a folder doesn't ask: it is skipped
 /// and reported.
 #[test]
@@ -1350,4 +1563,70 @@ fn folder_loading_skips_heavy_filters() {
     assert!(r.failed.len() == 1 && r.failed[0].1.contains("heavy budget"), "{:?}", r.failed);
     assert!(registry::get("test.folder.heavy").is_none());
     std::fs::remove_dir_all(&dir).ok();
+}
+
+/// A live effect at the API level that adds overlays may show one with its geometry or instead of
+/// it (the geometry then stays as it was). It comes from the same run, which `effect::cached` finds
+/// once the effect was drawn and never makes; a bad one, or one from an effect below that level,
+/// fails the run, and `last_error` says why.
+#[test]
+fn a_live_effect_shows_an_overlay_with_or_instead_of_its_geometry() {
+    use craft_geom::{FillRule, PathData, Point, SubPath};
+    use vectorcraft_plugins::effect::{self, Paints};
+    use vectorcraft_plugins::overlay::{FORMAT, Line, Overlay};
+    let overlay = Overlay { lines: vec![Line { color: [0, 128, 255, 255], width: 0.5, points: vec![[0.0, 0.0], [20.0, 20.0]] }] };
+    let shown = json!({"format": FORMAT, "data": craft_vectorcraft_format::base64::encode(&overlay.encode())});
+    let poly = |pts: &[(f64, f64)]| PathData::single(SubPath::polyline(&pts.iter().map(|&(x, y)| Point::new(x, y)).collect::<Vec<_>>(), true));
+    let (square, triangle) = (poly(&[(0.0, 0.0), (10.0, 0.0), (10.0, 10.0), (0.0, 10.0)]), poly(&[(0.0, 0.0), (30.0, 0.0), (15.0, 20.0)]));
+    let install_as = |manifest: String, output: Value| {
+        registry::install_bytes(&build(&tpl::returning(&manifest, &output.to_string()))).unwrap();
+    };
+    let install = |id: &str, output: Value| install_as(tpl::showing_effect(id), output);
+    let b = square.bounds().unwrap();
+    let cached = |id: &str| effect::cached(id, &json!({}), &square, b, FillRule::NonZero, Paints::default());
+    let run = |id: &str| {
+        let geometry = effect::apply(id, &json!({}), &square, b, FillRule::NonZero, Paints::default(), None);
+        (geometry.and_then(|g| g.bounds()), cached(id).and_then(|r| r.overlay))
+    };
+    install("test.overlay.only", json!({"overlay": shown}));
+    assert!(cached("test.overlay.only").is_none(), "not run yet, and looking doesn't run it");
+    assert!(cached("test.overlay.only").is_none());
+    let before = effect::cache_generation();
+    assert_eq!(run("test.overlay.only"), (square.bounds(), Some(std::sync::Arc::new(overlay.clone()))), "an overlay alone keeps the geometry");
+    assert!(effect::cache_generation() > before, "a new result in the cache");
+    // A plug-in that isn't installed draws the geometry as it is, and shows nothing.
+    let missing = cached("test.overlay.missing").unwrap();
+    assert_eq!((missing.path, missing.overlay), (square.clone(), None));
+    install("test.overlay.both", json!({"objects": [{"path": triangle}], "overlay": shown}));
+    assert_eq!(run("test.overlay.both"), (triangle.bounds(), Some(std::sync::Arc::new(overlay))));
+    install("test.overlay.none", json!({"objects": [{"path": triangle}]}));
+    assert_eq!(run("test.overlay.none"), (triangle.bounds(), None));
+    // Three bytes: the data ends before its first line's count does.
+    install("test.overlay.bad", json!({"overlay": {"format": FORMAT, "data": "AAAA"}}));
+    assert_eq!(run("test.overlay.bad"), (None, None), "the run fails: the caller keeps the geometry");
+    let why = effect::last_error("test.overlay.bad").unwrap_or_default();
+    assert!(why.contains("`overlay`"), "{why}");
+    // Below the level that adds overlays, an overlay fails the run, and the error names the level.
+    install_as(tpl::manifest("test.overlay.early", "effect", "{}"), json!({"objects": [{"path": triangle}], "overlay": shown}));
+    assert_eq!(run("test.overlay.early"), (None, None), "the run fails: the caller keeps the geometry");
+    let why = effect::last_error("test.overlay.early").unwrap_or_default();
+    let level = vectorcraft_plugins::permissions::OVERLAY_API;
+    assert!(why.contains("`overlay`") && why.contains(&format!("`api` {level}")), "{why}");
+    for id in ["test.overlay.only", "test.overlay.both", "test.overlay.none", "test.overlay.bad", "test.overlay.early"] {
+        registry::remove(id);
+    }
+}
+
+#[test]
+fn content_subscriptions_validate_new_names_and_reject_duplicates() {
+    let manifest = reacting_manifest("test.events.content", r#"["document.changed"]"#);
+    assert!(Plugin::load(&build(&tpl::reacting(&manifest, tpl::HOST_IMPORTS, tpl::LOG_EVENT)), Limits::default()).is_ok());
+    let duplicate = reacting_manifest("test.events.content", r#"["document.changed","document.changed"]"#);
+    assert!(Plugin::load(&build(&tpl::reacting(&duplicate, tpl::HOST_IMPORTS, tpl::LOG_EVENT)), Limits::default()).is_err());
+
+    for (subscriptions, valid) in [(r#"["document","selection"]"#, true), (r#"["document","document"]"#, false), (r#"["document.changed"]"#, false)] {
+        let manifest = tpl::panel("test.panel.content", r#"["select.all"]"#, subscriptions);
+        let wasm = build(&tpl::returning(&manifest, r#"{"panel":{}}"#));
+        assert_eq!(Plugin::load(&wasm, Limits::default()).is_ok(), valid, "{subscriptions}");
+    }
 }

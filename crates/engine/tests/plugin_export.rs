@@ -129,13 +129,18 @@ fn the_exporter_is_given_the_native_file_s_json() {
     let mut saved_json: Value = serde_json::from_slice(vectorcraft_format::json_part(&saved)).unwrap();
     assert!(saved_json.get("pdf").is_some(), "a default application save carries a PDF");
     assert_eq!(saved_json["pdfCompatible"], true);
-    assert!(doc.get("pdf").is_none() && doc.get("pdfCompatible").is_none(), "the plug-in input omits optional save members");
+    assert!(saved_json.get("preview").is_some(), "a default application save carries a preview");
+    assert!(
+        doc.get("pdf").is_none() && doc.get("pdfCompatible").is_none() && doc.get("preview").is_none(),
+        "the plug-in input omits optional save members"
+    );
     let saved_members = saved_json.as_object_mut().unwrap();
     saved_members.remove("pdf");
     saved_members.remove("pdfCompatible");
+    saved_members.remove("preview");
     assert_eq!(doc, saved_json, "the native document JSON without optional save members");
     assert!(!given.contains(&b'\n'), "without indentation");
-    assert_eq!((&doc["format"], &doc["version"]), (&json!("vectorcraft"), &json!(vectorcraft_format::VERSION)));
+    assert_eq!((&doc["format"], &doc["version"]), (&json!("vectorcraft"), &json!(vectorcraft_format::LIVE_STAR_SINCE)));
     let images = doc["images"].as_object().unwrap();
     let image = images.values().next().unwrap();
     assert_eq!(images.len(), 1);
@@ -179,7 +184,11 @@ fn the_exporter_is_given_its_parameters_and_the_file_it_writes() {
     let path = dir.join("Poster.tsq");
     let r = s.execute("document.export", &json!({"path": path_of(&path), "params": {"density": 12, "mode": "fine"}})).unwrap();
     assert_eq!(r["format"], "plugin.test.params");
-    let written: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    let mut written: Value = serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    for key in ["fuel", "timeMs"] {
+        assert!(written["_context"][key].as_u64().is_some_and(|f| f > 0), "{key}: {written}");
+        written["_context"].as_object_mut().unwrap().remove(key);
+    }
     assert_eq!(written, json!({"density": 10.0, "mode": "fine", "_context": {"mode": "export", "extension": "tsq", "name": "Poster"}}));
 
     // Bad parameters fail before the plug-in runs, and nothing is written.
@@ -266,6 +275,84 @@ fn declines_and_bad_output_write_nothing_and_warnings_come_back() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+/// An export a limit stops says which plug-in and which limit stopped it, and what this export had
+/// of that limit: here one that never returns, held to a small instruction budget and to a time
+/// budget that has passed at the first check between two slices. A document larger than the
+/// exporter takes is not handed over, and the error says so rather than that the exporter
+/// stopped. Nothing is written.
+#[test]
+fn an_export_past_a_limit_names_the_plug_in_and_the_limit() {
+    use vectorcraft_plugins::{Limits, Plugin, registry};
+    let dir = tmp_dir("limits");
+    let small_memory = Limits { max_memory_bytes: 1 << 16, ..Limits::default() };
+    let cases = [
+        ("test.stop.fuel", Limits { export_fuel: 1_000_000, ..Limits::default() }, "stopped at its instruction budget ("),
+        ("test.stop.time", Limits { export_fuel: 1_000_000_000, export_wall_time_ms: 0, ..Limits::default() }, "stopped at its time budget ("),
+        ("test.stop.size", small_memory.clone(), "the document is too large for the exporter"),
+    ];
+    let mut s = session();
+    // A document larger than half the small memory budget, as an exporter that returns it sees it.
+    install(&mut s, &tpl::echo_exporter(&tpl::exporter("test.stop.echo", r#"["tle"]"#, "{}"), Echo::Input));
+    let handed = |s: &mut Session| exported(&s.execute("document.export", &json!({"format": "plugin.test.stop.echo"})).unwrap()).len();
+    while handed(&mut s) <= small_memory.max_memory_bytes / 2 {
+        for _ in 0..20 {
+            s.execute("shape.rectangle", &json!({"x": 10, "y": 10, "width": 100, "height": 50})).unwrap();
+        }
+    }
+    s.execute("plugin.remove", &json!({"id": "test.stop.echo"})).unwrap();
+    for (id, limits, why) in &cases {
+        let wasm = wat::parse_str(tpl::module(&tpl::exporter(id, r#"["tlm"]"#, "{}"), "(loop $l (br $l)) (i64.const 0)", "", 1)).unwrap();
+        registry::install(Plugin::load(&wasm, limits.clone()).unwrap()).unwrap();
+        let path = dir.join(format!("{id}.tlm"));
+        let e = s.execute("document.export", &json!({"path": path_of(&path), "format": format!("plugin.{id}")})).unwrap_err().to_string();
+        registry::remove(id);
+        assert!(e.contains(&format!("“Test {id}”")) && e.contains(why) && e.contains("no file was written"), "{id}: {e}");
+        assert!(!path.exists(), "{id}: nothing written");
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+/// The parameters count with the document: a document the exporter takes with its default
+/// parameters is too large with a long text parameter, and the error says so rather than that the
+/// exporter stopped at its memory budget.
+#[test]
+fn the_parameters_count_toward_what_an_exporter_takes() {
+    use vectorcraft_plugins::{Limits, Plugin, manifest::MAX_TEXT, registry};
+    let dir = tmp_dir("limits-params");
+    let limits = Limits { max_memory_bytes: 1 << 16, export_fuel: 1_000_000, ..Limits::default() };
+    let half = limits.max_memory_bytes / 2;
+    let mut s = session();
+    // A document that leaves less room than a long text parameter takes, and more than the default.
+    install(&mut s, &tpl::echo_exporter(&tpl::exporter("test.params.echo", r#"["tpe"]"#, "{}"), Echo::Input));
+    let handed = |s: &mut Session| exported(&s.execute("document.export", &json!({"format": "plugin.test.params.echo"})).unwrap()).len();
+    while handed(&mut s) + MAX_TEXT * 3 / 4 <= half {
+        s.execute("shape.rectangle", &json!({"x": 10, "y": 10, "width": 100, "height": 50})).unwrap();
+    }
+    let room = half - handed(&mut s);
+    s.execute("plugin.remove", &json!({"id": "test.params.echo"})).unwrap();
+    assert!(room > MAX_TEXT / 8 && room < MAX_TEXT, "room left for the parameters: {room}");
+    let id = "test.params.size";
+    let params = format!(r#"{{"note":{{"type":"string","maxLength":{MAX_TEXT},"default":""}}}}"#);
+    let wasm = wat::parse_str(tpl::module(&tpl::exporter(id, r#"["tps"]"#, &params), "(loop $l (br $l)) (i64.const 0)", "", 1)).unwrap();
+    registry::install(Plugin::load(&wasm, limits).unwrap()).unwrap();
+    let export = |s: &mut Session, note: &str| {
+        let path = dir.join(format!("{}.tps", note.len()));
+        let e = s
+            .execute("document.export", &json!({"path": path_of(&path), "format": format!("plugin.{id}"), "params": {"note": note}}))
+            .unwrap_err()
+            .to_string();
+        assert!(!path.exists(), "nothing written: {e}");
+        e
+    };
+    let fits = export(&mut s, "");
+    let over = export(&mut s, &"x".repeat(MAX_TEXT));
+    registry::remove(id);
+    // With a short note the exporter is handed the document (here it then runs out of its own memory).
+    assert!(!fits.contains("too large"), "the document fits with a short note: {fits}");
+    assert!(over.contains("the document is too large for the exporter") && over.contains("no file was written"), "{over}");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// Background Export's Cancel stops an exporter between two slices of its budget: here one that
 /// never returns after it reports its first step, cancelled when that report arrives, so the cancel
 /// lands while it is running.
@@ -294,6 +381,27 @@ fn a_cancelled_export_stops_the_exporter() {
     assert_eq!(reports.get(), 1, "cancelled once the exporter was running, not before");
 }
 
+/// An exporter that asks for a heavy budget installs only once the user agrees, as a heavy filter
+/// does, and is told so in an export's terms; once installed, its exports get more instructions
+/// than a plain exporter's.
+#[test]
+fn a_heavy_exporter_installs_once_the_user_agrees() {
+    let mut s = session();
+    s.allow_plugin_grants_from_requests();
+    let id = "test.heavy.exporter";
+    let manifest = tpl::exporter(id, r#"["thx"]"#, "{}").replace(r#""kind":"exporter""#, r#""kind":"exporter","budget":"heavy""#);
+    let data = vectorcraft_format::base64_encode(&wat::parse_str(tpl::returning(&manifest, r#"{"dataBase64":""}"#)).unwrap());
+    assert_eq!(s.execute("plugin.inspect", &json!({"dataBase64": data})).unwrap()["budget"], "heavy");
+    let e = s.execute("plugin.install", &json!({"dataBase64": data})).unwrap_err().to_string();
+    assert!(e.contains("heavy budget") && e.contains("each export") && e.contains("allowHeavy"), "{e}");
+    assert!(vectorcraft_plugins::registry::get(id).is_none());
+    let info = s.execute("plugin.install", &json!({"dataBase64": data, "allowHeavy": true})).unwrap();
+    assert_eq!((info["budget"].as_str(), info["format"].as_str()), (Some("heavy"), Some("plugin.test.heavy.exporter")));
+    let p = vectorcraft_plugins::registry::get(id).unwrap();
+    assert_eq!(vectorcraft_plugins::export::limits(&p).fuel_base, vectorcraft_plugins::Limits::default().heavy_export_fuel);
+    s.execute("plugin.remove", &json!({"id": id})).unwrap();
+}
+
 /// Every string in `v`, at any depth.
 fn strings_in(v: &Value, out: &mut Vec<String>) {
     match v {
@@ -306,8 +414,8 @@ fn strings_in(v: &Value, out: &mut Vec<String>) {
 
 /// A confined caller: an exporter, given the native document's JSON, is not run for a document
 /// that links a JavaScript file, a data set's image or a placed file outside the read roots. Every
-/// command that writes its format refuses, before any file or folder is written, with an error
-/// that names no file or folder, and the document keeps its links. A data set's image inside the
+/// command whose file would hold the link refuses, before any file or folder is written, with an
+/// error that names no file or folder, and the document keeps its links. A data set's image inside the
 /// roots is given to it, the JSON it is given leaves out an Export for Screens folder outside them,
 /// and the person's export gives it every path as stored.
 #[test]
@@ -334,10 +442,10 @@ fn a_confined_exporter_is_refused_stored_paths_outside_the_read_roots() {
         ("assets.export", json!({"folder": out, "formats": [{"format": format}]})),
     ];
     let hidden = [path_of(&away), path_of(&home)];
-    // `assets`: an asset's file is checked too (its document holds the asset's art and the
-    // document's data sets, not other art).
-    let refused = |s: &mut Session, why: &str, assets: bool| {
-        for (cmd, p) in outputs.iter().filter(|(cmd, _)| assets || *cmd != "assets.export") {
+    // `but`: the commands whose file does not hold the path. The files of an asset and of the
+    // selection hold their own art and what it uses.
+    let refused = |s: &mut Session, why: &str, but: &[&str]| {
+        for (cmd, p) in outputs.iter().filter(|(cmd, _)| !but.contains(cmd)) {
             let e = confine(roots.as_ref(), || s.execute(cmd, p)).expect_err(&format!("{cmd} {p}: {why}"));
             assert!(matches!(e, EngineError::BadParams { .. }), "{cmd} {p}: {e:?}");
             let e = e.to_string();
@@ -359,7 +467,7 @@ fn a_confined_exporter_is_refused_stored_paths_outside_the_read_roots() {
 
     let script = path_of(&away.join("menu.js"));
     s.execute("svgInteractivity.addFile", &json!({"file": script})).unwrap();
-    refused(&mut s, "a linked JavaScript file is outside the read roots", true);
+    refused(&mut s, "a linked JavaScript file is outside the read roots", &[]);
     assert!(given(&mut s, false).contains(&script), "the person's export");
     s.execute("svgInteractivity.removeFile", &json!({"file": script})).unwrap();
 
@@ -370,7 +478,12 @@ fn a_confined_exporter_is_refused_stored_paths_outside_the_read_roots() {
     };
     let photo = path_of(&away.join("photo.png"));
     set_image(&mut s, &photo);
-    refused(&mut s, "a linked image file is outside the read roots", true);
+    refused(&mut s, "a linked image file is outside the read roots", &["document.exportSelection", "assets.export"]);
+    // The rectangle does not use the data set.
+    let r = confine(roots.as_ref(), || s.execute("document.exportSelection", &json!({"format": format}))).unwrap();
+    let mut found = vec![];
+    strings_in(&serde_json::from_slice(&exported(&r)).unwrap(), &mut found);
+    assert!(!found.contains(&photo), "{found:?}");
     assert!(given(&mut s, false).contains(&photo), "the person's export");
     let inside = path_of(&home.join("photo.png"));
     set_image(&mut s, &inside);
@@ -388,7 +501,7 @@ fn a_confined_exporter_is_refused_stored_paths_outside_the_read_roots() {
     let placed = path_of(&away.join("part.vectorcraft"));
     part.execute("file.saveAs", &json!({"path": placed})).unwrap();
     s.execute("file.place", &json!({"path": placed, "link": true})).unwrap();
-    refused(&mut s, "a linked image file is outside the read roots", false);
+    refused(&mut s, "a linked image file is outside the read roots", &["assets.export"]);
     // The asset's file holds the rectangle alone, without the placed file.
     let r = confine(roots.as_ref(), || s.execute("assets.export", &outputs[5].1)).unwrap();
     let mut found = vec![];

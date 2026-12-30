@@ -2,9 +2,9 @@
 //! the renderer changes only the parts of the path that the edit moved, and draws and culls the
 //! object as a renderer that makes its path again does.
 
+use craft_geom::{Anchor, PathData, Point, SubPath, Vec2};
 use vectorcraft_color::{Color, Paint};
 use vectorcraft_doc::{Appearance, AppearanceItem, LineCap, LineJoin, Node, NodeId, NodeKind, StrokeLayer};
-use vectorcraft_geom::{Anchor, PathData, Point, SubPath, Vec2};
 
 use crate::*;
 
@@ -217,6 +217,35 @@ fn edits_in_runs_of_segments_without_length_measure_as_when_the_path_is_made_aga
         p.subpaths[0].anchors[k] = Anchor::corner(to);
         check(&mut r, &d, id, &format!("step {step}, anchor {k}"));
     }
+}
+
+#[test]
+fn a_closed_subpath_of_one_curve_in_a_long_path_is_culled_by_the_miter_at_its_corner() {
+    // A loop of one curve above the zigzag, closed by a segment without length. Its corner at
+    // (12,000, -500) points up, and the miter of the 6 pt stroke ends 3 · √101 pt above it.
+    let at = Point::new(12_000.0, -500.0);
+    let curve = [Anchor::with_handles(at, at, at + Vec2::new(-10.0, 100.0)), Anchor::with_handles(at, at + Vec2::new(10.0, 100.0), at)];
+    let mut st = stroke(6.0, LineJoin::Miter, LineCap::Butt);
+    st.miter_limit = 20.0;
+    let mut d = Document::new(1000.0, 1000.0);
+    let path = PathData::new(vec![zigzag(3000, 0.0), SubPath::new(curve.to_vec(), true)]);
+    let n = Node::path(d.alloc_id(), path, look(vec![st]));
+    let id = add(&mut d, n);
+    let tip = -500.0 - 3.0 * 101.0_f64.sqrt();
+    let mut r = Renderer::new();
+    let mut top = |d: &Document, what: &str| {
+        check(&mut r, d, id, what);
+        r.geom[&(d.node(id).unwrap() as *const Node as usize)].bounds.unwrap().y0
+    };
+    let y0 = top(&d, "drawn first");
+    assert!((y0 - tip).abs() < 1e-6, "the box starts at {y0}, the miter's tip at {tip}");
+    // The segment that closes the loop gets a length and loses it again.
+    moved(&mut path_of(&mut d, id).subpaths[1].anchors[1], Vec2::new(30.0, 30.0));
+    let y0 = top(&d, "an anchor of the loop moved");
+    assert!(y0 > tip + 1.0, "the box starts at {y0}");
+    moved(&mut path_of(&mut d, id).subpaths[1].anchors[1], Vec2::new(-30.0, -30.0));
+    let y0 = top(&d, "the anchor moved back");
+    assert!((y0 - tip).abs() < 1e-6, "the box starts at {y0}, the miter's tip at {tip}");
 }
 
 #[test]

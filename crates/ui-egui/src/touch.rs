@@ -2,7 +2,8 @@
 //! two fingers undoes, one with three redoes. In the Touch workspace a tap with two fingers
 //! switches between selection and drawing modes instead ([`TOGGLE_MODE`]).
 //!
-//! The canvas recognizes the taps (`CanvasOutput::multi_tap`); [`tap_command`] names the command.
+//! The canvas recognizes the taps (`CanvasOutput::multi_tap`); [`tap_command`] names the command. A finger or pen
+//! held still opens the Context widget or the context menu (`canvas::context_widget`).
 //!
 //! Where the platform tells a pen from a finger (the web shell reads Pointer Events: an iPad with
 //! an Apple Pencil), it says which drives the pointer ([`set_source`]). Once a pen has been seen in this session,
@@ -51,6 +52,12 @@ pub(crate) fn finger_navigates_only() -> bool {
     SOURCE.with(Cell::get) == Source::Finger && pen_seen()
 }
 
+/// Whether the pointer on the canvas has no cursor of the system's: the screen is touched (`touched`) by a finger, or by
+/// a pen the platform tells apart as one. A pen with a reading of its own (`pen`) moves the desktop's cursor.
+pub(crate) fn without_cursor(touched: bool, pen: bool) -> bool {
+    touched && (!pen || SOURCE.with(Cell::get) != Source::Mouse)
+}
+
 /// The command a tap of `fingers` runs: two undo, three redo. In the Touch workspace (`touch_workspace`)
 /// two switch between the Selection tool and the last drawing tool ([`TOGGLE_MODE`]).
 pub(crate) fn tap_command(fingers: usize, touch_workspace: bool) -> Option<&'static str> {
@@ -72,7 +79,7 @@ pub const FIRST_DRAWING_TOOL: &str = "pencil";
 /// A tool of selection mode: one that selects objects or parts of them.
 fn selects(id: &str) -> bool {
     vectorcraft_tools::catalog::is_selection_tool(id)
-        || matches!(id, "magicWand" | "lasso" | "enclosingLasso" | "polygonalLasso" | "perspectiveSelection")
+        || matches!(id, "selectByPath" | "magicWand" | "lasso" | "enclosingLasso" | "polygonalLasso" | "perspectiveSelection")
 }
 
 /// A tool of drawing mode: any tool but those of selection mode and those that only move, turn or

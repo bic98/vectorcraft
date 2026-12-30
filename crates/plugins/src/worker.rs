@@ -139,6 +139,7 @@ fn limits_json(l: &Limits) -> Value {
         "heavyWallTimeMs": l.heavy_wall_time_ms,
         "exportFuel": l.export_fuel,
         "exportWallTimeMs": l.export_wall_time_ms,
+        "heavyExportFuel": l.heavy_export_fuel,
     })
 }
 
@@ -158,6 +159,7 @@ fn limits_from(v: &Value) -> Option<Limits> {
         heavy_wall_time_ms: n("heavyWallTimeMs")?,
         export_fuel: n("exportFuel")?,
         export_wall_time_ms: n("exportWallTimeMs")?,
+        heavy_export_fuel: n("heavyExportFuel")?,
     })
 }
 
@@ -430,7 +432,7 @@ mod tests {
             FromWorker::Call { command: "select.all".into(), args: json!({}) },
             FromWorker::Done(Ok(vec![]), vec![line.clone()]),
             FromWorker::Done(Err(Error::Cancelled), vec![]),
-            FromWorker::Done(Err(Error::Limit("time budget".into())), vec![line]),
+            FromWorker::Done(Err(Error::Limit(crate::TIME_BUDGET.into())), vec![line]),
         ];
         for m in from {
             assert_eq!(FromWorker::decode(&m.encode()), Some(m));

@@ -123,6 +123,10 @@ pub struct TraceParams {
     pub strokes: bool,
     /// Stroke: the widest feature (px) traced as a stroke.
     pub stroke_width: f64,
+    /// Variable Width: with `strokes`, a line whose width changes along it keeps its widths as the
+    /// stroke's width profile ([`TracedPath::widths`]) instead of one middle width, and where such
+    /// lines meet, each run between ends and junctions is a path of its own.
+    pub variable_width: bool,
     /// Flat Logo mode: the flat colours (`#rrggbb`) to use; empty finds them automatically. White is
     /// traced on its own and cannot be named unless [`logo_white`](Self::logo_white) is off, colours
     /// closer than about 12 (RGB distance) count as one, and at most ten are used. Whether the image
@@ -165,6 +169,7 @@ impl Default for TraceParams {
             fills: true,
             strokes: false,
             stroke_width: 10.0,
+            variable_width: false,
             logo_colors: Vec::new(),
             logo_white: true,
         }
@@ -173,7 +178,9 @@ impl Default for TraceParams {
 
 impl TraceParams {
     /// How outlines are fitted: Paths sets how closely the curves follow the edge (0.08 px at 100,
-    /// 0.33 px at 50, 0.78 px at 0), Corners the turn that makes a corner (35° at 100, 90° at 0).
+    /// 0.33 px at 50, 0.78 px at 0) and, in Black and White below 100, how long the bumps along an
+    /// edge are that are smoothed away (longer on a larger image), Corners the turn that makes a
+    /// corner (35° at 100, 90° at 0).
     /// Straight edges are always lines; Snap Curves To Lines also straightens slightly curved ones,
     /// makes parts of circles true arcs, and makes lines within 2.5° of level or upright exactly so.
     pub(crate) fn outline_style(&self) -> logo::Style {
@@ -191,6 +198,7 @@ impl TraceParams {
             restore: Some(logo::RestoreParams::default()),
             check_step: 0.15,
             upright: snap,
+            loose: if self.mode == Mode::BlackAndWhite { 1.0 - unit(self.paths, 0.5) } else { 0.0 },
             ..logo::Style::default()
         }
     }
