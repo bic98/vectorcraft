@@ -2935,6 +2935,6 @@ pub const UI_COMMANDS: &[(&str, &str, &str, &str)] = &[
         "studio.tool",
         "Run a PAULGA Studio Tool",
         "",
-        "{name: get-capabilities|get-context|get-selection|query-buckets|list-commands|capture-view|run-command|undo, parameters?: {…the tool's own}, expectedRuntimeDocumentId?: run only while that document is the open one} run a tool exactly as PAULGA Studio's connection does (get-capabilities lists each tool's parameters) → the tool's result; a tool that changes the document is refused while an edit, a dialog or a script is under way",
+        "{name: one of the tools `get-capabilities` lists, parameters?: {…the tool's own}, expectedRuntimeDocumentId?: run only while that document is the open one} run a tool exactly as PAULGA Studio's connection does (get-capabilities lists each tool's parameters) → the tool's result; a tool that changes the document is refused while an edit, a dialog or a script is under way",
     ),
 ];

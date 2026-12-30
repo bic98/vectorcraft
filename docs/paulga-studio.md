@@ -50,8 +50,9 @@ commands, the queue to the UI thread), `studio/tools.rs` (tools), `studio/panel.
 
 ## Tools
 
-`get-capabilities` lists exactly these eight; Studio's allowlist for `paulga-vector` names the
-same. Coordinates are document points.
+`get-capabilities` lists every tool with its parameters (`TOOLS` in `studio/tools.rs`): these, and
+the ones that open, save, place, draw, style, transform and exchange objects, each a face on
+registered commands. Coordinates are document points.
 
 | Tool | Access | What it does |
 |---|---|---|
@@ -86,7 +87,8 @@ Rules every tool follows:
 
 ## Not yet
 
-- There is no script tool. Studio cannot run JavaScript or plug-ins in PAULGA Vector.
+- `execute-script` runs JavaScript only with the authorization Studio puts on that one request.
+  Studio cannot run plug-ins in PAULGA Vector.
 - `run-command` can open, save and export documents by path. Files are not limited to Studio's
   folders. With `--control` and automation roots in force, those roots hold for Studio's tools
   too.
